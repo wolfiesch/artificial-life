@@ -39,3 +39,17 @@ The handcrafted visual metric is an interface and adversarial-test placeholder.
 It is not a substitute for CLIP, DINO, or ASAL and must never be described as a
 foundation-model result.
 
+## EvoGrid causal fixture
+
+The second local gate adds a 24 x 24 evolutionary population and six matched
+ablations. It records every birth and parent-child genome relationship, tests
+heredity against within-generation shuffled parents, measures reward-linked
+descendant counts, and compares ancestral and evolved populations in the same
+post-shift environment.
+
+```bash
+uv run amst-evogrid --output artifacts/evogrid-pilot --seeds 101 202 303
+```
+
+See [`docs/evogrid_protocol.md`](docs/evogrid_protocol.md) for the deliberately
+narrow label definitions and non-claims.

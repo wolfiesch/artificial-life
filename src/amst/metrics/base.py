@@ -19,6 +19,10 @@ class MetricAdapter(ABC):
         hashes = {"states": trajectory.state_sha256}
         if trajectory.frame_sha256 is not None:
             hashes["frames"] = trajectory.frame_sha256
+        if trajectory.event_sha256 is not None:
+            hashes["events"] = trajectory.event_sha256
+        if trajectory.lineage_sha256 is not None:
+            hashes["lineage"] = trajectory.lineage_sha256
         if missing:
             return MetricResult(
                 metric_id=self.metric_id,

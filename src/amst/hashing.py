@@ -10,13 +10,13 @@ from typing import Any
 import numpy as np
 
 
-def _json_compatible(value: Any) -> Any:
+def json_compatible(value: Any) -> Any:
     """Normalize nested immutable scientific metadata to ordinary JSON values."""
 
     if isinstance(value, Mapping):
-        return {str(key): _json_compatible(item) for key, item in value.items()}
+        return {str(key): json_compatible(item) for key, item in value.items()}
     if isinstance(value, (list, tuple)):
-        return [_json_compatible(item) for item in value]
+        return [json_compatible(item) for item in value]
     if isinstance(value, np.generic):
         return value.item()
     return value
@@ -37,7 +37,7 @@ def canonical_json_sha256(value: Mapping[str, Any]) -> str:
     """Hash a JSON-compatible mapping with stable ordering."""
 
     payload = json.dumps(
-        _json_compatible(value),
+        json_compatible(value),
         sort_keys=True,
         separators=(",", ":"),
         ensure_ascii=True,

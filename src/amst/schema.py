@@ -28,7 +28,8 @@ class Trajectory:
     sample_steps: tuple[int, ...]
     labels: Mapping[str, PropertyStatus]
     metadata: Mapping[str, Any]
-    lineage: tuple[Mapping[str, Any], ...] | None = None
+    events: np.ndarray | None = None
+    lineage: np.ndarray | None = None
 
     def __post_init__(self) -> None:
         states = np.ascontiguousarray(self.states)
@@ -54,6 +55,16 @@ class Trajectory:
         object.__setattr__(self, "labels", MappingProxyType(dict(self.labels)))
         object.__setattr__(self, "metadata", MappingProxyType(dict(self.metadata)))
 
+        if self.events is not None:
+            events = np.ascontiguousarray(self.events)
+            events.setflags(write=False)
+            object.__setattr__(self, "events", events)
+
+        if self.lineage is not None:
+            lineage = np.ascontiguousarray(self.lineage)
+            lineage.setflags(write=False)
+            object.__setattr__(self, "lineage", lineage)
+
     @property
     def state_sha256(self) -> str:
         return array_sha256(self.states)
@@ -63,10 +74,20 @@ class Trajectory:
         return None if self.frames is None else array_sha256(self.frames)
 
     @property
+    def event_sha256(self) -> str | None:
+        return None if self.events is None else array_sha256(self.events)
+
+    @property
+    def lineage_sha256(self) -> str | None:
+        return None if self.lineage is None else array_sha256(self.lineage)
+
+    @property
     def available_fields(self) -> frozenset[str]:
         fields = {"states"}
         if self.frames is not None:
             fields.add("frames")
+        if self.events is not None:
+            fields.add("events")
         if self.lineage is not None:
             fields.add("lineage")
         return frozenset(fields)

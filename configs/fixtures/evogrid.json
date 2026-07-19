@@ -1,0 +1,20 @@
+{
+  "fixture_id": "evogrid",
+  "version": "evogrid-v0.1",
+  "grid_size": 24,
+  "steps": 128,
+  "environment_shift_step": 48,
+  "pre_shift_target": 3,
+  "post_shift_target": 12,
+  "genome_values": 16,
+  "conditions": [
+    {"condition_id": "evolving", "inheritance_mode": "copy_with_mutation", "selection_driver": "genome_reward", "mutation_mode": "step", "mutation_rate": 0.18},
+    {"condition_id": "no_mutation", "inheritance_mode": "copy_with_mutation", "selection_driver": "genome_reward", "mutation_mode": "none", "mutation_rate": 0.0},
+    {"condition_id": "broken_heredity", "inheritance_mode": "independent", "selection_driver": "genome_reward", "mutation_mode": "random", "mutation_rate": 1.0},
+    {"condition_id": "neutral_selection", "inheritance_mode": "copy_with_mutation", "selection_driver": "neutral", "mutation_mode": "step", "mutation_rate": 0.18},
+    {"condition_id": "genotype_decoupled", "inheritance_mode": "copy_with_mutation", "selection_driver": "position", "mutation_mode": "step", "mutation_rate": 0.18},
+    {"condition_id": "high_churn", "inheritance_mode": "copy_with_mutation", "selection_driver": "neutral", "mutation_mode": "random", "mutation_rate": 0.8},
+    {"condition_id": "frozen", "inheritance_mode": "none", "selection_driver": "none", "mutation_mode": "none", "mutation_rate": 0.0}
+  ]
+}
+

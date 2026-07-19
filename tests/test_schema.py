@@ -5,7 +5,7 @@ import pytest
 from types import MappingProxyType
 
 from amst.fixtures import build_smoke_fixtures
-from amst.hashing import array_sha256, canonical_json_sha256
+from amst.hashing import array_sha256, canonical_json_sha256, json_compatible
 from amst.schema import MetricResult
 
 
@@ -25,6 +25,11 @@ def test_canonical_json_hash_accepts_nested_read_only_mappings() -> None:
     mutable = {"labels": {"R": "absent"}, "shape": [128, 64, 64]}
     read_only = {"labels": MappingProxyType({"R": "absent"}), "shape": (128, 64, 64)}
     assert canonical_json_sha256(read_only) == canonical_json_sha256(mutable)
+
+
+def test_json_compatible_recurses_through_lists_and_read_only_mappings() -> None:
+    value = [MappingProxyType({"R": "absent"}), (np.int64(7),)]
+    assert json_compatible(value) == [{"R": "absent"}, [7]]
 
 
 def test_trajectory_arrays_are_read_only() -> None:

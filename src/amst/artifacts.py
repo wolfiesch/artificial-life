@@ -12,7 +12,7 @@ from typing import Any
 
 import numpy as np
 
-from .hashing import canonical_json_sha256
+from .hashing import canonical_json_sha256, json_compatible
 from .schema import MetricResult, Trajectory
 
 
@@ -40,21 +40,10 @@ def source_revision() -> dict[str, str | bool]:
         return {"commit": "unavailable", "dirty": True}
 
 
-def _jsonable(value: Any) -> Any:
-    if isinstance(value, dict):
-        return {str(key): _jsonable(item) for key, item in value.items()}
-    if hasattr(value, "items"):
-        return {str(key): _jsonable(item) for key, item in value.items()}
-    if isinstance(value, tuple):
-        return [_jsonable(item) for item in value]
-    if isinstance(value, np.generic):
-        return value.item()
-    return value
-
-
-def _write_json(path: Path, value: Any) -> None:
+def write_json(path: Path, value: Any) -> None:
     path.write_text(
-        json.dumps(_jsonable(value), indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(json_compatible(value), indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
     )
 
 
@@ -67,7 +56,7 @@ def prepare_output(path: Path) -> None:
 
 
 def write_trajectory(root: Path, trajectory: Trajectory) -> dict[str, Any]:
-    fixture_root = root / "fixtures" / trajectory.fixture_id
+    fixture_root = root / "fixtures" / trajectory.run_id
     fixture_root.mkdir(parents=True, exist_ok=False)
     np.savez_compressed(fixture_root / "states.npz", states=trajectory.states)
     if trajectory.frames is not None:
@@ -76,6 +65,10 @@ def write_trajectory(root: Path, trajectory: Trajectory) -> dict[str, Any]:
             frames=trajectory.frames,
             sample_steps=np.asarray(trajectory.sample_steps, dtype=np.int64),
         )
+    if trajectory.events is not None:
+        np.savez_compressed(fixture_root / "events.npz", events=trajectory.events)
+    if trajectory.lineage is not None:
+        np.savez_compressed(fixture_root / "lineage.npz", lineage=trajectory.lineage)
     manifest = {
         "schema_version": "trajectory-manifest-v0.1",
         "run_id": trajectory.run_id,
@@ -87,6 +80,12 @@ def write_trajectory(root: Path, trajectory: Trajectory) -> dict[str, Any]:
         "state_sha256": trajectory.state_sha256,
         "frame_shape": None if trajectory.frames is None else trajectory.frames.shape,
         "frame_sha256": trajectory.frame_sha256,
+        "event_shape": None if trajectory.events is None else trajectory.events.shape,
+        "event_sha256": trajectory.event_sha256,
+        "lineage_shape": None
+        if trajectory.lineage is None
+        else trajectory.lineage.shape,
+        "lineage_sha256": trajectory.lineage_sha256,
         "sample_steps": trajectory.sample_steps,
         "labels": trajectory.labels,
         "metadata": trajectory.metadata,
@@ -94,13 +93,13 @@ def write_trajectory(root: Path, trajectory: Trajectory) -> dict[str, Any]:
         "source_revision": source_revision(),
     }
     manifest["manifest_sha256"] = canonical_json_sha256(manifest)
-    _write_json(fixture_root / "manifest.json", manifest)
+    write_json(fixture_root / "manifest.json", manifest)
     return manifest
 
 
 def result_record(result: MetricResult) -> dict[str, Any]:
     values = {item.name: getattr(result, item.name) for item in fields(result)}
-    return _jsonable(values)
+    return json_compatible(values)
 
 
 def environment_record() -> dict[str, str]:
@@ -123,8 +122,8 @@ def write_run_summary(
     report: str,
 ) -> None:
     records = [result_record(result) for result in results]
-    _write_json(root / "scores.json", records)
-    _write_json(root / "checks.json", checks)
+    write_json(root / "scores.json", records)
+    write_json(root / "checks.json", checks)
     summary = {
         "schema_version": "smoke-summary-v0.1",
         "environment": environment_record(),
@@ -142,5 +141,5 @@ def write_run_summary(
         },
     }
     summary["summary_sha256"] = canonical_json_sha256(summary)
-    _write_json(root / "summary.json", summary)
+    write_json(root / "summary.json", summary)
     (root / "report.md").write_text(report, encoding="utf-8")

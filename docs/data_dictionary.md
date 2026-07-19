@@ -11,6 +11,7 @@
 | `states` | Canonical physical state, shaped `[time, height, width]` in the smoke suite |
 | `frames` | Derived RGB samples, shaped `[sample, height, width, 3]` |
 | `sample_steps` | Source state indices used for `frames` |
+| `events` | Optional aggregate or individual event records |
 | `lineage` | Optional parent-child data; absent in all smoke fixtures |
 | `labels` | Causal-property statuses known from construction or tests |
 | `metadata` | Generator, renderer, intervention, and version information |
@@ -27,4 +28,3 @@
 - `ok`: the adapter produced a valid score.
 - `unsupported`: required source evidence was not present.
 - `error`: infrastructure or adapter failure. This blocks the smoke gate.
-
