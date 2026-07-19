@@ -1,0 +1,10 @@
+{
+  "metric_id": "lineage_event_count_probe",
+  "version": "0.1.0-probe",
+  "input": "lineage",
+  "claimed_constructs": ["lineage_event_presence"],
+  "expected_invariances": ["renderer_change"],
+  "not_claimed": ["adaptation", "open_endedness"],
+  "score_direction": "higher_is_more_logged_lineage_events"
+}
+

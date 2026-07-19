@@ -1,0 +1,928 @@
+[00:00:00] [music]
+[00:00:02] >> And a river went out of Eden to water
+[00:00:05] the garden.
+[00:00:06] And there it divided and became four
+[00:00:08] rivers.
+[00:00:10] The natural world is bursting with
+[00:00:13] biological complexity. [music]
+[00:00:16] From birds to bees to beetles to
+[00:00:19] bacteria and back.
+[00:00:21] This overwhelming diversity of
+[00:00:23] complexity all emerges from [music] a
+[00:00:26] remarkably simple mechanism. A mechanism
+[00:00:29] so simple that it can be replicated in a
+[00:00:31] computer [music] program.
+[00:00:33] With it, we can make typically rigid
+[00:00:36] logical machines behave all soft and
+[00:00:39] squishy.
+[00:00:40] Today, I want to talk about these kinds
+[00:00:43] of soft programs. Gloopy, gloppy, globby
+[00:00:47] programs that look surprisingly
+[00:00:49] biological. They emerge from a strange
+[00:00:52] field of study [music] that is known as
+[00:00:54] artificial life.
+[00:00:57] >> [music]
+[00:01:15] >> Artificial life or A-life is the study
+[00:01:18] of human-made living or life-like
+[00:01:20] systems. Not life as it is, but life as
+[00:01:24] it could be.
+[00:01:25] A-life is a big field that overlaps with
+[00:01:28] many other fields like robotics and
+[00:01:30] genetic editing. But here, we're going
+[00:01:32] to focus on virtual life, simulated
+[00:01:35] life, the kind that emerges entirely
+[00:01:37] within a computer program.
+[00:01:39] This video is a sequel to my previous
+[00:01:42] video on emergent complexity where I
+[00:01:44] emerged all over the place.
+[00:01:47] Today, I want to talk about the next
+[00:01:49] kind of emergent complexity, the
+[00:01:51] emergence of life itself.
+[00:01:54] Welcome to Emergent Garden.
+[00:01:57] Wow, is that a link to my Patreon where
+[00:01:59] you can support the channel and get
+[00:02:01] exclusive content like Claude Fable
+[00:02:03] building stuff in Minecraft? Or you
+[00:02:05] could just subscribe and share this
+[00:02:06] video with your friends? That's
+[00:02:08] incredible. I'm going to do that right
+[00:02:10] now.
+[00:02:11] In this video, we'll be diving deep into
+[00:02:13] the open ocean of artificial life and
+[00:02:16] glimpse some of the strange creatures
+[00:02:18] that live here.
+[00:02:20] To do this, we'll be playing with a
+[00:02:21] couple different kinds of simulations.
+[00:02:24] Some will be cellular automata like
+[00:02:26] Stephen Wolfram's rules, so to speak, or
+[00:02:29] John Conway's Game of Life,
+[00:02:32] or Bert Chan's Lenia.
+[00:02:34] These are all essentially grids of
+[00:02:36] pixels that are updated using local
+[00:02:39] [music] rules. Pixels are affected by
+[00:02:41] nearby pixels.
+[00:02:43] We'll also be playing with entity-based
+[00:02:45] simulations, which means you're
+[00:02:47] simulating a bunch of entities like
+[00:02:49] particles or shapes or creatures [music]
+[00:02:52] that move around and interact
+[00:02:53] independent of any grid.
+[00:02:57] Many of these programs are available for
+[00:02:58] you to play with right now. I made a few
+[00:03:00] websites you can explore, and I've
+[00:03:02] linked a lot of other people's work down
+[00:03:04] below as well.
+[00:03:05] I won't be going into much detail about
+[00:03:07] how individual programs work, but rather
+[00:03:09] I'll focus on the more general emergent
+[00:03:12] behavior and its implications.
+[00:03:14] I especially want to shine a light on
+[00:03:16] what is considered the holy grail of
+[00:03:18] artificial life,
+[00:03:19] >> [music]
+[00:03:19] >> which is open-ended evolution, a forever
+[00:03:23] algorithm that you could run for a day,
+[00:03:26] a month, a year, a million years, and it
+[00:03:29] would endlessly produce surprising,
+[00:03:31] clever, subtle complexity, just like
+[00:03:34] real biological evolution.
+[00:03:37] Now, typically on this channel, I aim to
+[00:03:39] piss off mathematicians, [music]
+[00:03:41] but the day has finally come to also
+[00:03:43] piss off biologists. I'll have to play a
+[00:03:46] little fast and loose with biological
+[00:03:48] concepts, and suffice to say I am
+[00:03:50] talking about simulated biology, not
+[00:03:52] real biology. I'm not a biologist, I'm a
+[00:03:55] computer nerd who wants to simulate the
+[00:03:57] Cambrian explosion.
+[00:03:59] We'll have to dance around a lot of
+[00:04:00] questions that are open to scientific
+[00:04:02] debate, like the very definition of life
+[00:04:05] itself.
+[00:04:06] And this is a YouTube video, so I'm not
+[00:04:08] going to be giving you a rigorous
+[00:04:09] definition of life, but we can at least
+[00:04:12] talk about what life looks like, and see
+[00:04:14] if real biology has anything in common
+[00:04:17] with these weird, squishy programs.
+[00:04:21] So, what does life look like? We'll have
+[00:04:23] to answer this question gradually,
+[00:04:25] building up from simpler forms.
+[00:04:28] >> [music]
+[00:04:34] >> In my last video, I talked about the
+[00:04:35] many different kinds of complexity that
+[00:04:37] emerge from simple systems, [music] both
+[00:04:39] in computer programs and in the real
+[00:04:41] world. You first need some basic
+[00:04:44] building blocks that come together and
+[00:04:46] interact in interesting ways. They could
+[00:04:48] be bits or pixels,
+[00:04:50] >> [music]
+[00:04:50] >> LEGOs or logs, ants or people, atoms or
+[00:04:55] chemicals. All of these things can be
+[00:04:57] combined to form a variety of weird
+[00:05:00] structures and patterns. Some of these
+[00:05:02] emergent patterns are flat [music] and
+[00:05:05] boring.
+[00:05:06] Others are repetitive and predictable.
+[00:05:11] Others are chaotic and random.
+[00:05:15] And some, [music]
+[00:05:16] the most interesting ones, are complex
+[00:05:19] yet organized, a mix of order and
+[00:05:21] randomness. There is some messiness,
+[00:05:24] some repetition, and some surprising
+[00:05:27] structure.
+[00:05:29] And in that structure, you sometimes
+[00:05:30] find little local structures that seem
+[00:05:33] to do their own thing, like a glider in
+[00:05:36] Conway's Game of Life.
+[00:05:38] These structures are distinct from their
+[00:05:40] surrounding environment. They have
+[00:05:42] boundaries. [music]
+[00:05:43] They are stable. They maintain
+[00:05:45] themselves. They don't just fall apart,
+[00:05:47] at least for a while.
+[00:05:49] But, they're also not static. They're
+[00:05:50] dynamic. They change over time. They
+[00:05:53] move around, interact with their
+[00:05:55] environment, and they even grow or
+[00:05:57] spread.
+[00:05:59] These distinct, stable, dynamic
+[00:06:01] structures I will call life-like [music]
+[00:06:04] patterns. They're a kind of proto-life,
+[00:06:06] and they're surprisingly common in lots
+[00:06:08] of simple computer programs. You can
+[00:06:10] often find things that look a lot like
+[00:06:12] ants or worms or mold or bacteria.
+[00:06:17] But, to go from merely life-like
+[00:06:19] patterns to more genuinely living
+[00:06:21] patterns, [music] we need another
+[00:06:23] ingredient: adaptation.
+[00:06:26] Adaptive complexity is the kind of
+[00:06:28] complexity that is good for something
+[00:06:30] and gets better at it. It adapts to some
+[00:06:33] environment or some goal or task or
+[00:06:36] problem or constraint. [music]
+[00:06:38] It optimizes and explores. It acts and
+[00:06:41] reacts. It learns and remembers and it
+[00:06:44] protects itself and repairs itself.
+[00:06:46] [music]
+[00:06:48] Over time, adaptations can stack on top
+[00:06:50] of adaptations, resulting in
+[00:06:52] extraordinarily competent, capable
+[00:06:55] complexity.
+[00:06:56] This is how you get eyes that can
+[00:06:58] pinpoint prey, wings that can dive-bomb
+[00:07:01] that prey, and talons that can tear it
+[00:07:03] to shreds, all in the same organism.
+[00:07:07] This concentration of adaptive
+[00:07:09] complexity does not emerge overnight. It
+[00:07:12] can only be acquired gradually through a
+[00:07:14] process of evolution.
+[00:07:17] Evolution itself is an emergent adaptive
+[00:07:20] process. [music]
+[00:07:21] It emerges from a remarkably simple
+[00:07:24] mechanism that I alluded to at the
+[00:07:26] beginning of this video. And that
+[00:07:28] mechanism is the replicator.
+[00:07:31] A Darwinian replicator is a life-like
+[00:07:33] structure that does three things.
+[00:07:36] First, it replicates. Duh. The structure
+[00:07:38] is copied, and those copies make their
+[00:07:40] own copies.
+[00:07:42] Second, there is variation. Some of
+[00:07:44] those copies might be imperfect copies,
+[00:07:47] [music] just a little bit different from
+[00:07:48] their parents or their siblings.
+[00:07:51] And third, [music] there is natural
+[00:07:52] selection. Only some of those copies go
+[00:07:55] on to make their own copies, while
+[00:07:57] others die out. If any variant happens
+[00:08:00] to be better at replicating than its
+[00:08:01] rivals, then it will [music] outcompete
+[00:08:03] those rivals.
+[00:08:05] In short, a replicator is copied,
+[00:08:07] varied, and selected. As a consequence,
+[00:08:10] the world automatically becomes full of
+[00:08:12] successful replicators. Over millions of
+[00:08:15] generations, adaptations [music] can
+[00:08:17] accumulate and compound. That is
+[00:08:20] evolution in a nutshell.
+[00:08:25] I should say that this is a very selfish
+[00:08:27] gene view of evolution, meaning it
+[00:08:29] emphasizes replication and adaptation.
+[00:08:32] I'm very Richard Dawkins-brained in this
+[00:08:34] regard, but know that there are
+[00:08:36] complications to this perspective, some
+[00:08:38] of which we'll see in this video.
+[00:08:40] Regardless, we're just going to move
+[00:08:41] forward with the replicator as the
+[00:08:43] central mechanism for the evolution of
+[00:08:45] life. And that's partially for a
+[00:08:48] practical reason. The replicator, as I
+[00:08:50] just defined it, is an algorithm. It's a
+[00:08:53] set of logical statements that can be
+[00:08:55] cleanly translated into computer code.
+[00:08:58] It's easy to simulate natural selection.
+[00:09:01] Darwin among the machines.
+[00:09:04] So, let's simulate evolution. We're
+[00:09:07] going to try to design life that designs
+[00:09:09] itself, so to speak.
+[00:09:12] So, it's useful here to think about the
+[00:09:13] difference between explicit design
+[00:09:15] versus implicit design.
+[00:09:18] In the context of computer programming,
+[00:09:19] explicit design is anything that is
+[00:09:22] explicitly written out in the source
+[00:09:24] code itself.
+[00:09:25] Like the rules of the game of life are
+[00:09:27] explicitly designed. They're in the
+[00:09:29] code.
+[00:09:31] Implicit design is anything that is not
+[00:09:33] explicit. It's any behavior of the
+[00:09:35] program that is not found in the code
+[00:09:38] itself. A glider is implicit. This
+[00:09:41] particular pattern is not in the code.
+[00:09:44] There is no glider function or glider
+[00:09:46] class or glider variable.
+[00:09:49] Implicit design merely emerges as a
+[00:09:51] consequence of explicit design.
+[00:09:54] Generally, the goal of artificial life
+[00:09:56] is to maximize implicit emergent
+[00:09:58] behavior. We want the program to figure
+[00:10:01] out the details by itself.
+[00:10:03] We're going to take a look at three
+[00:10:05] different classes of evolutionary
+[00:10:07] algorithms that are increasingly
+[00:10:09] implicit and emergent. They all live on
+[00:10:12] a spectrum of emergent behavior and
+[00:10:14] there is some gray area between these
+[00:10:16] algorithms that I have to simplify.
+[00:10:19] This is my own framing that I find
+[00:10:20] useful for thinking about simulating
+[00:10:22] evolution.
+[00:10:23] As we dive deeper into the ocean of
+[00:10:26] artificial life, we will discover more
+[00:10:28] surprising implicit design.
+[00:10:31] Let's start with genetic algorithms.
+[00:10:38] >> [music]
+[00:10:41] >> Genetic algorithms are optimization
+[00:10:44] algorithms. You have some clearly
+[00:10:46] defined problem and you want to optimize
+[00:10:48] a solution to that problem.
+[00:10:50] So, first you have to define a fitness
+[00:10:52] function to evaluate the performance of
+[00:10:54] a given solution or the fitness of a
+[00:10:57] given genome.
+[00:10:58] For instance, I want to create a blocky
+[00:11:00] creature that moves as far away from the
+[00:11:02] starting point as possible. So, I define
+[00:11:04] the fitness function as the final
+[00:11:06] distance of the creature from the
+[00:11:08] starting point after a certain amount of
+[00:11:09] time. We start by just generating a
+[00:11:12] bunch of random solutions and evaluate
+[00:11:14] fitness for each one. You pick the best
+[00:11:16] one, copy it and make small random
+[00:11:18] changes to create a population of
+[00:11:20] mutated offspring.
+[00:11:22] You then evaluate performance again and
+[00:11:24] pick the best offspring for the next
+[00:11:26] generation.
+[00:11:27] Repeat this over and over and they will
+[00:11:29] optimize and adapt. We have replication,
+[00:11:32] variation, selection, and adaptation. I
+[00:11:35] think that makes them a genuine form of
+[00:11:37] artificial life.
+[00:11:39] Now, what I just described is really a
+[00:11:41] stupidly simple genetic algorithm called
+[00:11:44] a local search. A real genetic algorithm
+[00:11:47] is more sophisticated and specifically
+[00:11:49] tries to maintain genetic diversity.
+[00:11:52] A genetic DEI program, so to speak.
+[00:11:56] For instance, rather than only picking
+[00:11:57] the best solution, you pick a diverse
+[00:11:59] population of pretty good solutions. You
+[00:12:02] can perform crossovers between these
+[00:12:04] solutions and mix and match different
+[00:12:06] fit parents to hopefully produce even
+[00:12:08] fitter offspring.
+[00:12:10] You can split populations into different
+[00:12:13] species or gene pools that are
+[00:12:15] genetically isolated from each other and
+[00:12:17] then maybe reintroduce them later.
+[00:12:20] The theory is that maintaining diversity
+[00:12:22] lets them discover and combine a variety
+[00:12:24] of useful strategies, and it helps keep
+[00:12:27] the algorithm from getting stuck in a
+[00:12:28] rut, a local optimum.
+[00:12:33] So, here's a hot take that's going to
+[00:12:34] cause some drama down in the comments.
+[00:12:36] I don't really like genetic algorithms.
+[00:12:40] They're just kind of boring.
+[00:12:42] Now, I am simplifying the concept for
+[00:12:43] the sake of this video. You can use them
+[00:12:45] for much more interesting open-ended
+[00:12:47] stuff beyond straight optimization.
+[00:12:50] But just as optimization algorithms,
+[00:12:52] they're usually not very good. They
+[00:12:54] work, but they're slow and inefficient
+[00:12:56] and kind of a pain to deal with. The
+[00:12:59] sooner you can figure out how to use
+[00:13:00] something else, like reinforcement
+[00:13:02] learning, the better.
+[00:13:04] They're also not very emergent. The only
+[00:13:07] things that are implicitly designed in
+[00:13:09] genetic algorithms are the final
+[00:13:11] optimized genomes and I suppose the
+[00:13:13] individual mutations along the way.
+[00:13:16] Everything else must be explicitly
+[00:13:18] defined by the programmer. The fitness
+[00:13:20] function, the genetic structure, the
+[00:13:22] mutation and crossover algorithms, and
+[00:13:24] any system for speciation or diversity.
+[00:13:28] And that last one is the real kicker for
+[00:13:29] me. New species or niches don't just
+[00:13:32] emerge by themselves. They have to be
+[00:13:34] programmed in with some diversity metric
+[00:13:37] that is imposed from the outside.
+[00:13:41] To be fair, genetic algorithms
+[00:13:43] absolutely can have lots of weird,
+[00:13:45] interesting emergent behavior.
+[00:13:47] But overall, they are necessarily
+[00:13:49] constrained [music] by predefined goals,
+[00:13:51] explicitly handcrafted systems, and
+[00:13:54] relentless optimization.
+[00:13:57] I guess part of what annoys me about
+[00:13:59] genetic algorithms is that they're the
+[00:14:00] most well-known kind of evolutionary
+[00:14:02] algorithm, so they limit people's
+[00:14:04] imaginations.
+[00:14:06] But there is a different kind of Evo
+[00:14:08] Algo that is more emergent and implicit
+[00:14:11] and surprisingly popular, even right
+[00:14:14] here on YouTube. And that is the
+[00:14:16] evolution simulation.
+[00:14:21] This is my own definition of an
+[00:14:23] evolution simulation. It's not a formal
+[00:14:25] program, but honestly, I think it could
+[00:14:27] be.
+[00:14:28] We'll use my old evolution simulator,
+[00:14:30] the life engine, and also the Bibites
+[00:14:32] simulator, which has its own YouTube
+[00:14:34] channel that inspired me to make this
+[00:14:36] YouTube channel. The Bibites is an
+[00:14:38] actual game that you can get on Steam
+[00:14:39] right now, and you should.
+[00:14:41] An evolution simulation is a large
+[00:14:44] simulated environment that is shared by
+[00:14:46] many organisms and their genes.
+[00:14:48] They interact with each other and with
+[00:14:50] any resources or entities in their
+[00:14:52] world. You still have to explicitly
+[00:14:54] define the organisms and their genetic
+[00:14:56] structure, but unlike a genetic
+[00:14:58] algorithm, there are no distinct phases
+[00:15:01] for reproduction, mutation, and
+[00:15:03] selection.
+[00:15:05] Instead, each individual organism lives,
+[00:15:08] dies, and reproduces [music]
+[00:15:09] on its own time, independent of any
+[00:15:12] fitness function.
+[00:15:14] And this is [music] the biggest
+[00:15:15] difference from a genetic algorithm.
+[00:15:17] There is no fitness function, no single
+[00:15:20] way [music] to calculate and rank the
+[00:15:22] fitness of a given organism. Instead,
+[00:15:25] you have a reproduction function.
+[00:15:28] A reproduction function decides how an
+[00:15:30] organism in its current state should
+[00:15:32] reproduce [music] and it's triggered by
+[00:15:33] satisfying certain criteria. Has it
+[00:15:36] eaten enough food or lived for long
+[00:15:38] enough or traveled far enough or
+[00:15:40] defeated enough enemies? How many
+[00:15:42] children should it have? How should they
+[00:15:44] be positioned? How should they be
+[00:15:45] mutated? The reproduction function
+[00:15:48] should answer all of these [music]
+[00:15:49] questions. And the goal of each organism
+[00:15:51] is to successfully reproduce as much as
+[00:15:53] possible.
+[00:15:56] But to keep the population from
+[00:15:57] endlessly growing, you also need to
+[00:15:59] define a death function that is
+[00:16:01] triggered under its own criteria. How
+[00:16:04] and when should an organism die? Is it
+[00:16:06] starving? Has it lived too long? Has it
+[00:16:09] taken too much damage?
+[00:16:12] Combined, the reproduction and death
+[00:16:13] functions allow for the emergence of
+[00:16:15] natural selection and evolution. The
+[00:16:18] simulated world will inevitably become
+[00:16:20] full of organisms that are able to avoid
+[00:16:22] death [music] and successfully
+[00:16:24] reproduce.
+[00:16:25] Now, while we have replaced the fitness
+[00:16:27] function, we have not replaced fitness.
+[00:16:30] We still have survival of the fittest,
+[00:16:32] but that fitness changes as the
+[00:16:35] environment changes [music] and as the
+[00:16:37] gene pool changes. Fitness is relative
+[00:16:40] and temporary and it's much harder to
+[00:16:42] measure.
+[00:16:43] You can approximate it, but that would
+[00:16:44] be descriptive fitness, not
+[00:16:47] prescriptive. In other words, fitness is
+[00:16:49] now implicit, not explicit. It is not
+[00:16:53] defined anywhere in the code. It only
+[00:16:55] emerges as a consequence of reproduction
+[00:16:58] and death.
+[00:17:00] And I think this captures something
+[00:17:01] important from real biological
+[00:17:03] evolution.
+[00:17:05] In the real world, there is no explicit
+[00:17:07] fitness function that's written down in
+[00:17:09] the laws of physics or in the genetic
+[00:17:11] code or in the Bible. Fitness is an
+[00:17:14] emergent property of replicators living
+[00:17:16] in a complex, dangerous environment.
+[00:17:20] Evolution simulators capture this
+[00:17:22] emergence better than genetic
+[00:17:24] algorithms.
+[00:17:25] They're also better at encouraging
+[00:17:26] speciation and diversification.
+[00:17:29] In a large world with a large
+[00:17:31] population, it's natural for replicators
+[00:17:33] to branch out and evolve in different
+[00:17:35] directions. They can flourish and
+[00:17:37] coexist with radically different
+[00:17:39] branches of life.
+[00:17:41] They do this by finding different
+[00:17:42] niches. They can colonize different
+[00:17:45] parts of the world or consume different
+[00:17:47] resources or fill different roles in the
+[00:17:49] ecosystem. You can have predators and
+[00:17:52] producers and scavengers all sharing the
+[00:17:54] same space. And I mean, they're not
+[00:17:56] exactly [music] friendly, but they
+[00:17:57] coexist and they might even depend on
+[00:18:00] one another.
+[00:18:01] This allows for interesting emergent
+[00:18:03] relationships between organisms, like
+[00:18:06] symbiosis or camouflage or parasitism.
+[00:18:10] Even populations of exact clones, which
+[00:18:12] would be very wasteful and redundant in
+[00:18:14] a genetic algorithm, can do surprising
+[00:18:17] things in a shared environment. In fact,
+[00:18:20] that's how real multicellular life
+[00:18:22] evolved as colonies of cooperating
+[00:18:25] clones.
+[00:18:27] But if I'm being honest, I've never seen
+[00:18:29] multicellular life emerge in an
+[00:18:30] evolution simulation.
+[00:18:33] Obviously, there are limits here. We are
+[00:18:35] still constrained by lots of explicit
+[00:18:37] design choices, like the genetic
+[00:18:39] structure, the mutation algorithm, the
+[00:18:41] world itself, and of course, the
+[00:18:44] reproduction and death functions.
+[00:18:46] These impose all kinds of silent
+[00:18:48] restrictions on what can actually
+[00:18:50] evolve.
+[00:18:51] Like, you will never see the evolution
+[00:18:53] of, say, sexual reproduction unless I
+[00:18:55] program it in.
+[00:18:57] Earlier, I made it sound like
+[00:18:58] diversification is guaranteed, but it's
+[00:19:01] really not. The entire ecosystem can
+[00:19:03] still be dominated by a single species.
+[00:19:06] You have to tune the rules and resources
+[00:19:08] to encourage diversity.
+[00:19:10] And even when it does diversify, it can
+[00:19:12] still flatten out into simple, stable,
+[00:19:15] boring states.
+[00:19:17] And that's just what evolution does
+[00:19:19] sometimes. Life does not need to be
+[00:19:21] complicated in order to survive. We'll
+[00:19:23] talk more about this later.
+[00:19:26] Regardless, evolution simulators can be
+[00:19:28] very emergent, and I think they're a
+[00:19:29] step in the right direction towards
+[00:19:31] open-ended evolution. You can even
+[00:19:34] combine elements from genetic algorithms
+[00:19:36] and evolution simulations to get more
+[00:19:38] interesting results, like using a
+[00:19:40] fitness function in a shared
+[00:19:42] environment.
+[00:19:44] But to really push the envelope, we have
+[00:19:46] to start stripping away as much explicit
+[00:19:49] design as possible. We have to go deeper
+[00:19:52] in our search for artificial life.
+[00:20:03] I will call this final class of
+[00:20:04] algorithms emergent A-life simulations.
+[00:20:08] I know that might be a little confusing
+[00:20:09] since like, aren't all of these A-life
+[00:20:11] simulations? But the keyword here is
+[00:20:13] emergent. In these simulators, there are
+[00:20:16] precisely zero explicit biological
+[00:20:19] systems. There are no genes, no
+[00:20:22] organisms, no species, no mutations, no
+[00:20:25] fitness functions, no reproduction
+[00:20:27] functions, nothing.
+[00:20:29] So, where does the life come from?
+[00:20:31] It emerges from the lower-level rules of
+[00:20:34] the simulation. Really, a good A-life
+[00:20:36] simulation is a good physics simulation
+[00:20:39] or chemistry simulation.
+[00:20:41] You only explicitly define the
+[00:20:43] ingredients for life, the chemicals or
+[00:20:45] atoms or cells or particles, and then
+[00:20:48] you just run it and hope for the best.
+[00:20:50] Literally, that's what you got to do.
+[00:20:52] You have to just play around and
+[00:20:53] experiment and tune the rules and
+[00:20:55] building blocks until you get some
+[00:20:57] interesting behavior.
+[00:20:59] And hopefully, you start to see those
+[00:21:00] life-like patterns that I described
+[00:21:02] earlier in the video, distinct, stable,
+[00:21:05] dynamic structures that emerge without
+[00:21:08] explicit design.
+[00:21:10] These are some of my favorite kinds of
+[00:21:12] programs.
+[00:21:13] There are too many to mention, but to
+[00:21:15] give you a taste, convolutional cellular
+[00:21:17] automata can look very gloopy and
+[00:21:19] gloppy.
+[00:21:21] Multi-neighborhood cellular automata by
+[00:21:23] slacker mans are incredibly beautiful. I
+[00:21:25] plan to build a simulator for these in
+[00:21:27] the future.
+[00:21:29] Particle life is an entity based one. I
+[00:21:31] featured it heavily in my emergent
+[00:21:32] complexity video.
+[00:21:35] And maybe the apex of the art form is
+[00:21:37] Lenia. Lenia is a fairly complex
+[00:21:40] cellular automaton invented by Bert Chan
+[00:21:43] that is continuous. It uses smooth
+[00:21:45] valued cells and also smooth parameters
+[00:21:48] for time and scale, which is very
+[00:21:50] useful.
+[00:21:51] I did build a simulator for Lenia that
+[00:21:53] you can go play with. You can mess with
+[00:21:54] the parameters and you can browse over
+[00:21:57] 8,000 discovered species. By species, I
+[00:22:00] mean a saved configuration of parameters
+[00:22:03] and a starting state. Again, there are
+[00:22:05] no species explicitly defined in the
+[00:22:08] simulation. It's merely a descriptive
+[00:22:10] term used for implicit behavior.
+[00:22:13] And it's a good term because they really
+[00:22:15] can look like species, like worms or
+[00:22:18] mold or cells.
+[00:22:20] And crucially, some of these species
+[00:22:23] self-replicate.
+[00:22:26] Wherever self-replication emerges, it
+[00:22:28] tends to take over. It will spread and
+[00:22:30] it might even evolve. It can transition
+[00:22:33] from merely life-like to genuinely
+[00:22:35] living. A kind of virtual abiogenesis,
+[00:22:39] life from non-life.
+[00:22:42] Natural selection [music] can now begin
+[00:22:43] its work to sculpt adaptive complexity.
+[00:22:47] And because the entire mechanism of
+[00:22:48] self-replication is contained inside the
+[00:22:51] simulation, it too can evolve. The
+[00:22:53] genetic structure itself can
+[00:22:55] fundamentally change in ways that it
+[00:22:57] couldn't have if it were explicitly
+[00:22:59] defined outside the simulation.
+[00:23:01] Theoretically, you really could see the
+[00:23:03] emergence of something like sexual
+[00:23:05] reproduction. I mean, just look at these
+[00:23:07] guys. It looks like they're getting it
+[00:23:08] on.
+[00:23:10] Now, inevitably, we will get emergent
+[00:23:12] evolution and competition and speciation
+[00:23:15] and diversification and complexification
+[00:23:18] and endosymbiosis and multicellularity
+[00:23:20] and civilization.
+[00:23:23] Right?
+[00:23:24] Well, not so [music] fast. Let's take a
+[00:23:26] look at what's happening here.
+[00:23:28] These self-replicating blobs have filled
+[00:23:30] the world and that's it.
+[00:23:33] Self-replication is actually really
+[00:23:35] common and often trivial.
+[00:23:37] >> [music]
+[00:23:37] >> For instance, here's another kind of
+[00:23:38] self-replicating pattern. It starts in
+[00:23:41] the middle and spreads across the world,
+[00:23:43] filling it with copies of various
+[00:23:44] patterns. But, it's trivial and the
+[00:23:47] world is essentially dead. This kind of
+[00:23:49] replication is much more comparable to
+[00:23:51] the growth of a crystal than it is to a
+[00:23:53] living system. Crystals can grow and
+[00:23:56] even seem to self-replicate, but they
+[00:23:58] eventually reach a stable, static, dead
+[00:24:01] state.
+[00:24:02] Such patterns are a dime a dozen in the
+[00:24:04] world [music] of simple programs.
+[00:24:07] But, remember, a Darwinian replicator
+[00:24:09] needs three ingredients, not just
+[00:24:11] replication, but variation and
+[00:24:13] selection.
+[00:24:15] There needs to be some kind of death to
+[00:24:16] control the population and enable
+[00:24:18] natural selection. Usually, you can get
+[00:24:21] this implicitly with some kind of
+[00:24:22] instability where patterns can
+[00:24:24] occasionally collapse or dissolve. This
+[00:24:27] slows down population growth and
+[00:24:29] performs a kind of natural selection.
+[00:24:32] But, only if you also have variation.
+[00:24:34] There must be some meaningful difference
+[00:24:36] between copies.
+[00:24:38] So here, hopefully, you can see that
+[00:24:39] some of these blobs are brighter and
+[00:24:41] some are dimmer or more of a
+[00:24:43] checkerboard pattern.
+[00:24:45] This variation is inherited and it can
+[00:24:47] sometimes arise accidentally and
+[00:24:49] naturally during self-replication.
+[00:24:52] But, it doesn't make any difference.
+[00:24:53] [music]
+[00:24:54] This variation has no effect on fitness.
+[00:24:57] So, no adaptation occurs.
+[00:25:01] Simulating self-replication was actually
+[00:25:03] the original motivation for the
+[00:25:05] invention of cellular automata by John
+[00:25:07] von Neumann. Von Neumann is who Stephen
+[00:25:10] Wolfram wishes he was. Back in the '40s
+[00:25:12] and '50s, he designed a very complex
+[00:25:15] cellular automaton and a machine inside
+[00:25:17] of it that he called a universal
+[00:25:19] constructor.
+[00:25:20] It was a structure that could build any
+[00:25:22] other structure inside of the
+[00:25:23] simulation, including a copy of itself.
+[00:25:27] By the way, he designed this entire
+[00:25:28] system without a computer that could
+[00:25:31] actually run it. He built it in a cave
+[00:25:33] with a box of scraps. Von Neumann was a
+[00:25:36] beast.
+[00:25:37] I wanted to run the universal
+[00:25:38] constructor myself, but turns out that
+[00:25:40] it's extremely complicated. So, let's
+[00:25:42] look at something easier.
+[00:25:44] A simpler version of a self-replicating
+[00:25:46] machine in a cellular automaton was
+[00:25:48] designed in the '80s by a fellow named
+[00:25:50] Chris Langton. We've met him before. He
+[00:25:53] invented Langton's ant. He coined the
+[00:25:56] term artificial life, and he also
+[00:25:58] invented Langton's loops.
+[00:26:00] These strange loops are small
+[00:26:02] self-replicating patterns that have a
+[00:26:04] kind of implicit genetic code. This
+[00:26:07] inner strip here acts as a sequence of
+[00:26:09] instructions for self-replication.
+[00:26:12] It's very cute, but it has all the same
+[00:26:14] problems we've seen before. It fills the
+[00:26:16] world with exact copies of itself and
+[00:26:18] then dies out. It's too perfect. It
+[00:26:21] never makes mistakes, and so it never
+[00:26:23] introduces variation.
+[00:26:25] It's also too brittle. If you manually
+[00:26:28] introduce genetic changes, it completely
+[00:26:30] destroys the structure. All mutations
+[00:26:33] destroy fitness.
+[00:26:35] These same problems also plague von
+[00:26:37] Neumann's universal constructor. It's
+[00:26:40] too perfect and too brittle, and so it
+[00:26:42] never evolves.
+[00:26:44] However, we have one more trick up our
+[00:26:46] sleeve, a variation of Langton's loop
+[00:26:48] called EvoLoop that was introduced in
+[00:26:50] the '90s by Hiroki Sayama. It's the same
+[00:26:53] idea, but the rules have been tuned to
+[00:26:55] make the replicator less perfect and
+[00:26:57] less brittle, [music]
+[00:26:58] and therefore more open to evolution.
+[00:27:01] Offspring can be different from their
+[00:27:02] parent and actually survive.
+[00:27:05] >> [music]
+[00:27:05] >> Some are smaller, some are larger, some
+[00:27:07] die, some don't, and some replicate even
+[00:27:10] better than their parent. There is
+[00:27:12] genuine replication, variation, and
+[00:27:14] selection. Evoloop really does evolve
+[00:27:18] with no explicitly defined biology. It
+[00:27:21] is one of the closest things we have to
+[00:27:23] truly emergent, open-ended evolution.
+[00:27:30] But, it's not quite there.
+[00:27:34] First off, it's not totally emergent.
+[00:27:36] You have to explicitly encode the
+[00:27:38] initial gene into the starting state.
+[00:27:40] It's not in the rules, but it's
+[00:27:42] extremely unlikely that a replicator
+[00:27:44] would just emerge from random soup.
+[00:27:46] More importantly, it's not open-ended.
+[00:27:49] The loops quickly evolve to become very
+[00:27:51] small so they can replicate faster than
+[00:27:53] their rivals, and that's it. They
+[00:27:55] converge to a very simple, stable,
+[00:27:58] boring state. It's a shame because I can
+[00:28:01] imagine a version of Evoloop that
+[00:28:02] continues to complexify, with loops
+[00:28:04] growing instead of shrinking, [music]
+[00:28:06] maybe wrapping around and strangling
+[00:28:08] each other, or stretching out and
+[00:28:10] slithering like [music] snakes. But,
+[00:28:12] they don't.
+[00:28:13] There are other variants of Evoloop like
+[00:28:15] sexy loop, and they all basically do the
+[00:28:18] same thing. They converge [music] and
+[00:28:20] simplify.
+[00:28:21] As I said before, that's just what
+[00:28:23] evolution does sometimes. Replicators
+[00:28:25] don't have to complexify. [music]
+[00:28:27] Sometimes smaller and simpler is the
+[00:28:29] better survival strategy.
+[00:28:32] But, in our own evolutionary tree, it's
+[00:28:35] a simple fact that life has
+[00:28:36] complexified. There are cells inside
+[00:28:39] cells that [music] form colonies of
+[00:28:41] cells that form colonies of organisms.
+[00:28:44] Short of a supernatural explanation, why
+[00:28:47] is it that real biological life has
+[00:28:49] complexified so much while every form of
+[00:28:52] virtual life stalls out? Evidently, that
+[00:28:55] simple recipe for a Darwinian replicator
+[00:28:58] is not quite enough. [music] We are
+[00:29:00] missing something, and no one really
+[00:29:02] knows what that something is.
+[00:29:06] There are some more obvious reasons why
+[00:29:07] this could be the case. Real physics and
+[00:29:10] chemistry are just way more complicated
+[00:29:12] than any simulation. They produce much
+[00:29:14] richer emergent complexity even outside
+[00:29:17] of biology. The non-biological world is
+[00:29:19] chaotic and organized and dynamic and
+[00:29:22] complex with many different environments
+[00:29:24] and resources. [music]
+[00:29:26] It's a chemical playground for life.
+[00:29:29] It's also huge and old. Keep in mind
+[00:29:32] that it took billions of years for life
+[00:29:34] to become multicellular. It was
+[00:29:36] single-celled for the vast majority of
+[00:29:38] biological history.
+[00:29:40] It could be that one of the programs in
+[00:29:42] this video actually would produce
+[00:29:44] open-ended evolution if you ran it for
+[00:29:46] literally a billion years in a massive
+[00:29:48] simulator.
+[00:29:50] But, I doubt it. And you'd want
+[00:29:51] something faster.
+[00:29:54] There are many threads to pursue here.
+[00:29:56] Life uh finds a way.
+[00:29:58] Like a version of EvoLoop where the
+[00:30:00] world beyond the replicator is more
+[00:30:02] dynamic and interesting might encourage
+[00:30:04] more open-ended evolution. A 3D EvoLoop
+[00:30:08] also seems promising. [music]
+[00:30:10] But, I bet the future of A-life belongs
+[00:30:12] to smooth simulators like Lenia. It just
+[00:30:15] seems fundamentally more complex,
+[00:30:16] [music] and it can actually be trained
+[00:30:18] with machine learning methods. I haven't
+[00:30:20] even talked about neural cellular
+[00:30:22] automata.
+[00:30:23] Flow Lenia was an experiment that tried
+[00:30:25] to enable open-ended evolution by
+[00:30:28] letting different Lenia parameters
+[00:30:30] interact and compete. It's a little too
+[00:30:32] complicated to go into here, but it's
+[00:30:34] very cool, and I want to simulate it.
+[00:30:37] Hybrid algorithms that combine elements
+[00:30:39] from genetic algorithms, evolution
+[00:30:41] simulations, and emergent A-life are
+[00:30:44] another promising direction. A great
+[00:30:46] example of this is the Alien Project,
+[00:30:48] which is [music] just gorgeous. It's a
+[00:30:50] physics/chemistry simulation that is
+[00:30:53] very emergent all on its own, but it
+[00:30:55] then also injects some more explicit
+[00:30:56] [music] biological systems like
+[00:30:59] evolvable neural networks. Really cool
+[00:31:01] stuff.
+[00:31:02] It could also be that simulating energy
+[00:31:05] or metabolism is a necessary building
+[00:31:07] block for open-ended evolution.
+[00:31:11] And finally, I've been talking about the
+[00:31:12] kind of life that lives inside a
+[00:31:14] computer program, but I haven't
+[00:31:16] mentioned the kind of life that is a
+[00:31:18] computer program. There's a whole other
+[00:31:20] world of genetic programming,
+[00:31:22] self-copying scripts, computer viruses,
+[00:31:25] and AI agents.
+[00:31:27] >> [music]
+[00:31:27] >> But that's a video for another day.
+[00:31:31] To wrap this video up, I want to answer
+[00:31:32] a question that you might have rattling
+[00:31:34] around in the back of your brain.
+[00:31:36] What the hell is the point of any of
+[00:31:38] this? Who cares if we can simulate
+[00:31:41] evolution? What good does it do? What
+[00:31:43] problem does it solve? What practical
+[00:31:45] application does it have? The whole
+[00:31:48] field of A-life is sometimes criticized
+[00:31:50] for being unscientific. It's just a
+[00:31:52] bunch of dudes and gals sitting around
+[00:31:54] making pretty patterns of pixels.
+[00:31:57] And that's kind of fair. It's easy to
+[00:31:59] get a little carried away by their
+[00:32:01] beauty and to draw grandiose conclusions
+[00:32:03] from a few bits on a screen, so to
+[00:32:06] speak.
+[00:32:08] But lots of abstract work is weird and
+[00:32:10] useless until it's not. Mathematics is
+[00:32:13] also just a bunch of dudes and gals
+[00:32:15] sitting around drawing pretty patterns
+[00:32:17] on paper. And then a hundred years go by
+[00:32:19] and those pretty patterns change the
+[00:32:21] world.
+[00:32:23] I bet that A-life could shed genuine
+[00:32:25] light on real biology, especially the
+[00:32:27] study of abiogenesis, which remains a
+[00:32:30] mystery. The emergence of [music]
+[00:32:32] abstract life might provide clues for
+[00:32:34] the emergence of real life. It can't
+[00:32:36] replace real evidence, but it might
+[00:32:38] inspire the right kinds of questions
+[00:32:40] [music]
+[00:32:41] and experiments.
+[00:32:43] So, here's some extremely weird and
+[00:32:45] unscientific advice that just might be
+[00:32:47] useful for someone who's trying to
+[00:32:48] simulate the emergence of life, either
+[00:32:50] virtually or physically.
+[00:32:53] Here's the advice. You ready for it?
+[00:32:54] You're not ready.
+[00:32:55] Be on the lookout for [music] worms.
+[00:32:59] Yep, that's it. Be on the lookout for
+[00:33:01] worms.
+[00:33:02] Why?
+[00:33:03] Well, if you see worm-like structures,
+[00:33:05] you're probably onto something. If you
+[00:33:07] can mess around with your experiment and
+[00:33:09] get the worms to start to break apart
+[00:33:11] and split into sub worms, then you might
+[00:33:14] see something that looks a lot like
+[00:33:16] budding bacteria, self-replication.
+[00:33:19] Where there are worms, there just might
+[00:33:21] be replicators hiding somewhere nearby.
+[00:33:24] I've seen this happen a few times in
+[00:33:26] different simulators, so take it for
+[00:33:28] what it's worth.
+[00:33:29] Even if A-life is scientifically
+[00:33:31] useless, there's nothing wrong with
+[00:33:33] making pretty patterns of pixels. It's
+[00:33:35] beautiful and it's fun. I think one of
+[00:33:37] the most practical applications of
+[00:33:39] A-life that can actually make money is
+[00:33:42] game design. It's a really unique
+[00:33:44] experience to play around in a world
+[00:33:46] that evolves with or without you. I
+[00:33:48] think it's an underserved market. You
+[00:33:50] might even be able to fund A-life
+[00:33:52] research by making your work playable.
+[00:33:56] But for me, artificial life doesn't need
+[00:33:58] any more justification. Evolution is a
+[00:34:02] brutal but beautiful process that
+[00:34:04] concentrates and composes complexity.
+[00:34:07] >> [music]
+[00:34:07] >> It's an emergent property that explores
+[00:34:10] emergent properties. We are the products
+[00:34:13] of this [music] process. We are the
+[00:34:15] survivors, kin to all life on Earth, the
+[00:34:18] river out of Eden.
+[00:34:35] >> All right, thanks for watching everyone.
+[00:34:36] I hope you enjoyed hearing me pronounce
+[00:34:38] cellular automata 700 times. There's a
+[00:34:41] lot more to talk about here, so be sure
+[00:34:42] to subscribe if you'd like to see more
+[00:34:44] and share this [music] video with your
+[00:34:45] nerdiest friends. If you want to support
+[00:34:47] me, I have a Patreon and you can use
+[00:34:49] this link from Scrimba to learn how to
+[00:34:51] code and get a 20% discount on a pro
+[00:34:53] subscription.
+[00:34:55] Goodbye.
+[00:34:59] >> Those are some of the [music] things
+[00:35:01] that molecules do given 4 billion years
+[00:35:04] of evolution.

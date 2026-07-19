@@ -1,0 +1,10 @@
+{
+  "metric_id": "raw_state_entropy",
+  "version": "0.1.0",
+  "input": "states",
+  "claimed_constructs": ["raw_state_disorder"],
+  "expected_invariances": ["renderer_change"],
+  "not_claimed": ["heredity", "selection", "adaptation", "open_endedness"],
+  "score_direction": "higher_is_more_disordered"
+}
+

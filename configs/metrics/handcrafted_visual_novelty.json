@@ -1,0 +1,10 @@
+{
+  "metric_id": "handcrafted_visual_novelty",
+  "version": "0.1.0-placeholder",
+  "input": "frames",
+  "claimed_constructs": ["placeholder_rendered_trajectory_novelty"],
+  "expected_invariances": ["lossless_file_encoding"],
+  "not_claimed": ["foundation_model_similarity", "heredity", "selection", "adaptation", "open_endedness"],
+  "score_direction": "higher_is_more_visually_novel"
+}
+

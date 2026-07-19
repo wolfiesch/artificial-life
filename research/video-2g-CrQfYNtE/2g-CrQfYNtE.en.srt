@@ -1,0 +1,9275 @@
+1
+00:00:00,654 --> 00:00:02,430
+
+[music]
+
+2
+00:00:02,430 --> 00:00:02,440
+[music]
+ 
+
+3
+00:00:02,440 --> 00:00:05,190
+[music]
+>> And a river went out of Eden to water
+
+4
+00:00:05,190 --> 00:00:05,200
+>> And a river went out of Eden to water
+ 
+
+5
+00:00:05,200 --> 00:00:06,430
+>> And a river went out of Eden to water
+the garden.
+
+6
+00:00:06,430 --> 00:00:06,440
+the garden.
+ 
+
+7
+00:00:06,440 --> 00:00:08,470
+the garden.
+And there it divided and became four
+
+8
+00:00:08,470 --> 00:00:08,480
+And there it divided and became four
+ 
+
+9
+00:00:08,480 --> 00:00:10,910
+And there it divided and became four
+rivers.
+
+10
+00:00:10,910 --> 00:00:10,920
+rivers.
+ 
+
+11
+00:00:10,920 --> 00:00:13,550
+rivers.
+The natural world is bursting with
+
+12
+00:00:13,550 --> 00:00:13,560
+The natural world is bursting with
+ 
+
+13
+00:00:13,560 --> 00:00:16,310
+The natural world is bursting with
+biological complexity. [music]
+
+14
+00:00:16,310 --> 00:00:16,320
+biological complexity. [music]
+ 
+
+15
+00:00:16,320 --> 00:00:19,310
+biological complexity. [music]
+From birds to bees to beetles to
+
+16
+00:00:19,310 --> 00:00:19,320
+From birds to bees to beetles to
+ 
+
+17
+00:00:19,320 --> 00:00:21,830
+From birds to bees to beetles to
+bacteria and back.
+
+18
+00:00:21,830 --> 00:00:21,840
+bacteria and back.
+ 
+
+19
+00:00:21,840 --> 00:00:23,910
+bacteria and back.
+This overwhelming diversity of
+
+20
+00:00:23,910 --> 00:00:23,920
+This overwhelming diversity of
+ 
+
+21
+00:00:23,920 --> 00:00:26,430
+This overwhelming diversity of
+complexity all emerges from [music] a
+
+22
+00:00:26,430 --> 00:00:26,440
+complexity all emerges from [music] a
+ 
+
+23
+00:00:26,440 --> 00:00:29,550
+complexity all emerges from [music] a
+remarkably simple mechanism. A mechanism
+
+24
+00:00:29,550 --> 00:00:29,560
+remarkably simple mechanism. A mechanism
+ 
+
+25
+00:00:29,560 --> 00:00:31,950
+remarkably simple mechanism. A mechanism
+so simple that it can be replicated in a
+
+26
+00:00:31,950 --> 00:00:31,960
+so simple that it can be replicated in a
+ 
+
+27
+00:00:31,960 --> 00:00:33,910
+so simple that it can be replicated in a
+computer [music] program.
+
+28
+00:00:33,910 --> 00:00:33,920
+computer [music] program.
+ 
+
+29
+00:00:33,920 --> 00:00:36,030
+computer [music] program.
+With it, we can make typically rigid
+
+30
+00:00:36,030 --> 00:00:36,040
+With it, we can make typically rigid
+ 
+
+31
+00:00:36,040 --> 00:00:39,390
+With it, we can make typically rigid
+logical machines behave all soft and
+
+32
+00:00:39,390 --> 00:00:39,400
+logical machines behave all soft and
+ 
+
+33
+00:00:39,400 --> 00:00:40,710
+logical machines behave all soft and
+squishy.
+
+34
+00:00:40,710 --> 00:00:40,720
+squishy.
+ 
+
+35
+00:00:40,720 --> 00:00:43,110
+squishy.
+Today, I want to talk about these kinds
+
+36
+00:00:43,110 --> 00:00:43,120
+Today, I want to talk about these kinds
+ 
+
+37
+00:00:43,120 --> 00:00:47,150
+Today, I want to talk about these kinds
+of soft programs. Gloopy, gloppy, globby
+
+38
+00:00:47,150 --> 00:00:47,160
+of soft programs. Gloopy, gloppy, globby
+ 
+
+39
+00:00:47,160 --> 00:00:49,510
+of soft programs. Gloopy, gloppy, globby
+programs that look surprisingly
+
+40
+00:00:49,510 --> 00:00:49,520
+programs that look surprisingly
+ 
+
+41
+00:00:49,520 --> 00:00:52,230
+programs that look surprisingly
+biological. They emerge from a strange
+
+42
+00:00:52,230 --> 00:00:52,240
+biological. They emerge from a strange
+ 
+
+43
+00:00:52,240 --> 00:00:54,550
+biological. They emerge from a strange
+field of study [music] that is known as
+
+44
+00:00:54,550 --> 00:00:54,560
+field of study [music] that is known as
+ 
+
+45
+00:00:54,560 --> 00:00:57,630
+field of study [music] that is known as
+artificial life.
+
+46
+00:00:57,630 --> 00:00:57,640
+artificial life.
+ 
+
+47
+00:00:57,640 --> 00:01:15,350
+artificial life.
+>> [music]
+
+48
+00:01:15,350 --> 00:01:15,360
+
+ 
+
+49
+00:01:15,360 --> 00:01:18,270
+
+>> Artificial life or A-life is the study
+
+50
+00:01:18,270 --> 00:01:18,280
+>> Artificial life or A-life is the study
+ 
+
+51
+00:01:18,280 --> 00:01:20,550
+>> Artificial life or A-life is the study
+of human-made living or life-like
+
+52
+00:01:20,550 --> 00:01:20,560
+of human-made living or life-like
+ 
+
+53
+00:01:20,560 --> 00:01:24,230
+of human-made living or life-like
+systems. Not life as it is, but life as
+
+54
+00:01:24,230 --> 00:01:24,240
+systems. Not life as it is, but life as
+ 
+
+55
+00:01:24,240 --> 00:01:25,950
+systems. Not life as it is, but life as
+it could be.
+
+56
+00:01:25,950 --> 00:01:25,960
+it could be.
+ 
+
+57
+00:01:25,960 --> 00:01:28,310
+it could be.
+A-life is a big field that overlaps with
+
+58
+00:01:28,310 --> 00:01:28,320
+A-life is a big field that overlaps with
+ 
+
+59
+00:01:28,320 --> 00:01:30,230
+A-life is a big field that overlaps with
+many other fields like robotics and
+
+60
+00:01:30,230 --> 00:01:30,240
+many other fields like robotics and
+ 
+
+61
+00:01:30,240 --> 00:01:32,430
+many other fields like robotics and
+genetic editing. But here, we're going
+
+62
+00:01:32,430 --> 00:01:32,440
+genetic editing. But here, we're going
+ 
+
+63
+00:01:32,440 --> 00:01:34,990
+genetic editing. But here, we're going
+to focus on virtual life, simulated
+
+64
+00:01:34,990 --> 00:01:35,000
+to focus on virtual life, simulated
+ 
+
+65
+00:01:35,000 --> 00:01:37,270
+to focus on virtual life, simulated
+life, the kind that emerges entirely
+
+66
+00:01:37,270 --> 00:01:37,280
+life, the kind that emerges entirely
+ 
+
+67
+00:01:37,280 --> 00:01:39,950
+life, the kind that emerges entirely
+within a computer program.
+
+68
+00:01:39,950 --> 00:01:39,960
+within a computer program.
+ 
+
+69
+00:01:39,960 --> 00:01:42,110
+within a computer program.
+This video is a sequel to my previous
+
+70
+00:01:42,110 --> 00:01:42,120
+This video is a sequel to my previous
+ 
+
+71
+00:01:42,120 --> 00:01:44,870
+This video is a sequel to my previous
+video on emergent complexity where I
+
+72
+00:01:44,870 --> 00:01:44,880
+video on emergent complexity where I
+ 
+
+73
+00:01:44,880 --> 00:01:47,470
+video on emergent complexity where I
+emerged all over the place.
+
+74
+00:01:47,470 --> 00:01:47,480
+emerged all over the place.
+ 
+
+75
+00:01:47,480 --> 00:01:49,350
+emerged all over the place.
+Today, I want to talk about the next
+
+76
+00:01:49,350 --> 00:01:49,360
+Today, I want to talk about the next
+ 
+
+77
+00:01:49,360 --> 00:01:51,510
+Today, I want to talk about the next
+kind of emergent complexity, the
+
+78
+00:01:51,510 --> 00:01:51,520
+kind of emergent complexity, the
+ 
+
+79
+00:01:51,520 --> 00:01:54,430
+kind of emergent complexity, the
+emergence of life itself.
+
+80
+00:01:54,430 --> 00:01:54,440
+emergence of life itself.
+ 
+
+81
+00:01:54,440 --> 00:01:57,870
+emergence of life itself.
+Welcome to Emergent Garden.
+
+82
+00:01:57,870 --> 00:01:57,880
+Welcome to Emergent Garden.
+ 
+
+83
+00:01:57,880 --> 00:01:59,790
+Welcome to Emergent Garden.
+Wow, is that a link to my Patreon where
+
+84
+00:01:59,790 --> 00:01:59,800
+Wow, is that a link to my Patreon where
+ 
+
+85
+00:01:59,800 --> 00:02:01,110
+Wow, is that a link to my Patreon where
+you can support the channel and get
+
+86
+00:02:01,110 --> 00:02:01,120
+you can support the channel and get
+ 
+
+87
+00:02:01,120 --> 00:02:03,070
+you can support the channel and get
+exclusive content like Claude Fable
+
+88
+00:02:03,070 --> 00:02:03,080
+exclusive content like Claude Fable
+ 
+
+89
+00:02:03,080 --> 00:02:05,270
+exclusive content like Claude Fable
+building stuff in Minecraft? Or you
+
+90
+00:02:05,270 --> 00:02:05,280
+building stuff in Minecraft? Or you
+ 
+
+91
+00:02:05,280 --> 00:02:06,590
+building stuff in Minecraft? Or you
+could just subscribe and share this
+
+92
+00:02:06,590 --> 00:02:06,600
+could just subscribe and share this
+ 
+
+93
+00:02:06,600 --> 00:02:08,430
+could just subscribe and share this
+video with your friends? That's
+
+94
+00:02:08,430 --> 00:02:08,440
+video with your friends? That's
+ 
+
+95
+00:02:08,440 --> 00:02:10,029
+video with your friends? That's
+incredible. I'm going to do that right
+
+96
+00:02:10,029 --> 00:02:10,039
+incredible. I'm going to do that right
+ 
+
+97
+00:02:10,039 --> 00:02:11,710
+incredible. I'm going to do that right
+now.
+
+98
+00:02:11,710 --> 00:02:11,720
+now.
+ 
+
+99
+00:02:11,720 --> 00:02:13,830
+now.
+In this video, we'll be diving deep into
+
+100
+00:02:13,830 --> 00:02:13,840
+In this video, we'll be diving deep into
+ 
+
+101
+00:02:13,840 --> 00:02:16,830
+In this video, we'll be diving deep into
+the open ocean of artificial life and
+
+102
+00:02:16,830 --> 00:02:16,840
+the open ocean of artificial life and
+ 
+
+103
+00:02:16,840 --> 00:02:18,630
+the open ocean of artificial life and
+glimpse some of the strange creatures
+
+104
+00:02:18,630 --> 00:02:18,640
+glimpse some of the strange creatures
+ 
+
+105
+00:02:18,640 --> 00:02:20,270
+glimpse some of the strange creatures
+that live here.
+
+106
+00:02:20,270 --> 00:02:20,280
+that live here.
+ 
+
+107
+00:02:20,280 --> 00:02:21,510
+that live here.
+To do this, we'll be playing with a
+
+108
+00:02:21,510 --> 00:02:21,520
+To do this, we'll be playing with a
+ 
+
+109
+00:02:21,520 --> 00:02:24,150
+To do this, we'll be playing with a
+couple different kinds of simulations.
+
+110
+00:02:24,150 --> 00:02:24,160
+couple different kinds of simulations.
+ 
+
+111
+00:02:24,160 --> 00:02:26,830
+couple different kinds of simulations.
+Some will be cellular automata like
+
+112
+00:02:26,830 --> 00:02:26,840
+Some will be cellular automata like
+ 
+
+113
+00:02:26,840 --> 00:02:29,670
+Some will be cellular automata like
+Stephen Wolfram's rules, so to speak, or
+
+114
+00:02:29,670 --> 00:02:29,680
+Stephen Wolfram's rules, so to speak, or
+ 
+
+115
+00:02:29,680 --> 00:02:32,150
+Stephen Wolfram's rules, so to speak, or
+John Conway's Game of Life,
+
+116
+00:02:32,150 --> 00:02:32,160
+John Conway's Game of Life,
+ 
+
+117
+00:02:32,160 --> 00:02:34,710
+John Conway's Game of Life,
+or Bert Chan's Lenia.
+
+118
+00:02:34,710 --> 00:02:34,720
+or Bert Chan's Lenia.
+ 
+
+119
+00:02:34,720 --> 00:02:36,590
+or Bert Chan's Lenia.
+These are all essentially grids of
+
+120
+00:02:36,590 --> 00:02:36,600
+These are all essentially grids of
+ 
+
+121
+00:02:36,600 --> 00:02:39,156
+These are all essentially grids of
+pixels that are updated using local
+
+122
+00:02:39,156 --> 00:02:39,166
+pixels that are updated using local
+ 
+
+123
+00:02:39,166 --> 00:02:41,470
+pixels that are updated using local
+[music] rules. Pixels are affected by
+
+124
+00:02:41,470 --> 00:02:41,480
+[music] rules. Pixels are affected by
+ 
+
+125
+00:02:41,480 --> 00:02:43,670
+[music] rules. Pixels are affected by
+nearby pixels.
+
+126
+00:02:43,670 --> 00:02:43,680
+nearby pixels.
+ 
+
+127
+00:02:43,680 --> 00:02:45,790
+nearby pixels.
+We'll also be playing with entity-based
+
+128
+00:02:45,790 --> 00:02:45,800
+We'll also be playing with entity-based
+ 
+
+129
+00:02:45,800 --> 00:02:47,710
+We'll also be playing with entity-based
+simulations, which means you're
+
+130
+00:02:47,710 --> 00:02:47,720
+simulations, which means you're
+ 
+
+131
+00:02:47,720 --> 00:02:49,710
+simulations, which means you're
+simulating a bunch of entities like
+
+132
+00:02:49,710 --> 00:02:49,720
+simulating a bunch of entities like
+ 
+
+133
+00:02:49,720 --> 00:02:52,190
+simulating a bunch of entities like
+particles or shapes or creatures [music]
+
+134
+00:02:52,190 --> 00:02:52,200
+particles or shapes or creatures [music]
+ 
+
+135
+00:02:52,200 --> 00:02:53,870
+particles or shapes or creatures [music]
+that move around and interact
+
+136
+00:02:53,870 --> 00:02:53,880
+that move around and interact
+ 
+
+137
+00:02:53,880 --> 00:02:57,270
+that move around and interact
+independent of any grid.
+
+138
+00:02:57,270 --> 00:02:57,280
+independent of any grid.
+ 
+
+139
+00:02:57,280 --> 00:02:58,910
+independent of any grid.
+Many of these programs are available for
+
+140
+00:02:58,910 --> 00:02:58,920
+Many of these programs are available for
+ 
+
+141
+00:02:58,920 --> 00:03:00,830
+Many of these programs are available for
+you to play with right now. I made a few
+
+142
+00:03:00,830 --> 00:03:00,840
+you to play with right now. I made a few
+ 
+
+143
+00:03:00,840 --> 00:03:02,710
+you to play with right now. I made a few
+websites you can explore, and I've
+
+144
+00:03:02,710 --> 00:03:02,720
+websites you can explore, and I've
+ 
+
+145
+00:03:02,720 --> 00:03:04,350
+websites you can explore, and I've
+linked a lot of other people's work down
+
+146
+00:03:04,350 --> 00:03:04,360
+linked a lot of other people's work down
+ 
+
+147
+00:03:04,360 --> 00:03:05,710
+linked a lot of other people's work down
+below as well.
+
+148
+00:03:05,710 --> 00:03:05,720
+below as well.
+ 
+
+149
+00:03:05,720 --> 00:03:07,270
+below as well.
+I won't be going into much detail about
+
+150
+00:03:07,270 --> 00:03:07,280
+I won't be going into much detail about
+ 
+
+151
+00:03:07,280 --> 00:03:09,949
+I won't be going into much detail about
+how individual programs work, but rather
+
+152
+00:03:09,949 --> 00:03:09,959
+how individual programs work, but rather
+ 
+
+153
+00:03:09,959 --> 00:03:11,990
+how individual programs work, but rather
+I'll focus on the more general emergent
+
+154
+00:03:11,990 --> 00:03:12,000
+I'll focus on the more general emergent
+ 
+
+155
+00:03:12,000 --> 00:03:14,710
+I'll focus on the more general emergent
+behavior and its implications.
+
+156
+00:03:14,710 --> 00:03:14,720
+behavior and its implications.
+ 
+
+157
+00:03:14,720 --> 00:03:16,350
+behavior and its implications.
+I especially want to shine a light on
+
+158
+00:03:16,350 --> 00:03:16,360
+I especially want to shine a light on
+ 
+
+159
+00:03:16,360 --> 00:03:18,630
+I especially want to shine a light on
+what is considered the holy grail of
+
+160
+00:03:18,630 --> 00:03:18,640
+what is considered the holy grail of
+ 
+
+161
+00:03:18,640 --> 00:03:19,767
+what is considered the holy grail of
+artificial life,
+
+162
+00:03:19,767 --> 00:03:19,777
+artificial life,
+ 
+
+163
+00:03:19,777 --> 00:03:19,870
+artificial life,
+>> [music]
+
+164
+00:03:19,870 --> 00:03:19,880
+>> [music]
+ 
+
+165
+00:03:19,880 --> 00:03:23,949
+>> [music]
+>> which is open-ended evolution, a forever
+
+166
+00:03:23,949 --> 00:03:23,959
+>> which is open-ended evolution, a forever
+ 
+
+167
+00:03:23,959 --> 00:03:26,310
+>> which is open-ended evolution, a forever
+algorithm that you could run for a day,
+
+168
+00:03:26,310 --> 00:03:26,320
+algorithm that you could run for a day,
+ 
+
+169
+00:03:26,320 --> 00:03:29,310
+algorithm that you could run for a day,
+a month, a year, a million years, and it
+
+170
+00:03:29,310 --> 00:03:29,320
+a month, a year, a million years, and it
+ 
+
+171
+00:03:29,320 --> 00:03:31,590
+a month, a year, a million years, and it
+would endlessly produce surprising,
+
+172
+00:03:31,590 --> 00:03:31,600
+would endlessly produce surprising,
+ 
+
+173
+00:03:31,600 --> 00:03:34,350
+would endlessly produce surprising,
+clever, subtle complexity, just like
+
+174
+00:03:34,350 --> 00:03:34,360
+clever, subtle complexity, just like
+ 
+
+175
+00:03:34,360 --> 00:03:37,910
+clever, subtle complexity, just like
+real biological evolution.
+
+176
+00:03:37,910 --> 00:03:37,920
+real biological evolution.
+ 
+
+177
+00:03:37,920 --> 00:03:39,870
+real biological evolution.
+Now, typically on this channel, I aim to
+
+178
+00:03:39,870 --> 00:03:39,880
+Now, typically on this channel, I aim to
+ 
+
+179
+00:03:39,880 --> 00:03:41,509
+Now, typically on this channel, I aim to
+piss off mathematicians, [music]
+
+180
+00:03:41,509 --> 00:03:41,519
+piss off mathematicians, [music]
+ 
+
+181
+00:03:41,519 --> 00:03:43,550
+piss off mathematicians, [music]
+but the day has finally come to also
+
+182
+00:03:43,550 --> 00:03:43,560
+but the day has finally come to also
+ 
+
+183
+00:03:43,560 --> 00:03:46,030
+but the day has finally come to also
+piss off biologists. I'll have to play a
+
+184
+00:03:46,030 --> 00:03:46,040
+piss off biologists. I'll have to play a
+ 
+
+185
+00:03:46,040 --> 00:03:48,030
+piss off biologists. I'll have to play a
+little fast and loose with biological
+
+186
+00:03:48,030 --> 00:03:48,040
+little fast and loose with biological
+ 
+
+187
+00:03:48,040 --> 00:03:50,229
+little fast and loose with biological
+concepts, and suffice to say I am
+
+188
+00:03:50,229 --> 00:03:50,239
+concepts, and suffice to say I am
+ 
+
+189
+00:03:50,239 --> 00:03:52,830
+concepts, and suffice to say I am
+talking about simulated biology, not
+
+190
+00:03:52,830 --> 00:03:52,840
+talking about simulated biology, not
+ 
+
+191
+00:03:52,840 --> 00:03:55,750
+talking about simulated biology, not
+real biology. I'm not a biologist, I'm a
+
+192
+00:03:55,750 --> 00:03:55,760
+real biology. I'm not a biologist, I'm a
+ 
+
+193
+00:03:55,760 --> 00:03:57,670
+real biology. I'm not a biologist, I'm a
+computer nerd who wants to simulate the
+
+194
+00:03:57,670 --> 00:03:57,680
+computer nerd who wants to simulate the
+ 
+
+195
+00:03:57,680 --> 00:03:59,550
+computer nerd who wants to simulate the
+Cambrian explosion.
+
+196
+00:03:59,550 --> 00:03:59,560
+Cambrian explosion.
+ 
+
+197
+00:03:59,560 --> 00:04:00,790
+Cambrian explosion.
+We'll have to dance around a lot of
+
+198
+00:04:00,790 --> 00:04:00,800
+We'll have to dance around a lot of
+ 
+
+199
+00:04:00,800 --> 00:04:02,630
+We'll have to dance around a lot of
+questions that are open to scientific
+
+200
+00:04:02,630 --> 00:04:02,640
+questions that are open to scientific
+ 
+
+201
+00:04:02,640 --> 00:04:05,150
+questions that are open to scientific
+debate, like the very definition of life
+
+202
+00:04:05,150 --> 00:04:05,160
+debate, like the very definition of life
+ 
+
+203
+00:04:05,160 --> 00:04:06,430
+debate, like the very definition of life
+itself.
+
+204
+00:04:06,430 --> 00:04:06,440
+itself.
+ 
+
+205
+00:04:06,440 --> 00:04:08,470
+itself.
+And this is a YouTube video, so I'm not
+
+206
+00:04:08,470 --> 00:04:08,480
+And this is a YouTube video, so I'm not
+ 
+
+207
+00:04:08,480 --> 00:04:09,790
+And this is a YouTube video, so I'm not
+going to be giving you a rigorous
+
+208
+00:04:09,790 --> 00:04:09,800
+going to be giving you a rigorous
+ 
+
+209
+00:04:09,800 --> 00:04:12,070
+going to be giving you a rigorous
+definition of life, but we can at least
+
+210
+00:04:12,070 --> 00:04:12,080
+definition of life, but we can at least
+ 
+
+211
+00:04:12,080 --> 00:04:14,830
+definition of life, but we can at least
+talk about what life looks like, and see
+
+212
+00:04:14,830 --> 00:04:14,840
+talk about what life looks like, and see
+ 
+
+213
+00:04:14,840 --> 00:04:17,150
+talk about what life looks like, and see
+if real biology has anything in common
+
+214
+00:04:17,150 --> 00:04:17,160
+if real biology has anything in common
+ 
+
+215
+00:04:17,160 --> 00:04:21,069
+if real biology has anything in common
+with these weird, squishy programs.
+
+216
+00:04:21,069 --> 00:04:21,079
+with these weird, squishy programs.
+ 
+
+217
+00:04:21,079 --> 00:04:23,790
+with these weird, squishy programs.
+So, what does life look like? We'll have
+
+218
+00:04:23,790 --> 00:04:23,800
+So, what does life look like? We'll have
+ 
+
+219
+00:04:23,800 --> 00:04:25,750
+So, what does life look like? We'll have
+to answer this question gradually,
+
+220
+00:04:25,750 --> 00:04:25,760
+to answer this question gradually,
+ 
+
+221
+00:04:25,760 --> 00:04:28,543
+to answer this question gradually,
+building up from simpler forms.
+
+222
+00:04:28,543 --> 00:04:28,553
+building up from simpler forms.
+ 
+
+223
+00:04:28,553 --> 00:04:34,030
+building up from simpler forms.
+>> [music]
+
+224
+00:04:34,030 --> 00:04:34,040
+
+ 
+
+225
+00:04:34,040 --> 00:04:35,630
+
+>> In my last video, I talked about the
+
+226
+00:04:35,630 --> 00:04:35,640
+>> In my last video, I talked about the
+ 
+
+227
+00:04:35,640 --> 00:04:37,630
+>> In my last video, I talked about the
+many different kinds of complexity that
+
+228
+00:04:37,630 --> 00:04:37,640
+many different kinds of complexity that
+ 
+
+229
+00:04:37,640 --> 00:04:39,790
+many different kinds of complexity that
+emerge from simple systems, [music] both
+
+230
+00:04:39,790 --> 00:04:39,800
+emerge from simple systems, [music] both
+ 
+
+231
+00:04:39,800 --> 00:04:41,950
+emerge from simple systems, [music] both
+in computer programs and in the real
+
+232
+00:04:41,950 --> 00:04:41,960
+in computer programs and in the real
+ 
+
+233
+00:04:41,960 --> 00:04:44,350
+in computer programs and in the real
+world. You first need some basic
+
+234
+00:04:44,350 --> 00:04:44,360
+world. You first need some basic
+ 
+
+235
+00:04:44,360 --> 00:04:46,230
+world. You first need some basic
+building blocks that come together and
+
+236
+00:04:46,230 --> 00:04:46,240
+building blocks that come together and
+ 
+
+237
+00:04:46,240 --> 00:04:48,909
+building blocks that come together and
+interact in interesting ways. They could
+
+238
+00:04:48,909 --> 00:04:48,919
+interact in interesting ways. They could
+ 
+
+239
+00:04:48,919 --> 00:04:50,813
+interact in interesting ways. They could
+be bits or pixels,
+
+240
+00:04:50,813 --> 00:04:50,823
+be bits or pixels,
+ 
+
+241
+00:04:50,823 --> 00:04:50,870
+be bits or pixels,
+>> [music]
+
+242
+00:04:50,870 --> 00:04:50,880
+>> [music]
+ 
+
+243
+00:04:50,880 --> 00:04:55,150
+>> [music]
+>> LEGOs or logs, ants or people, atoms or
+
+244
+00:04:55,150 --> 00:04:55,160
+>> LEGOs or logs, ants or people, atoms or
+ 
+
+245
+00:04:55,160 --> 00:04:57,630
+>> LEGOs or logs, ants or people, atoms or
+chemicals. All of these things can be
+
+246
+00:04:57,630 --> 00:04:57,640
+chemicals. All of these things can be
+ 
+
+247
+00:04:57,640 --> 00:05:00,190
+chemicals. All of these things can be
+combined to form a variety of weird
+
+248
+00:05:00,190 --> 00:05:00,200
+combined to form a variety of weird
+ 
+
+249
+00:05:00,200 --> 00:05:02,950
+combined to form a variety of weird
+structures and patterns. Some of these
+
+250
+00:05:02,950 --> 00:05:02,960
+structures and patterns. Some of these
+ 
+
+251
+00:05:02,960 --> 00:05:05,110
+structures and patterns. Some of these
+emergent patterns are flat [music] and
+
+252
+00:05:05,110 --> 00:05:05,120
+emergent patterns are flat [music] and
+ 
+
+253
+00:05:05,120 --> 00:05:06,870
+emergent patterns are flat [music] and
+boring.
+
+254
+00:05:06,870 --> 00:05:06,880
+boring.
+ 
+
+255
+00:05:06,880 --> 00:05:11,030
+boring.
+Others are repetitive and predictable.
+
+256
+00:05:11,030 --> 00:05:11,040
+Others are repetitive and predictable.
+ 
+
+257
+00:05:11,040 --> 00:05:15,430
+Others are repetitive and predictable.
+Others are chaotic and random.
+
+258
+00:05:15,430 --> 00:05:15,440
+
+ 
+
+259
+00:05:15,440 --> 00:05:16,270
+
+And some, [music]
+
+260
+00:05:16,270 --> 00:05:16,280
+And some, [music]
+ 
+
+261
+00:05:16,280 --> 00:05:19,070
+And some, [music]
+the most interesting ones, are complex
+
+262
+00:05:19,070 --> 00:05:19,080
+the most interesting ones, are complex
+ 
+
+263
+00:05:19,080 --> 00:05:21,870
+the most interesting ones, are complex
+yet organized, a mix of order and
+
+264
+00:05:21,870 --> 00:05:21,880
+yet organized, a mix of order and
+ 
+
+265
+00:05:21,880 --> 00:05:24,550
+yet organized, a mix of order and
+randomness. There is some messiness,
+
+266
+00:05:24,550 --> 00:05:24,560
+randomness. There is some messiness,
+ 
+
+267
+00:05:24,560 --> 00:05:27,470
+randomness. There is some messiness,
+some repetition, and some surprising
+
+268
+00:05:27,470 --> 00:05:27,480
+some repetition, and some surprising
+ 
+
+269
+00:05:27,480 --> 00:05:29,030
+some repetition, and some surprising
+structure.
+
+270
+00:05:29,030 --> 00:05:29,040
+structure.
+ 
+
+271
+00:05:29,040 --> 00:05:30,909
+structure.
+And in that structure, you sometimes
+
+272
+00:05:30,909 --> 00:05:30,919
+And in that structure, you sometimes
+ 
+
+273
+00:05:30,919 --> 00:05:33,590
+And in that structure, you sometimes
+find little local structures that seem
+
+274
+00:05:33,590 --> 00:05:33,600
+find little local structures that seem
+ 
+
+275
+00:05:33,600 --> 00:05:36,430
+find little local structures that seem
+to do their own thing, like a glider in
+
+276
+00:05:36,430 --> 00:05:36,440
+to do their own thing, like a glider in
+ 
+
+277
+00:05:36,440 --> 00:05:38,510
+to do their own thing, like a glider in
+Conway's Game of Life.
+
+278
+00:05:38,510 --> 00:05:38,520
+Conway's Game of Life.
+ 
+
+279
+00:05:38,520 --> 00:05:40,590
+Conway's Game of Life.
+These structures are distinct from their
+
+280
+00:05:40,590 --> 00:05:40,600
+These structures are distinct from their
+ 
+
+281
+00:05:40,600 --> 00:05:42,310
+These structures are distinct from their
+surrounding environment. They have
+
+282
+00:05:42,310 --> 00:05:42,320
+surrounding environment. They have
+ 
+
+283
+00:05:42,320 --> 00:05:43,470
+surrounding environment. They have
+boundaries. [music]
+
+284
+00:05:43,470 --> 00:05:43,480
+boundaries. [music]
+ 
+
+285
+00:05:43,480 --> 00:05:45,350
+boundaries. [music]
+They are stable. They maintain
+
+286
+00:05:45,350 --> 00:05:45,360
+They are stable. They maintain
+ 
+
+287
+00:05:45,360 --> 00:05:47,510
+They are stable. They maintain
+themselves. They don't just fall apart,
+
+288
+00:05:47,510 --> 00:05:47,520
+themselves. They don't just fall apart,
+ 
+
+289
+00:05:47,520 --> 00:05:49,310
+themselves. They don't just fall apart,
+at least for a while.
+
+290
+00:05:49,310 --> 00:05:49,320
+at least for a while.
+ 
+
+291
+00:05:49,320 --> 00:05:50,950
+at least for a while.
+But, they're also not static. They're
+
+292
+00:05:50,950 --> 00:05:50,960
+But, they're also not static. They're
+ 
+
+293
+00:05:50,960 --> 00:05:53,710
+But, they're also not static. They're
+dynamic. They change over time. They
+
+294
+00:05:53,710 --> 00:05:53,720
+dynamic. They change over time. They
+ 
+
+295
+00:05:53,720 --> 00:05:55,390
+dynamic. They change over time. They
+move around, interact with their
+
+296
+00:05:55,390 --> 00:05:55,400
+move around, interact with their
+ 
+
+297
+00:05:55,400 --> 00:05:57,550
+move around, interact with their
+environment, and they even grow or
+
+298
+00:05:57,550 --> 00:05:57,560
+environment, and they even grow or
+ 
+
+299
+00:05:57,560 --> 00:05:58,990
+environment, and they even grow or
+spread.
+
+300
+00:05:58,990 --> 00:05:59,000
+spread.
+ 
+
+301
+00:05:59,000 --> 00:06:01,470
+spread.
+These distinct, stable, dynamic
+
+302
+00:06:01,470 --> 00:06:01,480
+These distinct, stable, dynamic
+ 
+
+303
+00:06:01,480 --> 00:06:04,110
+These distinct, stable, dynamic
+structures I will call life-like [music]
+
+304
+00:06:04,110 --> 00:06:04,120
+structures I will call life-like [music]
+ 
+
+305
+00:06:04,120 --> 00:06:06,710
+structures I will call life-like [music]
+patterns. They're a kind of proto-life,
+
+306
+00:06:06,710 --> 00:06:06,720
+patterns. They're a kind of proto-life,
+ 
+
+307
+00:06:06,720 --> 00:06:08,590
+patterns. They're a kind of proto-life,
+and they're surprisingly common in lots
+
+308
+00:06:08,590 --> 00:06:08,600
+and they're surprisingly common in lots
+ 
+
+309
+00:06:08,600 --> 00:06:10,750
+and they're surprisingly common in lots
+of simple computer programs. You can
+
+310
+00:06:10,750 --> 00:06:10,760
+of simple computer programs. You can
+ 
+
+311
+00:06:10,760 --> 00:06:12,430
+of simple computer programs. You can
+often find things that look a lot like
+
+312
+00:06:12,430 --> 00:06:12,440
+often find things that look a lot like
+ 
+
+313
+00:06:12,440 --> 00:06:17,150
+often find things that look a lot like
+ants or worms or mold or bacteria.
+
+314
+00:06:17,150 --> 00:06:17,160
+ants or worms or mold or bacteria.
+ 
+
+315
+00:06:17,160 --> 00:06:18,990
+ants or worms or mold or bacteria.
+But, to go from merely life-like
+
+316
+00:06:18,990 --> 00:06:19,000
+But, to go from merely life-like
+ 
+
+317
+00:06:19,000 --> 00:06:21,230
+But, to go from merely life-like
+patterns to more genuinely living
+
+318
+00:06:21,230 --> 00:06:21,240
+patterns to more genuinely living
+ 
+
+319
+00:06:21,240 --> 00:06:23,230
+patterns to more genuinely living
+patterns, [music] we need another
+
+320
+00:06:23,230 --> 00:06:23,240
+patterns, [music] we need another
+ 
+
+321
+00:06:23,240 --> 00:06:26,110
+patterns, [music] we need another
+ingredient: adaptation.
+
+322
+00:06:26,110 --> 00:06:26,120
+ingredient: adaptation.
+ 
+
+323
+00:06:26,120 --> 00:06:28,230
+ingredient: adaptation.
+Adaptive complexity is the kind of
+
+324
+00:06:28,230 --> 00:06:28,240
+Adaptive complexity is the kind of
+ 
+
+325
+00:06:28,240 --> 00:06:30,630
+Adaptive complexity is the kind of
+complexity that is good for something
+
+326
+00:06:30,630 --> 00:06:30,640
+complexity that is good for something
+ 
+
+327
+00:06:30,640 --> 00:06:33,510
+complexity that is good for something
+and gets better at it. It adapts to some
+
+328
+00:06:33,510 --> 00:06:33,520
+and gets better at it. It adapts to some
+ 
+
+329
+00:06:33,520 --> 00:06:36,230
+and gets better at it. It adapts to some
+environment or some goal or task or
+
+330
+00:06:36,230 --> 00:06:36,240
+environment or some goal or task or
+ 
+
+331
+00:06:36,240 --> 00:06:38,590
+environment or some goal or task or
+problem or constraint. [music]
+
+332
+00:06:38,590 --> 00:06:38,600
+problem or constraint. [music]
+ 
+
+333
+00:06:38,600 --> 00:06:41,909
+problem or constraint. [music]
+It optimizes and explores. It acts and
+
+334
+00:06:41,909 --> 00:06:41,919
+It optimizes and explores. It acts and
+ 
+
+335
+00:06:41,919 --> 00:06:44,830
+It optimizes and explores. It acts and
+reacts. It learns and remembers and it
+
+336
+00:06:44,830 --> 00:06:44,840
+reacts. It learns and remembers and it
+ 
+
+337
+00:06:44,840 --> 00:06:46,749
+reacts. It learns and remembers and it
+protects itself and repairs itself.
+
+338
+00:06:46,749 --> 00:06:46,759
+protects itself and repairs itself.
+ 
+
+339
+00:06:46,759 --> 00:06:48,070
+protects itself and repairs itself.
+[music]
+
+340
+00:06:48,070 --> 00:06:48,080
+[music]
+ 
+
+341
+00:06:48,080 --> 00:06:50,750
+[music]
+Over time, adaptations can stack on top
+
+342
+00:06:50,750 --> 00:06:50,760
+Over time, adaptations can stack on top
+ 
+
+343
+00:06:50,760 --> 00:06:52,710
+Over time, adaptations can stack on top
+of adaptations, resulting in
+
+344
+00:06:52,710 --> 00:06:52,720
+of adaptations, resulting in
+ 
+
+345
+00:06:52,720 --> 00:06:54,990
+of adaptations, resulting in
+extraordinarily competent, capable
+
+346
+00:06:54,990 --> 00:06:55,000
+extraordinarily competent, capable
+ 
+
+347
+00:06:55,000 --> 00:06:56,550
+extraordinarily competent, capable
+complexity.
+
+348
+00:06:56,550 --> 00:06:56,560
+complexity.
+ 
+
+349
+00:06:56,560 --> 00:06:58,270
+complexity.
+This is how you get eyes that can
+
+350
+00:06:58,270 --> 00:06:58,280
+This is how you get eyes that can
+ 
+
+351
+00:06:58,280 --> 00:07:01,270
+This is how you get eyes that can
+pinpoint prey, wings that can dive-bomb
+
+352
+00:07:01,270 --> 00:07:01,280
+pinpoint prey, wings that can dive-bomb
+ 
+
+353
+00:07:01,280 --> 00:07:03,670
+pinpoint prey, wings that can dive-bomb
+that prey, and talons that can tear it
+
+354
+00:07:03,670 --> 00:07:03,680
+that prey, and talons that can tear it
+ 
+
+355
+00:07:03,680 --> 00:07:07,150
+that prey, and talons that can tear it
+to shreds, all in the same organism.
+
+356
+00:07:07,150 --> 00:07:07,160
+to shreds, all in the same organism.
+ 
+
+357
+00:07:07,160 --> 00:07:09,270
+to shreds, all in the same organism.
+This concentration of adaptive
+
+358
+00:07:09,270 --> 00:07:09,280
+This concentration of adaptive
+ 
+
+359
+00:07:09,280 --> 00:07:12,190
+This concentration of adaptive
+complexity does not emerge overnight. It
+
+360
+00:07:12,190 --> 00:07:12,200
+complexity does not emerge overnight. It
+ 
+
+361
+00:07:12,200 --> 00:07:14,350
+complexity does not emerge overnight. It
+can only be acquired gradually through a
+
+362
+00:07:14,350 --> 00:07:14,360
+can only be acquired gradually through a
+ 
+
+363
+00:07:14,360 --> 00:07:17,870
+can only be acquired gradually through a
+process of evolution.
+
+364
+00:07:17,870 --> 00:07:17,880
+process of evolution.
+ 
+
+365
+00:07:17,880 --> 00:07:20,670
+process of evolution.
+Evolution itself is an emergent adaptive
+
+366
+00:07:20,670 --> 00:07:20,680
+Evolution itself is an emergent adaptive
+ 
+
+367
+00:07:20,680 --> 00:07:21,750
+Evolution itself is an emergent adaptive
+process. [music]
+
+368
+00:07:21,750 --> 00:07:21,760
+process. [music]
+ 
+
+369
+00:07:21,760 --> 00:07:24,190
+process. [music]
+It emerges from a remarkably simple
+
+370
+00:07:24,190 --> 00:07:24,200
+It emerges from a remarkably simple
+ 
+
+371
+00:07:24,200 --> 00:07:26,230
+It emerges from a remarkably simple
+mechanism that I alluded to at the
+
+372
+00:07:26,230 --> 00:07:26,240
+mechanism that I alluded to at the
+ 
+
+373
+00:07:26,240 --> 00:07:28,030
+mechanism that I alluded to at the
+beginning of this video. And that
+
+374
+00:07:28,030 --> 00:07:28,040
+beginning of this video. And that
+ 
+
+375
+00:07:28,040 --> 00:07:31,030
+beginning of this video. And that
+mechanism is the replicator.
+
+376
+00:07:31,030 --> 00:07:31,040
+mechanism is the replicator.
+ 
+
+377
+00:07:31,040 --> 00:07:33,430
+mechanism is the replicator.
+A Darwinian replicator is a life-like
+
+378
+00:07:33,430 --> 00:07:33,440
+A Darwinian replicator is a life-like
+ 
+
+379
+00:07:33,440 --> 00:07:36,270
+A Darwinian replicator is a life-like
+structure that does three things.
+
+380
+00:07:36,270 --> 00:07:36,280
+structure that does three things.
+ 
+
+381
+00:07:36,280 --> 00:07:38,870
+structure that does three things.
+First, it replicates. Duh. The structure
+
+382
+00:07:38,870 --> 00:07:38,880
+First, it replicates. Duh. The structure
+ 
+
+383
+00:07:38,880 --> 00:07:40,830
+First, it replicates. Duh. The structure
+is copied, and those copies make their
+
+384
+00:07:40,830 --> 00:07:40,840
+is copied, and those copies make their
+ 
+
+385
+00:07:40,840 --> 00:07:42,310
+is copied, and those copies make their
+own copies.
+
+386
+00:07:42,310 --> 00:07:42,320
+own copies.
+ 
+
+387
+00:07:42,320 --> 00:07:44,750
+own copies.
+Second, there is variation. Some of
+
+388
+00:07:44,750 --> 00:07:44,760
+Second, there is variation. Some of
+ 
+
+389
+00:07:44,760 --> 00:07:47,010
+Second, there is variation. Some of
+those copies might be imperfect copies,
+
+390
+00:07:47,010 --> 00:07:47,020
+those copies might be imperfect copies,
+ 
+
+391
+00:07:47,020 --> 00:07:48,590
+those copies might be imperfect copies,
+[music] just a little bit different from
+
+392
+00:07:48,590 --> 00:07:48,600
+[music] just a little bit different from
+ 
+
+393
+00:07:48,600 --> 00:07:51,030
+[music] just a little bit different from
+their parents or their siblings.
+
+394
+00:07:51,030 --> 00:07:51,040
+their parents or their siblings.
+ 
+
+395
+00:07:51,040 --> 00:07:52,710
+their parents or their siblings.
+And third, [music] there is natural
+
+396
+00:07:52,710 --> 00:07:52,720
+And third, [music] there is natural
+ 
+
+397
+00:07:52,720 --> 00:07:55,470
+And third, [music] there is natural
+selection. Only some of those copies go
+
+398
+00:07:55,470 --> 00:07:55,480
+selection. Only some of those copies go
+ 
+
+399
+00:07:55,480 --> 00:07:57,430
+selection. Only some of those copies go
+on to make their own copies, while
+
+400
+00:07:57,430 --> 00:07:57,440
+on to make their own copies, while
+ 
+
+401
+00:07:57,440 --> 00:08:00,030
+on to make their own copies, while
+others die out. If any variant happens
+
+402
+00:08:00,030 --> 00:08:00,040
+others die out. If any variant happens
+ 
+
+403
+00:08:00,040 --> 00:08:01,750
+others die out. If any variant happens
+to be better at replicating than its
+
+404
+00:08:01,750 --> 00:08:01,760
+to be better at replicating than its
+ 
+
+405
+00:08:01,760 --> 00:08:03,470
+to be better at replicating than its
+rivals, then it will [music] outcompete
+
+406
+00:08:03,470 --> 00:08:03,480
+rivals, then it will [music] outcompete
+ 
+
+407
+00:08:03,480 --> 00:08:05,230
+rivals, then it will [music] outcompete
+those rivals.
+
+408
+00:08:05,230 --> 00:08:05,240
+those rivals.
+ 
+
+409
+00:08:05,240 --> 00:08:07,510
+those rivals.
+In short, a replicator is copied,
+
+410
+00:08:07,510 --> 00:08:07,520
+In short, a replicator is copied,
+ 
+
+411
+00:08:07,520 --> 00:08:10,390
+In short, a replicator is copied,
+varied, and selected. As a consequence,
+
+412
+00:08:10,390 --> 00:08:10,400
+varied, and selected. As a consequence,
+ 
+
+413
+00:08:10,400 --> 00:08:12,950
+varied, and selected. As a consequence,
+the world automatically becomes full of
+
+414
+00:08:12,950 --> 00:08:12,960
+the world automatically becomes full of
+ 
+
+415
+00:08:12,960 --> 00:08:15,710
+the world automatically becomes full of
+successful replicators. Over millions of
+
+416
+00:08:15,710 --> 00:08:15,720
+successful replicators. Over millions of
+ 
+
+417
+00:08:15,720 --> 00:08:17,590
+successful replicators. Over millions of
+generations, adaptations [music] can
+
+418
+00:08:17,590 --> 00:08:17,600
+generations, adaptations [music] can
+ 
+
+419
+00:08:17,600 --> 00:08:20,630
+generations, adaptations [music] can
+accumulate and compound. That is
+
+420
+00:08:20,630 --> 00:08:20,640
+accumulate and compound. That is
+ 
+
+421
+00:08:20,640 --> 00:08:25,430
+accumulate and compound. That is
+evolution in a nutshell.
+
+422
+00:08:25,430 --> 00:08:25,440
+
+ 
+
+423
+00:08:25,440 --> 00:08:27,270
+
+I should say that this is a very selfish
+
+424
+00:08:27,270 --> 00:08:27,280
+I should say that this is a very selfish
+ 
+
+425
+00:08:27,280 --> 00:08:29,510
+I should say that this is a very selfish
+gene view of evolution, meaning it
+
+426
+00:08:29,510 --> 00:08:29,520
+gene view of evolution, meaning it
+ 
+
+427
+00:08:29,520 --> 00:08:32,709
+gene view of evolution, meaning it
+emphasizes replication and adaptation.
+
+428
+00:08:32,709 --> 00:08:32,719
+emphasizes replication and adaptation.
+ 
+
+429
+00:08:32,719 --> 00:08:34,510
+emphasizes replication and adaptation.
+I'm very Richard Dawkins-brained in this
+
+430
+00:08:34,510 --> 00:08:34,520
+I'm very Richard Dawkins-brained in this
+ 
+
+431
+00:08:34,520 --> 00:08:36,110
+I'm very Richard Dawkins-brained in this
+regard, but know that there are
+
+432
+00:08:36,110 --> 00:08:36,120
+regard, but know that there are
+ 
+
+433
+00:08:36,120 --> 00:08:38,390
+regard, but know that there are
+complications to this perspective, some
+
+434
+00:08:38,390 --> 00:08:38,400
+complications to this perspective, some
+ 
+
+435
+00:08:38,400 --> 00:08:40,550
+complications to this perspective, some
+of which we'll see in this video.
+
+436
+00:08:40,550 --> 00:08:40,560
+of which we'll see in this video.
+ 
+
+437
+00:08:40,560 --> 00:08:41,750
+of which we'll see in this video.
+Regardless, we're just going to move
+
+438
+00:08:41,750 --> 00:08:41,760
+Regardless, we're just going to move
+ 
+
+439
+00:08:41,760 --> 00:08:43,709
+Regardless, we're just going to move
+forward with the replicator as the
+
+440
+00:08:43,709 --> 00:08:43,719
+forward with the replicator as the
+ 
+
+441
+00:08:43,719 --> 00:08:45,829
+forward with the replicator as the
+central mechanism for the evolution of
+
+442
+00:08:45,829 --> 00:08:45,839
+central mechanism for the evolution of
+ 
+
+443
+00:08:45,839 --> 00:08:47,990
+central mechanism for the evolution of
+life. And that's partially for a
+
+444
+00:08:47,990 --> 00:08:48,000
+life. And that's partially for a
+ 
+
+445
+00:08:48,000 --> 00:08:50,590
+life. And that's partially for a
+practical reason. The replicator, as I
+
+446
+00:08:50,590 --> 00:08:50,600
+practical reason. The replicator, as I
+ 
+
+447
+00:08:50,600 --> 00:08:53,390
+practical reason. The replicator, as I
+just defined it, is an algorithm. It's a
+
+448
+00:08:53,390 --> 00:08:53,400
+just defined it, is an algorithm. It's a
+ 
+
+449
+00:08:53,400 --> 00:08:55,430
+just defined it, is an algorithm. It's a
+set of logical statements that can be
+
+450
+00:08:55,430 --> 00:08:55,440
+set of logical statements that can be
+ 
+
+451
+00:08:55,440 --> 00:08:58,350
+set of logical statements that can be
+cleanly translated into computer code.
+
+452
+00:08:58,350 --> 00:08:58,360
+cleanly translated into computer code.
+ 
+
+453
+00:08:58,360 --> 00:09:01,670
+cleanly translated into computer code.
+It's easy to simulate natural selection.
+
+454
+00:09:01,670 --> 00:09:01,680
+It's easy to simulate natural selection.
+ 
+
+455
+00:09:01,680 --> 00:09:04,829
+It's easy to simulate natural selection.
+Darwin among the machines.
+
+456
+00:09:04,829 --> 00:09:04,839
+Darwin among the machines.
+ 
+
+457
+00:09:04,839 --> 00:09:07,030
+Darwin among the machines.
+So, let's simulate evolution. We're
+
+458
+00:09:07,030 --> 00:09:07,040
+So, let's simulate evolution. We're
+ 
+
+459
+00:09:07,040 --> 00:09:09,790
+So, let's simulate evolution. We're
+going to try to design life that designs
+
+460
+00:09:09,790 --> 00:09:09,800
+going to try to design life that designs
+ 
+
+461
+00:09:09,800 --> 00:09:12,190
+going to try to design life that designs
+itself, so to speak.
+
+462
+00:09:12,190 --> 00:09:12,200
+itself, so to speak.
+ 
+
+463
+00:09:12,200 --> 00:09:13,550
+itself, so to speak.
+So, it's useful here to think about the
+
+464
+00:09:13,550 --> 00:09:13,560
+So, it's useful here to think about the
+ 
+
+465
+00:09:13,560 --> 00:09:15,870
+So, it's useful here to think about the
+difference between explicit design
+
+466
+00:09:15,870 --> 00:09:15,880
+difference between explicit design
+ 
+
+467
+00:09:15,880 --> 00:09:18,150
+difference between explicit design
+versus implicit design.
+
+468
+00:09:18,150 --> 00:09:18,160
+versus implicit design.
+ 
+
+469
+00:09:18,160 --> 00:09:19,950
+versus implicit design.
+In the context of computer programming,
+
+470
+00:09:19,950 --> 00:09:19,960
+In the context of computer programming,
+ 
+
+471
+00:09:19,960 --> 00:09:22,070
+In the context of computer programming,
+explicit design is anything that is
+
+472
+00:09:22,070 --> 00:09:22,080
+explicit design is anything that is
+ 
+
+473
+00:09:22,080 --> 00:09:24,350
+explicit design is anything that is
+explicitly written out in the source
+
+474
+00:09:24,350 --> 00:09:24,360
+explicitly written out in the source
+ 
+
+475
+00:09:24,360 --> 00:09:25,790
+explicitly written out in the source
+code itself.
+
+476
+00:09:25,790 --> 00:09:25,800
+code itself.
+ 
+
+477
+00:09:25,800 --> 00:09:27,750
+code itself.
+Like the rules of the game of life are
+
+478
+00:09:27,750 --> 00:09:27,760
+Like the rules of the game of life are
+ 
+
+479
+00:09:27,760 --> 00:09:29,790
+Like the rules of the game of life are
+explicitly designed. They're in the
+
+480
+00:09:29,790 --> 00:09:29,800
+explicitly designed. They're in the
+ 
+
+481
+00:09:29,800 --> 00:09:30,990
+explicitly designed. They're in the
+code.
+
+482
+00:09:30,990 --> 00:09:31,000
+code.
+ 
+
+483
+00:09:31,000 --> 00:09:33,430
+code.
+Implicit design is anything that is not
+
+484
+00:09:33,430 --> 00:09:33,440
+Implicit design is anything that is not
+ 
+
+485
+00:09:33,440 --> 00:09:35,590
+Implicit design is anything that is not
+explicit. It's any behavior of the
+
+486
+00:09:35,590 --> 00:09:35,600
+explicit. It's any behavior of the
+ 
+
+487
+00:09:35,600 --> 00:09:38,190
+explicit. It's any behavior of the
+program that is not found in the code
+
+488
+00:09:38,190 --> 00:09:38,200
+program that is not found in the code
+ 
+
+489
+00:09:38,200 --> 00:09:41,350
+program that is not found in the code
+itself. A glider is implicit. This
+
+490
+00:09:41,350 --> 00:09:41,360
+itself. A glider is implicit. This
+ 
+
+491
+00:09:41,360 --> 00:09:44,110
+itself. A glider is implicit. This
+particular pattern is not in the code.
+
+492
+00:09:44,110 --> 00:09:44,120
+particular pattern is not in the code.
+ 
+
+493
+00:09:44,120 --> 00:09:46,470
+particular pattern is not in the code.
+There is no glider function or glider
+
+494
+00:09:46,470 --> 00:09:46,480
+There is no glider function or glider
+ 
+
+495
+00:09:46,480 --> 00:09:49,030
+There is no glider function or glider
+class or glider variable.
+
+496
+00:09:49,030 --> 00:09:49,040
+class or glider variable.
+ 
+
+497
+00:09:49,040 --> 00:09:51,750
+class or glider variable.
+Implicit design merely emerges as a
+
+498
+00:09:51,750 --> 00:09:51,760
+Implicit design merely emerges as a
+ 
+
+499
+00:09:51,760 --> 00:09:54,430
+Implicit design merely emerges as a
+consequence of explicit design.
+
+500
+00:09:54,430 --> 00:09:54,440
+consequence of explicit design.
+ 
+
+501
+00:09:54,440 --> 00:09:56,390
+consequence of explicit design.
+Generally, the goal of artificial life
+
+502
+00:09:56,390 --> 00:09:56,400
+Generally, the goal of artificial life
+ 
+
+503
+00:09:56,400 --> 00:09:58,950
+Generally, the goal of artificial life
+is to maximize implicit emergent
+
+504
+00:09:58,950 --> 00:09:58,960
+is to maximize implicit emergent
+ 
+
+505
+00:09:58,960 --> 00:10:01,710
+is to maximize implicit emergent
+behavior. We want the program to figure
+
+506
+00:10:01,710 --> 00:10:01,720
+behavior. We want the program to figure
+ 
+
+507
+00:10:01,720 --> 00:10:03,870
+behavior. We want the program to figure
+out the details by itself.
+
+508
+00:10:03,870 --> 00:10:03,880
+out the details by itself.
+ 
+
+509
+00:10:03,880 --> 00:10:05,190
+out the details by itself.
+We're going to take a look at three
+
+510
+00:10:05,190 --> 00:10:05,200
+We're going to take a look at three
+ 
+
+511
+00:10:05,200 --> 00:10:07,030
+We're going to take a look at three
+different classes of evolutionary
+
+512
+00:10:07,030 --> 00:10:07,040
+different classes of evolutionary
+ 
+
+513
+00:10:07,040 --> 00:10:09,150
+different classes of evolutionary
+algorithms that are increasingly
+
+514
+00:10:09,150 --> 00:10:09,160
+algorithms that are increasingly
+ 
+
+515
+00:10:09,160 --> 00:10:12,110
+algorithms that are increasingly
+implicit and emergent. They all live on
+
+516
+00:10:12,110 --> 00:10:12,120
+implicit and emergent. They all live on
+ 
+
+517
+00:10:12,120 --> 00:10:14,510
+implicit and emergent. They all live on
+a spectrum of emergent behavior and
+
+518
+00:10:14,510 --> 00:10:14,520
+a spectrum of emergent behavior and
+ 
+
+519
+00:10:14,520 --> 00:10:16,310
+a spectrum of emergent behavior and
+there is some gray area between these
+
+520
+00:10:16,310 --> 00:10:16,320
+there is some gray area between these
+ 
+
+521
+00:10:16,320 --> 00:10:19,070
+there is some gray area between these
+algorithms that I have to simplify.
+
+522
+00:10:19,070 --> 00:10:19,080
+algorithms that I have to simplify.
+ 
+
+523
+00:10:19,080 --> 00:10:20,750
+algorithms that I have to simplify.
+This is my own framing that I find
+
+524
+00:10:20,750 --> 00:10:20,760
+This is my own framing that I find
+ 
+
+525
+00:10:20,760 --> 00:10:22,510
+This is my own framing that I find
+useful for thinking about simulating
+
+526
+00:10:22,510 --> 00:10:22,520
+useful for thinking about simulating
+ 
+
+527
+00:10:22,520 --> 00:10:23,950
+useful for thinking about simulating
+evolution.
+
+528
+00:10:23,950 --> 00:10:23,960
+evolution.
+ 
+
+529
+00:10:23,960 --> 00:10:26,150
+evolution.
+As we dive deeper into the ocean of
+
+530
+00:10:26,150 --> 00:10:26,160
+As we dive deeper into the ocean of
+ 
+
+531
+00:10:26,160 --> 00:10:28,750
+As we dive deeper into the ocean of
+artificial life, we will discover more
+
+532
+00:10:28,750 --> 00:10:28,760
+artificial life, we will discover more
+ 
+
+533
+00:10:28,760 --> 00:10:31,710
+artificial life, we will discover more
+surprising implicit design.
+
+534
+00:10:31,710 --> 00:10:31,720
+surprising implicit design.
+ 
+
+535
+00:10:31,720 --> 00:10:38,622
+surprising implicit design.
+Let's start with genetic algorithms.
+
+536
+00:10:38,622 --> 00:10:38,632
+
+ 
+
+537
+00:10:38,632 --> 00:10:41,710
+
+>> [music]
+
+538
+00:10:41,710 --> 00:10:41,720
+
+ 
+
+539
+00:10:41,720 --> 00:10:44,110
+
+>> Genetic algorithms are optimization
+
+540
+00:10:44,110 --> 00:10:44,120
+>> Genetic algorithms are optimization
+ 
+
+541
+00:10:44,120 --> 00:10:46,070
+>> Genetic algorithms are optimization
+algorithms. You have some clearly
+
+542
+00:10:46,070 --> 00:10:46,080
+algorithms. You have some clearly
+ 
+
+543
+00:10:46,080 --> 00:10:48,110
+algorithms. You have some clearly
+defined problem and you want to optimize
+
+544
+00:10:48,110 --> 00:10:48,120
+defined problem and you want to optimize
+ 
+
+545
+00:10:48,120 --> 00:10:50,510
+defined problem and you want to optimize
+a solution to that problem.
+
+546
+00:10:50,510 --> 00:10:50,520
+a solution to that problem.
+ 
+
+547
+00:10:50,520 --> 00:10:52,310
+a solution to that problem.
+So, first you have to define a fitness
+
+548
+00:10:52,310 --> 00:10:52,320
+So, first you have to define a fitness
+ 
+
+549
+00:10:52,320 --> 00:10:54,510
+So, first you have to define a fitness
+function to evaluate the performance of
+
+550
+00:10:54,510 --> 00:10:54,520
+function to evaluate the performance of
+ 
+
+551
+00:10:54,520 --> 00:10:57,110
+function to evaluate the performance of
+a given solution or the fitness of a
+
+552
+00:10:57,110 --> 00:10:57,120
+a given solution or the fitness of a
+ 
+
+553
+00:10:57,120 --> 00:10:58,670
+a given solution or the fitness of a
+given genome.
+
+554
+00:10:58,670 --> 00:10:58,680
+given genome.
+ 
+
+555
+00:10:58,680 --> 00:11:00,510
+given genome.
+For instance, I want to create a blocky
+
+556
+00:11:00,510 --> 00:11:00,520
+For instance, I want to create a blocky
+ 
+
+557
+00:11:00,520 --> 00:11:02,590
+For instance, I want to create a blocky
+creature that moves as far away from the
+
+558
+00:11:02,590 --> 00:11:02,600
+creature that moves as far away from the
+ 
+
+559
+00:11:02,600 --> 00:11:04,950
+creature that moves as far away from the
+starting point as possible. So, I define
+
+560
+00:11:04,950 --> 00:11:04,960
+starting point as possible. So, I define
+ 
+
+561
+00:11:04,960 --> 00:11:06,550
+starting point as possible. So, I define
+the fitness function as the final
+
+562
+00:11:06,550 --> 00:11:06,560
+the fitness function as the final
+ 
+
+563
+00:11:06,560 --> 00:11:08,030
+the fitness function as the final
+distance of the creature from the
+
+564
+00:11:08,030 --> 00:11:08,040
+distance of the creature from the
+ 
+
+565
+00:11:08,040 --> 00:11:09,870
+distance of the creature from the
+starting point after a certain amount of
+
+566
+00:11:09,870 --> 00:11:09,880
+starting point after a certain amount of
+ 
+
+567
+00:11:09,880 --> 00:11:12,150
+starting point after a certain amount of
+time. We start by just generating a
+
+568
+00:11:12,150 --> 00:11:12,160
+time. We start by just generating a
+ 
+
+569
+00:11:12,160 --> 00:11:14,310
+time. We start by just generating a
+bunch of random solutions and evaluate
+
+570
+00:11:14,310 --> 00:11:14,320
+bunch of random solutions and evaluate
+ 
+
+571
+00:11:14,320 --> 00:11:16,630
+bunch of random solutions and evaluate
+fitness for each one. You pick the best
+
+572
+00:11:16,630 --> 00:11:16,640
+fitness for each one. You pick the best
+ 
+
+573
+00:11:16,640 --> 00:11:18,470
+fitness for each one. You pick the best
+one, copy it and make small random
+
+574
+00:11:18,470 --> 00:11:18,480
+one, copy it and make small random
+ 
+
+575
+00:11:18,480 --> 00:11:20,590
+one, copy it and make small random
+changes to create a population of
+
+576
+00:11:20,590 --> 00:11:20,600
+changes to create a population of
+ 
+
+577
+00:11:20,600 --> 00:11:22,390
+changes to create a population of
+mutated offspring.
+
+578
+00:11:22,390 --> 00:11:22,400
+mutated offspring.
+ 
+
+579
+00:11:22,400 --> 00:11:24,510
+mutated offspring.
+You then evaluate performance again and
+
+580
+00:11:24,510 --> 00:11:24,520
+You then evaluate performance again and
+ 
+
+581
+00:11:24,520 --> 00:11:26,390
+You then evaluate performance again and
+pick the best offspring for the next
+
+582
+00:11:26,390 --> 00:11:26,400
+pick the best offspring for the next
+ 
+
+583
+00:11:26,400 --> 00:11:27,710
+pick the best offspring for the next
+generation.
+
+584
+00:11:27,710 --> 00:11:27,720
+generation.
+ 
+
+585
+00:11:27,720 --> 00:11:29,470
+generation.
+Repeat this over and over and they will
+
+586
+00:11:29,470 --> 00:11:29,480
+Repeat this over and over and they will
+ 
+
+587
+00:11:29,480 --> 00:11:32,470
+Repeat this over and over and they will
+optimize and adapt. We have replication,
+
+588
+00:11:32,470 --> 00:11:32,480
+optimize and adapt. We have replication,
+ 
+
+589
+00:11:32,480 --> 00:11:35,470
+optimize and adapt. We have replication,
+variation, selection, and adaptation. I
+
+590
+00:11:35,470 --> 00:11:35,480
+variation, selection, and adaptation. I
+ 
+
+591
+00:11:35,480 --> 00:11:37,350
+variation, selection, and adaptation. I
+think that makes them a genuine form of
+
+592
+00:11:37,350 --> 00:11:37,360
+think that makes them a genuine form of
+ 
+
+593
+00:11:37,360 --> 00:11:39,830
+think that makes them a genuine form of
+artificial life.
+
+594
+00:11:39,830 --> 00:11:39,840
+artificial life.
+ 
+
+595
+00:11:39,840 --> 00:11:41,470
+artificial life.
+Now, what I just described is really a
+
+596
+00:11:41,470 --> 00:11:41,480
+Now, what I just described is really a
+ 
+
+597
+00:11:41,480 --> 00:11:44,070
+Now, what I just described is really a
+stupidly simple genetic algorithm called
+
+598
+00:11:44,070 --> 00:11:44,080
+stupidly simple genetic algorithm called
+ 
+
+599
+00:11:44,080 --> 00:11:46,990
+stupidly simple genetic algorithm called
+a local search. A real genetic algorithm
+
+600
+00:11:46,990 --> 00:11:47,000
+a local search. A real genetic algorithm
+ 
+
+601
+00:11:47,000 --> 00:11:49,270
+a local search. A real genetic algorithm
+is more sophisticated and specifically
+
+602
+00:11:49,270 --> 00:11:49,280
+is more sophisticated and specifically
+ 
+
+603
+00:11:49,280 --> 00:11:52,550
+is more sophisticated and specifically
+tries to maintain genetic diversity.
+
+604
+00:11:52,550 --> 00:11:52,560
+tries to maintain genetic diversity.
+ 
+
+605
+00:11:52,560 --> 00:11:56,110
+tries to maintain genetic diversity.
+A genetic DEI program, so to speak.
+
+606
+00:11:56,110 --> 00:11:56,120
+A genetic DEI program, so to speak.
+ 
+
+607
+00:11:56,120 --> 00:11:57,750
+A genetic DEI program, so to speak.
+For instance, rather than only picking
+
+608
+00:11:57,750 --> 00:11:57,760
+For instance, rather than only picking
+ 
+
+609
+00:11:57,760 --> 00:11:59,910
+For instance, rather than only picking
+the best solution, you pick a diverse
+
+610
+00:11:59,910 --> 00:11:59,920
+the best solution, you pick a diverse
+ 
+
+611
+00:11:59,920 --> 00:12:02,470
+the best solution, you pick a diverse
+population of pretty good solutions. You
+
+612
+00:12:02,470 --> 00:12:02,480
+population of pretty good solutions. You
+ 
+
+613
+00:12:02,480 --> 00:12:04,430
+population of pretty good solutions. You
+can perform crossovers between these
+
+614
+00:12:04,430 --> 00:12:04,440
+can perform crossovers between these
+ 
+
+615
+00:12:04,440 --> 00:12:06,710
+can perform crossovers between these
+solutions and mix and match different
+
+616
+00:12:06,710 --> 00:12:06,720
+solutions and mix and match different
+ 
+
+617
+00:12:06,720 --> 00:12:08,830
+solutions and mix and match different
+fit parents to hopefully produce even
+
+618
+00:12:08,830 --> 00:12:08,840
+fit parents to hopefully produce even
+ 
+
+619
+00:12:08,840 --> 00:12:10,750
+fit parents to hopefully produce even
+fitter offspring.
+
+620
+00:12:10,750 --> 00:12:10,760
+fitter offspring.
+ 
+
+621
+00:12:10,760 --> 00:12:13,070
+fitter offspring.
+You can split populations into different
+
+622
+00:12:13,070 --> 00:12:13,080
+You can split populations into different
+ 
+
+623
+00:12:13,080 --> 00:12:15,470
+You can split populations into different
+species or gene pools that are
+
+624
+00:12:15,470 --> 00:12:15,480
+species or gene pools that are
+ 
+
+625
+00:12:15,480 --> 00:12:17,910
+species or gene pools that are
+genetically isolated from each other and
+
+626
+00:12:17,910 --> 00:12:17,920
+genetically isolated from each other and
+ 
+
+627
+00:12:17,920 --> 00:12:20,430
+genetically isolated from each other and
+then maybe reintroduce them later.
+
+628
+00:12:20,430 --> 00:12:20,440
+then maybe reintroduce them later.
+ 
+
+629
+00:12:20,440 --> 00:12:22,470
+then maybe reintroduce them later.
+The theory is that maintaining diversity
+
+630
+00:12:22,470 --> 00:12:22,480
+The theory is that maintaining diversity
+ 
+
+631
+00:12:22,480 --> 00:12:24,910
+The theory is that maintaining diversity
+lets them discover and combine a variety
+
+632
+00:12:24,910 --> 00:12:24,920
+lets them discover and combine a variety
+ 
+
+633
+00:12:24,920 --> 00:12:27,150
+lets them discover and combine a variety
+of useful strategies, and it helps keep
+
+634
+00:12:27,150 --> 00:12:27,160
+of useful strategies, and it helps keep
+ 
+
+635
+00:12:27,160 --> 00:12:28,950
+of useful strategies, and it helps keep
+the algorithm from getting stuck in a
+
+636
+00:12:28,950 --> 00:12:28,960
+the algorithm from getting stuck in a
+ 
+
+637
+00:12:28,960 --> 00:12:33,110
+the algorithm from getting stuck in a
+rut, a local optimum.
+
+638
+00:12:33,110 --> 00:12:33,120
+
+ 
+
+639
+00:12:33,120 --> 00:12:34,510
+
+So, here's a hot take that's going to
+
+640
+00:12:34,510 --> 00:12:34,520
+So, here's a hot take that's going to
+ 
+
+641
+00:12:34,520 --> 00:12:36,950
+So, here's a hot take that's going to
+cause some drama down in the comments.
+
+642
+00:12:36,950 --> 00:12:36,960
+cause some drama down in the comments.
+ 
+
+643
+00:12:36,960 --> 00:12:40,030
+cause some drama down in the comments.
+I don't really like genetic algorithms.
+
+644
+00:12:40,030 --> 00:12:40,040
+I don't really like genetic algorithms.
+ 
+
+645
+00:12:40,040 --> 00:12:42,110
+I don't really like genetic algorithms.
+They're just kind of boring.
+
+646
+00:12:42,110 --> 00:12:42,120
+They're just kind of boring.
+ 
+
+647
+00:12:42,120 --> 00:12:43,710
+They're just kind of boring.
+Now, I am simplifying the concept for
+
+648
+00:12:43,710 --> 00:12:43,720
+Now, I am simplifying the concept for
+ 
+
+649
+00:12:43,720 --> 00:12:45,590
+Now, I am simplifying the concept for
+the sake of this video. You can use them
+
+650
+00:12:45,590 --> 00:12:45,600
+the sake of this video. You can use them
+ 
+
+651
+00:12:45,600 --> 00:12:47,470
+the sake of this video. You can use them
+for much more interesting open-ended
+
+652
+00:12:47,470 --> 00:12:47,480
+for much more interesting open-ended
+ 
+
+653
+00:12:47,480 --> 00:12:50,390
+for much more interesting open-ended
+stuff beyond straight optimization.
+
+654
+00:12:50,390 --> 00:12:50,400
+stuff beyond straight optimization.
+ 
+
+655
+00:12:50,400 --> 00:12:52,870
+stuff beyond straight optimization.
+But just as optimization algorithms,
+
+656
+00:12:52,870 --> 00:12:52,880
+But just as optimization algorithms,
+ 
+
+657
+00:12:52,880 --> 00:12:54,790
+But just as optimization algorithms,
+they're usually not very good. They
+
+658
+00:12:54,790 --> 00:12:54,800
+they're usually not very good. They
+ 
+
+659
+00:12:54,800 --> 00:12:56,950
+they're usually not very good. They
+work, but they're slow and inefficient
+
+660
+00:12:56,950 --> 00:12:56,960
+work, but they're slow and inefficient
+ 
+
+661
+00:12:56,960 --> 00:12:59,390
+work, but they're slow and inefficient
+and kind of a pain to deal with. The
+
+662
+00:12:59,390 --> 00:12:59,400
+and kind of a pain to deal with. The
+ 
+
+663
+00:12:59,400 --> 00:13:00,750
+and kind of a pain to deal with. The
+sooner you can figure out how to use
+
+664
+00:13:00,750 --> 00:13:00,760
+sooner you can figure out how to use
+ 
+
+665
+00:13:00,760 --> 00:13:02,430
+sooner you can figure out how to use
+something else, like reinforcement
+
+666
+00:13:02,430 --> 00:13:02,440
+something else, like reinforcement
+ 
+
+667
+00:13:02,440 --> 00:13:04,630
+something else, like reinforcement
+learning, the better.
+
+668
+00:13:04,630 --> 00:13:04,640
+learning, the better.
+ 
+
+669
+00:13:04,640 --> 00:13:07,270
+learning, the better.
+They're also not very emergent. The only
+
+670
+00:13:07,270 --> 00:13:07,280
+They're also not very emergent. The only
+ 
+
+671
+00:13:07,280 --> 00:13:09,190
+They're also not very emergent. The only
+things that are implicitly designed in
+
+672
+00:13:09,190 --> 00:13:09,200
+things that are implicitly designed in
+ 
+
+673
+00:13:09,200 --> 00:13:11,350
+things that are implicitly designed in
+genetic algorithms are the final
+
+674
+00:13:11,350 --> 00:13:11,360
+genetic algorithms are the final
+ 
+
+675
+00:13:11,360 --> 00:13:13,950
+genetic algorithms are the final
+optimized genomes and I suppose the
+
+676
+00:13:13,950 --> 00:13:13,960
+optimized genomes and I suppose the
+ 
+
+677
+00:13:13,960 --> 00:13:16,350
+optimized genomes and I suppose the
+individual mutations along the way.
+
+678
+00:13:16,350 --> 00:13:16,360
+individual mutations along the way.
+ 
+
+679
+00:13:16,360 --> 00:13:18,110
+individual mutations along the way.
+Everything else must be explicitly
+
+680
+00:13:18,110 --> 00:13:18,120
+Everything else must be explicitly
+ 
+
+681
+00:13:18,120 --> 00:13:20,670
+Everything else must be explicitly
+defined by the programmer. The fitness
+
+682
+00:13:20,670 --> 00:13:20,680
+defined by the programmer. The fitness
+ 
+
+683
+00:13:20,680 --> 00:13:22,350
+defined by the programmer. The fitness
+function, the genetic structure, the
+
+684
+00:13:22,350 --> 00:13:22,360
+function, the genetic structure, the
+ 
+
+685
+00:13:22,360 --> 00:13:24,790
+function, the genetic structure, the
+mutation and crossover algorithms, and
+
+686
+00:13:24,790 --> 00:13:24,800
+mutation and crossover algorithms, and
+ 
+
+687
+00:13:24,800 --> 00:13:28,110
+mutation and crossover algorithms, and
+any system for speciation or diversity.
+
+688
+00:13:28,110 --> 00:13:28,120
+any system for speciation or diversity.
+ 
+
+689
+00:13:28,120 --> 00:13:29,670
+any system for speciation or diversity.
+And that last one is the real kicker for
+
+690
+00:13:29,670 --> 00:13:29,680
+And that last one is the real kicker for
+ 
+
+691
+00:13:29,680 --> 00:13:32,230
+And that last one is the real kicker for
+me. New species or niches don't just
+
+692
+00:13:32,230 --> 00:13:32,240
+me. New species or niches don't just
+ 
+
+693
+00:13:32,240 --> 00:13:34,550
+me. New species or niches don't just
+emerge by themselves. They have to be
+
+694
+00:13:34,550 --> 00:13:34,560
+emerge by themselves. They have to be
+ 
+
+695
+00:13:34,560 --> 00:13:37,790
+emerge by themselves. They have to be
+programmed in with some diversity metric
+
+696
+00:13:37,790 --> 00:13:37,800
+programmed in with some diversity metric
+ 
+
+697
+00:13:37,800 --> 00:13:41,190
+programmed in with some diversity metric
+that is imposed from the outside.
+
+698
+00:13:41,190 --> 00:13:41,200
+that is imposed from the outside.
+ 
+
+699
+00:13:41,200 --> 00:13:43,030
+that is imposed from the outside.
+To be fair, genetic algorithms
+
+700
+00:13:43,030 --> 00:13:43,040
+To be fair, genetic algorithms
+ 
+
+701
+00:13:43,040 --> 00:13:45,030
+To be fair, genetic algorithms
+absolutely can have lots of weird,
+
+702
+00:13:45,030 --> 00:13:45,040
+absolutely can have lots of weird,
+ 
+
+703
+00:13:45,040 --> 00:13:47,430
+absolutely can have lots of weird,
+interesting emergent behavior.
+
+704
+00:13:47,430 --> 00:13:47,440
+interesting emergent behavior.
+ 
+
+705
+00:13:47,440 --> 00:13:49,270
+interesting emergent behavior.
+But overall, they are necessarily
+
+706
+00:13:49,270 --> 00:13:49,280
+But overall, they are necessarily
+ 
+
+707
+00:13:49,280 --> 00:13:51,710
+But overall, they are necessarily
+constrained [music] by predefined goals,
+
+708
+00:13:51,710 --> 00:13:51,720
+constrained [music] by predefined goals,
+ 
+
+709
+00:13:51,720 --> 00:13:54,510
+constrained [music] by predefined goals,
+explicitly handcrafted systems, and
+
+710
+00:13:54,510 --> 00:13:54,520
+explicitly handcrafted systems, and
+ 
+
+711
+00:13:54,520 --> 00:13:57,590
+explicitly handcrafted systems, and
+relentless optimization.
+
+712
+00:13:57,590 --> 00:13:57,600
+relentless optimization.
+ 
+
+713
+00:13:57,600 --> 00:13:59,110
+relentless optimization.
+I guess part of what annoys me about
+
+714
+00:13:59,110 --> 00:13:59,120
+I guess part of what annoys me about
+ 
+
+715
+00:13:59,120 --> 00:14:00,790
+I guess part of what annoys me about
+genetic algorithms is that they're the
+
+716
+00:14:00,790 --> 00:14:00,800
+genetic algorithms is that they're the
+ 
+
+717
+00:14:00,800 --> 00:14:02,790
+genetic algorithms is that they're the
+most well-known kind of evolutionary
+
+718
+00:14:02,790 --> 00:14:02,800
+most well-known kind of evolutionary
+ 
+
+719
+00:14:02,800 --> 00:14:04,910
+most well-known kind of evolutionary
+algorithm, so they limit people's
+
+720
+00:14:04,910 --> 00:14:04,920
+algorithm, so they limit people's
+ 
+
+721
+00:14:04,920 --> 00:14:06,590
+algorithm, so they limit people's
+imaginations.
+
+722
+00:14:06,590 --> 00:14:06,600
+imaginations.
+ 
+
+723
+00:14:06,600 --> 00:14:08,830
+imaginations.
+But there is a different kind of Evo
+
+724
+00:14:08,830 --> 00:14:08,840
+But there is a different kind of Evo
+ 
+
+725
+00:14:08,840 --> 00:14:11,710
+But there is a different kind of Evo
+Algo that is more emergent and implicit
+
+726
+00:14:11,710 --> 00:14:11,720
+Algo that is more emergent and implicit
+ 
+
+727
+00:14:11,720 --> 00:14:14,110
+Algo that is more emergent and implicit
+and surprisingly popular, even right
+
+728
+00:14:14,110 --> 00:14:14,120
+and surprisingly popular, even right
+ 
+
+729
+00:14:14,120 --> 00:14:16,470
+and surprisingly popular, even right
+here on YouTube. And that is the
+
+730
+00:14:16,470 --> 00:14:16,480
+here on YouTube. And that is the
+ 
+
+731
+00:14:16,480 --> 00:14:21,710
+here on YouTube. And that is the
+evolution simulation.
+
+732
+00:14:21,710 --> 00:14:21,720
+
+ 
+
+733
+00:14:21,720 --> 00:14:23,390
+
+This is my own definition of an
+
+734
+00:14:23,390 --> 00:14:23,400
+This is my own definition of an
+ 
+
+735
+00:14:23,400 --> 00:14:25,830
+This is my own definition of an
+evolution simulation. It's not a formal
+
+736
+00:14:25,830 --> 00:14:25,840
+evolution simulation. It's not a formal
+ 
+
+737
+00:14:25,840 --> 00:14:27,750
+evolution simulation. It's not a formal
+program, but honestly, I think it could
+
+738
+00:14:27,750 --> 00:14:27,760
+program, but honestly, I think it could
+ 
+
+739
+00:14:27,760 --> 00:14:28,630
+program, but honestly, I think it could
+be.
+
+740
+00:14:28,630 --> 00:14:28,640
+be.
+ 
+
+741
+00:14:28,640 --> 00:14:30,710
+be.
+We'll use my old evolution simulator,
+
+742
+00:14:30,710 --> 00:14:30,720
+We'll use my old evolution simulator,
+ 
+
+743
+00:14:30,720 --> 00:14:32,910
+We'll use my old evolution simulator,
+the life engine, and also the Bibites
+
+744
+00:14:32,910 --> 00:14:32,920
+the life engine, and also the Bibites
+ 
+
+745
+00:14:32,920 --> 00:14:34,750
+the life engine, and also the Bibites
+simulator, which has its own YouTube
+
+746
+00:14:34,750 --> 00:14:34,760
+simulator, which has its own YouTube
+ 
+
+747
+00:14:34,760 --> 00:14:36,350
+simulator, which has its own YouTube
+channel that inspired me to make this
+
+748
+00:14:36,350 --> 00:14:36,360
+channel that inspired me to make this
+ 
+
+749
+00:14:36,360 --> 00:14:38,110
+channel that inspired me to make this
+YouTube channel. The Bibites is an
+
+750
+00:14:38,110 --> 00:14:38,120
+YouTube channel. The Bibites is an
+ 
+
+751
+00:14:38,120 --> 00:14:39,750
+YouTube channel. The Bibites is an
+actual game that you can get on Steam
+
+752
+00:14:39,750 --> 00:14:39,760
+actual game that you can get on Steam
+ 
+
+753
+00:14:39,760 --> 00:14:41,910
+actual game that you can get on Steam
+right now, and you should.
+
+754
+00:14:41,910 --> 00:14:41,920
+right now, and you should.
+ 
+
+755
+00:14:41,920 --> 00:14:44,070
+right now, and you should.
+An evolution simulation is a large
+
+756
+00:14:44,070 --> 00:14:44,080
+An evolution simulation is a large
+ 
+
+757
+00:14:44,080 --> 00:14:46,270
+An evolution simulation is a large
+simulated environment that is shared by
+
+758
+00:14:46,270 --> 00:14:46,280
+simulated environment that is shared by
+ 
+
+759
+00:14:46,280 --> 00:14:48,870
+simulated environment that is shared by
+many organisms and their genes.
+
+760
+00:14:48,870 --> 00:14:48,880
+many organisms and their genes.
+ 
+
+761
+00:14:48,880 --> 00:14:50,630
+many organisms and their genes.
+They interact with each other and with
+
+762
+00:14:50,630 --> 00:14:50,640
+They interact with each other and with
+ 
+
+763
+00:14:50,640 --> 00:14:52,670
+They interact with each other and with
+any resources or entities in their
+
+764
+00:14:52,670 --> 00:14:52,680
+any resources or entities in their
+ 
+
+765
+00:14:52,680 --> 00:14:54,750
+any resources or entities in their
+world. You still have to explicitly
+
+766
+00:14:54,750 --> 00:14:54,760
+world. You still have to explicitly
+ 
+
+767
+00:14:54,760 --> 00:14:56,710
+world. You still have to explicitly
+define the organisms and their genetic
+
+768
+00:14:56,710 --> 00:14:56,720
+define the organisms and their genetic
+ 
+
+769
+00:14:56,720 --> 00:14:58,790
+define the organisms and their genetic
+structure, but unlike a genetic
+
+770
+00:14:58,790 --> 00:14:58,800
+structure, but unlike a genetic
+ 
+
+771
+00:14:58,800 --> 00:15:01,470
+structure, but unlike a genetic
+algorithm, there are no distinct phases
+
+772
+00:15:01,470 --> 00:15:01,480
+algorithm, there are no distinct phases
+ 
+
+773
+00:15:01,480 --> 00:15:03,790
+algorithm, there are no distinct phases
+for reproduction, mutation, and
+
+774
+00:15:03,790 --> 00:15:03,800
+for reproduction, mutation, and
+ 
+
+775
+00:15:03,800 --> 00:15:05,070
+for reproduction, mutation, and
+selection.
+
+776
+00:15:05,070 --> 00:15:05,080
+selection.
+ 
+
+777
+00:15:05,080 --> 00:15:08,110
+selection.
+Instead, each individual organism lives,
+
+778
+00:15:08,110 --> 00:15:08,120
+Instead, each individual organism lives,
+ 
+
+779
+00:15:08,120 --> 00:15:09,750
+Instead, each individual organism lives,
+dies, and reproduces [music]
+
+780
+00:15:09,750 --> 00:15:09,760
+dies, and reproduces [music]
+ 
+
+781
+00:15:09,760 --> 00:15:12,390
+dies, and reproduces [music]
+on its own time, independent of any
+
+782
+00:15:12,390 --> 00:15:12,400
+on its own time, independent of any
+ 
+
+783
+00:15:12,400 --> 00:15:14,470
+on its own time, independent of any
+fitness function.
+
+784
+00:15:14,470 --> 00:15:14,480
+fitness function.
+ 
+
+785
+00:15:14,480 --> 00:15:15,750
+fitness function.
+And this is [music] the biggest
+
+786
+00:15:15,750 --> 00:15:15,760
+And this is [music] the biggest
+ 
+
+787
+00:15:15,760 --> 00:15:17,870
+And this is [music] the biggest
+difference from a genetic algorithm.
+
+788
+00:15:17,870 --> 00:15:17,880
+difference from a genetic algorithm.
+ 
+
+789
+00:15:17,880 --> 00:15:20,910
+difference from a genetic algorithm.
+There is no fitness function, no single
+
+790
+00:15:20,910 --> 00:15:20,920
+There is no fitness function, no single
+ 
+
+791
+00:15:20,920 --> 00:15:22,710
+There is no fitness function, no single
+way [music] to calculate and rank the
+
+792
+00:15:22,710 --> 00:15:22,720
+way [music] to calculate and rank the
+ 
+
+793
+00:15:22,720 --> 00:15:25,590
+way [music] to calculate and rank the
+fitness of a given organism. Instead,
+
+794
+00:15:25,590 --> 00:15:25,600
+fitness of a given organism. Instead,
+ 
+
+795
+00:15:25,600 --> 00:15:28,230
+fitness of a given organism. Instead,
+you have a reproduction function.
+
+796
+00:15:28,230 --> 00:15:28,240
+you have a reproduction function.
+ 
+
+797
+00:15:28,240 --> 00:15:30,110
+you have a reproduction function.
+A reproduction function decides how an
+
+798
+00:15:30,110 --> 00:15:30,120
+A reproduction function decides how an
+ 
+
+799
+00:15:30,120 --> 00:15:32,030
+A reproduction function decides how an
+organism in its current state should
+
+800
+00:15:32,030 --> 00:15:32,040
+organism in its current state should
+ 
+
+801
+00:15:32,040 --> 00:15:33,910
+organism in its current state should
+reproduce [music] and it's triggered by
+
+802
+00:15:33,910 --> 00:15:33,920
+reproduce [music] and it's triggered by
+ 
+
+803
+00:15:33,920 --> 00:15:36,630
+reproduce [music] and it's triggered by
+satisfying certain criteria. Has it
+
+804
+00:15:36,630 --> 00:15:36,640
+satisfying certain criteria. Has it
+ 
+
+805
+00:15:36,640 --> 00:15:38,550
+satisfying certain criteria. Has it
+eaten enough food or lived for long
+
+806
+00:15:38,550 --> 00:15:38,560
+eaten enough food or lived for long
+ 
+
+807
+00:15:38,560 --> 00:15:40,430
+eaten enough food or lived for long
+enough or traveled far enough or
+
+808
+00:15:40,430 --> 00:15:40,440
+enough or traveled far enough or
+ 
+
+809
+00:15:40,440 --> 00:15:42,630
+enough or traveled far enough or
+defeated enough enemies? How many
+
+810
+00:15:42,630 --> 00:15:42,640
+defeated enough enemies? How many
+ 
+
+811
+00:15:42,640 --> 00:15:44,230
+defeated enough enemies? How many
+children should it have? How should they
+
+812
+00:15:44,230 --> 00:15:44,240
+children should it have? How should they
+ 
+
+813
+00:15:44,240 --> 00:15:45,670
+children should it have? How should they
+be positioned? How should they be
+
+814
+00:15:45,670 --> 00:15:45,680
+be positioned? How should they be
+ 
+
+815
+00:15:45,680 --> 00:15:48,030
+be positioned? How should they be
+mutated? The reproduction function
+
+816
+00:15:48,030 --> 00:15:48,040
+mutated? The reproduction function
+ 
+
+817
+00:15:48,040 --> 00:15:49,110
+mutated? The reproduction function
+should answer all of these [music]
+
+818
+00:15:49,110 --> 00:15:49,120
+should answer all of these [music]
+ 
+
+819
+00:15:49,120 --> 00:15:51,550
+should answer all of these [music]
+questions. And the goal of each organism
+
+820
+00:15:51,550 --> 00:15:51,560
+questions. And the goal of each organism
+ 
+
+821
+00:15:51,560 --> 00:15:53,750
+questions. And the goal of each organism
+is to successfully reproduce as much as
+
+822
+00:15:53,750 --> 00:15:53,760
+is to successfully reproduce as much as
+ 
+
+823
+00:15:53,760 --> 00:15:56,590
+is to successfully reproduce as much as
+possible.
+
+824
+00:15:56,590 --> 00:15:56,600
+
+ 
+
+825
+00:15:56,600 --> 00:15:57,910
+
+But to keep the population from
+
+826
+00:15:57,910 --> 00:15:57,920
+But to keep the population from
+ 
+
+827
+00:15:57,920 --> 00:15:59,550
+But to keep the population from
+endlessly growing, you also need to
+
+828
+00:15:59,550 --> 00:15:59,560
+endlessly growing, you also need to
+ 
+
+829
+00:15:59,560 --> 00:16:01,790
+endlessly growing, you also need to
+define a death function that is
+
+830
+00:16:01,790 --> 00:16:01,800
+define a death function that is
+ 
+
+831
+00:16:01,800 --> 00:16:04,350
+define a death function that is
+triggered under its own criteria. How
+
+832
+00:16:04,350 --> 00:16:04,360
+triggered under its own criteria. How
+ 
+
+833
+00:16:04,360 --> 00:16:06,950
+triggered under its own criteria. How
+and when should an organism die? Is it
+
+834
+00:16:06,950 --> 00:16:06,960
+and when should an organism die? Is it
+ 
+
+835
+00:16:06,960 --> 00:16:09,110
+and when should an organism die? Is it
+starving? Has it lived too long? Has it
+
+836
+00:16:09,110 --> 00:16:09,120
+starving? Has it lived too long? Has it
+ 
+
+837
+00:16:09,120 --> 00:16:11,990
+starving? Has it lived too long? Has it
+taken too much damage?
+
+838
+00:16:11,990 --> 00:16:12,000
+taken too much damage?
+ 
+
+839
+00:16:12,000 --> 00:16:13,870
+taken too much damage?
+Combined, the reproduction and death
+
+840
+00:16:13,870 --> 00:16:13,880
+Combined, the reproduction and death
+ 
+
+841
+00:16:13,880 --> 00:16:15,870
+Combined, the reproduction and death
+functions allow for the emergence of
+
+842
+00:16:15,870 --> 00:16:15,880
+functions allow for the emergence of
+ 
+
+843
+00:16:15,880 --> 00:16:18,230
+functions allow for the emergence of
+natural selection and evolution. The
+
+844
+00:16:18,230 --> 00:16:18,240
+natural selection and evolution. The
+ 
+
+845
+00:16:18,240 --> 00:16:20,310
+natural selection and evolution. The
+simulated world will inevitably become
+
+846
+00:16:20,310 --> 00:16:20,320
+simulated world will inevitably become
+ 
+
+847
+00:16:20,320 --> 00:16:22,790
+simulated world will inevitably become
+full of organisms that are able to avoid
+
+848
+00:16:22,790 --> 00:16:22,800
+full of organisms that are able to avoid
+ 
+
+849
+00:16:22,800 --> 00:16:24,150
+full of organisms that are able to avoid
+death [music] and successfully
+
+850
+00:16:24,150 --> 00:16:24,160
+death [music] and successfully
+ 
+
+851
+00:16:24,160 --> 00:16:25,870
+death [music] and successfully
+reproduce.
+
+852
+00:16:25,870 --> 00:16:25,880
+reproduce.
+ 
+
+853
+00:16:25,880 --> 00:16:27,550
+reproduce.
+Now, while we have replaced the fitness
+
+854
+00:16:27,550 --> 00:16:27,560
+Now, while we have replaced the fitness
+ 
+
+855
+00:16:27,560 --> 00:16:30,550
+Now, while we have replaced the fitness
+function, we have not replaced fitness.
+
+856
+00:16:30,550 --> 00:16:30,560
+function, we have not replaced fitness.
+ 
+
+857
+00:16:30,560 --> 00:16:32,829
+function, we have not replaced fitness.
+We still have survival of the fittest,
+
+858
+00:16:32,829 --> 00:16:32,839
+We still have survival of the fittest,
+ 
+
+859
+00:16:32,839 --> 00:16:35,070
+We still have survival of the fittest,
+but that fitness changes as the
+
+860
+00:16:35,070 --> 00:16:35,080
+but that fitness changes as the
+ 
+
+861
+00:16:35,080 --> 00:16:37,190
+but that fitness changes as the
+environment changes [music] and as the
+
+862
+00:16:37,190 --> 00:16:37,200
+environment changes [music] and as the
+ 
+
+863
+00:16:37,200 --> 00:16:40,270
+environment changes [music] and as the
+gene pool changes. Fitness is relative
+
+864
+00:16:40,270 --> 00:16:40,280
+gene pool changes. Fitness is relative
+ 
+
+865
+00:16:40,280 --> 00:16:42,150
+gene pool changes. Fitness is relative
+and temporary and it's much harder to
+
+866
+00:16:42,150 --> 00:16:42,160
+and temporary and it's much harder to
+ 
+
+867
+00:16:42,160 --> 00:16:43,270
+and temporary and it's much harder to
+measure.
+
+868
+00:16:43,270 --> 00:16:43,280
+measure.
+ 
+
+869
+00:16:43,280 --> 00:16:44,950
+measure.
+You can approximate it, but that would
+
+870
+00:16:44,950 --> 00:16:44,960
+You can approximate it, but that would
+ 
+
+871
+00:16:44,960 --> 00:16:47,030
+You can approximate it, but that would
+be descriptive fitness, not
+
+872
+00:16:47,030 --> 00:16:47,040
+be descriptive fitness, not
+ 
+
+873
+00:16:47,040 --> 00:16:49,829
+be descriptive fitness, not
+prescriptive. In other words, fitness is
+
+874
+00:16:49,829 --> 00:16:49,839
+prescriptive. In other words, fitness is
+ 
+
+875
+00:16:49,839 --> 00:16:53,070
+prescriptive. In other words, fitness is
+now implicit, not explicit. It is not
+
+876
+00:16:53,070 --> 00:16:53,080
+now implicit, not explicit. It is not
+ 
+
+877
+00:16:53,080 --> 00:16:55,670
+now implicit, not explicit. It is not
+defined anywhere in the code. It only
+
+878
+00:16:55,670 --> 00:16:55,680
+defined anywhere in the code. It only
+ 
+
+879
+00:16:55,680 --> 00:16:58,630
+defined anywhere in the code. It only
+emerges as a consequence of reproduction
+
+880
+00:16:58,630 --> 00:16:58,640
+emerges as a consequence of reproduction
+ 
+
+881
+00:16:58,640 --> 00:17:00,310
+emerges as a consequence of reproduction
+and death.
+
+882
+00:17:00,310 --> 00:17:00,320
+and death.
+ 
+
+883
+00:17:00,320 --> 00:17:01,670
+and death.
+And I think this captures something
+
+884
+00:17:01,670 --> 00:17:01,680
+And I think this captures something
+ 
+
+885
+00:17:01,680 --> 00:17:03,710
+And I think this captures something
+important from real biological
+
+886
+00:17:03,710 --> 00:17:03,720
+important from real biological
+ 
+
+887
+00:17:03,720 --> 00:17:05,030
+important from real biological
+evolution.
+
+888
+00:17:05,030 --> 00:17:05,040
+evolution.
+ 
+
+889
+00:17:05,040 --> 00:17:07,590
+evolution.
+In the real world, there is no explicit
+
+890
+00:17:07,590 --> 00:17:07,600
+In the real world, there is no explicit
+ 
+
+891
+00:17:07,600 --> 00:17:09,510
+In the real world, there is no explicit
+fitness function that's written down in
+
+892
+00:17:09,510 --> 00:17:09,520
+fitness function that's written down in
+ 
+
+893
+00:17:09,520 --> 00:17:11,590
+fitness function that's written down in
+the laws of physics or in the genetic
+
+894
+00:17:11,590 --> 00:17:11,600
+the laws of physics or in the genetic
+ 
+
+895
+00:17:11,600 --> 00:17:14,270
+the laws of physics or in the genetic
+code or in the Bible. Fitness is an
+
+896
+00:17:14,270 --> 00:17:14,280
+code or in the Bible. Fitness is an
+ 
+
+897
+00:17:14,280 --> 00:17:16,829
+code or in the Bible. Fitness is an
+emergent property of replicators living
+
+898
+00:17:16,829 --> 00:17:16,839
+emergent property of replicators living
+ 
+
+899
+00:17:16,839 --> 00:17:20,710
+emergent property of replicators living
+in a complex, dangerous environment.
+
+900
+00:17:20,710 --> 00:17:20,720
+in a complex, dangerous environment.
+ 
+
+901
+00:17:20,720 --> 00:17:22,470
+in a complex, dangerous environment.
+Evolution simulators capture this
+
+902
+00:17:22,470 --> 00:17:22,480
+Evolution simulators capture this
+ 
+
+903
+00:17:22,480 --> 00:17:23,990
+Evolution simulators capture this
+emergence better than genetic
+
+904
+00:17:23,990 --> 00:17:24,000
+emergence better than genetic
+ 
+
+905
+00:17:24,000 --> 00:17:25,390
+emergence better than genetic
+algorithms.
+
+906
+00:17:25,390 --> 00:17:25,400
+algorithms.
+ 
+
+907
+00:17:25,400 --> 00:17:26,949
+algorithms.
+They're also better at encouraging
+
+908
+00:17:26,949 --> 00:17:26,959
+They're also better at encouraging
+ 
+
+909
+00:17:26,959 --> 00:17:29,790
+They're also better at encouraging
+speciation and diversification.
+
+910
+00:17:29,790 --> 00:17:29,800
+speciation and diversification.
+ 
+
+911
+00:17:29,800 --> 00:17:31,350
+speciation and diversification.
+In a large world with a large
+
+912
+00:17:31,350 --> 00:17:31,360
+In a large world with a large
+ 
+
+913
+00:17:31,360 --> 00:17:33,710
+In a large world with a large
+population, it's natural for replicators
+
+914
+00:17:33,710 --> 00:17:33,720
+population, it's natural for replicators
+ 
+
+915
+00:17:33,720 --> 00:17:35,710
+population, it's natural for replicators
+to branch out and evolve in different
+
+916
+00:17:35,710 --> 00:17:35,720
+to branch out and evolve in different
+ 
+
+917
+00:17:35,720 --> 00:17:37,790
+to branch out and evolve in different
+directions. They can flourish and
+
+918
+00:17:37,790 --> 00:17:37,800
+directions. They can flourish and
+ 
+
+919
+00:17:37,800 --> 00:17:39,670
+directions. They can flourish and
+coexist with radically different
+
+920
+00:17:39,670 --> 00:17:39,680
+coexist with radically different
+ 
+
+921
+00:17:39,680 --> 00:17:41,390
+coexist with radically different
+branches of life.
+
+922
+00:17:41,390 --> 00:17:41,400
+branches of life.
+ 
+
+923
+00:17:41,400 --> 00:17:42,750
+branches of life.
+They do this by finding different
+
+924
+00:17:42,750 --> 00:17:42,760
+They do this by finding different
+ 
+
+925
+00:17:42,760 --> 00:17:45,030
+They do this by finding different
+niches. They can colonize different
+
+926
+00:17:45,030 --> 00:17:45,040
+niches. They can colonize different
+ 
+
+927
+00:17:45,040 --> 00:17:47,150
+niches. They can colonize different
+parts of the world or consume different
+
+928
+00:17:47,150 --> 00:17:47,160
+parts of the world or consume different
+ 
+
+929
+00:17:47,160 --> 00:17:49,590
+parts of the world or consume different
+resources or fill different roles in the
+
+930
+00:17:49,590 --> 00:17:49,600
+resources or fill different roles in the
+ 
+
+931
+00:17:49,600 --> 00:17:52,150
+resources or fill different roles in the
+ecosystem. You can have predators and
+
+932
+00:17:52,150 --> 00:17:52,160
+ecosystem. You can have predators and
+ 
+
+933
+00:17:52,160 --> 00:17:54,550
+ecosystem. You can have predators and
+producers and scavengers all sharing the
+
+934
+00:17:54,550 --> 00:17:54,560
+producers and scavengers all sharing the
+ 
+
+935
+00:17:54,560 --> 00:17:56,710
+producers and scavengers all sharing the
+same space. And I mean, they're not
+
+936
+00:17:56,710 --> 00:17:56,720
+same space. And I mean, they're not
+ 
+
+937
+00:17:56,720 --> 00:17:57,950
+same space. And I mean, they're not
+exactly [music] friendly, but they
+
+938
+00:17:57,950 --> 00:17:57,960
+exactly [music] friendly, but they
+ 
+
+939
+00:17:57,960 --> 00:17:59,990
+exactly [music] friendly, but they
+coexist and they might even depend on
+
+940
+00:17:59,990 --> 00:18:00,000
+coexist and they might even depend on
+ 
+
+941
+00:18:00,000 --> 00:18:01,270
+coexist and they might even depend on
+one another.
+
+942
+00:18:01,270 --> 00:18:01,280
+one another.
+ 
+
+943
+00:18:01,280 --> 00:18:03,230
+one another.
+This allows for interesting emergent
+
+944
+00:18:03,230 --> 00:18:03,240
+This allows for interesting emergent
+ 
+
+945
+00:18:03,240 --> 00:18:06,030
+This allows for interesting emergent
+relationships between organisms, like
+
+946
+00:18:06,030 --> 00:18:06,040
+relationships between organisms, like
+ 
+
+947
+00:18:06,040 --> 00:18:10,110
+relationships between organisms, like
+symbiosis or camouflage or parasitism.
+
+948
+00:18:10,110 --> 00:18:10,120
+symbiosis or camouflage or parasitism.
+ 
+
+949
+00:18:10,120 --> 00:18:12,910
+symbiosis or camouflage or parasitism.
+Even populations of exact clones, which
+
+950
+00:18:12,910 --> 00:18:12,920
+Even populations of exact clones, which
+ 
+
+951
+00:18:12,920 --> 00:18:14,950
+Even populations of exact clones, which
+would be very wasteful and redundant in
+
+952
+00:18:14,950 --> 00:18:14,960
+would be very wasteful and redundant in
+ 
+
+953
+00:18:14,960 --> 00:18:17,510
+would be very wasteful and redundant in
+a genetic algorithm, can do surprising
+
+954
+00:18:17,510 --> 00:18:17,520
+a genetic algorithm, can do surprising
+ 
+
+955
+00:18:17,520 --> 00:18:20,350
+a genetic algorithm, can do surprising
+things in a shared environment. In fact,
+
+956
+00:18:20,350 --> 00:18:20,360
+things in a shared environment. In fact,
+ 
+
+957
+00:18:20,360 --> 00:18:22,430
+things in a shared environment. In fact,
+that's how real multicellular life
+
+958
+00:18:22,430 --> 00:18:22,440
+that's how real multicellular life
+ 
+
+959
+00:18:22,440 --> 00:18:25,070
+that's how real multicellular life
+evolved as colonies of cooperating
+
+960
+00:18:25,070 --> 00:18:25,080
+evolved as colonies of cooperating
+ 
+
+961
+00:18:25,080 --> 00:18:27,350
+evolved as colonies of cooperating
+clones.
+
+962
+00:18:27,350 --> 00:18:27,360
+clones.
+ 
+
+963
+00:18:27,360 --> 00:18:28,990
+clones.
+But if I'm being honest, I've never seen
+
+964
+00:18:28,990 --> 00:18:29,000
+But if I'm being honest, I've never seen
+ 
+
+965
+00:18:29,000 --> 00:18:30,950
+But if I'm being honest, I've never seen
+multicellular life emerge in an
+
+966
+00:18:30,950 --> 00:18:30,960
+multicellular life emerge in an
+ 
+
+967
+00:18:30,960 --> 00:18:33,150
+multicellular life emerge in an
+evolution simulation.
+
+968
+00:18:33,150 --> 00:18:33,160
+evolution simulation.
+ 
+
+969
+00:18:33,160 --> 00:18:35,390
+evolution simulation.
+Obviously, there are limits here. We are
+
+970
+00:18:35,390 --> 00:18:35,400
+Obviously, there are limits here. We are
+ 
+
+971
+00:18:35,400 --> 00:18:37,350
+Obviously, there are limits here. We are
+still constrained by lots of explicit
+
+972
+00:18:37,350 --> 00:18:37,360
+still constrained by lots of explicit
+ 
+
+973
+00:18:37,360 --> 00:18:39,550
+still constrained by lots of explicit
+design choices, like the genetic
+
+974
+00:18:39,550 --> 00:18:39,560
+design choices, like the genetic
+ 
+
+975
+00:18:39,560 --> 00:18:41,910
+design choices, like the genetic
+structure, the mutation algorithm, the
+
+976
+00:18:41,910 --> 00:18:41,920
+structure, the mutation algorithm, the
+ 
+
+977
+00:18:41,920 --> 00:18:44,030
+structure, the mutation algorithm, the
+world itself, and of course, the
+
+978
+00:18:44,030 --> 00:18:44,040
+world itself, and of course, the
+ 
+
+979
+00:18:44,040 --> 00:18:46,590
+world itself, and of course, the
+reproduction and death functions.
+
+980
+00:18:46,590 --> 00:18:46,600
+reproduction and death functions.
+ 
+
+981
+00:18:46,600 --> 00:18:48,510
+reproduction and death functions.
+These impose all kinds of silent
+
+982
+00:18:48,510 --> 00:18:48,520
+These impose all kinds of silent
+ 
+
+983
+00:18:48,520 --> 00:18:50,270
+These impose all kinds of silent
+restrictions on what can actually
+
+984
+00:18:50,270 --> 00:18:50,280
+restrictions on what can actually
+ 
+
+985
+00:18:50,280 --> 00:18:51,630
+restrictions on what can actually
+evolve.
+
+986
+00:18:51,630 --> 00:18:51,640
+evolve.
+ 
+
+987
+00:18:51,640 --> 00:18:53,230
+evolve.
+Like, you will never see the evolution
+
+988
+00:18:53,230 --> 00:18:53,240
+Like, you will never see the evolution
+ 
+
+989
+00:18:53,240 --> 00:18:55,910
+Like, you will never see the evolution
+of, say, sexual reproduction unless I
+
+990
+00:18:55,910 --> 00:18:55,920
+of, say, sexual reproduction unless I
+ 
+
+991
+00:18:55,920 --> 00:18:57,750
+of, say, sexual reproduction unless I
+program it in.
+
+992
+00:18:57,750 --> 00:18:57,760
+program it in.
+ 
+
+993
+00:18:57,760 --> 00:18:58,870
+program it in.
+Earlier, I made it sound like
+
+994
+00:18:58,870 --> 00:18:58,880
+Earlier, I made it sound like
+ 
+
+995
+00:18:58,880 --> 00:19:01,550
+Earlier, I made it sound like
+diversification is guaranteed, but it's
+
+996
+00:19:01,550 --> 00:19:01,560
+diversification is guaranteed, but it's
+ 
+
+997
+00:19:01,560 --> 00:19:03,830
+diversification is guaranteed, but it's
+really not. The entire ecosystem can
+
+998
+00:19:03,830 --> 00:19:03,840
+really not. The entire ecosystem can
+ 
+
+999
+00:19:03,840 --> 00:19:06,430
+really not. The entire ecosystem can
+still be dominated by a single species.
+
+1000
+00:19:06,430 --> 00:19:06,440
+still be dominated by a single species.
+ 
+
+1001
+00:19:06,440 --> 00:19:08,710
+still be dominated by a single species.
+You have to tune the rules and resources
+
+1002
+00:19:08,710 --> 00:19:08,720
+You have to tune the rules and resources
+ 
+
+1003
+00:19:08,720 --> 00:19:10,870
+You have to tune the rules and resources
+to encourage diversity.
+
+1004
+00:19:10,870 --> 00:19:10,880
+to encourage diversity.
+ 
+
+1005
+00:19:10,880 --> 00:19:12,830
+to encourage diversity.
+And even when it does diversify, it can
+
+1006
+00:19:12,830 --> 00:19:12,840
+And even when it does diversify, it can
+ 
+
+1007
+00:19:12,840 --> 00:19:15,430
+And even when it does diversify, it can
+still flatten out into simple, stable,
+
+1008
+00:19:15,430 --> 00:19:15,440
+still flatten out into simple, stable,
+ 
+
+1009
+00:19:15,440 --> 00:19:17,190
+still flatten out into simple, stable,
+boring states.
+
+1010
+00:19:17,190 --> 00:19:17,200
+boring states.
+ 
+
+1011
+00:19:17,200 --> 00:19:19,030
+boring states.
+And that's just what evolution does
+
+1012
+00:19:19,030 --> 00:19:19,040
+And that's just what evolution does
+ 
+
+1013
+00:19:19,040 --> 00:19:21,190
+And that's just what evolution does
+sometimes. Life does not need to be
+
+1014
+00:19:21,190 --> 00:19:21,200
+sometimes. Life does not need to be
+ 
+
+1015
+00:19:21,200 --> 00:19:23,790
+sometimes. Life does not need to be
+complicated in order to survive. We'll
+
+1016
+00:19:23,790 --> 00:19:23,800
+complicated in order to survive. We'll
+ 
+
+1017
+00:19:23,800 --> 00:19:26,150
+complicated in order to survive. We'll
+talk more about this later.
+
+1018
+00:19:26,150 --> 00:19:26,160
+talk more about this later.
+ 
+
+1019
+00:19:26,160 --> 00:19:28,310
+talk more about this later.
+Regardless, evolution simulators can be
+
+1020
+00:19:28,310 --> 00:19:28,320
+Regardless, evolution simulators can be
+ 
+
+1021
+00:19:28,320 --> 00:19:29,910
+Regardless, evolution simulators can be
+very emergent, and I think they're a
+
+1022
+00:19:29,910 --> 00:19:29,920
+very emergent, and I think they're a
+ 
+
+1023
+00:19:29,920 --> 00:19:31,750
+very emergent, and I think they're a
+step in the right direction towards
+
+1024
+00:19:31,750 --> 00:19:31,760
+step in the right direction towards
+ 
+
+1025
+00:19:31,760 --> 00:19:33,990
+step in the right direction towards
+open-ended evolution. You can even
+
+1026
+00:19:33,990 --> 00:19:34,000
+open-ended evolution. You can even
+ 
+
+1027
+00:19:34,000 --> 00:19:36,310
+open-ended evolution. You can even
+combine elements from genetic algorithms
+
+1028
+00:19:36,310 --> 00:19:36,320
+combine elements from genetic algorithms
+ 
+
+1029
+00:19:36,320 --> 00:19:38,710
+combine elements from genetic algorithms
+and evolution simulations to get more
+
+1030
+00:19:38,710 --> 00:19:38,720
+and evolution simulations to get more
+ 
+
+1031
+00:19:38,720 --> 00:19:40,830
+and evolution simulations to get more
+interesting results, like using a
+
+1032
+00:19:40,830 --> 00:19:40,840
+interesting results, like using a
+ 
+
+1033
+00:19:40,840 --> 00:19:42,510
+interesting results, like using a
+fitness function in a shared
+
+1034
+00:19:42,510 --> 00:19:42,520
+fitness function in a shared
+ 
+
+1035
+00:19:42,520 --> 00:19:44,230
+fitness function in a shared
+environment.
+
+1036
+00:19:44,230 --> 00:19:44,240
+environment.
+ 
+
+1037
+00:19:44,240 --> 00:19:46,270
+environment.
+But to really push the envelope, we have
+
+1038
+00:19:46,270 --> 00:19:46,280
+But to really push the envelope, we have
+ 
+
+1039
+00:19:46,280 --> 00:19:49,190
+But to really push the envelope, we have
+to start stripping away as much explicit
+
+1040
+00:19:49,190 --> 00:19:49,200
+to start stripping away as much explicit
+ 
+
+1041
+00:19:49,200 --> 00:19:52,350
+to start stripping away as much explicit
+design as possible. We have to go deeper
+
+1042
+00:19:52,350 --> 00:19:52,360
+design as possible. We have to go deeper
+ 
+
+1043
+00:19:52,360 --> 00:20:03,030
+design as possible. We have to go deeper
+in our search for artificial life.
+
+1044
+00:20:03,030 --> 00:20:03,040
+
+ 
+
+1045
+00:20:03,040 --> 00:20:04,390
+
+I will call this final class of
+
+1046
+00:20:04,390 --> 00:20:04,400
+I will call this final class of
+ 
+
+1047
+00:20:04,400 --> 00:20:08,070
+I will call this final class of
+algorithms emergent A-life simulations.
+
+1048
+00:20:08,070 --> 00:20:08,080
+algorithms emergent A-life simulations.
+ 
+
+1049
+00:20:08,080 --> 00:20:09,470
+algorithms emergent A-life simulations.
+I know that might be a little confusing
+
+1050
+00:20:09,470 --> 00:20:09,480
+I know that might be a little confusing
+ 
+
+1051
+00:20:09,480 --> 00:20:11,430
+I know that might be a little confusing
+since like, aren't all of these A-life
+
+1052
+00:20:11,430 --> 00:20:11,440
+since like, aren't all of these A-life
+ 
+
+1053
+00:20:11,440 --> 00:20:13,830
+since like, aren't all of these A-life
+simulations? But the keyword here is
+
+1054
+00:20:13,830 --> 00:20:13,840
+simulations? But the keyword here is
+ 
+
+1055
+00:20:13,840 --> 00:20:16,790
+simulations? But the keyword here is
+emergent. In these simulators, there are
+
+1056
+00:20:16,790 --> 00:20:16,800
+emergent. In these simulators, there are
+ 
+
+1057
+00:20:16,800 --> 00:20:19,670
+emergent. In these simulators, there are
+precisely zero explicit biological
+
+1058
+00:20:19,670 --> 00:20:19,680
+precisely zero explicit biological
+ 
+
+1059
+00:20:19,680 --> 00:20:22,150
+precisely zero explicit biological
+systems. There are no genes, no
+
+1060
+00:20:22,150 --> 00:20:22,160
+systems. There are no genes, no
+ 
+
+1061
+00:20:22,160 --> 00:20:25,110
+systems. There are no genes, no
+organisms, no species, no mutations, no
+
+1062
+00:20:25,110 --> 00:20:25,120
+organisms, no species, no mutations, no
+ 
+
+1063
+00:20:25,120 --> 00:20:27,030
+organisms, no species, no mutations, no
+fitness functions, no reproduction
+
+1064
+00:20:27,030 --> 00:20:27,040
+fitness functions, no reproduction
+ 
+
+1065
+00:20:27,040 --> 00:20:29,350
+fitness functions, no reproduction
+functions, nothing.
+
+1066
+00:20:29,350 --> 00:20:29,360
+functions, nothing.
+ 
+
+1067
+00:20:29,360 --> 00:20:31,430
+functions, nothing.
+So, where does the life come from?
+
+1068
+00:20:31,430 --> 00:20:31,440
+So, where does the life come from?
+ 
+
+1069
+00:20:31,440 --> 00:20:34,070
+So, where does the life come from?
+It emerges from the lower-level rules of
+
+1070
+00:20:34,070 --> 00:20:34,080
+It emerges from the lower-level rules of
+ 
+
+1071
+00:20:34,080 --> 00:20:36,750
+It emerges from the lower-level rules of
+the simulation. Really, a good A-life
+
+1072
+00:20:36,750 --> 00:20:36,760
+the simulation. Really, a good A-life
+ 
+
+1073
+00:20:36,760 --> 00:20:39,470
+the simulation. Really, a good A-life
+simulation is a good physics simulation
+
+1074
+00:20:39,470 --> 00:20:39,480
+simulation is a good physics simulation
+ 
+
+1075
+00:20:39,480 --> 00:20:41,510
+simulation is a good physics simulation
+or chemistry simulation.
+
+1076
+00:20:41,510 --> 00:20:41,520
+or chemistry simulation.
+ 
+
+1077
+00:20:41,520 --> 00:20:43,390
+or chemistry simulation.
+You only explicitly define the
+
+1078
+00:20:43,390 --> 00:20:43,400
+You only explicitly define the
+ 
+
+1079
+00:20:43,400 --> 00:20:45,950
+You only explicitly define the
+ingredients for life, the chemicals or
+
+1080
+00:20:45,950 --> 00:20:45,960
+ingredients for life, the chemicals or
+ 
+
+1081
+00:20:45,960 --> 00:20:48,710
+ingredients for life, the chemicals or
+atoms or cells or particles, and then
+
+1082
+00:20:48,710 --> 00:20:48,720
+atoms or cells or particles, and then
+ 
+
+1083
+00:20:48,720 --> 00:20:50,950
+atoms or cells or particles, and then
+you just run it and hope for the best.
+
+1084
+00:20:50,950 --> 00:20:50,960
+you just run it and hope for the best.
+ 
+
+1085
+00:20:50,960 --> 00:20:52,550
+you just run it and hope for the best.
+Literally, that's what you got to do.
+
+1086
+00:20:52,550 --> 00:20:52,560
+Literally, that's what you got to do.
+ 
+
+1087
+00:20:52,560 --> 00:20:53,790
+Literally, that's what you got to do.
+You have to just play around and
+
+1088
+00:20:53,790 --> 00:20:53,800
+You have to just play around and
+ 
+
+1089
+00:20:53,800 --> 00:20:55,670
+You have to just play around and
+experiment and tune the rules and
+
+1090
+00:20:55,670 --> 00:20:55,680
+experiment and tune the rules and
+ 
+
+1091
+00:20:55,680 --> 00:20:57,350
+experiment and tune the rules and
+building blocks until you get some
+
+1092
+00:20:57,350 --> 00:20:57,360
+building blocks until you get some
+ 
+
+1093
+00:20:57,360 --> 00:20:59,110
+building blocks until you get some
+interesting behavior.
+
+1094
+00:20:59,110 --> 00:20:59,120
+interesting behavior.
+ 
+
+1095
+00:20:59,120 --> 00:21:00,830
+interesting behavior.
+And hopefully, you start to see those
+
+1096
+00:21:00,830 --> 00:21:00,840
+And hopefully, you start to see those
+ 
+
+1097
+00:21:00,840 --> 00:21:02,910
+And hopefully, you start to see those
+life-like patterns that I described
+
+1098
+00:21:02,910 --> 00:21:02,920
+life-like patterns that I described
+ 
+
+1099
+00:21:02,920 --> 00:21:05,590
+life-like patterns that I described
+earlier in the video, distinct, stable,
+
+1100
+00:21:05,590 --> 00:21:05,600
+earlier in the video, distinct, stable,
+ 
+
+1101
+00:21:05,600 --> 00:21:08,110
+earlier in the video, distinct, stable,
+dynamic structures that emerge without
+
+1102
+00:21:08,110 --> 00:21:08,120
+dynamic structures that emerge without
+ 
+
+1103
+00:21:08,120 --> 00:21:10,230
+dynamic structures that emerge without
+explicit design.
+
+1104
+00:21:10,230 --> 00:21:10,240
+explicit design.
+ 
+
+1105
+00:21:10,240 --> 00:21:12,030
+explicit design.
+These are some of my favorite kinds of
+
+1106
+00:21:12,030 --> 00:21:12,040
+These are some of my favorite kinds of
+ 
+
+1107
+00:21:12,040 --> 00:21:13,550
+These are some of my favorite kinds of
+programs.
+
+1108
+00:21:13,550 --> 00:21:13,560
+programs.
+ 
+
+1109
+00:21:13,560 --> 00:21:14,990
+programs.
+There are too many to mention, but to
+
+1110
+00:21:14,990 --> 00:21:15,000
+There are too many to mention, but to
+ 
+
+1111
+00:21:15,000 --> 00:21:17,310
+There are too many to mention, but to
+give you a taste, convolutional cellular
+
+1112
+00:21:17,310 --> 00:21:17,320
+give you a taste, convolutional cellular
+ 
+
+1113
+00:21:17,320 --> 00:21:19,390
+give you a taste, convolutional cellular
+automata can look very gloopy and
+
+1114
+00:21:19,390 --> 00:21:19,400
+automata can look very gloopy and
+ 
+
+1115
+00:21:19,400 --> 00:21:20,990
+automata can look very gloopy and
+gloppy.
+
+1116
+00:21:20,990 --> 00:21:21,000
+gloppy.
+ 
+
+1117
+00:21:21,000 --> 00:21:23,350
+gloppy.
+Multi-neighborhood cellular automata by
+
+1118
+00:21:23,350 --> 00:21:23,360
+Multi-neighborhood cellular automata by
+ 
+
+1119
+00:21:23,360 --> 00:21:25,950
+Multi-neighborhood cellular automata by
+slacker mans are incredibly beautiful. I
+
+1120
+00:21:25,950 --> 00:21:25,960
+slacker mans are incredibly beautiful. I
+ 
+
+1121
+00:21:25,960 --> 00:21:27,430
+slacker mans are incredibly beautiful. I
+plan to build a simulator for these in
+
+1122
+00:21:27,430 --> 00:21:27,440
+plan to build a simulator for these in
+ 
+
+1123
+00:21:27,440 --> 00:21:29,070
+plan to build a simulator for these in
+the future.
+
+1124
+00:21:29,070 --> 00:21:29,080
+the future.
+ 
+
+1125
+00:21:29,080 --> 00:21:31,150
+the future.
+Particle life is an entity based one. I
+
+1126
+00:21:31,150 --> 00:21:31,160
+Particle life is an entity based one. I
+ 
+
+1127
+00:21:31,160 --> 00:21:32,790
+Particle life is an entity based one. I
+featured it heavily in my emergent
+
+1128
+00:21:32,790 --> 00:21:32,800
+featured it heavily in my emergent
+ 
+
+1129
+00:21:32,800 --> 00:21:35,190
+featured it heavily in my emergent
+complexity video.
+
+1130
+00:21:35,190 --> 00:21:35,200
+complexity video.
+ 
+
+1131
+00:21:35,200 --> 00:21:37,710
+complexity video.
+And maybe the apex of the art form is
+
+1132
+00:21:37,710 --> 00:21:37,720
+And maybe the apex of the art form is
+ 
+
+1133
+00:21:37,720 --> 00:21:40,630
+And maybe the apex of the art form is
+Lenia. Lenia is a fairly complex
+
+1134
+00:21:40,630 --> 00:21:40,640
+Lenia. Lenia is a fairly complex
+ 
+
+1135
+00:21:40,640 --> 00:21:43,110
+Lenia. Lenia is a fairly complex
+cellular automaton invented by Bert Chan
+
+1136
+00:21:43,110 --> 00:21:43,120
+cellular automaton invented by Bert Chan
+ 
+
+1137
+00:21:43,120 --> 00:21:45,750
+cellular automaton invented by Bert Chan
+that is continuous. It uses smooth
+
+1138
+00:21:45,750 --> 00:21:45,760
+that is continuous. It uses smooth
+ 
+
+1139
+00:21:45,760 --> 00:21:48,270
+that is continuous. It uses smooth
+valued cells and also smooth parameters
+
+1140
+00:21:48,270 --> 00:21:48,280
+valued cells and also smooth parameters
+ 
+
+1141
+00:21:48,280 --> 00:21:50,350
+valued cells and also smooth parameters
+for time and scale, which is very
+
+1142
+00:21:50,350 --> 00:21:50,360
+for time and scale, which is very
+ 
+
+1143
+00:21:50,360 --> 00:21:51,590
+for time and scale, which is very
+useful.
+
+1144
+00:21:51,590 --> 00:21:51,600
+useful.
+ 
+
+1145
+00:21:51,600 --> 00:21:53,470
+useful.
+I did build a simulator for Lenia that
+
+1146
+00:21:53,470 --> 00:21:53,480
+I did build a simulator for Lenia that
+ 
+
+1147
+00:21:53,480 --> 00:21:54,950
+I did build a simulator for Lenia that
+you can go play with. You can mess with
+
+1148
+00:21:54,950 --> 00:21:54,960
+you can go play with. You can mess with
+ 
+
+1149
+00:21:54,960 --> 00:21:57,510
+you can go play with. You can mess with
+the parameters and you can browse over
+
+1150
+00:21:57,510 --> 00:21:57,520
+the parameters and you can browse over
+ 
+
+1151
+00:21:57,520 --> 00:22:00,950
+the parameters and you can browse over
+8,000 discovered species. By species, I
+
+1152
+00:22:00,950 --> 00:22:00,960
+8,000 discovered species. By species, I
+ 
+
+1153
+00:22:00,960 --> 00:22:03,470
+8,000 discovered species. By species, I
+mean a saved configuration of parameters
+
+1154
+00:22:03,470 --> 00:22:03,480
+mean a saved configuration of parameters
+ 
+
+1155
+00:22:03,480 --> 00:22:05,790
+mean a saved configuration of parameters
+and a starting state. Again, there are
+
+1156
+00:22:05,790 --> 00:22:05,800
+and a starting state. Again, there are
+ 
+
+1157
+00:22:05,800 --> 00:22:08,110
+and a starting state. Again, there are
+no species explicitly defined in the
+
+1158
+00:22:08,110 --> 00:22:08,120
+no species explicitly defined in the
+ 
+
+1159
+00:22:08,120 --> 00:22:10,430
+no species explicitly defined in the
+simulation. It's merely a descriptive
+
+1160
+00:22:10,430 --> 00:22:10,440
+simulation. It's merely a descriptive
+ 
+
+1161
+00:22:10,440 --> 00:22:13,710
+simulation. It's merely a descriptive
+term used for implicit behavior.
+
+1162
+00:22:13,710 --> 00:22:13,720
+term used for implicit behavior.
+ 
+
+1163
+00:22:13,720 --> 00:22:15,550
+term used for implicit behavior.
+And it's a good term because they really
+
+1164
+00:22:15,550 --> 00:22:15,560
+And it's a good term because they really
+ 
+
+1165
+00:22:15,560 --> 00:22:18,190
+And it's a good term because they really
+can look like species, like worms or
+
+1166
+00:22:18,190 --> 00:22:18,200
+can look like species, like worms or
+ 
+
+1167
+00:22:18,200 --> 00:22:20,390
+can look like species, like worms or
+mold or cells.
+
+1168
+00:22:20,390 --> 00:22:20,400
+mold or cells.
+ 
+
+1169
+00:22:20,400 --> 00:22:23,110
+mold or cells.
+And crucially, some of these species
+
+1170
+00:22:23,110 --> 00:22:23,120
+And crucially, some of these species
+ 
+
+1171
+00:22:23,120 --> 00:22:26,030
+And crucially, some of these species
+self-replicate.
+
+1172
+00:22:26,030 --> 00:22:26,040
+self-replicate.
+ 
+
+1173
+00:22:26,040 --> 00:22:28,030
+self-replicate.
+Wherever self-replication emerges, it
+
+1174
+00:22:28,030 --> 00:22:28,040
+Wherever self-replication emerges, it
+ 
+
+1175
+00:22:28,040 --> 00:22:30,670
+Wherever self-replication emerges, it
+tends to take over. It will spread and
+
+1176
+00:22:30,670 --> 00:22:30,680
+tends to take over. It will spread and
+ 
+
+1177
+00:22:30,680 --> 00:22:33,550
+tends to take over. It will spread and
+it might even evolve. It can transition
+
+1178
+00:22:33,550 --> 00:22:33,560
+it might even evolve. It can transition
+ 
+
+1179
+00:22:33,560 --> 00:22:35,790
+it might even evolve. It can transition
+from merely life-like to genuinely
+
+1180
+00:22:35,790 --> 00:22:35,800
+from merely life-like to genuinely
+ 
+
+1181
+00:22:35,800 --> 00:22:39,670
+from merely life-like to genuinely
+living. A kind of virtual abiogenesis,
+
+1182
+00:22:39,670 --> 00:22:39,680
+living. A kind of virtual abiogenesis,
+ 
+
+1183
+00:22:39,680 --> 00:22:41,990
+living. A kind of virtual abiogenesis,
+life from non-life.
+
+1184
+00:22:41,990 --> 00:22:42,000
+life from non-life.
+ 
+
+1185
+00:22:42,000 --> 00:22:43,510
+life from non-life.
+Natural selection [music] can now begin
+
+1186
+00:22:43,510 --> 00:22:43,520
+Natural selection [music] can now begin
+ 
+
+1187
+00:22:43,520 --> 00:22:46,990
+Natural selection [music] can now begin
+its work to sculpt adaptive complexity.
+
+1188
+00:22:46,990 --> 00:22:47,000
+its work to sculpt adaptive complexity.
+ 
+
+1189
+00:22:47,000 --> 00:22:48,670
+its work to sculpt adaptive complexity.
+And because the entire mechanism of
+
+1190
+00:22:48,670 --> 00:22:48,680
+And because the entire mechanism of
+ 
+
+1191
+00:22:48,680 --> 00:22:51,070
+And because the entire mechanism of
+self-replication is contained inside the
+
+1192
+00:22:51,070 --> 00:22:51,080
+self-replication is contained inside the
+ 
+
+1193
+00:22:51,080 --> 00:22:53,790
+self-replication is contained inside the
+simulation, it too can evolve. The
+
+1194
+00:22:53,790 --> 00:22:53,800
+simulation, it too can evolve. The
+ 
+
+1195
+00:22:53,800 --> 00:22:55,230
+simulation, it too can evolve. The
+genetic structure itself can
+
+1196
+00:22:55,230 --> 00:22:55,240
+genetic structure itself can
+ 
+
+1197
+00:22:55,240 --> 00:22:57,230
+genetic structure itself can
+fundamentally change in ways that it
+
+1198
+00:22:57,230 --> 00:22:57,240
+fundamentally change in ways that it
+ 
+
+1199
+00:22:57,240 --> 00:22:59,110
+fundamentally change in ways that it
+couldn't have if it were explicitly
+
+1200
+00:22:59,110 --> 00:22:59,120
+couldn't have if it were explicitly
+ 
+
+1201
+00:22:59,120 --> 00:23:01,870
+couldn't have if it were explicitly
+defined outside the simulation.
+
+1202
+00:23:01,870 --> 00:23:01,880
+defined outside the simulation.
+ 
+
+1203
+00:23:01,880 --> 00:23:03,590
+defined outside the simulation.
+Theoretically, you really could see the
+
+1204
+00:23:03,590 --> 00:23:03,600
+Theoretically, you really could see the
+ 
+
+1205
+00:23:03,600 --> 00:23:05,310
+Theoretically, you really could see the
+emergence of something like sexual
+
+1206
+00:23:05,310 --> 00:23:05,320
+emergence of something like sexual
+ 
+
+1207
+00:23:05,320 --> 00:23:07,150
+emergence of something like sexual
+reproduction. I mean, just look at these
+
+1208
+00:23:07,150 --> 00:23:07,160
+reproduction. I mean, just look at these
+ 
+
+1209
+00:23:07,160 --> 00:23:08,670
+reproduction. I mean, just look at these
+guys. It looks like they're getting it
+
+1210
+00:23:08,670 --> 00:23:08,680
+guys. It looks like they're getting it
+ 
+
+1211
+00:23:08,680 --> 00:23:10,110
+guys. It looks like they're getting it
+on.
+
+1212
+00:23:10,110 --> 00:23:10,120
+on.
+ 
+
+1213
+00:23:10,120 --> 00:23:12,550
+on.
+Now, inevitably, we will get emergent
+
+1214
+00:23:12,550 --> 00:23:12,560
+Now, inevitably, we will get emergent
+ 
+
+1215
+00:23:12,560 --> 00:23:15,390
+Now, inevitably, we will get emergent
+evolution and competition and speciation
+
+1216
+00:23:15,390 --> 00:23:15,400
+evolution and competition and speciation
+ 
+
+1217
+00:23:15,400 --> 00:23:18,030
+evolution and competition and speciation
+and diversification and complexification
+
+1218
+00:23:18,030 --> 00:23:18,040
+and diversification and complexification
+ 
+
+1219
+00:23:18,040 --> 00:23:20,870
+and diversification and complexification
+and endosymbiosis and multicellularity
+
+1220
+00:23:20,870 --> 00:23:20,880
+and endosymbiosis and multicellularity
+ 
+
+1221
+00:23:20,880 --> 00:23:23,150
+and endosymbiosis and multicellularity
+and civilization.
+
+1222
+00:23:23,150 --> 00:23:23,160
+and civilization.
+ 
+
+1223
+00:23:23,160 --> 00:23:24,870
+and civilization.
+Right?
+
+1224
+00:23:24,870 --> 00:23:24,880
+Right?
+ 
+
+1225
+00:23:24,880 --> 00:23:26,910
+Right?
+Well, not so [music] fast. Let's take a
+
+1226
+00:23:26,910 --> 00:23:26,920
+Well, not so [music] fast. Let's take a
+ 
+
+1227
+00:23:26,920 --> 00:23:28,710
+Well, not so [music] fast. Let's take a
+look at what's happening here.
+
+1228
+00:23:28,710 --> 00:23:28,720
+look at what's happening here.
+ 
+
+1229
+00:23:28,720 --> 00:23:30,750
+look at what's happening here.
+These self-replicating blobs have filled
+
+1230
+00:23:30,750 --> 00:23:30,760
+These self-replicating blobs have filled
+ 
+
+1231
+00:23:30,760 --> 00:23:33,390
+These self-replicating blobs have filled
+the world and that's it.
+
+1232
+00:23:33,390 --> 00:23:33,400
+the world and that's it.
+ 
+
+1233
+00:23:33,400 --> 00:23:35,230
+the world and that's it.
+Self-replication is actually really
+
+1234
+00:23:35,230 --> 00:23:35,240
+Self-replication is actually really
+ 
+
+1235
+00:23:35,240 --> 00:23:37,426
+Self-replication is actually really
+common and often trivial.
+
+1236
+00:23:37,426 --> 00:23:37,436
+common and often trivial.
+ 
+
+1237
+00:23:37,436 --> 00:23:37,670
+common and often trivial.
+>> [music]
+
+1238
+00:23:37,670 --> 00:23:37,680
+>> [music]
+ 
+
+1239
+00:23:37,680 --> 00:23:38,950
+>> [music]
+>> For instance, here's another kind of
+
+1240
+00:23:38,950 --> 00:23:38,960
+>> For instance, here's another kind of
+ 
+
+1241
+00:23:38,960 --> 00:23:41,030
+>> For instance, here's another kind of
+self-replicating pattern. It starts in
+
+1242
+00:23:41,030 --> 00:23:41,040
+self-replicating pattern. It starts in
+ 
+
+1243
+00:23:41,040 --> 00:23:42,990
+self-replicating pattern. It starts in
+the middle and spreads across the world,
+
+1244
+00:23:42,990 --> 00:23:43,000
+the middle and spreads across the world,
+ 
+
+1245
+00:23:43,000 --> 00:23:44,670
+the middle and spreads across the world,
+filling it with copies of various
+
+1246
+00:23:44,670 --> 00:23:44,680
+filling it with copies of various
+ 
+
+1247
+00:23:44,680 --> 00:23:47,110
+filling it with copies of various
+patterns. But, it's trivial and the
+
+1248
+00:23:47,110 --> 00:23:47,120
+patterns. But, it's trivial and the
+ 
+
+1249
+00:23:47,120 --> 00:23:49,510
+patterns. But, it's trivial and the
+world is essentially dead. This kind of
+
+1250
+00:23:49,510 --> 00:23:49,520
+world is essentially dead. This kind of
+ 
+
+1251
+00:23:49,520 --> 00:23:51,270
+world is essentially dead. This kind of
+replication is much more comparable to
+
+1252
+00:23:51,270 --> 00:23:51,280
+replication is much more comparable to
+ 
+
+1253
+00:23:51,280 --> 00:23:53,390
+replication is much more comparable to
+the growth of a crystal than it is to a
+
+1254
+00:23:53,390 --> 00:23:53,400
+the growth of a crystal than it is to a
+ 
+
+1255
+00:23:53,400 --> 00:23:56,110
+the growth of a crystal than it is to a
+living system. Crystals can grow and
+
+1256
+00:23:56,110 --> 00:23:56,120
+living system. Crystals can grow and
+ 
+
+1257
+00:23:56,120 --> 00:23:58,310
+living system. Crystals can grow and
+even seem to self-replicate, but they
+
+1258
+00:23:58,310 --> 00:23:58,320
+even seem to self-replicate, but they
+ 
+
+1259
+00:23:58,320 --> 00:24:01,190
+even seem to self-replicate, but they
+eventually reach a stable, static, dead
+
+1260
+00:24:01,190 --> 00:24:01,200
+eventually reach a stable, static, dead
+ 
+
+1261
+00:24:01,200 --> 00:24:02,710
+eventually reach a stable, static, dead
+state.
+
+1262
+00:24:02,710 --> 00:24:02,720
+state.
+ 
+
+1263
+00:24:02,720 --> 00:24:04,750
+state.
+Such patterns are a dime a dozen in the
+
+1264
+00:24:04,750 --> 00:24:04,760
+Such patterns are a dime a dozen in the
+ 
+
+1265
+00:24:04,760 --> 00:24:07,270
+Such patterns are a dime a dozen in the
+world [music] of simple programs.
+
+1266
+00:24:07,270 --> 00:24:07,280
+world [music] of simple programs.
+ 
+
+1267
+00:24:07,280 --> 00:24:09,230
+world [music] of simple programs.
+But, remember, a Darwinian replicator
+
+1268
+00:24:09,230 --> 00:24:09,240
+But, remember, a Darwinian replicator
+ 
+
+1269
+00:24:09,240 --> 00:24:11,150
+But, remember, a Darwinian replicator
+needs three ingredients, not just
+
+1270
+00:24:11,150 --> 00:24:11,160
+needs three ingredients, not just
+ 
+
+1271
+00:24:11,160 --> 00:24:13,310
+needs three ingredients, not just
+replication, but variation and
+
+1272
+00:24:13,310 --> 00:24:13,320
+replication, but variation and
+ 
+
+1273
+00:24:13,320 --> 00:24:15,070
+replication, but variation and
+selection.
+
+1274
+00:24:15,070 --> 00:24:15,080
+selection.
+ 
+
+1275
+00:24:15,080 --> 00:24:16,790
+selection.
+There needs to be some kind of death to
+
+1276
+00:24:16,790 --> 00:24:16,800
+There needs to be some kind of death to
+ 
+
+1277
+00:24:16,800 --> 00:24:18,750
+There needs to be some kind of death to
+control the population and enable
+
+1278
+00:24:18,750 --> 00:24:18,760
+control the population and enable
+ 
+
+1279
+00:24:18,760 --> 00:24:21,150
+control the population and enable
+natural selection. Usually, you can get
+
+1280
+00:24:21,150 --> 00:24:21,160
+natural selection. Usually, you can get
+ 
+
+1281
+00:24:21,160 --> 00:24:22,870
+natural selection. Usually, you can get
+this implicitly with some kind of
+
+1282
+00:24:22,870 --> 00:24:22,880
+this implicitly with some kind of
+ 
+
+1283
+00:24:22,880 --> 00:24:24,870
+this implicitly with some kind of
+instability where patterns can
+
+1284
+00:24:24,870 --> 00:24:24,880
+instability where patterns can
+ 
+
+1285
+00:24:24,880 --> 00:24:27,830
+instability where patterns can
+occasionally collapse or dissolve. This
+
+1286
+00:24:27,830 --> 00:24:27,840
+occasionally collapse or dissolve. This
+ 
+
+1287
+00:24:27,840 --> 00:24:29,710
+occasionally collapse or dissolve. This
+slows down population growth and
+
+1288
+00:24:29,710 --> 00:24:29,720
+slows down population growth and
+ 
+
+1289
+00:24:29,720 --> 00:24:32,150
+slows down population growth and
+performs a kind of natural selection.
+
+1290
+00:24:32,150 --> 00:24:32,160
+performs a kind of natural selection.
+ 
+
+1291
+00:24:32,160 --> 00:24:34,950
+performs a kind of natural selection.
+But, only if you also have variation.
+
+1292
+00:24:34,950 --> 00:24:34,960
+But, only if you also have variation.
+ 
+
+1293
+00:24:34,960 --> 00:24:36,750
+But, only if you also have variation.
+There must be some meaningful difference
+
+1294
+00:24:36,750 --> 00:24:36,760
+There must be some meaningful difference
+ 
+
+1295
+00:24:36,760 --> 00:24:38,470
+There must be some meaningful difference
+between copies.
+
+1296
+00:24:38,470 --> 00:24:38,480
+between copies.
+ 
+
+1297
+00:24:38,480 --> 00:24:39,790
+between copies.
+So here, hopefully, you can see that
+
+1298
+00:24:39,790 --> 00:24:39,800
+So here, hopefully, you can see that
+ 
+
+1299
+00:24:39,800 --> 00:24:41,790
+So here, hopefully, you can see that
+some of these blobs are brighter and
+
+1300
+00:24:41,790 --> 00:24:41,800
+some of these blobs are brighter and
+ 
+
+1301
+00:24:41,800 --> 00:24:43,630
+some of these blobs are brighter and
+some are dimmer or more of a
+
+1302
+00:24:43,630 --> 00:24:43,640
+some are dimmer or more of a
+ 
+
+1303
+00:24:43,640 --> 00:24:45,430
+some are dimmer or more of a
+checkerboard pattern.
+
+1304
+00:24:45,430 --> 00:24:45,440
+checkerboard pattern.
+ 
+
+1305
+00:24:45,440 --> 00:24:47,590
+checkerboard pattern.
+This variation is inherited and it can
+
+1306
+00:24:47,590 --> 00:24:47,600
+This variation is inherited and it can
+ 
+
+1307
+00:24:47,600 --> 00:24:49,390
+This variation is inherited and it can
+sometimes arise accidentally and
+
+1308
+00:24:49,390 --> 00:24:49,400
+sometimes arise accidentally and
+ 
+
+1309
+00:24:49,400 --> 00:24:52,030
+sometimes arise accidentally and
+naturally during self-replication.
+
+1310
+00:24:52,030 --> 00:24:52,040
+naturally during self-replication.
+ 
+
+1311
+00:24:52,040 --> 00:24:53,407
+naturally during self-replication.
+But, it doesn't make any difference.
+
+1312
+00:24:53,407 --> 00:24:53,417
+But, it doesn't make any difference.
+ 
+
+1313
+00:24:53,417 --> 00:24:53,990
+But, it doesn't make any difference.
+[music]
+
+1314
+00:24:53,990 --> 00:24:54,000
+[music]
+ 
+
+1315
+00:24:54,000 --> 00:24:57,070
+[music]
+This variation has no effect on fitness.
+
+1316
+00:24:57,070 --> 00:24:57,080
+This variation has no effect on fitness.
+ 
+
+1317
+00:24:57,080 --> 00:25:01,790
+This variation has no effect on fitness.
+So, no adaptation occurs.
+
+1318
+00:25:01,790 --> 00:25:01,800
+
+ 
+
+1319
+00:25:01,800 --> 00:25:03,830
+
+Simulating self-replication was actually
+
+1320
+00:25:03,830 --> 00:25:03,840
+Simulating self-replication was actually
+ 
+
+1321
+00:25:03,840 --> 00:25:05,270
+Simulating self-replication was actually
+the original motivation for the
+
+1322
+00:25:05,270 --> 00:25:05,280
+the original motivation for the
+ 
+
+1323
+00:25:05,280 --> 00:25:07,790
+the original motivation for the
+invention of cellular automata by John
+
+1324
+00:25:07,790 --> 00:25:07,800
+invention of cellular automata by John
+ 
+
+1325
+00:25:07,800 --> 00:25:10,110
+invention of cellular automata by John
+von Neumann. Von Neumann is who Stephen
+
+1326
+00:25:10,110 --> 00:25:10,120
+von Neumann. Von Neumann is who Stephen
+ 
+
+1327
+00:25:10,120 --> 00:25:12,790
+von Neumann. Von Neumann is who Stephen
+Wolfram wishes he was. Back in the '40s
+
+1328
+00:25:12,790 --> 00:25:12,800
+Wolfram wishes he was. Back in the '40s
+ 
+
+1329
+00:25:12,800 --> 00:25:15,110
+Wolfram wishes he was. Back in the '40s
+and '50s, he designed a very complex
+
+1330
+00:25:15,110 --> 00:25:15,120
+and '50s, he designed a very complex
+ 
+
+1331
+00:25:15,120 --> 00:25:17,510
+and '50s, he designed a very complex
+cellular automaton and a machine inside
+
+1332
+00:25:17,510 --> 00:25:17,520
+cellular automaton and a machine inside
+ 
+
+1333
+00:25:17,520 --> 00:25:19,430
+cellular automaton and a machine inside
+of it that he called a universal
+
+1334
+00:25:19,430 --> 00:25:19,440
+of it that he called a universal
+ 
+
+1335
+00:25:19,440 --> 00:25:20,910
+of it that he called a universal
+constructor.
+
+1336
+00:25:20,910 --> 00:25:20,920
+constructor.
+ 
+
+1337
+00:25:20,920 --> 00:25:22,470
+constructor.
+It was a structure that could build any
+
+1338
+00:25:22,470 --> 00:25:22,480
+It was a structure that could build any
+ 
+
+1339
+00:25:22,480 --> 00:25:23,910
+It was a structure that could build any
+other structure inside of the
+
+1340
+00:25:23,910 --> 00:25:23,920
+other structure inside of the
+ 
+
+1341
+00:25:23,920 --> 00:25:27,350
+other structure inside of the
+simulation, including a copy of itself.
+
+1342
+00:25:27,350 --> 00:25:27,360
+simulation, including a copy of itself.
+ 
+
+1343
+00:25:27,360 --> 00:25:28,910
+simulation, including a copy of itself.
+By the way, he designed this entire
+
+1344
+00:25:28,910 --> 00:25:28,920
+By the way, he designed this entire
+ 
+
+1345
+00:25:28,920 --> 00:25:30,990
+By the way, he designed this entire
+system without a computer that could
+
+1346
+00:25:30,990 --> 00:25:31,000
+system without a computer that could
+ 
+
+1347
+00:25:31,000 --> 00:25:33,550
+system without a computer that could
+actually run it. He built it in a cave
+
+1348
+00:25:33,550 --> 00:25:33,560
+actually run it. He built it in a cave
+ 
+
+1349
+00:25:33,560 --> 00:25:36,070
+actually run it. He built it in a cave
+with a box of scraps. Von Neumann was a
+
+1350
+00:25:36,070 --> 00:25:36,080
+with a box of scraps. Von Neumann was a
+ 
+
+1351
+00:25:36,080 --> 00:25:37,430
+with a box of scraps. Von Neumann was a
+beast.
+
+1352
+00:25:37,430 --> 00:25:37,440
+beast.
+ 
+
+1353
+00:25:37,440 --> 00:25:38,590
+beast.
+I wanted to run the universal
+
+1354
+00:25:38,590 --> 00:25:38,600
+I wanted to run the universal
+ 
+
+1355
+00:25:38,600 --> 00:25:40,670
+I wanted to run the universal
+constructor myself, but turns out that
+
+1356
+00:25:40,670 --> 00:25:40,680
+constructor myself, but turns out that
+ 
+
+1357
+00:25:40,680 --> 00:25:42,630
+constructor myself, but turns out that
+it's extremely complicated. So, let's
+
+1358
+00:25:42,630 --> 00:25:42,640
+it's extremely complicated. So, let's
+ 
+
+1359
+00:25:42,640 --> 00:25:44,710
+it's extremely complicated. So, let's
+look at something easier.
+
+1360
+00:25:44,710 --> 00:25:44,720
+look at something easier.
+ 
+
+1361
+00:25:44,720 --> 00:25:46,510
+look at something easier.
+A simpler version of a self-replicating
+
+1362
+00:25:46,510 --> 00:25:46,520
+A simpler version of a self-replicating
+ 
+
+1363
+00:25:46,520 --> 00:25:48,670
+A simpler version of a self-replicating
+machine in a cellular automaton was
+
+1364
+00:25:48,670 --> 00:25:48,680
+machine in a cellular automaton was
+ 
+
+1365
+00:25:48,680 --> 00:25:50,710
+machine in a cellular automaton was
+designed in the '80s by a fellow named
+
+1366
+00:25:50,710 --> 00:25:50,720
+designed in the '80s by a fellow named
+ 
+
+1367
+00:25:50,720 --> 00:25:53,870
+designed in the '80s by a fellow named
+Chris Langton. We've met him before. He
+
+1368
+00:25:53,870 --> 00:25:53,880
+Chris Langton. We've met him before. He
+ 
+
+1369
+00:25:53,880 --> 00:25:56,070
+Chris Langton. We've met him before. He
+invented Langton's ant. He coined the
+
+1370
+00:25:56,070 --> 00:25:56,080
+invented Langton's ant. He coined the
+ 
+
+1371
+00:25:56,080 --> 00:25:58,270
+invented Langton's ant. He coined the
+term artificial life, and he also
+
+1372
+00:25:58,270 --> 00:25:58,280
+term artificial life, and he also
+ 
+
+1373
+00:25:58,280 --> 00:26:00,950
+term artificial life, and he also
+invented Langton's loops.
+
+1374
+00:26:00,950 --> 00:26:00,960
+invented Langton's loops.
+ 
+
+1375
+00:26:00,960 --> 00:26:02,790
+invented Langton's loops.
+These strange loops are small
+
+1376
+00:26:02,790 --> 00:26:02,800
+These strange loops are small
+ 
+
+1377
+00:26:02,800 --> 00:26:04,790
+These strange loops are small
+self-replicating patterns that have a
+
+1378
+00:26:04,790 --> 00:26:04,800
+self-replicating patterns that have a
+ 
+
+1379
+00:26:04,800 --> 00:26:07,590
+self-replicating patterns that have a
+kind of implicit genetic code. This
+
+1380
+00:26:07,590 --> 00:26:07,600
+kind of implicit genetic code. This
+ 
+
+1381
+00:26:07,600 --> 00:26:09,910
+kind of implicit genetic code. This
+inner strip here acts as a sequence of
+
+1382
+00:26:09,910 --> 00:26:09,920
+inner strip here acts as a sequence of
+ 
+
+1383
+00:26:09,920 --> 00:26:12,390
+inner strip here acts as a sequence of
+instructions for self-replication.
+
+1384
+00:26:12,390 --> 00:26:12,400
+instructions for self-replication.
+ 
+
+1385
+00:26:12,400 --> 00:26:14,350
+instructions for self-replication.
+It's very cute, but it has all the same
+
+1386
+00:26:14,350 --> 00:26:14,360
+It's very cute, but it has all the same
+ 
+
+1387
+00:26:14,360 --> 00:26:16,550
+It's very cute, but it has all the same
+problems we've seen before. It fills the
+
+1388
+00:26:16,550 --> 00:26:16,560
+problems we've seen before. It fills the
+ 
+
+1389
+00:26:16,560 --> 00:26:18,830
+problems we've seen before. It fills the
+world with exact copies of itself and
+
+1390
+00:26:18,830 --> 00:26:18,840
+world with exact copies of itself and
+ 
+
+1391
+00:26:18,840 --> 00:26:21,270
+world with exact copies of itself and
+then dies out. It's too perfect. It
+
+1392
+00:26:21,270 --> 00:26:21,280
+then dies out. It's too perfect. It
+ 
+
+1393
+00:26:21,280 --> 00:26:23,030
+then dies out. It's too perfect. It
+never makes mistakes, and so it never
+
+1394
+00:26:23,030 --> 00:26:23,040
+never makes mistakes, and so it never
+ 
+
+1395
+00:26:23,040 --> 00:26:25,470
+never makes mistakes, and so it never
+introduces variation.
+
+1396
+00:26:25,470 --> 00:26:25,480
+introduces variation.
+ 
+
+1397
+00:26:25,480 --> 00:26:28,110
+introduces variation.
+It's also too brittle. If you manually
+
+1398
+00:26:28,110 --> 00:26:28,120
+It's also too brittle. If you manually
+ 
+
+1399
+00:26:28,120 --> 00:26:30,390
+It's also too brittle. If you manually
+introduce genetic changes, it completely
+
+1400
+00:26:30,390 --> 00:26:30,400
+introduce genetic changes, it completely
+ 
+
+1401
+00:26:30,400 --> 00:26:33,030
+introduce genetic changes, it completely
+destroys the structure. All mutations
+
+1402
+00:26:33,030 --> 00:26:33,040
+destroys the structure. All mutations
+ 
+
+1403
+00:26:33,040 --> 00:26:35,870
+destroys the structure. All mutations
+destroy fitness.
+
+1404
+00:26:35,870 --> 00:26:35,880
+destroy fitness.
+ 
+
+1405
+00:26:35,880 --> 00:26:37,710
+destroy fitness.
+These same problems also plague von
+
+1406
+00:26:37,710 --> 00:26:37,720
+These same problems also plague von
+ 
+
+1407
+00:26:37,720 --> 00:26:39,990
+These same problems also plague von
+Neumann's universal constructor. It's
+
+1408
+00:26:39,990 --> 00:26:40,000
+Neumann's universal constructor. It's
+ 
+
+1409
+00:26:40,000 --> 00:26:42,110
+Neumann's universal constructor. It's
+too perfect and too brittle, and so it
+
+1410
+00:26:42,110 --> 00:26:42,120
+too perfect and too brittle, and so it
+ 
+
+1411
+00:26:42,120 --> 00:26:44,430
+too perfect and too brittle, and so it
+never evolves.
+
+1412
+00:26:44,430 --> 00:26:44,440
+never evolves.
+ 
+
+1413
+00:26:44,440 --> 00:26:46,230
+never evolves.
+However, we have one more trick up our
+
+1414
+00:26:46,230 --> 00:26:46,240
+However, we have one more trick up our
+ 
+
+1415
+00:26:46,240 --> 00:26:48,870
+However, we have one more trick up our
+sleeve, a variation of Langton's loop
+
+1416
+00:26:48,870 --> 00:26:48,880
+sleeve, a variation of Langton's loop
+ 
+
+1417
+00:26:48,880 --> 00:26:50,830
+sleeve, a variation of Langton's loop
+called EvoLoop that was introduced in
+
+1418
+00:26:50,830 --> 00:26:50,840
+called EvoLoop that was introduced in
+ 
+
+1419
+00:26:50,840 --> 00:26:53,470
+called EvoLoop that was introduced in
+the '90s by Hiroki Sayama. It's the same
+
+1420
+00:26:53,470 --> 00:26:53,480
+the '90s by Hiroki Sayama. It's the same
+ 
+
+1421
+00:26:53,480 --> 00:26:55,430
+the '90s by Hiroki Sayama. It's the same
+idea, but the rules have been tuned to
+
+1422
+00:26:55,430 --> 00:26:55,440
+idea, but the rules have been tuned to
+ 
+
+1423
+00:26:55,440 --> 00:26:57,470
+idea, but the rules have been tuned to
+make the replicator less perfect and
+
+1424
+00:26:57,470 --> 00:26:57,480
+make the replicator less perfect and
+ 
+
+1425
+00:26:57,480 --> 00:26:58,470
+make the replicator less perfect and
+less brittle, [music]
+
+1426
+00:26:58,470 --> 00:26:58,480
+less brittle, [music]
+ 
+
+1427
+00:26:58,480 --> 00:27:01,270
+less brittle, [music]
+and therefore more open to evolution.
+
+1428
+00:27:01,270 --> 00:27:01,280
+and therefore more open to evolution.
+ 
+
+1429
+00:27:01,280 --> 00:27:02,830
+and therefore more open to evolution.
+Offspring can be different from their
+
+1430
+00:27:02,830 --> 00:27:02,840
+Offspring can be different from their
+ 
+
+1431
+00:27:02,840 --> 00:27:05,063
+Offspring can be different from their
+parent and actually survive.
+
+1432
+00:27:05,063 --> 00:27:05,073
+parent and actually survive.
+ 
+
+1433
+00:27:05,073 --> 00:27:05,110
+parent and actually survive.
+>> [music]
+
+1434
+00:27:05,110 --> 00:27:05,120
+>> [music]
+ 
+
+1435
+00:27:05,120 --> 00:27:07,270
+>> [music]
+>> Some are smaller, some are larger, some
+
+1436
+00:27:07,270 --> 00:27:07,280
+>> Some are smaller, some are larger, some
+ 
+
+1437
+00:27:07,280 --> 00:27:10,470
+>> Some are smaller, some are larger, some
+die, some don't, and some replicate even
+
+1438
+00:27:10,470 --> 00:27:10,480
+die, some don't, and some replicate even
+ 
+
+1439
+00:27:10,480 --> 00:27:12,270
+die, some don't, and some replicate even
+better than their parent. There is
+
+1440
+00:27:12,270 --> 00:27:12,280
+better than their parent. There is
+ 
+
+1441
+00:27:12,280 --> 00:27:14,790
+better than their parent. There is
+genuine replication, variation, and
+
+1442
+00:27:14,790 --> 00:27:14,800
+genuine replication, variation, and
+ 
+
+1443
+00:27:14,800 --> 00:27:18,350
+genuine replication, variation, and
+selection. Evoloop really does evolve
+
+1444
+00:27:18,350 --> 00:27:18,360
+selection. Evoloop really does evolve
+ 
+
+1445
+00:27:18,360 --> 00:27:21,590
+selection. Evoloop really does evolve
+with no explicitly defined biology. It
+
+1446
+00:27:21,590 --> 00:27:21,600
+with no explicitly defined biology. It
+ 
+
+1447
+00:27:21,600 --> 00:27:23,710
+with no explicitly defined biology. It
+is one of the closest things we have to
+
+1448
+00:27:23,710 --> 00:27:23,720
+is one of the closest things we have to
+ 
+
+1449
+00:27:23,720 --> 00:27:30,630
+is one of the closest things we have to
+truly emergent, open-ended evolution.
+
+1450
+00:27:30,630 --> 00:27:30,640
+
+ 
+
+1451
+00:27:30,640 --> 00:27:34,230
+
+But, it's not quite there.
+
+1452
+00:27:34,230 --> 00:27:34,240
+But, it's not quite there.
+ 
+
+1453
+00:27:34,240 --> 00:27:36,350
+But, it's not quite there.
+First off, it's not totally emergent.
+
+1454
+00:27:36,350 --> 00:27:36,360
+First off, it's not totally emergent.
+ 
+
+1455
+00:27:36,360 --> 00:27:38,110
+First off, it's not totally emergent.
+You have to explicitly encode the
+
+1456
+00:27:38,110 --> 00:27:38,120
+You have to explicitly encode the
+ 
+
+1457
+00:27:38,120 --> 00:27:40,830
+You have to explicitly encode the
+initial gene into the starting state.
+
+1458
+00:27:40,830 --> 00:27:40,840
+initial gene into the starting state.
+ 
+
+1459
+00:27:40,840 --> 00:27:42,310
+initial gene into the starting state.
+It's not in the rules, but it's
+
+1460
+00:27:42,310 --> 00:27:42,320
+It's not in the rules, but it's
+ 
+
+1461
+00:27:42,320 --> 00:27:44,150
+It's not in the rules, but it's
+extremely unlikely that a replicator
+
+1462
+00:27:44,150 --> 00:27:44,160
+extremely unlikely that a replicator
+ 
+
+1463
+00:27:44,160 --> 00:27:46,830
+extremely unlikely that a replicator
+would just emerge from random soup.
+
+1464
+00:27:46,830 --> 00:27:46,840
+would just emerge from random soup.
+ 
+
+1465
+00:27:46,840 --> 00:27:49,590
+would just emerge from random soup.
+More importantly, it's not open-ended.
+
+1466
+00:27:49,590 --> 00:27:49,600
+More importantly, it's not open-ended.
+ 
+
+1467
+00:27:49,600 --> 00:27:51,390
+More importantly, it's not open-ended.
+The loops quickly evolve to become very
+
+1468
+00:27:51,390 --> 00:27:51,400
+The loops quickly evolve to become very
+ 
+
+1469
+00:27:51,400 --> 00:27:53,230
+The loops quickly evolve to become very
+small so they can replicate faster than
+
+1470
+00:27:53,230 --> 00:27:53,240
+small so they can replicate faster than
+ 
+
+1471
+00:27:53,240 --> 00:27:55,590
+small so they can replicate faster than
+their rivals, and that's it. They
+
+1472
+00:27:55,590 --> 00:27:55,600
+their rivals, and that's it. They
+ 
+
+1473
+00:27:55,600 --> 00:27:58,030
+their rivals, and that's it. They
+converge to a very simple, stable,
+
+1474
+00:27:58,030 --> 00:27:58,040
+converge to a very simple, stable,
+ 
+
+1475
+00:27:58,040 --> 00:28:00,990
+converge to a very simple, stable,
+boring state. It's a shame because I can
+
+1476
+00:28:00,990 --> 00:28:01,000
+boring state. It's a shame because I can
+ 
+
+1477
+00:28:01,000 --> 00:28:02,550
+boring state. It's a shame because I can
+imagine a version of Evoloop that
+
+1478
+00:28:02,550 --> 00:28:02,560
+imagine a version of Evoloop that
+ 
+
+1479
+00:28:02,560 --> 00:28:04,870
+imagine a version of Evoloop that
+continues to complexify, with loops
+
+1480
+00:28:04,870 --> 00:28:04,880
+continues to complexify, with loops
+ 
+
+1481
+00:28:04,880 --> 00:28:06,510
+continues to complexify, with loops
+growing instead of shrinking, [music]
+
+1482
+00:28:06,510 --> 00:28:06,520
+growing instead of shrinking, [music]
+ 
+
+1483
+00:28:06,520 --> 00:28:08,470
+growing instead of shrinking, [music]
+maybe wrapping around and strangling
+
+1484
+00:28:08,470 --> 00:28:08,480
+maybe wrapping around and strangling
+ 
+
+1485
+00:28:08,480 --> 00:28:10,510
+maybe wrapping around and strangling
+each other, or stretching out and
+
+1486
+00:28:10,510 --> 00:28:10,520
+each other, or stretching out and
+ 
+
+1487
+00:28:10,520 --> 00:28:12,430
+each other, or stretching out and
+slithering like [music] snakes. But,
+
+1488
+00:28:12,430 --> 00:28:12,440
+slithering like [music] snakes. But,
+ 
+
+1489
+00:28:12,440 --> 00:28:13,830
+slithering like [music] snakes. But,
+they don't.
+
+1490
+00:28:13,830 --> 00:28:13,840
+they don't.
+ 
+
+1491
+00:28:13,840 --> 00:28:15,950
+they don't.
+There are other variants of Evoloop like
+
+1492
+00:28:15,950 --> 00:28:15,960
+There are other variants of Evoloop like
+ 
+
+1493
+00:28:15,960 --> 00:28:18,310
+There are other variants of Evoloop like
+sexy loop, and they all basically do the
+
+1494
+00:28:18,310 --> 00:28:18,320
+sexy loop, and they all basically do the
+ 
+
+1495
+00:28:18,320 --> 00:28:20,110
+sexy loop, and they all basically do the
+same thing. They converge [music] and
+
+1496
+00:28:20,110 --> 00:28:20,120
+same thing. They converge [music] and
+ 
+
+1497
+00:28:20,120 --> 00:28:21,590
+same thing. They converge [music] and
+simplify.
+
+1498
+00:28:21,590 --> 00:28:21,600
+simplify.
+ 
+
+1499
+00:28:21,600 --> 00:28:23,310
+simplify.
+As I said before, that's just what
+
+1500
+00:28:23,310 --> 00:28:23,320
+As I said before, that's just what
+ 
+
+1501
+00:28:23,320 --> 00:28:25,670
+As I said before, that's just what
+evolution does sometimes. Replicators
+
+1502
+00:28:25,670 --> 00:28:25,680
+evolution does sometimes. Replicators
+ 
+
+1503
+00:28:25,680 --> 00:28:27,350
+evolution does sometimes. Replicators
+don't have to complexify. [music]
+
+1504
+00:28:27,350 --> 00:28:27,360
+don't have to complexify. [music]
+ 
+
+1505
+00:28:27,360 --> 00:28:29,470
+don't have to complexify. [music]
+Sometimes smaller and simpler is the
+
+1506
+00:28:29,470 --> 00:28:29,480
+Sometimes smaller and simpler is the
+ 
+
+1507
+00:28:29,480 --> 00:28:32,590
+Sometimes smaller and simpler is the
+better survival strategy.
+
+1508
+00:28:32,590 --> 00:28:32,600
+better survival strategy.
+ 
+
+1509
+00:28:32,600 --> 00:28:34,990
+better survival strategy.
+But, in our own evolutionary tree, it's
+
+1510
+00:28:34,990 --> 00:28:35,000
+But, in our own evolutionary tree, it's
+ 
+
+1511
+00:28:35,000 --> 00:28:36,790
+But, in our own evolutionary tree, it's
+a simple fact that life has
+
+1512
+00:28:36,790 --> 00:28:36,800
+a simple fact that life has
+ 
+
+1513
+00:28:36,800 --> 00:28:39,430
+a simple fact that life has
+complexified. There are cells inside
+
+1514
+00:28:39,430 --> 00:28:39,440
+complexified. There are cells inside
+ 
+
+1515
+00:28:39,440 --> 00:28:41,190
+complexified. There are cells inside
+cells that [music] form colonies of
+
+1516
+00:28:41,190 --> 00:28:41,200
+cells that [music] form colonies of
+ 
+
+1517
+00:28:41,200 --> 00:28:44,430
+cells that [music] form colonies of
+cells that form colonies of organisms.
+
+1518
+00:28:44,430 --> 00:28:44,440
+cells that form colonies of organisms.
+ 
+
+1519
+00:28:44,440 --> 00:28:47,030
+cells that form colonies of organisms.
+Short of a supernatural explanation, why
+
+1520
+00:28:47,030 --> 00:28:47,040
+Short of a supernatural explanation, why
+ 
+
+1521
+00:28:47,040 --> 00:28:49,430
+Short of a supernatural explanation, why
+is it that real biological life has
+
+1522
+00:28:49,430 --> 00:28:49,440
+is it that real biological life has
+ 
+
+1523
+00:28:49,440 --> 00:28:52,710
+is it that real biological life has
+complexified so much while every form of
+
+1524
+00:28:52,710 --> 00:28:52,720
+complexified so much while every form of
+ 
+
+1525
+00:28:52,720 --> 00:28:55,750
+complexified so much while every form of
+virtual life stalls out? Evidently, that
+
+1526
+00:28:55,750 --> 00:28:55,760
+virtual life stalls out? Evidently, that
+ 
+
+1527
+00:28:55,760 --> 00:28:58,310
+virtual life stalls out? Evidently, that
+simple recipe for a Darwinian replicator
+
+1528
+00:28:58,310 --> 00:28:58,320
+simple recipe for a Darwinian replicator
+ 
+
+1529
+00:28:58,320 --> 00:29:00,390
+simple recipe for a Darwinian replicator
+is not quite enough. [music] We are
+
+1530
+00:29:00,390 --> 00:29:00,400
+is not quite enough. [music] We are
+ 
+
+1531
+00:29:00,400 --> 00:29:02,430
+is not quite enough. [music] We are
+missing something, and no one really
+
+1532
+00:29:02,430 --> 00:29:02,440
+missing something, and no one really
+ 
+
+1533
+00:29:02,440 --> 00:29:06,030
+missing something, and no one really
+knows what that something is.
+
+1534
+00:29:06,030 --> 00:29:06,040
+knows what that something is.
+ 
+
+1535
+00:29:06,040 --> 00:29:07,630
+knows what that something is.
+There are some more obvious reasons why
+
+1536
+00:29:07,630 --> 00:29:07,640
+There are some more obvious reasons why
+ 
+
+1537
+00:29:07,640 --> 00:29:10,070
+There are some more obvious reasons why
+this could be the case. Real physics and
+
+1538
+00:29:10,070 --> 00:29:10,080
+this could be the case. Real physics and
+ 
+
+1539
+00:29:10,080 --> 00:29:12,110
+this could be the case. Real physics and
+chemistry are just way more complicated
+
+1540
+00:29:12,110 --> 00:29:12,120
+chemistry are just way more complicated
+ 
+
+1541
+00:29:12,120 --> 00:29:14,230
+chemistry are just way more complicated
+than any simulation. They produce much
+
+1542
+00:29:14,230 --> 00:29:14,240
+than any simulation. They produce much
+ 
+
+1543
+00:29:14,240 --> 00:29:16,990
+than any simulation. They produce much
+richer emergent complexity even outside
+
+1544
+00:29:16,990 --> 00:29:17,000
+richer emergent complexity even outside
+ 
+
+1545
+00:29:17,000 --> 00:29:19,950
+richer emergent complexity even outside
+of biology. The non-biological world is
+
+1546
+00:29:19,950 --> 00:29:19,960
+of biology. The non-biological world is
+ 
+
+1547
+00:29:19,960 --> 00:29:22,510
+of biology. The non-biological world is
+chaotic and organized and dynamic and
+
+1548
+00:29:22,510 --> 00:29:22,520
+chaotic and organized and dynamic and
+ 
+
+1549
+00:29:22,520 --> 00:29:24,870
+chaotic and organized and dynamic and
+complex with many different environments
+
+1550
+00:29:24,870 --> 00:29:24,880
+complex with many different environments
+ 
+
+1551
+00:29:24,880 --> 00:29:26,230
+complex with many different environments
+and resources. [music]
+
+1552
+00:29:26,230 --> 00:29:26,240
+and resources. [music]
+ 
+
+1553
+00:29:26,240 --> 00:29:29,270
+and resources. [music]
+It's a chemical playground for life.
+
+1554
+00:29:29,270 --> 00:29:29,280
+It's a chemical playground for life.
+ 
+
+1555
+00:29:29,280 --> 00:29:32,430
+It's a chemical playground for life.
+It's also huge and old. Keep in mind
+
+1556
+00:29:32,430 --> 00:29:32,440
+It's also huge and old. Keep in mind
+ 
+
+1557
+00:29:32,440 --> 00:29:34,430
+It's also huge and old. Keep in mind
+that it took billions of years for life
+
+1558
+00:29:34,430 --> 00:29:34,440
+that it took billions of years for life
+ 
+
+1559
+00:29:34,440 --> 00:29:36,590
+that it took billions of years for life
+to become multicellular. It was
+
+1560
+00:29:36,590 --> 00:29:36,600
+to become multicellular. It was
+ 
+
+1561
+00:29:36,600 --> 00:29:38,670
+to become multicellular. It was
+single-celled for the vast majority of
+
+1562
+00:29:38,670 --> 00:29:38,680
+single-celled for the vast majority of
+ 
+
+1563
+00:29:38,680 --> 00:29:40,510
+single-celled for the vast majority of
+biological history.
+
+1564
+00:29:40,510 --> 00:29:40,520
+biological history.
+ 
+
+1565
+00:29:40,520 --> 00:29:42,310
+biological history.
+It could be that one of the programs in
+
+1566
+00:29:42,310 --> 00:29:42,320
+It could be that one of the programs in
+ 
+
+1567
+00:29:42,320 --> 00:29:44,230
+It could be that one of the programs in
+this video actually would produce
+
+1568
+00:29:44,230 --> 00:29:44,240
+this video actually would produce
+ 
+
+1569
+00:29:44,240 --> 00:29:46,830
+this video actually would produce
+open-ended evolution if you ran it for
+
+1570
+00:29:46,830 --> 00:29:46,840
+open-ended evolution if you ran it for
+ 
+
+1571
+00:29:46,840 --> 00:29:48,750
+open-ended evolution if you ran it for
+literally a billion years in a massive
+
+1572
+00:29:48,750 --> 00:29:48,760
+literally a billion years in a massive
+ 
+
+1573
+00:29:48,760 --> 00:29:50,110
+literally a billion years in a massive
+simulator.
+
+1574
+00:29:50,110 --> 00:29:50,120
+simulator.
+ 
+
+1575
+00:29:50,120 --> 00:29:51,790
+simulator.
+But, I doubt it. And you'd want
+
+1576
+00:29:51,790 --> 00:29:51,800
+But, I doubt it. And you'd want
+ 
+
+1577
+00:29:51,800 --> 00:29:54,310
+But, I doubt it. And you'd want
+something faster.
+
+1578
+00:29:54,310 --> 00:29:54,320
+something faster.
+ 
+
+1579
+00:29:54,320 --> 00:29:56,350
+something faster.
+There are many threads to pursue here.
+
+1580
+00:29:56,350 --> 00:29:56,360
+There are many threads to pursue here.
+ 
+
+1581
+00:29:56,360 --> 00:29:58,790
+There are many threads to pursue here.
+Life uh finds a way.
+
+1582
+00:29:58,790 --> 00:29:58,800
+Life uh finds a way.
+ 
+
+1583
+00:29:58,800 --> 00:30:00,550
+Life uh finds a way.
+Like a version of EvoLoop where the
+
+1584
+00:30:00,550 --> 00:30:00,560
+Like a version of EvoLoop where the
+ 
+
+1585
+00:30:00,560 --> 00:30:02,590
+Like a version of EvoLoop where the
+world beyond the replicator is more
+
+1586
+00:30:02,590 --> 00:30:02,600
+world beyond the replicator is more
+ 
+
+1587
+00:30:02,600 --> 00:30:04,790
+world beyond the replicator is more
+dynamic and interesting might encourage
+
+1588
+00:30:04,790 --> 00:30:04,800
+dynamic and interesting might encourage
+ 
+
+1589
+00:30:04,800 --> 00:30:08,350
+dynamic and interesting might encourage
+more open-ended evolution. A 3D EvoLoop
+
+1590
+00:30:08,350 --> 00:30:08,360
+more open-ended evolution. A 3D EvoLoop
+ 
+
+1591
+00:30:08,360 --> 00:30:10,310
+more open-ended evolution. A 3D EvoLoop
+also seems promising. [music]
+
+1592
+00:30:10,310 --> 00:30:10,320
+also seems promising. [music]
+ 
+
+1593
+00:30:10,320 --> 00:30:12,270
+also seems promising. [music]
+But, I bet the future of A-life belongs
+
+1594
+00:30:12,270 --> 00:30:12,280
+But, I bet the future of A-life belongs
+ 
+
+1595
+00:30:12,280 --> 00:30:14,990
+But, I bet the future of A-life belongs
+to smooth simulators like Lenia. It just
+
+1596
+00:30:14,990 --> 00:30:15,000
+to smooth simulators like Lenia. It just
+ 
+
+1597
+00:30:15,000 --> 00:30:16,325
+to smooth simulators like Lenia. It just
+seems fundamentally more complex,
+
+1598
+00:30:16,325 --> 00:30:16,335
+seems fundamentally more complex,
+ 
+
+1599
+00:30:16,335 --> 00:30:18,310
+seems fundamentally more complex,
+[music] and it can actually be trained
+
+1600
+00:30:18,310 --> 00:30:18,320
+[music] and it can actually be trained
+ 
+
+1601
+00:30:18,320 --> 00:30:20,550
+[music] and it can actually be trained
+with machine learning methods. I haven't
+
+1602
+00:30:20,550 --> 00:30:20,560
+with machine learning methods. I haven't
+ 
+
+1603
+00:30:20,560 --> 00:30:22,070
+with machine learning methods. I haven't
+even talked about neural cellular
+
+1604
+00:30:22,070 --> 00:30:22,080
+even talked about neural cellular
+ 
+
+1605
+00:30:22,080 --> 00:30:23,830
+even talked about neural cellular
+automata.
+
+1606
+00:30:23,830 --> 00:30:23,840
+automata.
+ 
+
+1607
+00:30:23,840 --> 00:30:25,910
+automata.
+Flow Lenia was an experiment that tried
+
+1608
+00:30:25,910 --> 00:30:25,920
+Flow Lenia was an experiment that tried
+ 
+
+1609
+00:30:25,920 --> 00:30:28,310
+Flow Lenia was an experiment that tried
+to enable open-ended evolution by
+
+1610
+00:30:28,310 --> 00:30:28,320
+to enable open-ended evolution by
+ 
+
+1611
+00:30:28,320 --> 00:30:30,150
+to enable open-ended evolution by
+letting different Lenia parameters
+
+1612
+00:30:30,150 --> 00:30:30,160
+letting different Lenia parameters
+ 
+
+1613
+00:30:30,160 --> 00:30:32,430
+letting different Lenia parameters
+interact and compete. It's a little too
+
+1614
+00:30:32,430 --> 00:30:32,440
+interact and compete. It's a little too
+ 
+
+1615
+00:30:32,440 --> 00:30:34,230
+interact and compete. It's a little too
+complicated to go into here, but it's
+
+1616
+00:30:34,230 --> 00:30:34,240
+complicated to go into here, but it's
+ 
+
+1617
+00:30:34,240 --> 00:30:37,550
+complicated to go into here, but it's
+very cool, and I want to simulate it.
+
+1618
+00:30:37,550 --> 00:30:37,560
+very cool, and I want to simulate it.
+ 
+
+1619
+00:30:37,560 --> 00:30:39,750
+very cool, and I want to simulate it.
+Hybrid algorithms that combine elements
+
+1620
+00:30:39,750 --> 00:30:39,760
+Hybrid algorithms that combine elements
+ 
+
+1621
+00:30:39,760 --> 00:30:41,670
+Hybrid algorithms that combine elements
+from genetic algorithms, evolution
+
+1622
+00:30:41,670 --> 00:30:41,680
+from genetic algorithms, evolution
+ 
+
+1623
+00:30:41,680 --> 00:30:44,310
+from genetic algorithms, evolution
+simulations, and emergent A-life are
+
+1624
+00:30:44,310 --> 00:30:44,320
+simulations, and emergent A-life are
+ 
+
+1625
+00:30:44,320 --> 00:30:46,510
+simulations, and emergent A-life are
+another promising direction. A great
+
+1626
+00:30:46,510 --> 00:30:46,520
+another promising direction. A great
+ 
+
+1627
+00:30:46,520 --> 00:30:48,910
+another promising direction. A great
+example of this is the Alien Project,
+
+1628
+00:30:48,910 --> 00:30:48,920
+example of this is the Alien Project,
+ 
+
+1629
+00:30:48,920 --> 00:30:50,750
+example of this is the Alien Project,
+which is [music] just gorgeous. It's a
+
+1630
+00:30:50,750 --> 00:30:50,760
+which is [music] just gorgeous. It's a
+ 
+
+1631
+00:30:50,760 --> 00:30:53,110
+which is [music] just gorgeous. It's a
+physics/chemistry simulation that is
+
+1632
+00:30:53,110 --> 00:30:53,120
+physics/chemistry simulation that is
+ 
+
+1633
+00:30:53,120 --> 00:30:55,190
+physics/chemistry simulation that is
+very emergent all on its own, but it
+
+1634
+00:30:55,190 --> 00:30:55,200
+very emergent all on its own, but it
+ 
+
+1635
+00:30:55,200 --> 00:30:56,936
+very emergent all on its own, but it
+then also injects some more explicit
+
+1636
+00:30:56,936 --> 00:30:56,946
+then also injects some more explicit
+ 
+
+1637
+00:30:56,946 --> 00:30:59,030
+then also injects some more explicit
+[music] biological systems like
+
+1638
+00:30:59,030 --> 00:30:59,040
+[music] biological systems like
+ 
+
+1639
+00:30:59,040 --> 00:31:01,390
+[music] biological systems like
+evolvable neural networks. Really cool
+
+1640
+00:31:01,390 --> 00:31:01,400
+evolvable neural networks. Really cool
+ 
+
+1641
+00:31:01,400 --> 00:31:02,950
+evolvable neural networks. Really cool
+stuff.
+
+1642
+00:31:02,950 --> 00:31:02,960
+stuff.
+ 
+
+1643
+00:31:02,960 --> 00:31:05,070
+stuff.
+It could also be that simulating energy
+
+1644
+00:31:05,070 --> 00:31:05,080
+It could also be that simulating energy
+ 
+
+1645
+00:31:05,080 --> 00:31:07,670
+It could also be that simulating energy
+or metabolism is a necessary building
+
+1646
+00:31:07,670 --> 00:31:07,680
+or metabolism is a necessary building
+ 
+
+1647
+00:31:07,680 --> 00:31:11,190
+or metabolism is a necessary building
+block for open-ended evolution.
+
+1648
+00:31:11,190 --> 00:31:11,200
+block for open-ended evolution.
+ 
+
+1649
+00:31:11,200 --> 00:31:12,670
+block for open-ended evolution.
+And finally, I've been talking about the
+
+1650
+00:31:12,670 --> 00:31:12,680
+And finally, I've been talking about the
+ 
+
+1651
+00:31:12,680 --> 00:31:14,230
+And finally, I've been talking about the
+kind of life that lives inside a
+
+1652
+00:31:14,230 --> 00:31:14,240
+kind of life that lives inside a
+ 
+
+1653
+00:31:14,240 --> 00:31:16,150
+kind of life that lives inside a
+computer program, but I haven't
+
+1654
+00:31:16,150 --> 00:31:16,160
+computer program, but I haven't
+ 
+
+1655
+00:31:16,160 --> 00:31:18,030
+computer program, but I haven't
+mentioned the kind of life that is a
+
+1656
+00:31:18,030 --> 00:31:18,040
+mentioned the kind of life that is a
+ 
+
+1657
+00:31:18,040 --> 00:31:20,590
+mentioned the kind of life that is a
+computer program. There's a whole other
+
+1658
+00:31:20,590 --> 00:31:20,600
+computer program. There's a whole other
+ 
+
+1659
+00:31:20,600 --> 00:31:22,590
+computer program. There's a whole other
+world of genetic programming,
+
+1660
+00:31:22,590 --> 00:31:22,600
+world of genetic programming,
+ 
+
+1661
+00:31:22,600 --> 00:31:25,670
+world of genetic programming,
+self-copying scripts, computer viruses,
+
+1662
+00:31:25,670 --> 00:31:25,680
+self-copying scripts, computer viruses,
+ 
+
+1663
+00:31:25,680 --> 00:31:27,066
+self-copying scripts, computer viruses,
+and AI agents.
+
+1664
+00:31:27,066 --> 00:31:27,076
+and AI agents.
+ 
+
+1665
+00:31:27,076 --> 00:31:27,230
+and AI agents.
+>> [music]
+
+1666
+00:31:27,230 --> 00:31:27,240
+>> [music]
+ 
+
+1667
+00:31:27,240 --> 00:31:31,110
+>> [music]
+>> But that's a video for another day.
+
+1668
+00:31:31,110 --> 00:31:31,120
+
+ 
+
+1669
+00:31:31,120 --> 00:31:32,910
+
+To wrap this video up, I want to answer
+
+1670
+00:31:32,910 --> 00:31:32,920
+To wrap this video up, I want to answer
+ 
+
+1671
+00:31:32,920 --> 00:31:34,550
+To wrap this video up, I want to answer
+a question that you might have rattling
+
+1672
+00:31:34,550 --> 00:31:34,560
+a question that you might have rattling
+ 
+
+1673
+00:31:34,560 --> 00:31:36,710
+a question that you might have rattling
+around in the back of your brain.
+
+1674
+00:31:36,710 --> 00:31:36,720
+around in the back of your brain.
+ 
+
+1675
+00:31:36,720 --> 00:31:38,710
+around in the back of your brain.
+What the hell is the point of any of
+
+1676
+00:31:38,710 --> 00:31:38,720
+What the hell is the point of any of
+ 
+
+1677
+00:31:38,720 --> 00:31:41,350
+What the hell is the point of any of
+this? Who cares if we can simulate
+
+1678
+00:31:41,350 --> 00:31:41,360
+this? Who cares if we can simulate
+ 
+
+1679
+00:31:41,360 --> 00:31:43,670
+this? Who cares if we can simulate
+evolution? What good does it do? What
+
+1680
+00:31:43,670 --> 00:31:43,680
+evolution? What good does it do? What
+ 
+
+1681
+00:31:43,680 --> 00:31:45,710
+evolution? What good does it do? What
+problem does it solve? What practical
+
+1682
+00:31:45,710 --> 00:31:45,720
+problem does it solve? What practical
+ 
+
+1683
+00:31:45,720 --> 00:31:48,150
+problem does it solve? What practical
+application does it have? The whole
+
+1684
+00:31:48,150 --> 00:31:48,160
+application does it have? The whole
+ 
+
+1685
+00:31:48,160 --> 00:31:50,390
+application does it have? The whole
+field of A-life is sometimes criticized
+
+1686
+00:31:50,390 --> 00:31:50,400
+field of A-life is sometimes criticized
+ 
+
+1687
+00:31:50,400 --> 00:31:52,510
+field of A-life is sometimes criticized
+for being unscientific. It's just a
+
+1688
+00:31:52,510 --> 00:31:52,520
+for being unscientific. It's just a
+ 
+
+1689
+00:31:52,520 --> 00:31:54,910
+for being unscientific. It's just a
+bunch of dudes and gals sitting around
+
+1690
+00:31:54,910 --> 00:31:54,920
+bunch of dudes and gals sitting around
+ 
+
+1691
+00:31:54,920 --> 00:31:57,390
+bunch of dudes and gals sitting around
+making pretty patterns of pixels.
+
+1692
+00:31:57,390 --> 00:31:57,400
+making pretty patterns of pixels.
+ 
+
+1693
+00:31:57,400 --> 00:31:59,670
+making pretty patterns of pixels.
+And that's kind of fair. It's easy to
+
+1694
+00:31:59,670 --> 00:31:59,680
+And that's kind of fair. It's easy to
+ 
+
+1695
+00:31:59,680 --> 00:32:01,070
+And that's kind of fair. It's easy to
+get a little carried away by their
+
+1696
+00:32:01,070 --> 00:32:01,080
+get a little carried away by their
+ 
+
+1697
+00:32:01,080 --> 00:32:03,950
+get a little carried away by their
+beauty and to draw grandiose conclusions
+
+1698
+00:32:03,950 --> 00:32:03,960
+beauty and to draw grandiose conclusions
+ 
+
+1699
+00:32:03,960 --> 00:32:06,190
+beauty and to draw grandiose conclusions
+from a few bits on a screen, so to
+
+1700
+00:32:06,190 --> 00:32:06,200
+from a few bits on a screen, so to
+ 
+
+1701
+00:32:06,200 --> 00:32:08,470
+from a few bits on a screen, so to
+speak.
+
+1702
+00:32:08,470 --> 00:32:08,480
+speak.
+ 
+
+1703
+00:32:08,480 --> 00:32:10,670
+speak.
+But lots of abstract work is weird and
+
+1704
+00:32:10,670 --> 00:32:10,680
+But lots of abstract work is weird and
+ 
+
+1705
+00:32:10,680 --> 00:32:13,150
+But lots of abstract work is weird and
+useless until it's not. Mathematics is
+
+1706
+00:32:13,150 --> 00:32:13,160
+useless until it's not. Mathematics is
+ 
+
+1707
+00:32:13,160 --> 00:32:15,230
+useless until it's not. Mathematics is
+also just a bunch of dudes and gals
+
+1708
+00:32:15,230 --> 00:32:15,240
+also just a bunch of dudes and gals
+ 
+
+1709
+00:32:15,240 --> 00:32:17,110
+also just a bunch of dudes and gals
+sitting around drawing pretty patterns
+
+1710
+00:32:17,110 --> 00:32:17,120
+sitting around drawing pretty patterns
+ 
+
+1711
+00:32:17,120 --> 00:32:19,710
+sitting around drawing pretty patterns
+on paper. And then a hundred years go by
+
+1712
+00:32:19,710 --> 00:32:19,720
+on paper. And then a hundred years go by
+ 
+
+1713
+00:32:19,720 --> 00:32:21,350
+on paper. And then a hundred years go by
+and those pretty patterns change the
+
+1714
+00:32:21,350 --> 00:32:21,360
+and those pretty patterns change the
+ 
+
+1715
+00:32:21,360 --> 00:32:23,070
+and those pretty patterns change the
+world.
+
+1716
+00:32:23,070 --> 00:32:23,080
+world.
+ 
+
+1717
+00:32:23,080 --> 00:32:25,110
+world.
+I bet that A-life could shed genuine
+
+1718
+00:32:25,110 --> 00:32:25,120
+I bet that A-life could shed genuine
+ 
+
+1719
+00:32:25,120 --> 00:32:27,630
+I bet that A-life could shed genuine
+light on real biology, especially the
+
+1720
+00:32:27,630 --> 00:32:27,640
+light on real biology, especially the
+ 
+
+1721
+00:32:27,640 --> 00:32:30,350
+light on real biology, especially the
+study of abiogenesis, which remains a
+
+1722
+00:32:30,350 --> 00:32:30,360
+study of abiogenesis, which remains a
+ 
+
+1723
+00:32:30,360 --> 00:32:32,190
+study of abiogenesis, which remains a
+mystery. The emergence of [music]
+
+1724
+00:32:32,190 --> 00:32:32,200
+mystery. The emergence of [music]
+ 
+
+1725
+00:32:32,200 --> 00:32:34,430
+mystery. The emergence of [music]
+abstract life might provide clues for
+
+1726
+00:32:34,430 --> 00:32:34,440
+abstract life might provide clues for
+ 
+
+1727
+00:32:34,440 --> 00:32:36,950
+abstract life might provide clues for
+the emergence of real life. It can't
+
+1728
+00:32:36,950 --> 00:32:36,960
+the emergence of real life. It can't
+ 
+
+1729
+00:32:36,960 --> 00:32:38,910
+the emergence of real life. It can't
+replace real evidence, but it might
+
+1730
+00:32:38,910 --> 00:32:38,920
+replace real evidence, but it might
+ 
+
+1731
+00:32:38,920 --> 00:32:40,427
+replace real evidence, but it might
+inspire the right kinds of questions
+
+1732
+00:32:40,427 --> 00:32:40,437
+inspire the right kinds of questions
+ 
+
+1733
+00:32:40,437 --> 00:32:40,990
+inspire the right kinds of questions
+[music]
+
+1734
+00:32:40,990 --> 00:32:41,000
+[music]
+ 
+
+1735
+00:32:41,000 --> 00:32:43,390
+[music]
+and experiments.
+
+1736
+00:32:43,390 --> 00:32:43,400
+and experiments.
+ 
+
+1737
+00:32:43,400 --> 00:32:45,390
+and experiments.
+So, here's some extremely weird and
+
+1738
+00:32:45,390 --> 00:32:45,400
+So, here's some extremely weird and
+ 
+
+1739
+00:32:45,400 --> 00:32:47,470
+So, here's some extremely weird and
+unscientific advice that just might be
+
+1740
+00:32:47,470 --> 00:32:47,480
+unscientific advice that just might be
+ 
+
+1741
+00:32:47,480 --> 00:32:48,830
+unscientific advice that just might be
+useful for someone who's trying to
+
+1742
+00:32:48,830 --> 00:32:48,840
+useful for someone who's trying to
+ 
+
+1743
+00:32:48,840 --> 00:32:50,790
+useful for someone who's trying to
+simulate the emergence of life, either
+
+1744
+00:32:50,790 --> 00:32:50,800
+simulate the emergence of life, either
+ 
+
+1745
+00:32:50,800 --> 00:32:53,070
+simulate the emergence of life, either
+virtually or physically.
+
+1746
+00:32:53,070 --> 00:32:53,080
+virtually or physically.
+ 
+
+1747
+00:32:53,080 --> 00:32:54,550
+virtually or physically.
+Here's the advice. You ready for it?
+
+1748
+00:32:54,550 --> 00:32:54,560
+Here's the advice. You ready for it?
+ 
+
+1749
+00:32:54,560 --> 00:32:55,790
+Here's the advice. You ready for it?
+You're not ready.
+
+1750
+00:32:55,790 --> 00:32:55,800
+You're not ready.
+ 
+
+1751
+00:32:55,800 --> 00:32:59,070
+You're not ready.
+Be on the lookout for [music] worms.
+
+1752
+00:32:59,070 --> 00:32:59,080
+Be on the lookout for [music] worms.
+ 
+
+1753
+00:32:59,080 --> 00:33:01,230
+Be on the lookout for [music] worms.
+Yep, that's it. Be on the lookout for
+
+1754
+00:33:01,230 --> 00:33:01,240
+Yep, that's it. Be on the lookout for
+ 
+
+1755
+00:33:01,240 --> 00:33:02,550
+Yep, that's it. Be on the lookout for
+worms.
+
+1756
+00:33:02,550 --> 00:33:02,560
+worms.
+ 
+
+1757
+00:33:02,560 --> 00:33:03,790
+worms.
+Why?
+
+1758
+00:33:03,790 --> 00:33:03,800
+Why?
+ 
+
+1759
+00:33:03,800 --> 00:33:05,750
+Why?
+Well, if you see worm-like structures,
+
+1760
+00:33:05,750 --> 00:33:05,760
+Well, if you see worm-like structures,
+ 
+
+1761
+00:33:05,760 --> 00:33:07,910
+Well, if you see worm-like structures,
+you're probably onto something. If you
+
+1762
+00:33:07,910 --> 00:33:07,920
+you're probably onto something. If you
+ 
+
+1763
+00:33:07,920 --> 00:33:09,670
+you're probably onto something. If you
+can mess around with your experiment and
+
+1764
+00:33:09,670 --> 00:33:09,680
+can mess around with your experiment and
+ 
+
+1765
+00:33:09,680 --> 00:33:11,710
+can mess around with your experiment and
+get the worms to start to break apart
+
+1766
+00:33:11,710 --> 00:33:11,720
+get the worms to start to break apart
+ 
+
+1767
+00:33:11,720 --> 00:33:14,550
+get the worms to start to break apart
+and split into sub worms, then you might
+
+1768
+00:33:14,550 --> 00:33:14,560
+and split into sub worms, then you might
+ 
+
+1769
+00:33:14,560 --> 00:33:16,230
+and split into sub worms, then you might
+see something that looks a lot like
+
+1770
+00:33:16,230 --> 00:33:16,240
+see something that looks a lot like
+ 
+
+1771
+00:33:16,240 --> 00:33:19,750
+see something that looks a lot like
+budding bacteria, self-replication.
+
+1772
+00:33:19,750 --> 00:33:19,760
+budding bacteria, self-replication.
+ 
+
+1773
+00:33:19,760 --> 00:33:21,670
+budding bacteria, self-replication.
+Where there are worms, there just might
+
+1774
+00:33:21,670 --> 00:33:21,680
+Where there are worms, there just might
+ 
+
+1775
+00:33:21,680 --> 00:33:24,710
+Where there are worms, there just might
+be replicators hiding somewhere nearby.
+
+1776
+00:33:24,710 --> 00:33:24,720
+be replicators hiding somewhere nearby.
+ 
+
+1777
+00:33:24,720 --> 00:33:26,150
+be replicators hiding somewhere nearby.
+I've seen this happen a few times in
+
+1778
+00:33:26,150 --> 00:33:26,160
+I've seen this happen a few times in
+ 
+
+1779
+00:33:26,160 --> 00:33:28,030
+I've seen this happen a few times in
+different simulators, so take it for
+
+1780
+00:33:28,030 --> 00:33:28,040
+different simulators, so take it for
+ 
+
+1781
+00:33:28,040 --> 00:33:29,710
+different simulators, so take it for
+what it's worth.
+
+1782
+00:33:29,710 --> 00:33:29,720
+what it's worth.
+ 
+
+1783
+00:33:29,720 --> 00:33:31,710
+what it's worth.
+Even if A-life is scientifically
+
+1784
+00:33:31,710 --> 00:33:31,720
+Even if A-life is scientifically
+ 
+
+1785
+00:33:31,720 --> 00:33:33,310
+Even if A-life is scientifically
+useless, there's nothing wrong with
+
+1786
+00:33:33,310 --> 00:33:33,320
+useless, there's nothing wrong with
+ 
+
+1787
+00:33:33,320 --> 00:33:35,670
+useless, there's nothing wrong with
+making pretty patterns of pixels. It's
+
+1788
+00:33:35,670 --> 00:33:35,680
+making pretty patterns of pixels. It's
+ 
+
+1789
+00:33:35,680 --> 00:33:37,910
+making pretty patterns of pixels. It's
+beautiful and it's fun. I think one of
+
+1790
+00:33:37,910 --> 00:33:37,920
+beautiful and it's fun. I think one of
+ 
+
+1791
+00:33:37,920 --> 00:33:39,630
+beautiful and it's fun. I think one of
+the most practical applications of
+
+1792
+00:33:39,630 --> 00:33:39,640
+the most practical applications of
+ 
+
+1793
+00:33:39,640 --> 00:33:42,030
+the most practical applications of
+A-life that can actually make money is
+
+1794
+00:33:42,030 --> 00:33:42,040
+A-life that can actually make money is
+ 
+
+1795
+00:33:42,040 --> 00:33:44,350
+A-life that can actually make money is
+game design. It's a really unique
+
+1796
+00:33:44,350 --> 00:33:44,360
+game design. It's a really unique
+ 
+
+1797
+00:33:44,360 --> 00:33:46,350
+game design. It's a really unique
+experience to play around in a world
+
+1798
+00:33:46,350 --> 00:33:46,360
+experience to play around in a world
+ 
+
+1799
+00:33:46,360 --> 00:33:48,790
+experience to play around in a world
+that evolves with or without you. I
+
+1800
+00:33:48,790 --> 00:33:48,800
+that evolves with or without you. I
+ 
+
+1801
+00:33:48,800 --> 00:33:50,590
+that evolves with or without you. I
+think it's an underserved market. You
+
+1802
+00:33:50,590 --> 00:33:50,600
+think it's an underserved market. You
+ 
+
+1803
+00:33:50,600 --> 00:33:52,230
+think it's an underserved market. You
+might even be able to fund A-life
+
+1804
+00:33:52,230 --> 00:33:52,240
+might even be able to fund A-life
+ 
+
+1805
+00:33:52,240 --> 00:33:56,550
+might even be able to fund A-life
+research by making your work playable.
+
+1806
+00:33:56,550 --> 00:33:56,560
+
+ 
+
+1807
+00:33:56,560 --> 00:33:58,910
+
+But for me, artificial life doesn't need
+
+1808
+00:33:58,910 --> 00:33:58,920
+But for me, artificial life doesn't need
+ 
+
+1809
+00:33:58,920 --> 00:34:01,990
+But for me, artificial life doesn't need
+any more justification. Evolution is a
+
+1810
+00:34:01,990 --> 00:34:02,000
+any more justification. Evolution is a
+ 
+
+1811
+00:34:02,000 --> 00:34:04,550
+any more justification. Evolution is a
+brutal but beautiful process that
+
+1812
+00:34:04,550 --> 00:34:04,560
+brutal but beautiful process that
+ 
+
+1813
+00:34:04,560 --> 00:34:07,543
+brutal but beautiful process that
+concentrates and composes complexity.
+
+1814
+00:34:07,543 --> 00:34:07,553
+concentrates and composes complexity.
+ 
+
+1815
+00:34:07,553 --> 00:34:07,870
+concentrates and composes complexity.
+>> [music]
+
+1816
+00:34:07,870 --> 00:34:07,880
+>> [music]
+ 
+
+1817
+00:34:07,880 --> 00:34:10,629
+>> [music]
+>> It's an emergent property that explores
+
+1818
+00:34:10,629 --> 00:34:10,639
+>> It's an emergent property that explores
+ 
+
+1819
+00:34:10,639 --> 00:34:13,950
+>> It's an emergent property that explores
+emergent properties. We are the products
+
+1820
+00:34:13,950 --> 00:34:13,960
+emergent properties. We are the products
+ 
+
+1821
+00:34:13,960 --> 00:34:15,510
+emergent properties. We are the products
+of this [music] process. We are the
+
+1822
+00:34:15,510 --> 00:34:15,520
+of this [music] process. We are the
+ 
+
+1823
+00:34:15,520 --> 00:34:18,909
+of this [music] process. We are the
+survivors, kin to all life on Earth, the
+
+1824
+00:34:18,909 --> 00:34:18,919
+survivors, kin to all life on Earth, the
+ 
+
+1825
+00:34:18,919 --> 00:34:34,990
+survivors, kin to all life on Earth, the
+river out of Eden.
+
+1826
+00:34:34,990 --> 00:34:35,000
+
+ 
+
+1827
+00:34:35,000 --> 00:34:36,590
+
+>> All right, thanks for watching everyone.
+
+1828
+00:34:36,590 --> 00:34:36,600
+>> All right, thanks for watching everyone.
+ 
+
+1829
+00:34:36,600 --> 00:34:38,070
+>> All right, thanks for watching everyone.
+I hope you enjoyed hearing me pronounce
+
+1830
+00:34:38,070 --> 00:34:38,080
+I hope you enjoyed hearing me pronounce
+ 
+
+1831
+00:34:38,080 --> 00:34:41,070
+I hope you enjoyed hearing me pronounce
+cellular automata 700 times. There's a
+
+1832
+00:34:41,070 --> 00:34:41,080
+cellular automata 700 times. There's a
+ 
+
+1833
+00:34:41,080 --> 00:34:42,790
+cellular automata 700 times. There's a
+lot more to talk about here, so be sure
+
+1834
+00:34:42,790 --> 00:34:42,800
+lot more to talk about here, so be sure
+ 
+
+1835
+00:34:42,800 --> 00:34:44,389
+lot more to talk about here, so be sure
+to subscribe if you'd like to see more
+
+1836
+00:34:44,389 --> 00:34:44,399
+to subscribe if you'd like to see more
+ 
+
+1837
+00:34:44,399 --> 00:34:45,510
+to subscribe if you'd like to see more
+and share this [music] video with your
+
+1838
+00:34:45,510 --> 00:34:45,520
+and share this [music] video with your
+ 
+
+1839
+00:34:45,520 --> 00:34:47,750
+and share this [music] video with your
+nerdiest friends. If you want to support
+
+1840
+00:34:47,750 --> 00:34:47,760
+nerdiest friends. If you want to support
+ 
+
+1841
+00:34:47,760 --> 00:34:49,669
+nerdiest friends. If you want to support
+me, I have a Patreon and you can use
+
+1842
+00:34:49,669 --> 00:34:49,679
+me, I have a Patreon and you can use
+ 
+
+1843
+00:34:49,679 --> 00:34:51,389
+me, I have a Patreon and you can use
+this link from Scrimba to learn how to
+
+1844
+00:34:51,389 --> 00:34:51,399
+this link from Scrimba to learn how to
+ 
+
+1845
+00:34:51,399 --> 00:34:53,950
+this link from Scrimba to learn how to
+code and get a 20% discount on a pro
+
+1846
+00:34:53,950 --> 00:34:53,960
+code and get a 20% discount on a pro
+ 
+
+1847
+00:34:53,960 --> 00:34:55,350
+code and get a 20% discount on a pro
+subscription.
+
+1848
+00:34:55,350 --> 00:34:55,360
+subscription.
+ 
+
+1849
+00:34:55,360 --> 00:34:59,390
+subscription.
+Goodbye.
+
+1850
+00:34:59,390 --> 00:34:59,400
+
+ 
+
+1851
+00:34:59,400 --> 00:35:01,030
+
+>> Those are some of the [music] things
+
+1852
+00:35:01,030 --> 00:35:01,040
+>> Those are some of the [music] things
+ 
+
+1853
+00:35:01,040 --> 00:35:04,390
+>> Those are some of the [music] things
+that molecules do given 4 billion years
+
+1854
+00:35:04,390 --> 00:35:04,400
+that molecules do given 4 billion years
+ 
+
+1855
+00:35:04,400 --> 00:35:07,200
+that molecules do given 4 billion years
+of evolution.
+

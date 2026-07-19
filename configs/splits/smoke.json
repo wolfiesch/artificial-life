@@ -1,0 +1,14 @@
+{
+  "split_id": "smoke-v0.1",
+  "role": "architecture_gate_only",
+  "seed": 20260719,
+  "fixture_ids": [
+    "smoke_static",
+    "smoke_motion",
+    "smoke_palette_cycle",
+    "smoke_rule_switch",
+    "smoke_noise"
+  ],
+  "sample_steps": [0, 18, 36, 54, 72, 90, 108, 127]
+}
+

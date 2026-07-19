@@ -1,0 +1,11 @@
+.DS_Store
+.python-version.local
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+*.py[cod]
+artifacts/
+dist/
+*.egg-info/
+

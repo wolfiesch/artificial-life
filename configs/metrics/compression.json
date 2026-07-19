@@ -1,0 +1,10 @@
+{
+  "metric_id": "compression_resistance",
+  "version": "0.1.0",
+  "input": "states_and_frames",
+  "claimed_constructs": ["description_length_under_named_codecs"],
+  "expected_invariances": [],
+  "not_claimed": ["heredity", "selection", "adaptation", "open_endedness"],
+  "score_direction": "higher_is_harder_to_compress"
+}
+
