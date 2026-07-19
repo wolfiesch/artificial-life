@@ -53,3 +53,24 @@ uv run amst-evogrid --output artifacts/evogrid-pilot --seeds 101 202 303
 
 See [`docs/evogrid_protocol.md`](docs/evogrid_protocol.md) for the deliberately
 narrow label definitions and non-claims.
+
+After installing the optional vision dependencies, add pinned DINOv2 scores to
+the same causal panel with `--include-dino`.
+
+## Optional real DINOv2 visual metric
+
+The vision dependency group is optional because PyTorch and the pinned model are
+much larger than the causal-fixture core.
+
+```bash
+uv sync --extra vision
+uv run amst-dino-smoke --output artifacts/dino-smoke
+```
+
+The first run downloads `facebook/dinov2-base` at the exact revision declared in
+`configs/metrics/dinov2_asal.json`. Later runs reuse frame embeddings from the
+ignored artifact cache. DINO scores rendered visual novelty only; the project does
+not interpret them as evolutionary labels.
+
+See [`docs/metric_implementation_notes.md`](docs/metric_implementation_notes.md)
+for the exact ASAL formula behavior, including its frame-count-dependent baseline.

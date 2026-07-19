@@ -97,7 +97,12 @@ def test_qualification_writes_immutable_artifacts(tmp_path: Path) -> None:
     assert all(item["passed"] for item in checks)
     summary = json.loads((output / "summary.json").read_text())
     assert summary["trajectory_count"] == 14
+    assert summary["metric_result_count"] == 56
+    assert summary["ok_metric_result_count"] == 54
+    assert summary["unsupported_metric_result_count"] == 2
+    assert summary["error_metric_result_count"] == 0
     assert summary["failed_check_count"] == 0
+    assert (output / "scores.json").exists()
     assert len(list((output / "fixtures").glob("*/events.npz"))) == 14
     assert len(list((output / "fixtures").glob("*/lineage.npz"))) == 12
     with pytest.raises(FileExistsError, match="refusing to overwrite"):

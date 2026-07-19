@@ -14,8 +14,21 @@ def main() -> int:
     )
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--seeds", nargs="+", type=int, default=[101, 202, 303])
+    parser.add_argument("--include-dino", action="store_true")
+    parser.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=Path("artifacts/embedding-cache/dinov2-base"),
+    )
+    parser.add_argument("--device", choices=("auto", "mps", "cpu"), default="auto")
     args = parser.parse_args()
-    _, checks = run_evogrid_qualification(args.output, tuple(args.seeds))
+    _, checks = run_evogrid_qualification(
+        args.output,
+        tuple(args.seeds),
+        include_dino=args.include_dino,
+        cache_dir=args.cache_dir,
+        device=args.device,
+    )
     failed = [item for item in checks if not item["passed"]]
     print(
         f"EvoGrid qualification: {len(checks) - len(failed)}/{len(checks)} checks passed"

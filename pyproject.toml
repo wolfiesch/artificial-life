@@ -13,9 +13,17 @@ dependencies = [
   "pillow>=11,<13",
 ]
 
+[project.optional-dependencies]
+vision = [
+  "torch>=2.7,<3",
+  "torchvision>=0.22,<1",
+  "transformers>=4.47,<6",
+]
+
 [project.scripts]
 amst-smoke = "amst.cli:main"
 amst-evogrid = "amst.evogrid_cli:main"
+amst-dino-smoke = "amst.dino_cli:main"
 
 [dependency-groups]
 dev = [

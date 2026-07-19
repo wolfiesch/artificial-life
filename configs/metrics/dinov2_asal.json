@@ -1,0 +1,15 @@
+{
+  "metric_id": "dinov2_asal_historical_novelty",
+  "version": "0.1.0-f9e44c81",
+  "model_id": "facebook/dinov2-base",
+  "model_revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+  "input": "sampled_rendered_frames",
+  "embedding": "normalized_cls_token",
+  "temporal_formula": "ASAL calc_open_endedness_score with canonical direction reversal",
+  "claimed_constructs": ["DINOv2_rendered_trajectory_novelty"],
+  "expected_invariances": [],
+  "not_claimed": ["heredity", "selection", "adaptation", "open_endedness_proof"],
+  "score_direction": "higher_is_more_novel",
+  "preferred_device": "MPS_with_CPU_fallback"
+}
+

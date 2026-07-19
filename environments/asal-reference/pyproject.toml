@@ -1,0 +1,10 @@
+[project]
+name = "amst-asal-reference"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "einops==0.8.0",
+  "jax==0.4.38",
+  "numpy==2.2.1",
+]
+

@@ -1,0 +1,22 @@
+{
+  "metric_id": "asal_open_endedness_raw",
+  "adapter_version": "0.1.0-formula-only",
+  "upstream_repository": "https://github.com/SakanaAI/asal",
+  "upstream_commit": "677ba0ea4d3b3ca78273c9906c6e84d2b1481ce7",
+  "upstream_function": "asal_metrics.calc_open_endedness_score",
+  "license": "Apache-2.0",
+  "input": "unit_normalized_image_embeddings",
+  "claimed_constructs": ["historical_visual_embedding_novelty"],
+  "expected_invariances": [],
+  "not_claimed": ["heredity", "selection", "adaptation", "open_endedness_proof"],
+  "score_direction": {
+    "upstream_raw": "lower_is_more_novel",
+    "canonical_view": "higher_is_more_novel"
+  },
+  "reference_behavior": {
+    "first_frame_contribution": 0.0,
+    "future_and_diagonal_fill": 0.0,
+    "negative_prior_similarities_can_be_clipped_by_fill_zeros": true
+  }
+}
+

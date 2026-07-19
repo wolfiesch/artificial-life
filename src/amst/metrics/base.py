@@ -14,6 +14,9 @@ class MetricAdapter(ABC):
     required_fields: frozenset[str]
     score_direction: ScoreDirection
 
+    def implementation_metadata(self) -> dict[str, str]:
+        return {"adapter": type(self).__name__}
+
     def score(self, trajectory: Trajectory) -> MetricResult:
         missing = self.required_fields - trajectory.available_fields
         hashes = {"states": trajectory.state_sha256}
@@ -33,7 +36,7 @@ class MetricAdapter(ABC):
                 score_direction=self.score_direction,
                 reason=f"missing required fields: {', '.join(sorted(missing))}",
                 input_hashes=hashes,
-                implementation={"adapter": type(self).__name__},
+                implementation=self.implementation_metadata(),
             )
 
         started = perf_counter()
@@ -50,7 +53,7 @@ class MetricAdapter(ABC):
                 reason=f"{type(error).__name__}: {error}",
                 runtime_seconds=perf_counter() - started,
                 input_hashes=hashes,
-                implementation={"adapter": type(self).__name__},
+                implementation=self.implementation_metadata(),
             )
         return MetricResult(
             metric_id=self.metric_id,
@@ -62,7 +65,7 @@ class MetricAdapter(ABC):
             components=components,
             runtime_seconds=perf_counter() - started,
             input_hashes=hashes,
-            implementation={"adapter": type(self).__name__},
+            implementation=self.implementation_metadata(),
         )
 
     @abstractmethod
