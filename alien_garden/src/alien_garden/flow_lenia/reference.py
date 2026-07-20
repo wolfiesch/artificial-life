@@ -41,6 +41,8 @@ class FlowLeniaRule:
 class ReferenceFlowLenia:
     """Source-of-truth engine that favors inspectability over speed."""
 
+    backend_name = "numpy_reference"
+
     def __init__(self, config: FlowLeniaConfig, rule: FlowLeniaRule) -> None:
         self.config = config
         self.rule = rule

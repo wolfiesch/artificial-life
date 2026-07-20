@@ -31,3 +31,36 @@ The near-fourfold time increase each time width and height double is expected:
 the number of cells grows by four. This gives us a concrete reason to add an
 optimized backend before broad 512-square discovery sweeps, while retaining the
 NumPy engine as the correctness reference.
+
+## Optimized NumPy checkpoint
+
+Profiling showed that mass transport took about 73% of reference step time at
+128 × 128. About 32% of total step time was spent in `numpy.add.at`, which adds
+arrivals one source cell at a time. The optimized backend replaces that one
+operation with `numpy.bincount`, which totals arrivals grouped by destination.
+It also reuses the fixed grid coordinates instead of recreating them each step.
+The Flow-Lenia equations and kernel calculations are unchanged.
+
+These Hyperfine results include Python startup, kernel construction, and the
+declared number of simulation steps:
+
+| Grid | Steps per command | Reference | Optimized | Speedup |
+|---:|---:|---:|---:|---:|
+| 128 × 128 | 100 | 1.121 s | 0.845 s | 1.33× |
+| 256 × 256 | 30 | 1.229 s | 0.902 s | 1.36× |
+| 512 × 512 | 10 | 1.706 s | 1.258 s | 1.36× |
+
+Recreate the comparison with `scripts/benchmark_backends.py`, for example:
+
+```bash
+hyperfine --warmup 1 --runs 7 \
+  'uv run python scripts/benchmark_backends.py reference --size 128 --steps 100' \
+  'uv run python scripts/benchmark_backends.py optimized --size 128 --steps 100'
+```
+
+The optimized backend is dependency-free and deterministic. For the fixed
+128-square case, every float32 state hash matched the reference through 64
+steps, and both channel masses had zero measured drift. Its contract still
+allows small float32-level differences on other machines or world shapes,
+because grouped floating-point additions can occur in a different order. The
+readable backend remains the source of truth.
