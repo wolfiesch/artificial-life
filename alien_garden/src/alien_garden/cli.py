@@ -12,6 +12,7 @@ from .batch import run_matched_cohort
 from .evidence import EvidenceLevel
 from .integration import export_run_artifact
 from .observatory import build_candidate_archive
+from .qualification import run_cross_system_qualification_cohort
 from .run_artifact import promote_run_artifact, read_run_artifact
 from .recording import record_reference_trajectory
 from .trajectory import artifact_sha256, read_trajectory
@@ -55,6 +56,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     cohort.add_argument("config", type=Path)
     cohort.add_argument("--output", type=Path, required=True)
+    cross_qualification = subparsers.add_parser(
+        "run-cross-qualification",
+        help="generate Alien Garden exchange inputs from a frozen cross-system cohort",
+    )
+    cross_qualification.add_argument("cohort", type=Path)
+    cross_qualification.add_argument("--output", type=Path, required=True)
     index_cohort = subparsers.add_parser(
         "index-cohort",
         help="build an immutable candidate archive from validated cohort summaries",
@@ -140,6 +147,17 @@ def main(argv: list[str] | None = None) -> int:
                 "resumed": result.resumed,
                 "summary": str(result.summary_path.resolve()),
                 "runs": [str(path.resolve()) for path in result.run_paths],
+            }
+        elif command == "run-cross-qualification":
+            summary = run_cross_system_qualification_cohort(
+                arguments.cohort, arguments.output
+            )
+            payload = {
+                "output": str(arguments.output.resolve()),
+                "artifact_count": summary["artifact_count"],
+                "scientific_payload_sha256": summary[
+                    "scientific_payload_sha256"
+                ],
             }
         elif command == "inspect-run":
             artifact = read_run_artifact(arguments.artifact)

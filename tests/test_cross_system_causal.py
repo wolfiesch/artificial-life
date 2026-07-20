@@ -12,6 +12,7 @@ import pytest
 
 from amst.alife_exchange import write_evogrid_exchange
 from amst.cross_system_causal import CausalSuite, evaluate_suite
+from amst.cross_system_causal import PairDeclaration, evaluate_pair
 from amst.cross_system_causal_cli import main
 from amst.cross_system_redteam import run_cross_system_redteam
 from amst.evogrid import BASELINE_WORLD_CONFIG, build_evogrid_panel
@@ -129,6 +130,25 @@ def test_suite_evaluates_matched_pair_and_cli_is_reproducible(
     assert json.loads(capsys.readouterr().out)["pair_count"] == 1
     assert (output / "summary.json").is_file()
     assert (output / "report.md").is_file()
+
+
+def test_identical_pair_has_exactly_zero_divergence(tmp_path: Path) -> None:
+    control, _ = _write_pair(tmp_path)
+    pair = PairDeclaration(
+        pair_id="identical-frozen",
+        source_project_id="amst",
+        seed=101,
+        control_artifact=control,
+        treatment_artifact=control,
+        control_condition_id="frozen",
+        treatment_condition_id="frozen",
+        intervention_step=1,
+        expected_steps=tuple(range(128)),
+    )
+    result = evaluate_pair(pair)
+    assert result["terminal_state_divergence"] == 0.0
+    assert result["mean_post_intervention_state_divergence"] == 0.0
+    assert all(item["distance"] == 0.0 for item in result["state_divergence"])
 
 
 def test_suite_requires_exact_predeclared_checkpoint_schedule(tmp_path: Path) -> None:
