@@ -1,0 +1,85 @@
+{
+  "schema_version": "behavioral-qualification-freeze-v0.2",
+  "lane": "behavioral_qualification_beacon_public_v0.2",
+  "control_level": "future_public_randomness_beacon_after_metric_and_gate_freeze",
+  "control_boundary": "tuning-withheld and externally timed; public after derivation; not collaborator-hidden; not sealed confirmation",
+  "no_retuning_after_beacon": true,
+  "evogrid_version": "evogrid-v0.2",
+  "sample_steps": [0, 8, 16, 25, 33, 42, 50, 59, 67, 76, 84, 93, 101, 110, 118, 127],
+  "condition_ids": [
+    "evolving",
+    "no_mutation",
+    "broken_heredity",
+    "neutral_selection",
+    "genotype_decoupled",
+    "high_churn",
+    "frozen"
+  ],
+  "frozen_files": {
+    "src/amst/behavioral_qualification.py": "43c572e315b3159890c60f39160c0fa768e448c918eda5afba9eb97677fc35ec",
+    "src/amst/metrics/behavioral.py": "01e215950cd426d5600dd2e03fbeebc84d194297c9e86f915dbcf63d9b12ef86",
+    "src/amst/evogrid.py": "5d5bfff81fd12b8310c0873a0691c5a6878b59f949848e8a7bf9b88cae4de406",
+    "src/amst/behavioral_evaluate.py": "61b04f5356f7f5eca5ba6bec87b1c1223128f5e23c09c620eb0a725a7d48fcb4",
+    "src/amst/statistics.py": "b4dd6214cbd925c6d07b7a349b4e319ad0e0a141ae6f1702206a5498058ec467",
+    "src/amst/evaluate.py": "c54e5f8cafa24e824090c107932d6b8bcdf3591da7b9e35aaa0730db8e826e1a",
+    "src/amst/artifacts.py": "0410a938ddcab794545a38ca7f74619c5ade0b7b145619b6dd142a28cd45f057",
+    "configs/metrics/evogrid_behavioral_v0.2.json": "7866b2c8799f58ce0db5756139853946da81d316666da2aa4f30ea14e1b47475"
+  },
+  "metrics": [
+    {
+      "metric_id": "evogrid_state_dynamics_novelty",
+      "metric_version": "0.2.0-development",
+      "required_fields": ["states"],
+      "score_direction": "higher"
+    },
+    {
+      "metric_id": "evogrid_adaptive_response",
+      "metric_version": "0.2.0-development",
+      "required_fields": ["events", "states"],
+      "score_direction": "higher"
+    }
+  ],
+  "gate_policy": {
+    "require_all_metric_results_ok": true,
+    "require_evolving_state_above_frozen_in_every_panel": true,
+    "require_evolving_adaptive_above_every_control_in_every_panel": true,
+    "require_global_evolving_floor_above_control_ceiling": true,
+    "require_complete_paired_analysis": true
+  },
+  "cohort": {
+    "configuration_count": 16,
+    "seeds_per_configuration": 2,
+    "maximum_seed": 2000000000,
+    "initial_radius": 2,
+    "duplicate_parameter_vectors_are_skipped_before_simulation": true,
+    "development_parameter_vectors_are_excluded": true,
+    "performance_based_filtering": false,
+    "parameter_values": {
+      "shift_step": [38, 42, 46, 50, 54, 58],
+      "pre_shift_target": [2, 3, 4],
+      "target_delta": [8, 9, 10],
+      "reward_sigma": [1.2, 1.3, 1.4, 1.5, 1.6],
+      "selection_power": [3.5, 3.75, 4.0, 4.25, 4.5],
+      "step_mutation_rate_multiplier": [0.85, 0.925, 1.0, 1.075, 1.15]
+    }
+  },
+  "beacon": {
+    "provider": "drand League of Entropy",
+    "beacon_id": "quicknet",
+    "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+    "scheme_id": "bls-unchained-g1-rfc9380",
+    "genesis_time": 1692803367,
+    "period_seconds": 3,
+    "selection_observed_at_utc": "2026-07-20T06:42:25Z",
+    "selection_observation_round": 30575460,
+    "selection_observation_randomness": "7d31d86bf867794032f5999da7bc6974f0d63e15e4f9861542432ea3c2612a1f",
+    "target_round": 30575760,
+    "expected_publish_time_utc": "2026-07-20T06:57:24Z",
+    "relays": [
+      "https://api.drand.sh",
+      "https://api2.drand.sh",
+      "https://drand.cloudflare.com"
+    ],
+    "verification_scope": "three HTTPS relays must agree and randomness must equal SHA256(signature); BLS signature is not independently verified"
+  }
+}
