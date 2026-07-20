@@ -24,6 +24,11 @@ from .exploration import (
 from .exploration_benchmark import run_benchmark
 from .explorer import build_explorer_site
 from .integration import export_run_artifact
+from .lineage import (
+    load_lineage_spec,
+    observe_run_lineage,
+    write_lineage_observation,
+)
 from .observatory import build_candidate_archive
 from .qualification import run_cross_system_qualification_cohort
 from .run_artifact import promote_run_artifact, read_run_artifact
@@ -172,6 +177,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     inspect_run.add_argument("artifact", type=Path)
 
+    lineage = subparsers.add_parser(
+        "observe-lineage",
+        help="record conservative component-split and heredity-boundary observations",
+    )
+    lineage.add_argument("artifact", type=Path)
+    lineage.add_argument(
+        "--spec",
+        type=Path,
+        default=_project_path("configs/lineage_observation_v0.1.json"),
+    )
+    lineage.add_argument("--output", type=Path, required=True)
+
     export_exchange = subparsers.add_parser(
         "export-exchange",
         help="export a validated .agrun as a neutral .alifetraj artifact",
@@ -207,6 +224,8 @@ def main(argv: list[str] | None = None) -> int:
                     "validated .agtraj recording",
                     "strict scientific .agrun experiment artifacts",
                     "four-condition matched-seed resource ecology cohorts",
+                    "bounded resource fields with matter-side metabolic accounting",
+                    "source-bound component split and heredity-boundary observations",
                     "pre-coupling matter identity checks",
                     "pattern persistence and collapse metrics",
                     "deterministic candidate descriptors and deduplication",
@@ -358,6 +377,21 @@ def main(argv: list[str] | None = None) -> int:
                 "events": len(artifact.events),
                 "accounting": artifact.accounting.to_dict(),
                 "evidence": artifact.evidence.to_dict(),
+            }
+        elif command == "observe-lineage":
+            specification = load_lineage_spec(arguments.spec)
+            observation = observe_run_lineage(arguments.artifact, specification)
+            path = write_lineage_observation(arguments.output, observation)
+            payload = {
+                "observation": str(path.resolve()),
+                "observation_sha256": observation.sha256,
+                "source_artifact_sha256": observation.source_artifact_sha256,
+                "run_id": observation.run_id,
+                "components": len(observation.components),
+                "split_candidates": len(observation.split_candidates),
+                "reproduction_supported": False,
+                "heredity_supported": False,
+                "proof_boundary": observation.to_dict()["proof_boundary"],
             }
         elif command == "export-exchange":
             path = export_run_artifact(arguments.artifact, arguments.output)

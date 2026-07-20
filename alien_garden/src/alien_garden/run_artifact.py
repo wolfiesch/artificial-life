@@ -33,7 +33,8 @@ from .provenance import RunProvenance
 
 RUN_ARTIFACT_SCHEMA = "alien-garden-run-artifact-v0.2"
 _EVENTS_SCHEMA = "alien-garden-event-stream-v0.1"
-_EQUATIONS_SCHEMA = "alien-garden-resource-equations-v0.1"
+_EQUATIONS_SCHEMA_V1 = "alien-garden-resource-equations-v0.1"
+_EQUATIONS_SCHEMA = "alien-garden-resource-equations-v0.2"
 _EXPECTED_MEMBERS = frozenset(
     {
         "manifest.json",
@@ -307,10 +308,9 @@ def read_run_artifact(path: str | Path) -> RunArtifact:
                 f"manifest frame does not match scientific state at step {state.step}"
             )
     equations_document = _load_object(payloads["equations.json"], "resource equations")
-    if (
-        set(equations_document) != {"schema_version", "equations"}
-        or equations_document["schema_version"] != _EQUATIONS_SCHEMA
-    ):
+    if set(equations_document) != {"schema_version", "equations"} or equations_document[
+        "schema_version"
+    ] not in {_EQUATIONS_SCHEMA_V1, _EQUATIONS_SCHEMA}:
         raise ValueError("resource equations have unexpected keys or schema_version")
     equations = tuple(
         ResourceEquation.from_dict(item) for item in equations_document["equations"]

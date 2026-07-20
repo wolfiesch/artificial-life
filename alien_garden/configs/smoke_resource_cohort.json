@@ -10,7 +10,7 @@
     {
       "name": "uncoupled_control",
       "ecology": {
-        "schema_version": "alien-garden-resource-ecology-v0.1",
+        "schema_version": "alien-garden-resource-ecology-v0.2",
         "condition": "uncoupled_control",
         "resource": "nutrient",
         "input_schedule": [{"step": 1, "amount_per_cell": 0.01}],
@@ -21,13 +21,14 @@
         "capacity": 0.05,
         "coupling_activation_step": 3,
         "matter_growth_rate": 0.0,
-        "matter_growth_cap": 0.0
+        "matter_growth_cap": 0.0,
+        "matter_metabolic_cost_rate": 0.001
       }
     },
     {
       "name": "inert_resource",
       "ecology": {
-        "schema_version": "alien-garden-resource-ecology-v0.1",
+        "schema_version": "alien-garden-resource-ecology-v0.2",
         "condition": "inert_resource",
         "resource": "nutrient",
         "input_schedule": [{"step": 1, "amount_per_cell": 0.01}],
@@ -38,13 +39,14 @@
         "capacity": 0.05,
         "coupling_activation_step": 3,
         "matter_growth_rate": 0.0,
-        "matter_growth_cap": 0.0
+        "matter_growth_cap": 0.0,
+        "matter_metabolic_cost_rate": 0.001
       }
     },
     {
       "name": "static_consumable_resource",
       "ecology": {
-        "schema_version": "alien-garden-resource-ecology-v0.1",
+        "schema_version": "alien-garden-resource-ecology-v0.2",
         "condition": "static_consumable_resource",
         "resource": "nutrient",
         "input_schedule": [{"step": 1, "amount_per_cell": 0.01}],
@@ -55,13 +57,14 @@
         "capacity": 0.05,
         "coupling_activation_step": 3,
         "matter_growth_rate": 0.02,
-        "matter_growth_cap": 0.001
+        "matter_growth_cap": 0.001,
+        "matter_metabolic_cost_rate": 0.001
       }
     },
     {
       "name": "dynamic_consumable_resource",
       "ecology": {
-        "schema_version": "alien-garden-resource-ecology-v0.1",
+        "schema_version": "alien-garden-resource-ecology-v0.2",
         "condition": "dynamic_consumable_resource",
         "resource": "nutrient",
         "input_schedule": [{"step": 1, "amount_per_cell": 0.01}],
@@ -72,7 +75,8 @@
         "capacity": 0.05,
         "coupling_activation_step": 3,
         "matter_growth_rate": 0.02,
-        "matter_growth_cap": 0.001
+        "matter_growth_cap": 0.001,
+        "matter_metabolic_cost_rate": 0.001
       }
     }
   ]

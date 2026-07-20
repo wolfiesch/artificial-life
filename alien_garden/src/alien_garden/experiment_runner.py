@@ -85,7 +85,6 @@ def execute_experiment(
 
     for step in range(1, spec.steps + 1):
         resource, equation, consumption = dynamics.advance(resource, state)
-        equations.append(equation)
         for kind, amount in (
             (InterventionKind.RESOURCE_INPUT, equation.input_total),
             (InterventionKind.RESOURCE_REGENERATION, equation.regeneration_total),
@@ -96,7 +95,22 @@ def execute_experiment(
                 tracker.apply(
                     InterventionSpec(step, kind, spec.ecology.resource, amount)
                 )
-        state = dynamics.coupled_matter(engine.step(state), consumption)
+        previous = state
+        transported = engine.step(previous)
+        state, growth_total, metabolic_cost_total = dynamics.coupled_matter(
+            previous,
+            transported,
+            consumption,
+        )
+        equations.append(
+            equation.with_matter_accounting(
+                previous=previous,
+                transported=transported,
+                growth_total=growth_total,
+                metabolic_cost_total=metabolic_cost_total,
+                next_state=state,
+            )
+        )
         for intervention in scheduled.get(step, ()):
             tracker.apply(intervention)
         if step in spec.checkpoints:

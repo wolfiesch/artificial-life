@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from pathlib import Path
 from typing import Any, Mapping
@@ -19,7 +19,8 @@ import numpy as np
 
 from .contracts import WorldState
 
-ECOLOGY_SPEC_SCHEMA = "alien-garden-resource-ecology-v0.1"
+ECOLOGY_SPEC_SCHEMA_V1 = "alien-garden-resource-ecology-v0.1"
+ECOLOGY_SPEC_SCHEMA = "alien-garden-resource-ecology-v0.2"
 METRIC_DECLARATION_SCHEMA = "alien-garden-pattern-metrics-v0.1"
 METRIC_RESULTS_SCHEMA = "alien-garden-pattern-metric-results-v0.1"
 EQUATION_TOLERANCE = 1e-3
@@ -73,6 +74,8 @@ class EcologySpec:
     coupling_activation_step: int | None
     matter_growth_rate: float
     matter_growth_cap: float
+    matter_metabolic_cost_rate: float = 0.0
+    schema_version: str = ECOLOGY_SPEC_SCHEMA
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "input_schedule", tuple(self.input_schedule))
@@ -89,11 +92,14 @@ class EcologySpec:
             self.capacity,
             self.matter_growth_rate,
             self.matter_growth_cap,
+            self.matter_metabolic_cost_rate,
         )
         if any(not math.isfinite(value) or value < 0 for value in finite_non_negative):
             raise ValueError("ecology rates and bounds must be finite and non-negative")
         if self.regeneration_rate > 1 or self.loss_rate > 1:
             raise ValueError("regeneration and loss rates must be at most one")
+        if self.matter_metabolic_cost_rate > 1:
+            raise ValueError("matter metabolic cost rate must be at most one")
         if (
             self.coupling_activation_step is not None
             and self.coupling_activation_step < 1
@@ -101,9 +107,20 @@ class EcologySpec:
             raise ValueError("coupling activation step must be positive")
         if not self.consumable and self.consumption_rate != 0:
             raise ValueError("non-consumable resources must have zero consumption rate")
-        if self.matter_growth_rate and self.coupling_activation_step is None:
+        if (
+            self.matter_growth_rate or self.matter_metabolic_cost_rate
+        ) and self.coupling_activation_step is None:
             raise ValueError(
-                "matter growth requires an explicit coupling activation step"
+                "matter growth or metabolic cost requires an explicit coupling activation step"
+            )
+        if self.schema_version not in {ECOLOGY_SPEC_SCHEMA_V1, ECOLOGY_SPEC_SCHEMA}:
+            raise ValueError("unsupported ecology specification schema_version")
+        if (
+            self.schema_version == ECOLOGY_SPEC_SCHEMA_V1
+            and self.matter_metabolic_cost_rate != 0
+        ):
+            raise ValueError(
+                "v0.1 ecology specifications cannot declare metabolic cost"
             )
 
     @classmethod
@@ -120,11 +137,12 @@ class EcologySpec:
             coupling_activation_step=None,
             matter_growth_rate=0.0,
             matter_growth_cap=0.0,
+            matter_metabolic_cost_rate=0.0,
         )
 
     def to_dict(self) -> dict[str, Any]:
-        return {
-            "schema_version": ECOLOGY_SPEC_SCHEMA,
+        values = {
+            "schema_version": self.schema_version,
             "condition": self.condition.value,
             "resource": self.resource,
             "input_schedule": [item.to_dict() for item in self.input_schedule],
@@ -137,29 +155,32 @@ class EcologySpec:
             "matter_growth_rate": self.matter_growth_rate,
             "matter_growth_cap": self.matter_growth_cap,
         }
+        if self.schema_version == ECOLOGY_SPEC_SCHEMA:
+            values["matter_metabolic_cost_rate"] = self.matter_metabolic_cost_rate
+        return values
 
     @classmethod
     def from_dict(cls, values: Mapping[str, Any]) -> EcologySpec:
-        _require_keys(
-            values,
-            {
-                "schema_version",
-                "condition",
-                "resource",
-                "input_schedule",
-                "consumable",
-                "regeneration_rate",
-                "loss_rate",
-                "consumption_rate",
-                "capacity",
-                "coupling_activation_step",
-                "matter_growth_rate",
-                "matter_growth_cap",
-            },
-            "ecology specification",
-        )
-        if values["schema_version"] != ECOLOGY_SPEC_SCHEMA:
+        schema_version = str(values.get("schema_version", ""))
+        expected = {
+            "schema_version",
+            "condition",
+            "resource",
+            "input_schedule",
+            "consumable",
+            "regeneration_rate",
+            "loss_rate",
+            "consumption_rate",
+            "capacity",
+            "coupling_activation_step",
+            "matter_growth_rate",
+            "matter_growth_cap",
+        }
+        if schema_version == ECOLOGY_SPEC_SCHEMA:
+            expected.add("matter_metabolic_cost_rate")
+        elif schema_version != ECOLOGY_SPEC_SCHEMA_V1:
             raise ValueError("unsupported ecology specification schema_version")
+        _require_keys(values, expected, "ecology specification")
         activation = values["coupling_activation_step"]
         return cls(
             condition=ResourceCondition(str(values["condition"])),
@@ -175,6 +196,10 @@ class EcologySpec:
             coupling_activation_step=None if activation is None else int(activation),
             matter_growth_rate=float(values["matter_growth_rate"]),
             matter_growth_cap=float(values["matter_growth_cap"]),
+            matter_metabolic_cost_rate=float(
+                values.get("matter_metabolic_cost_rate", 0.0)
+            ),
+            schema_version=schema_version,
         )
 
 
@@ -226,6 +251,11 @@ class ResourceEquation:
     loss_total: float
     next_total: float
     tolerance: float = EQUATION_TOLERANCE
+    previous_matter_total: float | None = None
+    transported_matter_total: float | None = None
+    matter_growth_total: float | None = None
+    matter_metabolic_cost_total: float | None = None
+    next_matter_total: float | None = None
 
     def __post_init__(self) -> None:
         if self.step < 1:
@@ -245,6 +275,30 @@ class ResourceEquation:
             raise ValueError("resource equation state hashes must be SHA-256 values")
         if abs(self.next_total - self.expected_next_total) > self.tolerance:
             raise ValueError("resource equation totals do not reconcile")
+        matter_values = (
+            self.previous_matter_total,
+            self.transported_matter_total,
+            self.matter_growth_total,
+            self.matter_metabolic_cost_total,
+            self.next_matter_total,
+        )
+        if any(value is None for value in matter_values):
+            if any(value is not None for value in matter_values):
+                raise ValueError(
+                    "matter equation values must be all present or all absent"
+                )
+        else:
+            present = tuple(
+                float(value) for value in matter_values if value is not None
+            )
+            if any(not math.isfinite(value) or value < 0 for value in present):
+                raise ValueError(
+                    "matter equation values must be finite and non-negative"
+                )
+            if abs(self.matter_transport_residual or 0.0) > self.tolerance:
+                raise ValueError("Flow-Lenia transport does not conserve matter")
+            if abs(self.matter_residual or 0.0) > self.tolerance:
+                raise ValueError("matter growth and metabolic cost do not reconcile")
 
     @property
     def expected_next_total(self) -> float:
@@ -260,6 +314,61 @@ class ResourceEquation:
     def residual(self) -> float:
         return self.next_total - self.expected_next_total
 
+    @property
+    def matter_accounting_available(self) -> bool:
+        return self.previous_matter_total is not None
+
+    @property
+    def matter_transport_residual(self) -> float | None:
+        if not self.matter_accounting_available:
+            return None
+        assert self.transported_matter_total is not None
+        assert self.previous_matter_total is not None
+        return self.transported_matter_total - self.previous_matter_total
+
+    @property
+    def expected_next_matter_total(self) -> float | None:
+        if not self.matter_accounting_available:
+            return None
+        assert self.transported_matter_total is not None
+        assert self.matter_growth_total is not None
+        assert self.matter_metabolic_cost_total is not None
+        return (
+            self.transported_matter_total
+            + self.matter_growth_total
+            - self.matter_metabolic_cost_total
+        )
+
+    @property
+    def matter_residual(self) -> float | None:
+        expected = self.expected_next_matter_total
+        if expected is None:
+            return None
+        assert self.next_matter_total is not None
+        return self.next_matter_total - expected
+
+    def with_matter_accounting(
+        self,
+        *,
+        previous: WorldState,
+        transported: WorldState,
+        growth_total: float,
+        metabolic_cost_total: float,
+        next_state: WorldState,
+    ) -> ResourceEquation:
+        """Attach the matter-side balance for the same transition."""
+
+        if not (previous.step + 1 == transported.step == next_state.step == self.step):
+            raise ValueError("matter accounting states must match the equation step")
+        return replace(
+            self,
+            previous_matter_total=_matter_total(previous),
+            transported_matter_total=_matter_total(transported),
+            matter_growth_total=float(growth_total),
+            matter_metabolic_cost_total=float(metabolic_cost_total),
+            next_matter_total=_matter_total(next_state),
+        )
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "step": self.step,
@@ -273,27 +382,48 @@ class ResourceEquation:
             "next_total": self.next_total,
             "tolerance": self.tolerance,
             "residual": self.residual,
+            "previous_matter_total": self.previous_matter_total,
+            "transported_matter_total": self.transported_matter_total,
+            "matter_growth_total": self.matter_growth_total,
+            "matter_metabolic_cost_total": self.matter_metabolic_cost_total,
+            "next_matter_total": self.next_matter_total,
+            "matter_transport_residual": self.matter_transport_residual,
+            "matter_residual": self.matter_residual,
         }
 
     @classmethod
     def from_dict(cls, values: Mapping[str, Any]) -> ResourceEquation:
-        _require_keys(
-            values,
-            {
-                "step",
-                "previous_state_sha256",
-                "next_state_sha256",
-                "previous_total",
-                "input_total",
-                "regeneration_total",
-                "consumption_total",
-                "loss_total",
-                "next_total",
-                "tolerance",
-                "residual",
-            },
-            "resource equation",
-        )
+        legacy = {
+            "step",
+            "previous_state_sha256",
+            "next_state_sha256",
+            "previous_total",
+            "input_total",
+            "regeneration_total",
+            "consumption_total",
+            "loss_total",
+            "next_total",
+            "tolerance",
+            "residual",
+        }
+        matter = {
+            "previous_matter_total",
+            "transported_matter_total",
+            "matter_growth_total",
+            "matter_metabolic_cost_total",
+            "next_matter_total",
+            "matter_transport_residual",
+            "matter_residual",
+        }
+        keys = frozenset(values)
+        if keys not in {frozenset(legacy), frozenset(legacy | matter)}:
+            raise ValueError("resource equation has unexpected or missing keys")
+        has_matter = keys == frozenset(legacy | matter)
+
+        def optional_float(name: str) -> float | None:
+            value = values[name] if has_matter else None
+            return None if value is None else float(value)
+
         result = cls(
             step=int(values["step"]),
             previous_state_sha256=str(values["previous_state_sha256"]),
@@ -305,9 +435,24 @@ class ResourceEquation:
             loss_total=float(values["loss_total"]),
             next_total=float(values["next_total"]),
             tolerance=float(values["tolerance"]),
+            previous_matter_total=optional_float("previous_matter_total"),
+            transported_matter_total=optional_float("transported_matter_total"),
+            matter_growth_total=optional_float("matter_growth_total"),
+            matter_metabolic_cost_total=optional_float("matter_metabolic_cost_total"),
+            next_matter_total=optional_float("next_matter_total"),
         )
         if float(values["residual"]) != result.residual:
             raise ValueError("resource equation residual does not match totals")
+        if has_matter:
+            for name, actual in (
+                ("matter_transport_residual", result.matter_transport_residual),
+                ("matter_residual", result.matter_residual),
+            ):
+                stored = values[name]
+                if stored is None and actual is None:
+                    continue
+                if float(stored) != actual:
+                    raise ValueError(f"resource equation {name} does not match totals")
         return result
 
 
@@ -331,7 +476,9 @@ class ResourceDynamics:
                 "resource and matter states must describe the same world step"
             )
         input_field = np.full(self.shape, self._inputs.get(step, 0.0), dtype=np.float32)
-        pre_regeneration = previous.field + input_field
+        pre_capacity = previous.field + input_field
+        overflow = np.maximum(pre_capacity - np.float32(self.spec.capacity), 0.0)
+        pre_regeneration = pre_capacity - overflow
         regeneration = np.float32(self.spec.regeneration_rate) * np.maximum(
             np.float32(self.spec.capacity) - pre_regeneration, 0.0
         )
@@ -345,8 +492,8 @@ class ResourceDynamics:
             else np.zeros_like(available)
         )
         after_consumption = available - consumption
-        loss = np.float32(self.spec.loss_rate) * after_consumption
-        next_field = after_consumption - loss
+        field_loss = np.float32(self.spec.loss_rate) * after_consumption
+        next_field = after_consumption - field_loss
         next_state = ResourceFieldState(step=step, field=next_field)
         equation = ResourceEquation(
             step=step,
@@ -356,27 +503,49 @@ class ResourceDynamics:
             input_total=_total(input_field),
             regeneration_total=_total(regeneration),
             consumption_total=_total(consumption),
-            loss_total=_total(loss),
+            loss_total=_total(overflow) + _total(field_loss),
             next_total=next_state.total,
         )
         return next_state, equation, consumption
 
-    def coupled_matter(self, state: WorldState, consumption: np.ndarray) -> WorldState:
-        """Add declared bounded growth only at/after its explicit activation step."""
+    def coupled_matter(
+        self,
+        previous: WorldState,
+        transported: WorldState,
+        consumption: np.ndarray,
+    ) -> tuple[WorldState, float, float]:
+        """Apply shared metabolic cost and resource-funded bounded growth."""
 
         if (
             self.spec.coupling_activation_step is None
-            or state.step < self.spec.coupling_activation_step
-            or self.spec.matter_growth_rate == 0
+            or transported.step < self.spec.coupling_activation_step
         ):
-            return state
+            return transported, 0.0, 0.0
+        if (
+            previous.step + 1 != transported.step
+            or previous.fields.shape != transported.fields.shape
+            or consumption.shape != self.shape
+        ):
+            raise ValueError(
+                "matter metabolism inputs must describe one world transition"
+            )
+        metabolic_cost = (
+            np.float32(self.spec.matter_metabolic_cost_rate) * transported.fields
+        )
         growth = np.minimum(
             np.float32(self.spec.matter_growth_cap),
             np.float32(self.spec.matter_growth_rate) * consumption,
         )
-        fields = state.fields.copy()
-        fields[0] += growth
-        return WorldState(step=state.step, fields=fields)
+        previous_density = previous.fields.sum(axis=0, dtype=np.float32)
+        shares = np.divide(
+            previous.fields,
+            previous_density[None, :, :],
+            out=np.zeros_like(previous.fields),
+            where=previous_density[None, :, :] > 0,
+        )
+        fields = transported.fields - metabolic_cost + shares * growth[None, :, :]
+        next_state = WorldState(step=transported.step, fields=fields)
+        return next_state, _total(growth), _total(metabolic_cost)
 
 
 def validate_equations(equations: tuple[ResourceEquation, ...], steps: int) -> None:
@@ -384,6 +553,9 @@ def validate_equations(equations: tuple[ResourceEquation, ...], steps: int) -> N
 
     if len(equations) != steps:
         raise ValueError("resource equation records must cover every simulation step")
+    availability = {equation.matter_accounting_available for equation in equations}
+    if len(availability) > 1:
+        raise ValueError("matter accounting must cover all steps or no steps")
     for expected_step, equation in enumerate(equations, start=1):
         if equation.step != expected_step:
             raise ValueError("resource equation records must be consecutive")
@@ -393,6 +565,14 @@ def validate_equations(equations: tuple[ResourceEquation, ...], steps: int) -> N
                 raise ValueError("resource equation state hashes are not continuous")
             if abs(equation.previous_total - previous.next_total) > equation.tolerance:
                 raise ValueError("resource equation totals are not continuous")
+            if equation.matter_accounting_available:
+                assert equation.previous_matter_total is not None
+                assert previous.next_matter_total is not None
+                if (
+                    abs(equation.previous_matter_total - previous.next_matter_total)
+                    > equation.tolerance
+                ):
+                    raise ValueError("matter equation totals are not continuous")
 
 
 @dataclass(frozen=True, slots=True)
@@ -619,6 +799,10 @@ def scientific_state_sha256(matter: WorldState, resource: ResourceFieldState) ->
 
 def _total(field: np.ndarray) -> float:
     return float(field.sum(dtype=np.float64))
+
+
+def _matter_total(state: WorldState) -> float:
+    return float(state.fields.sum(dtype=np.float64))
 
 
 def _canonical_json(values: Mapping[str, Any]) -> bytes:

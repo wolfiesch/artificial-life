@@ -9,7 +9,15 @@ import pytest
 
 from alien_garden import read_run_artifact, run_matched_cohort
 from alien_garden.batch import load_cohort_config
-from alien_garden.ecology import ResourceFieldState
+from alien_garden.contracts import WorldState
+from alien_garden.ecology import (
+    ECOLOGY_SPEC_SCHEMA_V1,
+    EcologySpec,
+    ResourceCondition,
+    ResourceDynamics,
+    ResourceFieldState,
+    ResourceInput,
+)
 
 
 PROJECT = Path(__file__).parents[1]
@@ -26,6 +34,51 @@ def test_resource_field_is_immutable_and_validated() -> None:
         state.field[0, 0] = 2.0
     with pytest.raises(ValueError, match="finite and non-negative"):
         ResourceFieldState(step=0, field=np.array([[np.nan]], dtype=np.float32))
+
+
+def test_capacity_is_a_hard_bound_and_overflow_reconciles_as_loss() -> None:
+    specification = EcologySpec(
+        condition=ResourceCondition.INERT,
+        resource="nutrient",
+        input_schedule=(ResourceInput(step=1, amount_per_cell=0.1),),
+        consumable=False,
+        regeneration_rate=0.0,
+        loss_rate=0.0,
+        consumption_rate=0.0,
+        capacity=0.05,
+        coupling_activation_step=None,
+        matter_growth_rate=0.0,
+        matter_growth_cap=0.0,
+    )
+    dynamics = ResourceDynamics(specification, (2, 2))
+    previous = dynamics.initial_state()
+    matter = WorldState(step=0, fields=np.ones((1, 2, 2), dtype=np.float32))
+
+    current, equation, _ = dynamics.advance(previous, matter)
+
+    assert float(current.field.max()) == pytest.approx(0.05)
+    assert equation.input_total == pytest.approx(0.4)
+    assert equation.loss_total == pytest.approx(0.2)
+    assert equation.next_total == pytest.approx(0.2)
+
+
+def test_legacy_ecology_document_retains_its_run_identity_shape() -> None:
+    legacy = {
+        "schema_version": ECOLOGY_SPEC_SCHEMA_V1,
+        "condition": "uncoupled_control",
+        "resource": "nutrient",
+        "input_schedule": [],
+        "consumable": False,
+        "regeneration_rate": 0.0,
+        "loss_rate": 0.0,
+        "consumption_rate": 0.0,
+        "capacity": 0.0,
+        "coupling_activation_step": None,
+        "matter_growth_rate": 0.0,
+        "matter_growth_cap": 0.0,
+    }
+
+    assert EcologySpec.from_dict(legacy).to_dict() == legacy
 
 
 def test_declared_ecology_cohort_reconciles_and_replays_without_runner(
@@ -65,6 +118,9 @@ def test_declared_ecology_cohort_reconciles_and_replays_without_runner(
         assert run.metrics.to_dict()["pattern_persistence"] in (True, False)
         assert len(run.equations) == run.spec.steps
         for equation in run.equations:
+            assert equation.matter_accounting_available is True
+            assert equation.matter_transport_residual == pytest.approx(0.0, abs=1e-3)
+            assert equation.matter_residual == pytest.approx(0.0, abs=1e-3)
             assert equation.next_total == pytest.approx(
                 equation.previous_total
                 + equation.input_total
@@ -75,6 +131,25 @@ def test_declared_ecology_cohort_reconciles_and_replays_without_runner(
             )
         account = run.accounting.accounts[run.spec.ecology.resource]
         assert account.final == pytest.approx(run.resource_states[-1].total, abs=1e-3)
+        assert all(
+            float(resource.field.max(initial=0.0)) <= run.spec.ecology.capacity + 1e-7
+            for resource in run.resource_states
+        )
+
+        active = [
+            equation
+            for equation in run.equations
+            if equation.step >= (run.spec.ecology.coupling_activation_step or 10**9)
+        ]
+        assert all(
+            (equation.matter_metabolic_cost_total or 0.0) > 0 for equation in active
+        )
+        if run.spec.ecology.consumable:
+            assert any((equation.matter_growth_total or 0.0) > 0 for equation in active)
+        else:
+            assert all(
+                (equation.matter_growth_total or 0.0) == 0 for equation in active
+            )
 
     activation = loaded.spec.coupling_activation_step
     assert activation is not None
