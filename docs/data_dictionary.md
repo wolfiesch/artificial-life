@@ -16,6 +16,10 @@
 | `labels` | Causal-property statuses known from construction or tests |
 | `metadata` | Generator, renderer, intervention, and version information |
 
+EvoGrid v0.2 stores `configuration_id` and the complete `world_config` inside
+metadata. The run ID also includes the configuration, condition, and seed so two
+worlds cannot silently overwrite one another.
+
 ## Causal label values
 
 - `present`: supported by a declared causal test.
@@ -28,3 +32,21 @@
 - `ok`: the adapter produced a valid score.
 - `unsupported`: required source evidence was not present.
 - `error`: infrastructure or adapter failure. This blocks the smoke gate.
+
+## Paired analysis
+
+Development-cohort runs write `paired_analysis.json`.
+
+| Field | Meaning |
+|---|---|
+| `independent_unit` | Always `world_configuration` in EvoGrid v0.2 |
+| `seed_values` | Raw positive, control, and paired-difference values for each matched seed |
+| `canonical_delta` | Difference after normalizing the metric direction so positive means the evolving condition scored higher |
+| `median_canonical_delta` | Median of the 12 configuration-level mean differences |
+| `median_hierarchical_bootstrap_95_interval` | Interval from resampling configurations, then seeds within configurations |
+| `exact_two_sided_sign_flip_p` | Exact paired randomization result over configuration means |
+| `holm_adjusted_p` | Family-wise adjustment across the five measures in that comparison |
+
+A positive metric delta does not automatically mean the metric detects
+evolution. The causal reference is reported alongside the proxies precisely so
+their behavior can be compared rather than assumed.

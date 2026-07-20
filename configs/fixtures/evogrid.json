@@ -1,12 +1,23 @@
 {
   "fixture_id": "evogrid",
-  "version": "evogrid-v0.1",
+  "version": "evogrid-v0.2",
   "grid_size": 24,
   "steps": 128,
-  "environment_shift_step": 48,
-  "pre_shift_target": 3,
-  "post_shift_target": 12,
   "genome_values": 16,
+  "world_configurations": [
+    {"configuration_id": "baseline", "shift_step": 48, "pre_shift_target": 3, "post_shift_target": 12, "reward_sigma": 1.4, "selection_power": 4.0, "step_mutation_rate_multiplier": 1.0, "initial_center": 3, "initial_radius": 2},
+    {"configuration_id": "early_shift", "shift_step": 40, "pre_shift_target": 3, "post_shift_target": 12, "reward_sigma": 1.4, "selection_power": 4.0, "step_mutation_rate_multiplier": 1.0, "initial_center": 3, "initial_radius": 2},
+    {"configuration_id": "late_shift", "shift_step": 56, "pre_shift_target": 3, "post_shift_target": 12, "reward_sigma": 1.4, "selection_power": 4.0, "step_mutation_rate_multiplier": 1.0, "initial_center": 3, "initial_radius": 2},
+    {"configuration_id": "narrow_reward", "shift_step": 48, "pre_shift_target": 3, "post_shift_target": 12, "reward_sigma": 1.2, "selection_power": 4.0, "step_mutation_rate_multiplier": 1.0, "initial_center": 3, "initial_radius": 2},
+    {"configuration_id": "broad_reward", "shift_step": 48, "pre_shift_target": 3, "post_shift_target": 12, "reward_sigma": 1.6, "selection_power": 4.0, "step_mutation_rate_multiplier": 1.0, "initial_center": 3, "initial_radius": 2},
+    {"configuration_id": "weaker_selection", "shift_step": 48, "pre_shift_target": 3, "post_shift_target": 12, "reward_sigma": 1.4, "selection_power": 3.5, "step_mutation_rate_multiplier": 1.0, "initial_center": 3, "initial_radius": 2},
+    {"configuration_id": "stronger_selection", "shift_step": 48, "pre_shift_target": 3, "post_shift_target": 12, "reward_sigma": 1.4, "selection_power": 4.5, "step_mutation_rate_multiplier": 1.0, "initial_center": 3, "initial_radius": 2},
+    {"configuration_id": "lower_mutation", "shift_step": 48, "pre_shift_target": 3, "post_shift_target": 12, "reward_sigma": 1.4, "selection_power": 4.0, "step_mutation_rate_multiplier": 0.85, "initial_center": 3, "initial_radius": 2},
+    {"configuration_id": "higher_mutation", "shift_step": 48, "pre_shift_target": 3, "post_shift_target": 12, "reward_sigma": 1.4, "selection_power": 4.0, "step_mutation_rate_multiplier": 1.15, "initial_center": 3, "initial_radius": 2},
+    {"configuration_id": "lower_targets", "shift_step": 48, "pre_shift_target": 2, "post_shift_target": 11, "reward_sigma": 1.4, "selection_power": 4.0, "step_mutation_rate_multiplier": 1.0, "initial_center": 2, "initial_radius": 2},
+    {"configuration_id": "higher_targets", "shift_step": 48, "pre_shift_target": 4, "post_shift_target": 13, "reward_sigma": 1.4, "selection_power": 4.0, "step_mutation_rate_multiplier": 1.0, "initial_center": 4, "initial_radius": 2},
+    {"configuration_id": "combined_boundary", "shift_step": 44, "pre_shift_target": 2, "post_shift_target": 13, "reward_sigma": 1.5, "selection_power": 3.75, "step_mutation_rate_multiplier": 1.1, "initial_center": 2, "initial_radius": 2}
+  ],
   "conditions": [
     {"condition_id": "evolving", "inheritance_mode": "copy_with_mutation", "selection_driver": "genome_reward", "mutation_mode": "step", "mutation_rate": 0.18},
     {"condition_id": "no_mutation", "inheritance_mode": "copy_with_mutation", "selection_driver": "genome_reward", "mutation_mode": "none", "mutation_rate": 0.0},
@@ -17,4 +28,3 @@
     {"condition_id": "frozen", "inheritance_mode": "none", "selection_driver": "none", "mutation_mode": "none", "mutation_rate": 0.0}
   ]
 }
-

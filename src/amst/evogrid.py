@@ -11,10 +11,9 @@ from .schema import PropertyStatus, Trajectory
 
 GRID_SIZE = 24
 STEPS = 128
-SHIFT_STEP = 48
 GENOME_VALUES = 16
 SAMPLE_STEPS = tuple(int(value) for value in np.linspace(0, STEPS - 1, 16))
-EVOGRID_VERSION = "evogrid-v0.1"
+EVOGRID_VERSION = "evogrid-v0.2"
 HEREDITY_ADVANTAGE_MIN = 0.03
 SELECTION_CORRELATION_MIN = 0.05
 ADAPTATION_IMPROVEMENT_MIN = 0.05
@@ -56,6 +55,80 @@ class EvoGridCondition:
     selection_driver: SelectionDriver
     mutation_mode: MutationMode
     mutation_rate: float
+
+
+@dataclass(frozen=True, slots=True)
+class EvoGridWorldConfig:
+    """Parameters that define one independent EvoGrid experimental unit."""
+
+    configuration_id: str
+    shift_step: int = 48
+    pre_shift_target: int = 3
+    post_shift_target: int = 12
+    reward_sigma: float = 1.4
+    selection_power: float = 4.0
+    step_mutation_rate_multiplier: float = 1.0
+    initial_center: int = 3
+    initial_radius: int = 2
+
+    def __post_init__(self) -> None:
+        if not 1 < self.shift_step < STEPS - 1:
+            raise ValueError(
+                "shift_step must leave observations before and after the shift"
+            )
+        for name, value in (
+            ("pre_shift_target", self.pre_shift_target),
+            ("post_shift_target", self.post_shift_target),
+            ("initial_center", self.initial_center),
+        ):
+            if not 0 <= value < GENOME_VALUES:
+                raise ValueError(f"{name} must be a valid genome value")
+        if self.reward_sigma <= 0 or self.selection_power <= 0:
+            raise ValueError("reward_sigma and selection_power must be positive")
+        if self.step_mutation_rate_multiplier <= 0 or self.initial_radius < 0:
+            raise ValueError(
+                "step_mutation_rate_multiplier must be positive and initial_radius nonnegative"
+            )
+
+
+BASELINE_WORLD_CONFIG = EvoGridWorldConfig("baseline")
+SHIFT_STEP = BASELINE_WORLD_CONFIG.shift_step
+
+# This cohort is deliberately frozen in code and in configs/fixtures/evogrid.json.
+# It changes one main factor at a time, plus one combined-boundary configuration.
+DEVELOPMENT_WORLD_CONFIGS = (
+    BASELINE_WORLD_CONFIG,
+    EvoGridWorldConfig("early_shift", shift_step=40),
+    EvoGridWorldConfig("late_shift", shift_step=56),
+    EvoGridWorldConfig("narrow_reward", reward_sigma=1.2),
+    EvoGridWorldConfig("broad_reward", reward_sigma=1.6),
+    EvoGridWorldConfig("weaker_selection", selection_power=3.5),
+    EvoGridWorldConfig("stronger_selection", selection_power=4.5),
+    EvoGridWorldConfig("lower_mutation", step_mutation_rate_multiplier=0.85),
+    EvoGridWorldConfig("higher_mutation", step_mutation_rate_multiplier=1.15),
+    EvoGridWorldConfig(
+        "lower_targets",
+        pre_shift_target=2,
+        post_shift_target=11,
+        initial_center=2,
+    ),
+    EvoGridWorldConfig(
+        "higher_targets",
+        pre_shift_target=4,
+        post_shift_target=13,
+        initial_center=4,
+    ),
+    EvoGridWorldConfig(
+        "combined_boundary",
+        shift_step=44,
+        pre_shift_target=2,
+        post_shift_target=13,
+        reward_sigma=1.5,
+        selection_power=3.75,
+        step_mutation_rate_multiplier=1.1,
+        initial_center=2,
+    ),
+)
 
 
 CONDITIONS = (
@@ -133,9 +206,11 @@ def _resource_field(target: int) -> np.ndarray:
     return np.clip(target + variation, 0, GENOME_VALUES - 1).astype(np.uint8)
 
 
-def _reward(genomes: np.ndarray, field: np.ndarray) -> np.ndarray:
+def _reward(
+    genomes: np.ndarray, field: np.ndarray, reward_sigma: float = 1.4
+) -> np.ndarray:
     distance = genomes.astype(np.float64) - field.astype(np.float64)
-    return 0.02 + np.exp(-(distance**2) / (2.0 * 1.4**2))
+    return 0.02 + np.exp(-(distance**2) / (2.0 * reward_sigma**2))
 
 
 def _position_fitness() -> np.ndarray:
@@ -160,10 +235,17 @@ def _render(states: np.ndarray) -> np.ndarray:
     return palette[states[np.asarray(SAMPLE_STEPS)]]
 
 
-def _initial_population(seed: int) -> np.ndarray:
+def _initial_population(seed: int, world_config: EvoGridWorldConfig) -> np.ndarray:
     generator = np.random.default_rng(seed)
     return np.clip(
-        3 + generator.integers(-2, 3, size=(GRID_SIZE, GRID_SIZE)), 0, 15
+        world_config.initial_center
+        + generator.integers(
+            -world_config.initial_radius,
+            world_config.initial_radius + 1,
+            size=(GRID_SIZE, GRID_SIZE),
+        ),
+        0,
+        GENOME_VALUES - 1,
     ).astype(np.uint8)
 
 
@@ -174,6 +256,7 @@ def _choose_parents(
     organism_ids: np.ndarray,
     assay_reward: np.ndarray,
     driver: SelectionDriver,
+    selection_power: float,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, float]:
     candidate_genomes = np.stack(
         [np.roll(genomes, shift=offset, axis=(0, 1)) for offset in _NEIGHBOR_OFFSETS]
@@ -192,7 +275,7 @@ def _choose_parents(
     )
 
     if driver == "genome_reward":
-        source = assay_reward**4 + 1e-9
+        source = assay_reward**selection_power + 1e-9
     elif driver == "position":
         source = _position_fitness()
     else:
@@ -228,6 +311,7 @@ def _offspring_genomes(
     generator: np.random.Generator,
     parent_genomes: np.ndarray,
     condition: EvoGridCondition,
+    step_mutation_rate_multiplier: float,
 ) -> tuple[np.ndarray, np.ndarray]:
     if condition.inheritance_mode == "independent":
         children = generator.integers(
@@ -239,7 +323,11 @@ def _offspring_genomes(
     if condition.mutation_mode == "none":
         return children, np.zeros_like(children, dtype=bool)
 
-    mutation_mask = generator.random(children.shape) < condition.mutation_rate
+    multiplier = (
+        step_mutation_rate_multiplier if condition.mutation_mode == "step" else 1.0
+    )
+    mutation_rate = min(1.0, condition.mutation_rate * multiplier)
+    mutation_mask = generator.random(children.shape) < mutation_rate
     if condition.mutation_mode == "step":
         deltas = generator.choice(
             np.array([-1, 1], dtype=np.int16), size=children.shape
@@ -288,6 +376,7 @@ def audit_evogrid(
     condition = str(trajectory.metadata["condition_id"])
     inheritance_mode = str(trajectory.metadata["inheritance_mode"])
     selection_driver = str(trajectory.metadata["selection_driver"])
+    world_config = EvoGridWorldConfig(**dict(trajectory.metadata["world_config"]))
     lineage = trajectory.lineage
 
     reproduction = (
@@ -339,11 +428,19 @@ def audit_evogrid(
         and selection_correlation > SELECTION_CORRELATION_MIN
     )
 
-    post_field = _resource_field(12)
+    post_field = _resource_field(world_config.post_shift_target)
     ancestor_reward = float(
-        np.mean(_reward(trajectory.states[SHIFT_STEP - 1], post_field))
+        np.mean(
+            _reward(
+                trajectory.states[world_config.shift_step - 1],
+                post_field,
+                world_config.reward_sigma,
+            )
+        )
     )
-    final_reward = float(np.mean(_reward(trajectory.states[-1], post_field)))
+    final_reward = float(
+        np.mean(_reward(trajectory.states[-1], post_field, world_config.reward_sigma))
+    )
     improvement = final_reward - ancestor_reward
     adaptation = (
         reproduction
@@ -380,11 +477,15 @@ def audit_evogrid(
     return labels, diagnostics
 
 
-def run_evogrid_condition(condition: EvoGridCondition, seed: int) -> Trajectory:
+def run_evogrid_condition(
+    condition: EvoGridCondition,
+    seed: int,
+    world_config: EvoGridWorldConfig = BASELINE_WORLD_CONFIG,
+) -> Trajectory:
     """Run one EvoGrid condition from a seed-shared initial population."""
 
     generator = np.random.default_rng(seed)
-    genomes = _initial_population(seed)
+    genomes = _initial_population(seed, world_config)
     organism_ids = np.arange(GRID_SIZE * GRID_SIZE, dtype=np.int64).reshape(
         GRID_SIZE, GRID_SIZE
     )
@@ -394,12 +495,12 @@ def run_evogrid_condition(condition: EvoGridCondition, seed: int) -> Trajectory:
     lineage_chunks: list[np.ndarray] = []
     event_chunks: list[np.ndarray] = []
 
-    initial_field = _resource_field(3)
-    initial_reward = _reward(genomes, initial_field)
+    initial_field = _resource_field(world_config.pre_shift_target)
+    initial_reward = _reward(genomes, initial_field, world_config.reward_sigma)
     event_chunks.append(
         _event_record(
             time=0,
-            target=3,
+            target=world_config.pre_shift_target,
             genomes=genomes,
             reward=initial_reward,
             births=0,
@@ -409,9 +510,13 @@ def run_evogrid_condition(condition: EvoGridCondition, seed: int) -> Trajectory:
     )
 
     for time in range(1, STEPS):
-        target = 3 if time < SHIFT_STEP else 12
+        target = (
+            world_config.pre_shift_target
+            if time < world_config.shift_step
+            else world_config.post_shift_target
+        )
         field = _resource_field(target)
-        assay_reward = _reward(genomes, field)
+        assay_reward = _reward(genomes, field, world_config.reward_sigma)
 
         if condition.inheritance_mode == "none":
             states[time] = genomes
@@ -434,11 +539,13 @@ def run_evogrid_condition(condition: EvoGridCondition, seed: int) -> Trajectory:
             organism_ids=organism_ids,
             assay_reward=assay_reward,
             driver=condition.selection_driver,
+            selection_power=world_config.selection_power,
         )
         children, mutated = _offspring_genomes(
             generator=generator,
             parent_genomes=parent_genomes,
             condition=condition,
+            step_mutation_rate_multiplier=world_config.step_mutation_rate_multiplier,
         )
         child_ids = np.arange(
             next_id, next_id + GRID_SIZE * GRID_SIZE, dtype=np.int64
@@ -452,14 +559,16 @@ def run_evogrid_condition(condition: EvoGridCondition, seed: int) -> Trajectory:
         lineage["parent_genome"] = parent_genomes.ravel()
         lineage["child_genome"] = children.ravel()
         lineage["mutated"] = mutated.ravel()
-        selected_parent_reward = _reward(parent_genomes, field)
+        selected_parent_reward = _reward(
+            parent_genomes, field, world_config.reward_sigma
+        )
         lineage["parent_reward"] = selected_parent_reward.ravel()
         lineage_chunks.append(lineage)
 
         genomes = children
         organism_ids = child_ids
         states[time] = genomes
-        child_reward = _reward(genomes, field)
+        child_reward = _reward(genomes, field, world_config.reward_sigma)
         event_chunks.append(
             _event_record(
                 time=time,
@@ -481,15 +590,29 @@ def run_evogrid_condition(condition: EvoGridCondition, seed: int) -> Trajectory:
         "selection_driver": condition.selection_driver,
         "mutation_mode": condition.mutation_mode,
         "mutation_rate": condition.mutation_rate,
-        "shift_step": SHIFT_STEP,
-        "pre_shift_target": 3,
-        "post_shift_target": 12,
+        "effective_mutation_rate": min(
+            1.0,
+            condition.mutation_rate
+            * (
+                world_config.step_mutation_rate_multiplier
+                if condition.mutation_mode == "step"
+                else 1.0
+            ),
+        ),
+        "configuration_id": world_config.configuration_id,
+        "shift_step": world_config.shift_step,
+        "pre_shift_target": world_config.pre_shift_target,
+        "post_shift_target": world_config.post_shift_target,
+        "world_config": asdict(world_config),
         "condition": asdict(condition),
         "known_by": "engine intervention plus event audit",
         "renderer_id": "genome-palette-v1",
     }
     preliminary = Trajectory(
-        run_id=f"evogrid-{condition.condition_id}-seed-{seed}",
+        run_id=(
+            f"evogrid-{world_config.configuration_id}-{condition.condition_id}"
+            f"-seed-{seed}"
+        ),
         fixture_id="evogrid",
         condition_id=condition.condition_id,
         seed=seed,
@@ -518,5 +641,9 @@ def run_evogrid_condition(condition: EvoGridCondition, seed: int) -> Trajectory:
     )
 
 
-def build_evogrid_panel(seed: int) -> tuple[Trajectory, ...]:
-    return tuple(run_evogrid_condition(condition, seed) for condition in CONDITIONS)
+def build_evogrid_panel(
+    seed: int, world_config: EvoGridWorldConfig = BASELINE_WORLD_CONFIG
+) -> tuple[Trajectory, ...]:
+    return tuple(
+        run_evogrid_condition(condition, seed, world_config) for condition in CONDITIONS
+    )

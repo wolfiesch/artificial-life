@@ -1,6 +1,6 @@
 # EvoGrid causal-fixture protocol
 
-EvoGrid is a deliberately small control world. It exists to make causal truth
+EvoGrid v0.2 is a deliberately small control world. It exists to make causal truth
 inspectable; it is not intended to be biologically realistic or itself novel.
 
 ## World
@@ -48,6 +48,33 @@ That prevents environmental change or population-wide convergence from being
 mistaken for parent-child transmission.
 
 Persistent novelty (`N`) remains `unknown`. Ecological interaction (`E`) is
-`not_applicable` because v0.1 contains only one resource-competition mechanism and
+`not_applicable` because v0.2 contains only one resource-competition mechanism and
 does not yet include lineage-removal interaction assays.
 
+## Frozen development cohort
+
+The baseline world is repeated under 11 bounded parameter changes. Grid size,
+run length, renderer, causal-label definitions, and control interventions stay
+fixed. The random-churn control also stays at its defining 80% random-replacement
+rate; the lower/higher mutation worlds change only ordinary one-step mutation.
+
+| Configuration | Main change from baseline |
+|---|---|
+| `baseline` | Shift 3 to 12 at step 48; reward width 1.4; selection power 4.0; step mutation 0.18 |
+| `early_shift` | Shift at step 40 |
+| `late_shift` | Shift at step 56 |
+| `narrow_reward` | Reward width 1.2 |
+| `broad_reward` | Reward width 1.6 |
+| `weaker_selection` | Selection power 3.5 |
+| `stronger_selection` | Selection power 4.5 |
+| `lower_mutation` | Step-mutation rate multiplied by 0.85 |
+| `higher_mutation` | Step-mutation rate multiplied by 1.15 |
+| `lower_targets` | Targets 2 to 11; initial population centered at 2 |
+| `higher_targets` | Targets 4 to 13; initial population centered at 4 |
+| `combined_boundary` | Earlier and wider target shift plus bounded reward, selection, and mutation changes |
+
+Three matched seeds are run inside each configuration. A configuration is the
+independent experimental unit; seeds are repeated measurements within it. This
+development cohort was selected while the fixture was visible, so its results
+are useful for debugging and choosing future tests, not for a final scientific
+claim.

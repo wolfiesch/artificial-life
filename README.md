@@ -57,6 +57,22 @@ narrow label definitions and non-claims.
 After installing the optional vision dependencies, add pinned DINOv2 scores to
 the same causal panel with `--include-dino`.
 
+The v0.2 development cohort varies 12 world settings and averages three matched
+seeds inside each setting before comparing the evolving condition with broken
+heredity and neutral selection:
+
+```bash
+uv run amst-evogrid \
+  --output artifacts/evogrid-development-v0.2 \
+  --configuration-set development \
+  --seeds 101 202 303
+```
+
+That run also writes `paired_analysis.json`. Its exact paired test treats the 12
+world settings as the sample; it does not count 36 seeds as 36 independent
+experiments. Confidence intervals resample world settings first and seeds inside
+them second. See [`docs/paired_analysis_protocol.md`](docs/paired_analysis_protocol.md).
+
 ## Optional real DINOv2 visual metric
 
 The vision dependency group is optional because PyTorch and the pinned model are

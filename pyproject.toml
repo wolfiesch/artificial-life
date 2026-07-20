@@ -36,3 +36,6 @@ packages = ["src/amst"]
 [tool.pytest.ini_options]
 addopts = "-ra"
 testpaths = ["tests"]
+
+[tool.typos.files]
+extend-exclude = ["research/video-2g-CrQfYNtE/2g-CrQfYNtE.info.json"]

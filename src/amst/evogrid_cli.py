@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from .evogrid import BASELINE_WORLD_CONFIG, DEVELOPMENT_WORLD_CONFIGS
 from .evogrid_evaluate import run_evogrid_qualification
 
 
@@ -16,18 +17,30 @@ def main() -> int:
     parser.add_argument("--seeds", nargs="+", type=int, default=[101, 202, 303])
     parser.add_argument("--include-dino", action="store_true")
     parser.add_argument(
+        "--configuration-set",
+        choices=("baseline", "development"),
+        default="baseline",
+        help="baseline runs one world; development runs the frozen 12-world cohort",
+    )
+    parser.add_argument(
         "--cache-dir",
         type=Path,
         default=Path("artifacts/embedding-cache/dinov2-base"),
     )
     parser.add_argument("--device", choices=("auto", "mps", "cpu"), default="auto")
     args = parser.parse_args()
+    world_configs = (
+        DEVELOPMENT_WORLD_CONFIGS
+        if args.configuration_set == "development"
+        else (BASELINE_WORLD_CONFIG,)
+    )
     _, checks = run_evogrid_qualification(
         args.output,
         tuple(args.seeds),
         include_dino=args.include_dino,
         cache_dir=args.cache_dir,
         device=args.device,
+        world_configs=world_configs,
     )
     failed = [item for item in checks if not item["passed"]]
     print(
