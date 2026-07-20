@@ -5,8 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from amst.behavioral_redteam import run_behavioral_redteam
+from amst.behavioral_redteam import V2_EXPECTED_OUTCOMES, run_behavioral_redteam
 from amst.evogrid import BASELINE_WORLD_CONFIG
+from amst.metrics.behavioral import evogrid_behavioral_metrics_v2
 
 
 def test_behavioral_redteam_preserves_resistance_and_limitations(
@@ -65,3 +66,28 @@ def test_behavioral_redteam_config_matches_declared_outcomes(tmp_path: Path) -> 
     assert config["expected_outcomes"] == {
         attack["attack_id"]: attack["expected_outcome"] for attack in attacks
     }
+
+
+def test_v2_behavioral_redteam_closes_v1_exposures(tmp_path: Path) -> None:
+    output = tmp_path / "behavioral-redteam-v2"
+    attacks, checks = run_behavioral_redteam(
+        output,
+        fixture_seed=101,
+        search_seeds=(1001,),
+        world_configs=(BASELINE_WORLD_CONFIG,),
+        metrics=evogrid_behavioral_metrics_v2(),
+        expected_outcomes=V2_EXPECTED_OUTCOMES,
+        schema_version="behavioral-redteam-v0.2",
+    )
+    assert all(check["passed"] for check in checks)
+    assert all(attack["observed_outcome"] != "limitation_exposed" for attack in attacks)
+    outcomes = {attack["attack_id"]: attack["observed_outcome"] for attack in attacks}
+    assert outcomes["sampling_alias_hidden_burst"] == "resisted"
+    assert outcomes["event_shift_retiming_without_state_change"] == (
+        "rejected_invalid_evidence"
+    )
+    assert outcomes["event_reward_falsification"] == "rejected_invalid_evidence"
+
+    root = Path(__file__).resolve().parents[1]
+    config = json.loads((root / "configs/redteam/behavioral_v0.2.json").read_text())
+    assert config["expected_outcomes"] == V2_EXPECTED_OUTCOMES

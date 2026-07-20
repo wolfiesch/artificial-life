@@ -1,0 +1,22 @@
+{
+  "schema_version": "metric-panel-v0.2",
+  "panel_id": "evogrid-behavioral-development-v0.2",
+  "control_boundary": "defended development candidates; not hidden, sealed, or confirmatory",
+  "renderer_inputs_allowed": false,
+  "metrics": [
+    {
+      "metric_id": "evogrid_state_dynamics_novelty",
+      "metric_version": "0.2.0-development",
+      "required_fields": ["states"],
+      "sampling_policy": "equal-weight mean of declared long-timescale score and every-step score",
+      "score_direction": "higher"
+    },
+    {
+      "metric_id": "evogrid_adaptive_response",
+      "metric_version": "0.2.0-development",
+      "required_fields": ["events", "states"],
+      "evidence_policy": "verify target schedule, mean genomes, and rewards against states and frozen world_config",
+      "score_direction": "higher"
+    }
+  ]
+}

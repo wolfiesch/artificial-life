@@ -6,6 +6,7 @@ from pathlib import Path
 from amst.artifacts import write_json, write_trajectory
 from amst.behavioral_evaluate import run_behavioral_regression
 from amst.evogrid import BASELINE_WORLD_CONFIG, build_evogrid_panel
+from amst.metrics.behavioral import evogrid_behavioral_metrics_v2
 from amst.transforms import build_appearance_panel
 
 
@@ -70,3 +71,23 @@ def test_behavioral_regression_refuses_failed_source(tmp_path: Path) -> None:
         assert str(error) == "source visual qualification has failed experiment gates"
     else:
         raise AssertionError("failed visual source should be rejected")
+
+
+def test_v2_behavioral_regression_uses_defended_versions(tmp_path: Path) -> None:
+    source = tmp_path / "visual-source-v2"
+    output = tmp_path / "behavioral-output-v2"
+    _visual_source(source)
+    checks, summary = run_behavioral_regression(
+        source,
+        output,
+        causal_seeds=(101,),
+        causal_world_configs=(BASELINE_WORLD_CONFIG,),
+        metrics=evogrid_behavioral_metrics_v2(),
+        schema_version="behavioral-regression-v0.2",
+    )
+    assert all(check["passed"] for check in checks)
+    assert summary["schema_version"] == "behavioral-regression-v0.2"
+    assert summary["metric_versions"] == {
+        "evogrid_adaptive_response": "0.2.0-development",
+        "evogrid_state_dynamics_novelty": "0.2.0-development",
+    }

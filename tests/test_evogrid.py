@@ -20,6 +20,8 @@ from amst.evogrid import (
     STEPS,
     build_evogrid_panel,
     run_evogrid_condition,
+    evogrid_resource_field,
+    evogrid_reward,
 )
 from amst.evogrid_evaluate import run_evogrid_qualification
 
@@ -58,6 +60,21 @@ def test_evolving_condition_improves_in_common_garden() -> None:
     assert evolving.events is not None
     assert evolving.events[SHIFT_STEP - 1]["environment_target"] == 3
     assert evolving.events[SHIFT_STEP]["environment_target"] == 12
+
+
+def test_public_reward_helpers_reproduce_logged_scientific_reward() -> None:
+    evolving = build_evogrid_panel(101)[0]
+    assert evolving.events is not None
+    world_config = evolving.metadata["world_config"]
+    for step in (0, SHIFT_STEP, STEPS - 1):
+        target = int(evolving.events[step]["environment_target"])
+        field = evogrid_resource_field(target)
+        reward = evogrid_reward(
+            evolving.states[step], field, float(world_config["reward_sigma"])
+        )
+        assert float(evolving.events[step]["mean_reward"]) == pytest.approx(
+            float(reward.mean()), abs=1e-6
+        )
 
 
 def test_machine_readable_configs_match_the_engine() -> None:

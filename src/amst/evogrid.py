@@ -207,11 +207,31 @@ def _resource_field(target: int) -> np.ndarray:
     return np.clip(target + variation, 0, GENOME_VALUES - 1).astype(np.uint8)
 
 
+def evogrid_resource_field(target: int) -> np.ndarray:
+    """Return the scientific resource field used by the EvoGrid engine."""
+
+    if not 0 <= target < GENOME_VALUES:
+        raise ValueError("target must be a valid genome value")
+    return _resource_field(target)
+
+
 def _reward(
     genomes: np.ndarray, field: np.ndarray, reward_sigma: float = 1.4
 ) -> np.ndarray:
     distance = genomes.astype(np.float64) - field.astype(np.float64)
     return 0.02 + np.exp(-(distance**2) / (2.0 * reward_sigma**2))
+
+
+def evogrid_reward(
+    genomes: np.ndarray, field: np.ndarray, reward_sigma: float
+) -> np.ndarray:
+    """Recompute EvoGrid reward from scientific state and world parameters."""
+
+    if genomes.shape != field.shape:
+        raise ValueError("genomes and resource field must have the same shape")
+    if reward_sigma <= 0:
+        raise ValueError("reward_sigma must be positive")
+    return _reward(genomes, field, reward_sigma)
 
 
 def _position_fitness() -> np.ndarray:

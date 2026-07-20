@@ -18,6 +18,7 @@ from .artifacts import (
 from .evaluate import score_all
 from .evogrid import DEVELOPMENT_WORLD_CONFIGS, EvoGridWorldConfig, build_evogrid_panel
 from .hashing import canonical_json_sha256
+from .metrics.base import MetricAdapter
 from .metrics.behavioral import evogrid_behavioral_metrics
 from .schema import MetricResult, Trajectory
 from .statistics import build_paired_analysis
@@ -86,7 +87,9 @@ def _result_lookup(results: list[MetricResult]) -> dict[tuple[str, str], MetricR
 
 
 def _render_invariance_checks(
-    trajectories: tuple[Trajectory, ...], results: list[MetricResult]
+    trajectories: tuple[Trajectory, ...],
+    results: list[MetricResult],
+    metrics: tuple[MetricAdapter, ...],
 ) -> list[dict[str, Any]]:
     expected_transforms = {item.transform_id for item in APPEARANCE_TRANSFORMS}
     groups: dict[str, list[Trajectory]] = defaultdict(list)
@@ -96,7 +99,7 @@ def _render_invariance_checks(
             raise ValueError(f"trajectory lacks source_run_id: {trajectory.run_id}")
         groups[source_run_id].append(trajectory)
     lookup = _result_lookup(results)
-    metric_ids = [metric.metric_id for metric in evogrid_behavioral_metrics()]
+    metric_ids = [metric.metric_id for metric in metrics]
     checks: list[dict[str, Any]] = []
     for source_run_id, variants in sorted(groups.items()):
         transform_ids = {
@@ -183,6 +186,7 @@ def _causal_checks(
     results: list[MetricResult],
     analysis: dict[str, Any],
     expected_configuration_count: int,
+    metrics: tuple[MetricAdapter, ...],
 ) -> list[dict[str, Any]]:
     lookup = _result_lookup(results)
     by_panel: dict[tuple[str, int], dict[str, Trajectory]] = defaultdict(dict)
@@ -222,11 +226,9 @@ def _causal_checks(
     return [
         {
             "check_id": "causal_metric_matrix_complete",
-            "passed": len(results)
-            == len(trajectories) * len(evogrid_behavioral_metrics()),
+            "passed": len(results) == len(trajectories) * len(metrics),
             "detail": (
-                f"results={len(results)} "
-                f"expected={len(trajectories) * len(evogrid_behavioral_metrics())}"
+                f"results={len(results)} expected={len(trajectories) * len(metrics)}"
             ),
         },
         {
@@ -336,6 +338,8 @@ def run_behavioral_regression(
     *,
     causal_seeds: tuple[int, ...] = DEFAULT_CAUSAL_SEEDS,
     causal_world_configs: tuple[EvoGridWorldConfig, ...] = DEVELOPMENT_WORLD_CONFIGS,
+    metrics: tuple[MetricAdapter, ...] | None = None,
+    schema_version: str = BEHAVIORAL_REGRESSION_VERSION,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Run exact renderer invariance and visible causal-development checks."""
 
@@ -348,11 +352,17 @@ def run_behavioral_regression(
     if source_summary.get("error_metric_result_count") != 0:
         raise ValueError("source visual qualification contains metric errors")
 
+    selected_metrics = evogrid_behavioral_metrics() if metrics is None else metrics
+    if not selected_metrics:
+        raise ValueError("at least one behavioral metric is required")
+    metric_ids = [metric.metric_id for metric in selected_metrics]
+    if len(metric_ids) != len(set(metric_ids)):
+        raise ValueError("behavioral metric IDs must be unique within a panel")
+
     fixture_roots = sorted((source_qualification / "fixtures").iterdir())
     rendered = tuple(load_artifact_trajectory(path) for path in fixture_roots)
-    metrics = evogrid_behavioral_metrics()
-    rendered_results = score_all(rendered, metrics)
-    checks = _render_invariance_checks(rendered, rendered_results)
+    rendered_results = score_all(rendered, selected_metrics)
+    checks = _render_invariance_checks(rendered, rendered_results, selected_metrics)
 
     causal = tuple(
         trajectory
@@ -360,7 +370,7 @@ def run_behavioral_regression(
         for seed in causal_seeds
         for trajectory in build_evogrid_panel(seed, world_config)
     )
-    causal_results = score_all(causal, metrics)
+    causal_results = score_all(causal, selected_metrics)
     analysis = build_paired_analysis(causal, causal_results)
     checks.extend(
         _causal_checks(
@@ -368,6 +378,7 @@ def run_behavioral_regression(
             causal_results,
             analysis,
             expected_configuration_count=len(causal_world_configs),
+            metrics=selected_metrics,
         )
     )
 
@@ -375,7 +386,7 @@ def run_behavioral_regression(
     source_ids = {str(trajectory.metadata["source_run_id"]) for trajectory in rendered}
     condition_means = _condition_means(causal, causal_results)
     summary: dict[str, Any] = {
-        "schema_version": BEHAVIORAL_REGRESSION_VERSION,
+        "schema_version": schema_version,
         "environment": environment_record(),
         "control_boundary": (
             "visible development regression; not hidden, sealed, or confirmatory"
@@ -384,11 +395,14 @@ def run_behavioral_regression(
         "source_qualification_reported_summary_sha256": source_summary.get(
             "summary_sha256"
         ),
-        "metric_ids": [metric.metric_id for metric in metrics],
+        "metric_ids": metric_ids,
+        "metric_versions": {
+            metric.metric_id: metric.version for metric in selected_metrics
+        },
         "source_trajectory_count": len(source_ids),
         "rendered_trajectory_count": len(rendered),
         "rendered_metric_result_count": len(rendered_results),
-        "invariance_comparison_count": len(source_ids) * len(metrics),
+        "invariance_comparison_count": len(source_ids) * len(selected_metrics),
         "causal_seed_count": len(causal_seeds),
         "causal_world_configuration_count": len(causal_world_configs),
         "causal_trajectory_count": len(causal),
