@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Literal
+from typing import Final, Literal
 
 import numpy as np
 
@@ -13,36 +13,81 @@ TransformFamily = Literal[
     "identity",
     "brightness",
     "gamma",
+    "contrast",
     "translation",
+    "box_blur",
+    "alternate_renderer",
+    "grayscale",
+    "invert",
+]
+TransformPolicyClass = Literal[
+    "identity",
+    "mild_nuisance",
     "alternate_renderer",
 ]
+
+APPEARANCE_PANEL_ID: Final = "appearance-v0.2"
 
 
 @dataclass(frozen=True, slots=True)
 class AppearanceTransform:
     transform_id: str
     family: TransformFamily
+    policy_class: TransformPolicyClass
     factor: float | None = None
     shift_y: int = 0
     shift_x: int = 0
     channel_order: tuple[int, int, int] = (0, 1, 2)
+    blur_radius: int = 0
 
 
 APPEARANCE_TRANSFORMS = (
-    AppearanceTransform("canonical", "identity"),
-    AppearanceTransform("brightness_85", "brightness", factor=0.85),
-    AppearanceTransform("brightness_115", "brightness", factor=1.15),
-    AppearanceTransform("gamma_85", "gamma", factor=0.85),
+    AppearanceTransform("canonical", "identity", "identity"),
+    AppearanceTransform(
+        "brightness_85", "brightness", "mild_nuisance", factor=0.85
+    ),
+    AppearanceTransform(
+        "brightness_115", "brightness", "mild_nuisance", factor=1.15
+    ),
+    AppearanceTransform("gamma_85", "gamma", "mild_nuisance", factor=0.85),
+    AppearanceTransform("gamma_115", "gamma", "mild_nuisance", factor=1.15),
+    AppearanceTransform(
+        "contrast_85", "contrast", "mild_nuisance", factor=0.85
+    ),
     AppearanceTransform(
         "translate_y2_xminus3",
         "translation",
+        "mild_nuisance",
         shift_y=2,
         shift_x=-3,
     ),
     AppearanceTransform(
+        "soft_rasterizer_box_blur_1",
+        "box_blur",
+        "alternate_renderer",
+        blur_radius=1,
+    ),
+    AppearanceTransform(
         "alternate_palette_bgr",
         "alternate_renderer",
+        "alternate_renderer",
         channel_order=(2, 1, 0),
+    ),
+    AppearanceTransform(
+        "alternate_palette_gbr",
+        "alternate_renderer",
+        "alternate_renderer",
+        channel_order=(1, 2, 0),
+    ),
+    AppearanceTransform(
+        "grayscale_luma",
+        "grayscale",
+        "alternate_renderer",
+    ),
+    AppearanceTransform(
+        "inverted_palette",
+        "invert",
+        "alternate_renderer",
     ),
 )
 
@@ -65,16 +110,49 @@ def transform_frames(frames: np.ndarray, transform: AppearanceTransform) -> np.n
         normalized = frames.astype(np.float32) / 255.0
         output = np.rint(255.0 * normalized**transform.factor)
         output = np.clip(output, 0, 255).astype(np.uint8)
+    elif transform.family == "contrast":
+        if transform.factor is None or transform.factor <= 0:
+            raise ValueError("contrast transforms require a positive factor")
+        centered = frames.astype(np.float32) - 127.5
+        output = np.rint(centered * transform.factor + 127.5)
+        output = np.clip(output, 0, 255).astype(np.uint8)
     elif transform.family == "translation":
         output = np.roll(
             frames,
             shift=(transform.shift_y, transform.shift_x),
             axis=(1, 2),
         )
+    elif transform.family == "box_blur":
+        if transform.blur_radius < 1:
+            raise ValueError("box blur transforms require a positive radius")
+        accumulator = np.zeros(frames.shape, dtype=np.uint32)
+        width = 2 * transform.blur_radius + 1
+        for shift_y in range(-transform.blur_radius, transform.blur_radius + 1):
+            for shift_x in range(
+                -transform.blur_radius, transform.blur_radius + 1
+            ):
+                accumulator += np.roll(
+                    frames,
+                    shift=(shift_y, shift_x),
+                    axis=(1, 2),
+                )
+        divisor = width * width
+        output = ((accumulator + divisor // 2) // divisor).astype(np.uint8)
     elif transform.family == "alternate_renderer":
         if sorted(transform.channel_order) != [0, 1, 2]:
             raise ValueError("channel_order must be a permutation of RGB channels")
         output = frames[..., list(transform.channel_order)]
+    elif transform.family == "grayscale":
+        values = frames.astype(np.uint16)
+        luma = (
+            77 * values[..., 0]
+            + 150 * values[..., 1]
+            + 29 * values[..., 2]
+            + 128
+        ) >> 8
+        output = np.repeat(luma[..., None], 3, axis=-1).astype(np.uint8)
+    elif transform.family == "invert":
+        output = 255 - frames
     else:
         raise ValueError(f"unsupported transform family: {transform.family}")
     return np.ascontiguousarray(output)
@@ -97,6 +175,7 @@ def apply_appearance_transform(
             "source_event_sha256": trajectory.event_sha256,
             "source_lineage_sha256": trajectory.lineage_sha256,
             "source_renderer_id": trajectory.metadata.get("renderer_id", "unspecified"),
+            "appearance_panel_id": APPEARANCE_PANEL_ID,
             "renderer_id": (
                 f"{trajectory.metadata.get('renderer_id', 'unspecified')}"
                 f"+{transform.transform_id}"

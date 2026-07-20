@@ -1,0 +1,20 @@
+{
+  "panel_id": "appearance-v0.2",
+  "source_cohort_id": "smoke-plus-evogrid-v0.2",
+  "source_of_truth": "raw_trajectory_state",
+  "required_invariants": ["state_hash", "event_hash", "lineage_hash", "sample_steps", "causal_labels"],
+  "transforms": [
+    {"transform_id": "canonical", "family": "identity", "policy_class": "identity", "factor": null, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2], "blur_radius": 0},
+    {"transform_id": "brightness_85", "family": "brightness", "policy_class": "mild_nuisance", "factor": 0.85, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2], "blur_radius": 0},
+    {"transform_id": "brightness_115", "family": "brightness", "policy_class": "mild_nuisance", "factor": 1.15, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2], "blur_radius": 0},
+    {"transform_id": "gamma_85", "family": "gamma", "policy_class": "mild_nuisance", "factor": 0.85, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2], "blur_radius": 0},
+    {"transform_id": "gamma_115", "family": "gamma", "policy_class": "mild_nuisance", "factor": 1.15, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2], "blur_radius": 0},
+    {"transform_id": "contrast_85", "family": "contrast", "policy_class": "mild_nuisance", "factor": 0.85, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2], "blur_radius": 0},
+    {"transform_id": "translate_y2_xminus3", "family": "translation", "policy_class": "mild_nuisance", "factor": null, "shift_y": 2, "shift_x": -3, "channel_order": [0, 1, 2], "blur_radius": 0},
+    {"transform_id": "soft_rasterizer_box_blur_1", "family": "box_blur", "policy_class": "alternate_renderer", "factor": null, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2], "blur_radius": 1},
+    {"transform_id": "alternate_palette_bgr", "family": "alternate_renderer", "policy_class": "alternate_renderer", "factor": null, "shift_y": 0, "shift_x": 0, "channel_order": [2, 1, 0], "blur_radius": 0},
+    {"transform_id": "alternate_palette_gbr", "family": "alternate_renderer", "policy_class": "alternate_renderer", "factor": null, "shift_y": 0, "shift_x": 0, "channel_order": [1, 2, 0], "blur_radius": 0},
+    {"transform_id": "grayscale_luma", "family": "grayscale", "policy_class": "alternate_renderer", "factor": null, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2], "blur_radius": 0},
+    {"transform_id": "inverted_palette", "family": "invert", "policy_class": "alternate_renderer", "factor": null, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2], "blur_radius": 0}
+  ]
+}

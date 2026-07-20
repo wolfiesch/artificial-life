@@ -24,7 +24,7 @@ Updated: July 19, 2026
 | Full MODES causal cohort | Development-qualified | 252 trajectories, 2,016 results, 296/296 gates, and 0 metric errors in the pre-commit run |
 | Evaluator mutation suite | Passing | 4/4 corruptions caught by exactly the intended gates |
 | ALife Lab replay and live prototype | Passing | 252 saved EvoGrid runs plus real in-memory execution; black Canvas UI; shared adapter contract |
-| Expanded appearance panel | Implemented; model run pending | 12 sources x 12 renderings; 144 state-identical visual trajectories |
+| Expanded appearance panel | Experiment valid; robustness failures exposed | 144 trajectories, 288 DINO/CLIP results, 126/126 experiment gates, 0 model errors |
 
 ## Built in the project so far
 
@@ -109,6 +109,14 @@ Updated: July 19, 2026
 
 ## Development observations, not conclusions
 
+- The expanded appearance run completed all 144 trajectories and 288 model
+  results with 126/126 experiment-integrity gates and zero inference errors.
+- CLIP's ordering fell to Spearman 0.825 under the soft rasterizer, with one
+  source moving five rank positions. DINOv2 fell to 0.825 under grayscale, with
+  a maximum four-position rank shift.
+- Only 9 of 22 visible development policies passed: CLIP passed 4 of 11 and
+  DINOv2 passed 5 of 11. Thirteen failures show that a correct experiment is not
+  the same as a rendering-robust metric.
 - DINOv2 scored the evolving condition highest in this toy renderer, but also scored a palette-cycling rendering above its raw-state-identical fixed-palette pair.
 - The causal common-garden reference separated evolving from both broken heredity and neutral selection in all 12 worlds (median paired improvements about 0.879 in the three-seed pre-commit run).
 - Entropy and compression moved in the wrong direction in all 12 worlds for both primary comparisons: the causally broken controls scored higher than genuine adaptation.

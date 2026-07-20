@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import Any, Final, Literal
 
 import numpy as np
 
@@ -15,6 +15,7 @@ from .artifacts import (
     write_trajectory,
 )
 from .evaluate import score_all
+from .evogrid import build_evogrid_panel
 from .fixtures import build_smoke_fixtures
 from .hashing import canonical_json_sha256
 from .integrity import appearance_provenance_checks, metric_direction_checks
@@ -22,6 +23,23 @@ from .metrics.clip import AsalClipHistoricalNovelty
 from .metrics.dino import DinoV2HistoricalNovelty
 from .schema import MetricResult, ScoreDirection, Trajectory
 from .transforms import APPEARANCE_TRANSFORMS, build_appearance_panel
+
+VisualSourceSet = Literal["smoke", "expanded"]
+EXPANDED_SOURCE_COHORT_ID: Final = "smoke-plus-evogrid-v0.2"
+
+
+def build_visual_source_cohort(
+    seed: int,
+    source_set: VisualSourceSet = "expanded",
+) -> tuple[Trajectory, ...]:
+    """Return five smoke probes plus seven matched EvoGrid conditions."""
+
+    smoke = build_smoke_fixtures(seed)
+    if source_set == "smoke":
+        return smoke
+    if source_set == "expanded":
+        return smoke + build_evogrid_panel(seed)
+    raise ValueError(f"unsupported visual source set: {source_set}")
 
 
 def _average_ranks(values: np.ndarray) -> np.ndarray:
@@ -100,7 +118,28 @@ def build_transform_analysis(
             rank_correlation = spearman_rank_correlation(
                 canonical_values, transformed_values
             )
-            if transform.family == "alternate_renderer":
+            canonical_ranks = _average_ranks(
+                -np.asarray(canonical_values, dtype=np.float64)
+            ) + 1.0
+            transformed_ranks = _average_ranks(
+                -np.asarray(transformed_values, dtype=np.float64)
+            ) + 1.0
+            rank_shifts = transformed_ranks - canonical_ranks
+            for pair, canonical_rank, transformed_rank, rank_shift in zip(
+                pairs,
+                canonical_ranks,
+                transformed_ranks,
+                rank_shifts,
+                strict=True,
+            ):
+                pair.update(
+                    {
+                        "canonical_rank": float(canonical_rank),
+                        "transformed_rank": float(transformed_rank),
+                        "rank_shift": float(rank_shift),
+                    }
+                )
+            if transform.policy_class == "alternate_renderer":
                 preliminary_policy = (
                     "pass"
                     if rank_correlation is not None and rank_correlation > 0.90
@@ -122,6 +161,7 @@ def build_transform_analysis(
                     "metric_id": metric_id,
                     "transform_id": transform.transform_id,
                     "transform_family": transform.family,
+                    "transform_policy_class": transform.policy_class,
                     "pair_count": len(pairs),
                     "pairs": pairs,
                     "mean_delta": float(np.mean(deltas)) if len(deltas) else None,
@@ -134,12 +174,22 @@ def build_transform_analysis(
                     ),
                     "paired_standardized_mean_change": standardized_change,
                     "cross_fixture_spearman": rank_correlation,
+                    "mean_absolute_rank_shift": (
+                        float(np.mean(np.abs(rank_shifts)))
+                        if len(rank_shifts)
+                        else None
+                    ),
+                    "maximum_absolute_rank_shift": (
+                        float(np.max(np.abs(rank_shifts)))
+                        if len(rank_shifts)
+                        else None
+                    ),
                     "preliminary_policy_name": preliminary_policy_name,
                     "preliminary_development_policy_result": preliminary_policy,
                 }
             )
     return {
-        "schema_version": "visual-transform-analysis-v0.1",
+        "schema_version": "visual-transform-analysis-v0.2",
         "status": "development_only",
         "source_fixture_count": len(source_ids),
         "transform_count": len(APPEARANCE_TRANSFORMS),
@@ -152,9 +202,45 @@ def visual_checks(
     results: list[MetricResult],
     metric_count: int,
     expected_directions: dict[str, ScoreDirection] | None = None,
+    expected_source_count: int | None = None,
+    analysis: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     checks = appearance_provenance_checks(trajectories)
     checks.extend(metric_direction_checks(results, expected_directions))
+    source_count = len(
+        {
+            str(trajectory.metadata.get("source_run_id"))
+            for trajectory in trajectories
+        }
+    )
+    if expected_source_count is not None:
+        checks.append(
+            {
+                "check_id": "visual_source_cohort_complete",
+                "passed": source_count == expected_source_count,
+                "detail": (
+                    f"sources={source_count} expected={expected_source_count}"
+                ),
+            }
+        )
+    if analysis is not None:
+        expected_record_count = metric_count * (len(APPEARANCE_TRANSFORMS) - 1)
+        checks.append(
+            {
+                "check_id": "paired_transform_analysis_complete",
+                "passed": (
+                    len(analysis["records"]) == expected_record_count
+                    and all(
+                        record["pair_count"] == source_count
+                        for record in analysis["records"]
+                    )
+                ),
+                "detail": (
+                    f"records={len(analysis['records'])} "
+                    f"expected={expected_record_count} pairs_per_record={source_count}"
+                ),
+            }
+        )
     checks.extend(
         [
             {
@@ -210,8 +296,8 @@ def build_report(
             "",
             "Positive delta means the transformed rendering scored as more historically novel than the canonical rendering of the exact same raw trajectory.",
             "",
-            "| Metric | Transform | Pairs | Median delta | Mean absolute delta | Maximum absolute delta | Rank correlation | Preliminary policy |",
-            "|---|---|---:|---:|---:|---:|---:|---|",
+            "| Metric | Transform | Pairs | Median delta | Mean absolute delta | Maximum absolute delta | Rank correlation | Maximum rank shift | Preliminary policy |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---|",
         ]
     )
     for record in analysis["records"]:
@@ -222,6 +308,7 @@ def build_report(
             f"{record['mean_absolute_delta']:.6f} | "
             f"{record['maximum_absolute_delta']:.6f} | "
             f"{'—' if correlation is None else f'{correlation:.3f}'} | "
+            f"{record['maximum_absolute_rank_shift']:.1f} | "
             f"{record['preliminary_development_policy_result']} |"
         )
     lines.extend(
@@ -242,7 +329,7 @@ def build_report(
             "",
             "## Interpretation boundary",
             "",
-            "This is a visible development panel with five source fixtures. It can expose rendering sensitivity, but it cannot award a confirmatory rendering-robust capability tag.",
+            f"This is a visible development panel with {analysis['source_fixture_count']} source trajectories. It can expose rendering sensitivity, but it cannot award a confirmatory rendering-robust capability tag.",
             "",
         ]
     )
@@ -256,9 +343,10 @@ def run_visual_robustness(
     clip_cache_dir: Path,
     seed: int = 20_260_719,
     device: str = "auto",
+    source_set: VisualSourceSet = "expanded",
 ) -> tuple[list[MetricResult], list[dict[str, Any]]]:
     prepare_output(output)
-    sources = build_smoke_fixtures(seed)
+    sources = build_visual_source_cohort(seed, source_set)
     trajectories = build_appearance_panel(sources)
     manifests = [write_trajectory(output, trajectory) for trajectory in trajectories]
     metrics = (
@@ -275,11 +363,23 @@ def run_visual_robustness(
         results,
         len(metrics),
         expected_directions,
+        len(sources),
+        analysis,
     )
     summary = {
-        "schema_version": "visual-robustness-v0.1",
+        "schema_version": "visual-robustness-v0.2",
         "environment": environment_record(),
+        "source_cohort_id": (
+            EXPANDED_SOURCE_COHORT_ID if source_set == "expanded" else "smoke-v0.1"
+        ),
+        "source_set": source_set,
         "source_fixture_count": len(sources),
+        "smoke_source_count": sum(
+            trajectory.fixture_id.startswith("smoke_") for trajectory in sources
+        ),
+        "evogrid_source_count": sum(
+            trajectory.fixture_id == "evogrid" for trajectory in sources
+        ),
         "transform_count": len(APPEARANCE_TRANSFORMS),
         "trajectory_count": len(trajectories),
         "metric_ids": [metric.metric_id for metric in metrics],
@@ -287,6 +387,14 @@ def run_visual_robustness(
         "ok_metric_result_count": sum(result.status == "ok" for result in results),
         "error_metric_result_count": sum(
             result.status == "error" for result in results
+        ),
+        "development_policy_pass_count": sum(
+            record["preliminary_development_policy_result"] == "pass"
+            for record in analysis["records"]
+        ),
+        "development_policy_fail_count": sum(
+            record["preliminary_development_policy_result"] == "fail"
+            for record in analysis["records"]
         ),
         "passed_check_count": sum(bool(check["passed"]) for check in checks),
         "failed_check_count": sum(not bool(check["passed"]) for check in checks),

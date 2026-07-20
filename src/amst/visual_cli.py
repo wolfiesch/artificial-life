@@ -25,6 +25,12 @@ def main() -> int:
     )
     parser.add_argument("--seed", type=int, default=20_260_719)
     parser.add_argument("--device", choices=("auto", "mps", "cpu"), default="auto")
+    parser.add_argument(
+        "--source-set",
+        choices=("smoke", "expanded"),
+        default="expanded",
+        help="expanded adds all seven matched EvoGrid conditions to the smoke probes",
+    )
     args = parser.parse_args()
     _, checks = run_visual_robustness(
         args.output,
@@ -32,6 +38,7 @@ def main() -> int:
         clip_cache_dir=args.clip_cache_dir,
         seed=args.seed,
         device=args.device,
+        source_set=args.source_set,
     )
     failed = [check for check in checks if not check["passed"]]
     print(f"Visual robustness: {len(checks) - len(failed)}/{len(checks)} checks passed")

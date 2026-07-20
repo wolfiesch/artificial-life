@@ -9,7 +9,7 @@ from typing import Any
 
 from .metrics.modes import validate_lineage_integrity
 from .schema import MetricResult, ScoreDirection, Trajectory
-from .transforms import APPEARANCE_TRANSFORMS
+from .transforms import APPEARANCE_PANEL_ID, APPEARANCE_TRANSFORMS
 
 
 def _transform_id(trajectory: Trajectory) -> str | None:
@@ -121,6 +121,15 @@ def appearance_provenance_checks(
                         for trajectory in group
                     ),
                     "detail": f"variants={len(group)}",
+                },
+                {
+                    "check_id": f"{source_run_id}_appearance_panel_version_frozen",
+                    "passed": all(
+                        trajectory.metadata.get("appearance_panel_id")
+                        == APPEARANCE_PANEL_ID
+                        for trajectory in group
+                    ),
+                    "detail": f"panel_id={APPEARANCE_PANEL_ID}",
                 },
                 {
                     "check_id": f"{source_run_id}_transform_declarations_frozen",
