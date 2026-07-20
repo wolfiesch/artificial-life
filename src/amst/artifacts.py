@@ -12,8 +12,10 @@ from typing import Any
 
 import numpy as np
 
-from .hashing import canonical_json_sha256, json_compatible
+from .hashing import array_sha256, canonical_json_sha256, json_compatible
 from .schema import MetricResult, Trajectory
+
+STATE_CHUNK_TARGET_CELLS = 262_144
 
 
 def source_revision() -> dict[str, str | bool]:
@@ -60,10 +62,49 @@ def write_trajectory(
     trajectory: Trajectory,
     *,
     revision: dict[str, str | bool] | None = None,
+    state_chunk_size: int | None = None,
 ) -> dict[str, Any]:
     fixture_root = root / "fixtures" / trajectory.run_id
     fixture_root.mkdir(parents=True, exist_ok=False)
-    np.savez_compressed(fixture_root / "states.npz", states=trajectory.states)
+    state_transport = None
+    if state_chunk_size is None:
+        np.savez_compressed(fixture_root / "states.npz", states=trajectory.states)
+    else:
+        if state_chunk_size < 1:
+            raise ValueError("state_chunk_size must be positive")
+        cells_per_frame = int(np.prod(trajectory.states.shape[1:]))
+        state_chunk_size = min(
+            state_chunk_size,
+            max(1, STATE_CHUNK_TARGET_CELLS // max(1, cells_per_frame)),
+        )
+        chunk_root = fixture_root / "state_chunks"
+        chunk_root.mkdir()
+        chunk_count = 0
+        chunks = []
+        for start in range(0, len(trajectory.states), state_chunk_size):
+            end = min(start + state_chunk_size, len(trajectory.states))
+            chunk = trajectory.states[start:end]
+            filename = f"chunk-{chunk_count:06d}.npz"
+            np.savez_compressed(
+                chunk_root / filename,
+                states=chunk,
+            )
+            chunks.append(
+                {
+                    "file": filename,
+                    "start": start,
+                    "end": end,
+                    "state_sha256": array_sha256(chunk),
+                }
+            )
+            chunk_count += 1
+        state_transport = {
+            "kind": "npz-chunks-v0.1",
+            "directory": "state_chunks",
+            "chunk_size": state_chunk_size,
+            "chunk_count": chunk_count,
+            "chunks": chunks,
+        }
     if trajectory.frames is not None:
         np.savez_compressed(
             fixture_root / "frames.npz",
@@ -83,6 +124,7 @@ def write_trajectory(
         "state_shape": trajectory.states.shape,
         "state_dtype": str(trajectory.states.dtype),
         "state_sha256": trajectory.state_sha256,
+        "state_transport": state_transport,
         "frame_shape": None if trajectory.frames is None else trajectory.frames.shape,
         "frame_sha256": trajectory.frame_sha256,
         "event_shape": None if trajectory.events is None else trajectory.events.shape,

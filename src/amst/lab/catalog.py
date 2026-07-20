@@ -10,11 +10,15 @@ from typing import Any, Protocol
 
 import numpy as np
 
-from amst.hashing import json_compatible
+from amst.hashing import array_sha256, json_compatible
 from amst.reaction_diffusion import FIELD_PALETTE, QUANTIZATION_MAX
 
 LAB_CATALOG_SCHEMA = "alife-lab-catalog-v0.1"
 LAB_RUN_SCHEMA = "alife-lab-run-view-v0.1"
+FRAME_TRANSPORT = "raw-little-endian-v0.1"
+DEFAULT_FRAME_CHUNK_SIZE = 16
+MAX_FRAME_CHUNK_SIZE = 64
+TARGET_CHUNK_CELLS = 262_144
 
 GENOME_PALETTE = (
     "#75f0c1",
@@ -97,6 +101,23 @@ def _numeric_series(events: np.ndarray, field: str) -> list[float] | None:
     return [float(value) for value in events[field]]
 
 
+def _viewport_transport(manifest: dict[str, Any]) -> dict[str, Any]:
+    frame_count, rows, columns = (int(value) for value in manifest["state_shape"])
+    stored = manifest.get("state_transport") or {}
+    stored_size = int(stored.get("chunk_size", DEFAULT_FRAME_CHUNK_SIZE))
+    browser_size = max(1, TARGET_CHUNK_CELLS // max(1, rows * columns))
+    return {
+        "dimensions": [rows, columns],
+        "frame_count": frame_count,
+        "transport": FRAME_TRANSPORT,
+        "encoding": "little-endian-raw",
+        "dtype": str(manifest["state_dtype"]),
+        "chunk_size": min(stored_size, DEFAULT_FRAME_CHUNK_SIZE, browser_size),
+        "chunk_endpoint": "/api/run/frames",
+        "frames": [],
+    }
+
+
 class EvoGridAdapter:
     """Adapter for the current categorical two-dimensional EvoGrid fixture."""
 
@@ -106,10 +127,9 @@ class EvoGridAdapter:
 
     def recognizes(self, manifest: dict[str, Any]) -> bool:
         metadata = manifest.get("metadata", {})
-        return (
-            manifest.get("fixture_id") == "evogrid"
-            or str(metadata.get("fixture_version", "")).startswith("evogrid-")
-        )
+        return manifest.get("fixture_id") == "evogrid" or str(
+            metadata.get("fixture_version", "")
+        ).startswith("evogrid-")
 
     def run_summary(self, source: RunSource) -> dict[str, Any]:
         manifest = source.manifest
@@ -132,12 +152,9 @@ class EvoGridAdapter:
     def run_view(self, source: RunSource) -> dict[str, Any]:
         manifest = source.manifest
         metadata = manifest.get("metadata", {})
-        states_path = source.fixture_root / "states.npz"
         events_path = source.fixture_root / "events.npz"
         lineage_path = source.fixture_root / "lineage.npz"
 
-        with np.load(states_path, allow_pickle=False) as archive:
-            states = np.asarray(archive["states"])
         events: np.ndarray | None = None
         if events_path.exists():
             with np.load(events_path, allow_pickle=False) as archive:
@@ -162,7 +179,7 @@ class EvoGridAdapter:
             )
         )
         timeline_markers = []
-        if 0 < shift_step < states.shape[0]:
+        if 0 < shift_step < int(manifest["state_shape"][0]):
             timeline_markers.append(
                 {
                     "step": shift_step,
@@ -211,17 +228,14 @@ class EvoGridAdapter:
                 },
                 "timeline": {
                     "start": 0,
-                    "end": int(states.shape[0] - 1),
+                    "end": int(manifest["state_shape"][0] - 1),
                     "unit": "generation",
                     "markers": timeline_markers,
                 },
                 "viewport": {
                     "kind": "categorical-grid",
-                    "dimensions": [int(states.shape[1]), int(states.shape[2])],
-                    "frame_count": int(states.shape[0]),
-                    "transport": "inline-v0.1",
+                    **_viewport_transport(manifest),
                     "palette": list(GENOME_PALETTE),
-                    "frames": states.tolist(),
                     "value_label": "Genome",
                 },
                 "charts": charts,
@@ -316,12 +330,9 @@ class ReactionDiffusionAdapter:
 
     def recognizes(self, manifest: dict[str, Any]) -> bool:
         metadata = manifest.get("metadata", {})
-        return (
-            manifest.get("fixture_id") == "reaction_diffusion"
-            or str(metadata.get("fixture_version", "")).startswith(
-                "reaction-diffusion-"
-            )
-        )
+        return manifest.get("fixture_id") == "reaction_diffusion" or str(
+            metadata.get("fixture_version", "")
+        ).startswith("reaction-diffusion-")
 
     def run_summary(self, source: RunSource) -> dict[str, Any]:
         manifest = source.manifest
@@ -344,8 +355,6 @@ class ReactionDiffusionAdapter:
     def run_view(self, source: RunSource) -> dict[str, Any]:
         manifest = source.manifest
         metadata = manifest.get("metadata", {})
-        with np.load(source.fixture_root / "states.npz", allow_pickle=False) as archive:
-            states = np.asarray(archive["states"])
         events: np.ndarray | None = None
         events_path = source.fixture_root / "events.npz"
         if events_path.exists():
@@ -414,17 +423,14 @@ class ReactionDiffusionAdapter:
                 },
                 "timeline": {
                     "start": 0,
-                    "end": int(states.shape[0] - 1),
+                    "end": int(manifest["state_shape"][0] - 1),
                     "unit": "step",
                     "markers": [],
                 },
                 "viewport": {
                     "kind": "continuous-field",
-                    "dimensions": [int(states.shape[1]), int(states.shape[2])],
-                    "frame_count": int(states.shape[0]),
-                    "transport": "inline-quantized-v0.1",
+                    **_viewport_transport(manifest),
                     "palette": list(FIELD_PALETTE),
-                    "frames": states.tolist(),
                     "value_label": "Activity",
                     "value_range": [0, int(QUANTIZATION_MAX)],
                     "display_range": [0.0, 1.0],
@@ -492,7 +498,9 @@ class ArtifactCatalog:
     def _discover(self, artifact_dirs: tuple[Path, ...]) -> None:
         for artifact_root in artifact_dirs:
             if not artifact_root.is_dir():
-                raise FileNotFoundError(f"artifact directory not found: {artifact_root}")
+                raise FileNotFoundError(
+                    f"artifact directory not found: {artifact_root}"
+                )
             artifact_id = artifact_root.name
             if artifact_id in self._artifact_ids:
                 raise ValueError(f"duplicate artifact ID: {artifact_id}")
@@ -598,3 +606,60 @@ class ArtifactCatalog:
                 raise KeyError(f"unknown run reference: {ref}")
             source, adapter = self._sources[ref]
         return adapter.run_view(source)
+
+    def frame_chunk(self, ref: str, start: int, count: int) -> np.ndarray:
+        """Read a bounded saved-state slice, preferring physical chunk files."""
+
+        if start < 0:
+            raise ValueError("frame start must be non-negative")
+        if not 1 <= count <= MAX_FRAME_CHUNK_SIZE:
+            raise ValueError(
+                f"frame count must be between 1 and {MAX_FRAME_CHUNK_SIZE}"
+            )
+        with self._lock:
+            if ref not in self._sources:
+                raise KeyError(f"unknown run reference: {ref}")
+            source, _adapter = self._sources[ref]
+        frame_count = int(source.manifest["state_shape"][0])
+        if start >= frame_count:
+            raise ValueError(f"frame start must be less than {frame_count}")
+        end = min(start + count, frame_count)
+        transport = source.manifest.get("state_transport") or {}
+        if transport.get("kind") != "npz-chunks-v0.1":
+            with np.load(
+                source.fixture_root / "states.npz", allow_pickle=False
+            ) as archive:
+                return np.ascontiguousarray(archive["states"][start:end])
+
+        chunk_size = int(transport["chunk_size"])
+        directory = str(transport.get("directory", "state_chunks"))
+        if Path(directory).name != directory:
+            raise ValueError("invalid state chunk directory in manifest")
+        pieces: list[np.ndarray] = []
+        records = transport.get("chunks") or []
+        if len(records) != int(transport.get("chunk_count", -1)):
+            raise ValueError("state chunk manifest has an invalid chunk list")
+        first_chunk = start // chunk_size
+        last_chunk = (end - 1) // chunk_size
+        for chunk_index in range(first_chunk, last_chunk + 1):
+            record = records[chunk_index]
+            filename = str(record["file"])
+            if Path(filename).name != filename:
+                raise ValueError("invalid state chunk filename in manifest")
+            path = source.fixture_root / directory / filename
+            try:
+                with np.load(path, allow_pickle=False) as archive:
+                    chunk = np.asarray(archive["states"])
+            except (OSError, ValueError) as error:
+                raise ValueError(f"unable to read state chunk: {filename}") from error
+            if array_sha256(chunk) != record["state_sha256"]:
+                raise ValueError(f"state chunk failed integrity check: {filename}")
+            absolute_start = chunk_index * chunk_size
+            if int(record["start"]) != absolute_start or int(
+                record["end"]
+            ) != absolute_start + len(chunk):
+                raise ValueError(f"state chunk has invalid bounds: {filename}")
+            local_start = max(start, absolute_start) - absolute_start
+            local_end = min(end, absolute_start + len(chunk)) - absolute_start
+            pieces.append(chunk[local_start:local_end])
+        return np.ascontiguousarray(np.concatenate(pieces, axis=0))

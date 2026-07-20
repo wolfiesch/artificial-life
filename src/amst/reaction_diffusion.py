@@ -90,9 +90,7 @@ def _initial_fields(size: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
 
 
 def _quantize(field: np.ndarray) -> np.ndarray:
-    return np.rint(np.clip(field, 0.0, 1.0) * QUANTIZATION_MAX).astype(
-        np.uint16
-    )
+    return np.rint(np.clip(field, 0.0, 1.0) * QUANTIZATION_MAX).astype(np.uint16)
 
 
 def _run_numpy(
@@ -146,9 +144,7 @@ def _render(states: np.ndarray, sample_steps: tuple[int, ...]) -> np.ndarray:
     lower = np.floor(position).astype(np.intp)
     upper = np.minimum(lower + 1, len(stops) - 1)
     mix = (position - lower)[..., None]
-    return np.rint(stops[lower] * (1.0 - mix) + stops[upper] * mix).astype(
-        np.uint8
-    )
+    return np.rint(stops[lower] * (1.0 - mix) + stops[upper] * mix).astype(np.uint8)
 
 
 def run_reaction_diffusion(
@@ -225,7 +221,9 @@ def write_reaction_diffusion_artifact(
         for seed in seeds
         for condition in CONDITIONS
     )
-    manifests = [write_trajectory(output, item) for item in trajectories]
+    manifests = [
+        write_trajectory(output, item, state_chunk_size=16) for item in trajectories
+    ]
     results = score_all(trajectories, smoke_metrics())
     records = [result_record(item) for item in results]
     write_json(output / "scores.json", records)

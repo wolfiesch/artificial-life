@@ -68,6 +68,7 @@ const app = {
   comparisonRef: null,
   comparisonView: null,
   comparisonRequest: 0,
+  stepRequest: 0,
   exportedArtifact: null,
 };
 
@@ -113,6 +114,58 @@ async function fetchJson(url) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
   return response.json();
+}
+
+function typedFrames(dtype, buffer) {
+  if (dtype === "uint8") return new Uint8Array(buffer);
+  if (dtype === "uint16") return new Uint16Array(buffer);
+  if (dtype === "int16") return new Int16Array(buffer);
+  if (dtype === "float32") return new Float32Array(buffer);
+  throw new Error(`unsupported saved frame dtype: ${dtype}`);
+}
+
+async function ensureFrame(view, requestedStep, prefetch = true) {
+  if (!view || view.viewport.transport !== "raw-little-endian-v0.1") return;
+  const step = viewStep(view, requestedStep);
+  const frameIndex = step - view.timeline.start;
+  if (view.viewport.frames[frameIndex]) return;
+  view._chunkPromises ||= new Map();
+  const chunkSize = view.viewport.chunk_size;
+  const chunkStart =
+    view.timeline.start + Math.floor(frameIndex / chunkSize) * chunkSize;
+  if (!view._chunkPromises.has(chunkStart)) {
+    const query = new URLSearchParams({
+      ref: view.identity.ref,
+      start: String(chunkStart),
+      count: String(chunkSize),
+    });
+    const promise = fetch(`${view.viewport.chunk_endpoint}?${query}`).then(
+      async (response) => {
+        if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+        const count = Number(response.headers.get("X-ALife-Frame-Count"));
+        const rows = Number(response.headers.get("X-ALife-Frame-Rows"));
+        const columns = Number(response.headers.get("X-ALife-Frame-Columns"));
+        const values = typedFrames(view.viewport.dtype, await response.arrayBuffer());
+        const cellsPerFrame = rows * columns;
+        if (values.length !== count * cellsPerFrame) {
+          throw new Error("saved frame chunk has an invalid byte length");
+        }
+        for (let offset = 0; offset < count; offset += 1) {
+          const destination = chunkStart + offset - view.timeline.start;
+          view.viewport.frames[destination] = values.subarray(
+            offset * cellsPerFrame,
+            (offset + 1) * cellsPerFrame,
+          );
+        }
+      },
+    );
+    view._chunkPromises.set(chunkStart, promise);
+  }
+  await view._chunkPromises.get(chunkStart);
+  const nextStart = chunkStart + chunkSize;
+  if (prefetch && nextStart <= view.timeline.end) {
+    void ensureFrame(view, nextStart, false).catch(() => {});
+  }
 }
 
 async function postJson(url, value) {
@@ -262,6 +315,7 @@ async function loadComparison(reference) {
   elements.comparisonSummary.textContent = "READING SAVED REFERENCE";
   try {
     const view = await fetchJson(`/api/run?ref=${encodeURIComponent(reference)}`);
+    await ensureFrame(view, app.step);
     if (request !== app.comparisonRequest) return;
     app.comparisonView = view;
     drawWorld();
@@ -522,6 +576,7 @@ async function loadRun(reference) {
   try {
     app.view = await fetchJson(`/api/run?ref=${encodeURIComponent(reference)}`);
     app.step = app.view.timeline.start;
+    await ensureFrame(app.view, app.step);
     renderView();
     if (app.comparisonEnabled && app.comparisonRef === reference) {
       const alternate = alternateComparisonReference(reference);
@@ -535,7 +590,7 @@ async function loadRun(reference) {
 
 function renderView() {
   const { identity, timeline, viewport, inspection, provenance } = app.view;
-  if (viewport.frames.length) elements.loading.classList.add("hidden");
+  if (viewport.frames.some(Boolean)) elements.loading.classList.add("hidden");
   if (app.mode === "live") renderRunList();
   elements.worldTitle.textContent = `${identity.configuration_id} / ${identity.condition_id} / seed ${identity.seed}`;
   elements.viewportKindLabel.textContent =
@@ -562,7 +617,7 @@ function renderView() {
   renderCharts();
   renderMetrics(app.view.metrics);
   renderTimelineMarkers(timeline);
-  updateStep(app.step);
+  void updateStep(app.step);
 }
 
 function syncExportButton() {
@@ -779,12 +834,29 @@ function renderTimelineMarkers(timeline) {
   });
 }
 
-function updateStep(step) {
+async function updateStep(step) {
   if (!app.view) return;
+  const request = ++app.stepRequest;
   const availableEnd = app.view.timeline.available_end ?? app.view.timeline.end;
   app.step = Math.max(app.view.timeline.start, Math.min(step, availableEnd));
   elements.timeline.value = app.step;
   elements.generation.textContent = String(app.step).padStart(3, "0");
+  try {
+    const pending = [ensureFrame(app.view, app.step)];
+    if (app.comparisonEnabled && app.comparisonView) {
+      pending.push(ensureFrame(app.comparisonView, app.step));
+    }
+    await Promise.all(pending);
+  } catch (error) {
+    if (request === app.stepRequest) {
+      stopPlayback();
+      elements.loading.classList.remove("hidden");
+      elements.loading.textContent = `FRAME UNAVAILABLE — ${error.message}`;
+    }
+    return;
+  }
+  if (request !== app.stepRequest) return;
+  elements.loading.classList.add("hidden");
   drawWorld();
   renderCharts();
   updateCellInspection();
@@ -805,12 +877,18 @@ function frameAtStep(view, step) {
   return view.viewport.frames[step - view.timeline.start];
 }
 
+function frameValue(view, frame, x, y) {
+  if (ArrayBuffer.isView(frame)) {
+    return frame[y * view.viewport.dimensions[1] + x];
+  }
+  return frame[y][x];
+}
+
 function drawFrame(canvas, view, requestedStep, selectedCell = null) {
   const step = viewStep(view, requestedStep);
   const frame = frameAtStep(view, step);
-  if (!frame?.length || !frame[0]?.length) return;
-  const rows = frame.length;
-  const columns = frame[0].length;
+  if (!frame?.length) return;
+  const [rows, columns] = view.viewport.dimensions;
   const bounds = canvas.getBoundingClientRect();
   const size = Math.max(1, Math.floor(Math.min(bounds.width, bounds.height)));
   const ratio = window.devicePixelRatio || 1;
@@ -826,8 +904,9 @@ function drawFrame(canvas, view, requestedStep, selectedCell = null) {
     view.viewport.kind === "continuous-field"
       ? 0
       : Math.max(0.55, Math.min(cellWidth, cellHeight) * 0.08);
-  frame.forEach((row, y) => {
-    row.forEach((value, x) => {
+  for (let y = 0; y < rows; y += 1) {
+    for (let x = 0; x < columns; x += 1) {
+      const value = frameValue(view, frame, x, y);
       context.fillStyle = viewportColor(view.viewport, value);
       context.fillRect(
         x * cellWidth + gap,
@@ -835,8 +914,8 @@ function drawFrame(canvas, view, requestedStep, selectedCell = null) {
         Math.max(1, cellWidth - gap * 2),
         Math.max(1, cellHeight - gap * 2),
       );
-    });
-  });
+    }
+  }
   if (selectedCell) {
     context.strokeStyle = "#f2f4ef";
     context.lineWidth = Math.max(1, ratio);
@@ -901,6 +980,10 @@ function drawComparison() {
 function renderComparisonSummary(referenceStep) {
   const primaryFrame = frameAtStep(app.view, app.step);
   const referenceFrame = frameAtStep(app.comparisonView, referenceStep);
+  if (!primaryFrame || !referenceFrame) {
+    elements.comparisonSummary.textContent = "READING SAVED REFERENCE";
+    return;
+  }
   const primaryDimensions = app.view.viewport.dimensions;
   const referenceDimensions = app.comparisonView.viewport.dimensions;
   const viewsMatch =
@@ -920,12 +1003,15 @@ function renderComparisonSummary(referenceStep) {
   }
   let differences = 0;
   let cells = 0;
-  primaryFrame.forEach((row, y) => {
-    row.forEach((value, x) => {
+  for (let y = 0; y < primaryDimensions[0]; y += 1) {
+    for (let x = 0; x < primaryDimensions[1]; x += 1) {
       cells += 1;
-      if (value !== referenceFrame[y][x]) differences += 1;
-    });
-  });
+      if (
+        frameValue(app.view, primaryFrame, x, y) !==
+        frameValue(app.comparisonView, referenceFrame, x, y)
+      ) differences += 1;
+    }
+  }
   const percent = cells ? ((differences / cells) * 100).toFixed(1) : "0.0";
   const clamped = referenceStep !== app.step ? ` · REFERENCE ENDS AT ${referenceStep}` : "";
   elements.comparisonSummary.textContent =
@@ -939,7 +1025,9 @@ function updateCellInspection() {
     return;
   }
   const { x, y } = app.selectedCell;
-  const value = app.view.viewport.frames[app.step][y][x];
+  const frame = frameAtStep(app.view, app.step);
+  if (!frame) return;
+  const value = frameValue(app.view, frame, x, y);
   const label = app.view.viewport.value_label.toUpperCase();
   elements.cellPosition.textContent =
     `X ${String(x).padStart(2, "0")} · Y ${String(y).padStart(2, "0")} · ` +

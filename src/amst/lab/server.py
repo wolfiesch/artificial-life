@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
+import numpy as np
+
 from .catalog import ArtifactCatalog
 from .live import LiveSessionManager
 
@@ -37,9 +39,7 @@ def handler_for(
         def do_GET(self) -> None:  # noqa: N802 - BaseHTTPRequestHandler API
             parsed = urlparse(self.path)
             if parsed.path == "/api/health":
-                self._send_json(
-                    {"status": "ok", "modes": ["replay", "live"]}
-                )
+                self._send_json({"status": "ok", "modes": ["replay", "live"]})
                 return
             if parsed.path == "/api/catalog":
                 self._send_json(catalog.catalog())
@@ -49,8 +49,25 @@ def handler_for(
                 try:
                     self._send_json(catalog.run_view(reference))
                 except KeyError as error:
+                    self._send_json({"error": str(error)}, status=HTTPStatus.NOT_FOUND)
+                return
+            if parsed.path == "/api/run/frames":
+                query = parse_qs(parsed.query)
+                reference = query.get("ref", [""])[0]
+                try:
+                    start = int(query.get("start", ["0"])[0])
+                    count = int(query.get("count", ["16"])[0])
+                    frames = catalog.frame_chunk(reference, start, count)
+                    wire_dtype = frames.dtype.newbyteorder("<")
+                    wire_frames = np.ascontiguousarray(
+                        frames.astype(wire_dtype, copy=False)
+                    )
+                    self._send_binary_frames(reference, start, wire_frames)
+                except KeyError as error:
+                    self._send_json({"error": str(error)}, status=HTTPStatus.NOT_FOUND)
+                except (TypeError, ValueError) as error:
                     self._send_json(
-                        {"error": str(error)}, status=HTTPStatus.NOT_FOUND
+                        {"error": str(error)}, status=HTTPStatus.BAD_REQUEST
                     )
                 return
             if parsed.path == "/api/live/options":
@@ -61,9 +78,7 @@ def handler_for(
                 try:
                     self._send_json(live_manager.snapshot(session_id))
                 except KeyError as error:
-                    self._send_json(
-                        {"error": str(error)}, status=HTTPStatus.NOT_FOUND
-                    )
+                    self._send_json({"error": str(error)}, status=HTTPStatus.NOT_FOUND)
                 return
             if parsed.path in STATIC_FILES:
                 self._send_static(STATIC_FILES[parsed.path])
@@ -80,9 +95,7 @@ def handler_for(
                     view = live_manager.create(
                         condition_id=str(body.get("condition_id", "evolving")),
                         seed=int(body.get("seed", 101)),
-                        configuration_id=str(
-                            body.get("configuration_id", "baseline")
-                        ),
+                        configuration_id=str(body.get("configuration_id", "baseline")),
                     )
                     self._send_json(view, status=HTTPStatus.CREATED)
                     return
@@ -103,9 +116,7 @@ def handler_for(
                 self._send_json({"error": str(error)}, status=HTTPStatus.NOT_FOUND)
                 return
             except (TypeError, ValueError, json.JSONDecodeError) as error:
-                self._send_json(
-                    {"error": str(error)}, status=HTTPStatus.BAD_REQUEST
-                )
+                self._send_json({"error": str(error)}, status=HTTPStatus.BAD_REQUEST)
                 return
             except RuntimeError as error:
                 self._send_json({"error": str(error)}, status=HTTPStatus.CONFLICT)
@@ -123,15 +134,31 @@ def handler_for(
                 raise ValueError("JSON request body must be an object")
             return value
 
-        def _send_json(
-            self, value: Any, *, status: HTTPStatus = HTTPStatus.OK
-        ) -> None:
+        def _send_json(self, value: Any, *, status: HTTPStatus = HTTPStatus.OK) -> None:
             payload = _json_bytes(value)
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(payload)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(payload)
+
+        def _send_binary_frames(
+            self, reference: str, start: int, frames: np.ndarray
+        ) -> None:
+            payload = frames.tobytes(order="C")
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-ALife-Run-Ref", reference)
+            self.send_header("X-ALife-Frame-Start", str(start))
+            self.send_header("X-ALife-Frame-Count", str(len(frames)))
+            self.send_header("X-ALife-Frame-Dtype", str(frames.dtype))
+            self.send_header("X-ALife-Frame-Rows", str(frames.shape[1]))
+            self.send_header("X-ALife-Frame-Columns", str(frames.shape[2]))
             self.end_headers()
             self.wfile.write(payload)
 

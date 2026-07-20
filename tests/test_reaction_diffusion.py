@@ -56,6 +56,8 @@ def test_reaction_diffusion_artifact_uses_continuous_lab_adapter(
     view = catalog.run_view(reference)
     assert view["viewport"]["kind"] == "continuous-field"
     assert view["viewport"]["dimensions"] == [32, 32]
+    assert view["viewport"]["transport"] == "raw-little-endian-v0.1"
+    assert view["viewport"]["frames"] == []
     assert view["viewport"]["value_range"] == [0, 65535]
     assert {chart["chart_id"] for chart in view["charts"]} == {
         "mean_activity",
@@ -64,6 +66,33 @@ def test_reaction_diffusion_artifact_uses_continuous_lab_adapter(
     }
     assert view["capabilities"]["genealogy_summary"] is False
     assert "not organisms" in view["inspection"]["per_cell_ancestry_reason"]
+
+    run_id = view["identity"]["run_id"]
+    manifest_path = output / "fixtures" / run_id / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    transport = manifest["state_transport"]
+    assert transport["kind"] == "npz-chunks-v0.1"
+    assert transport["directory"] == "state_chunks"
+    assert transport["chunk_size"] == 16
+    assert transport["chunk_count"] == 2
+    assert not (output / "fixtures" / run_id / "states.npz").exists()
+    assert [(item["start"], item["end"]) for item in transport["chunks"]] == [
+        (0, 16),
+        (16, 24),
+    ]
+    reconstructed = np.concatenate(
+        [
+            catalog.frame_chunk(reference, start, min(16, 24 - start))
+            for start in (0, 16)
+        ]
+    )
+    expected = next(item.states for item in trajectories if item.run_id == run_id)
+    np.testing.assert_array_equal(reconstructed, expected)
+
+    first_chunk = output / "fixtures" / run_id / "state_chunks" / "chunk-000000.npz"
+    np.savez_compressed(first_chunk, states=np.zeros_like(expected[:16]))
+    with pytest.raises(ValueError, match="failed integrity check"):
+        catalog.frame_chunk(reference, 0, 1)
 
     with pytest.raises(FileExistsError, match="refusing to overwrite"):
         write_reaction_diffusion_artifact(output, (101,), size=32, steps=24)

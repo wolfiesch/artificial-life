@@ -38,7 +38,7 @@ run-view sections:
 |---|---|
 | `identity` | Experiment, artifact, run, configuration, condition, and seed |
 | `timeline` | Generation bounds and named intervention markers |
-| `viewport` | Renderer kind, dimensions, palette, and state frames |
+| `viewport` | Renderer kind, dimensions, palette, and frame transport |
 | `charts` | Named numeric series aligned to the timeline |
 | `metrics` | Scalar scores with status and direction |
 | `audit` | Explicit causal labels and their status |
@@ -49,9 +49,33 @@ A live response also includes `session`, with its ID, running state, newest
 completed generation, and speed. `timeline.available_end` tells the browser how
 far it can scrub while the rest of the run is still being computed.
 
-The v0.1 transport places the small EvoGrid states directly in the run response.
-Future adapters may add chunked or streamed transports without changing the
-meaning of the surrounding fields.
+Saved replays use `raw-little-endian-v0.1`. `GET /api/run` returns the run's
+identity, charts, metrics, dimensions, numeric type, and a recommended chunk
+size, but no state frames. The browser then requests only the required bounded
+range from `GET /api/run/frames`. That endpoint returns compact binary values
+instead of expanding every cell into JSON text. The browser keeps fetched
+chunks in memory and quietly fetches the next one before playback reaches it.
+
+```text
+immutable artifact                     browser
+
+manifest + charts ---- GET /api/run --> run shell and timeline
+state chunk N ----- GET /api/run/frames --> requested generations
+state chunk N+1 -------- prefetch ------> smooth next playback step
+```
+
+New reaction-diffusion and explicit live-export artifacts store states as
+individually hashed compressed chunks. Each chunk is checked against its
+manifest hash when read. Existing artifacts with one `states.npz` remain
+readable: the server extracts the requested bounded slice and sends it through
+the same browser protocol. The original full-trajectory `state_sha256` remains
+the scientific identity in both formats.
+
+Chunk size adapts to world area. Small worlds normally travel 16 generations at
+a time; large worlds reduce that count toward one generation so one request
+does not unexpectedly consume browser memory. Live sessions remain ordinary
+short JSON polling because their state is already bounded by the in-memory
+session and the existing live contract.
 
 ## Side-by-side comparison
 

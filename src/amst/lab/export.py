@@ -70,6 +70,7 @@ def export_trajectory(
             staging,
             trajectory,
             revision=execution_revision,
+            state_chunk_size=16,
         )
         write_json(staging / "scores.json", metric_records)
         write_json(staging / "checks.json", [])
@@ -82,9 +83,7 @@ def export_trajectory(
             "ok_result_count": sum(
                 record.get("status") == "ok" for record in metric_records
             ),
-            "fixture_manifest_hashes": {
-                trajectory.run_id: manifest["manifest_sha256"]
-            },
+            "fixture_manifest_hashes": {trajectory.run_id: manifest["manifest_sha256"]},
             "state_sha256": trajectory.state_sha256,
         }
         summary["summary_sha256"] = canonical_json_sha256(summary)

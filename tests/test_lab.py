@@ -70,6 +70,7 @@ def build_artifact(root: Path) -> tuple[Path, str]:
         "condition_id": "evolving",
         "seed": 101,
         "state_shape": [3, 2, 2],
+        "state_dtype": "uint8",
         "state_sha256": "state-hash",
         "event_sha256": "event-hash",
         "lineage_sha256": "lineage-hash",
@@ -143,7 +144,9 @@ def test_evogrid_catalog_builds_generic_run_view(tmp_path: Path) -> None:
     view = catalog.run_view(reference)
     assert view["schema_version"] == "alife-lab-run-view-v0.1"
     assert view["viewport"]["dimensions"] == [2, 2]
-    assert view["viewport"]["frames"][2][1][1] == 4
+    assert view["viewport"]["transport"] == "raw-little-endian-v0.1"
+    assert view["viewport"]["frames"] == []
+    assert catalog.frame_chunk(reference, 2, 1)[0, 1, 1] == 4
     assert view["timeline"]["markers"] == [
         {"step": 1, "label": "Environment shift", "kind": "intervention"}
     ]
@@ -208,6 +211,19 @@ def test_local_server_exposes_health_catalog_and_static_ui(tmp_path: Path) -> No
             }
         with urlopen(f"{base}/api/catalog", timeout=2) as response:  # noqa: S310
             assert json.load(response)["runs"][0]["experiment_id"] == "evogrid"
+        reference = catalog.catalog()["runs"][0]["ref"]
+        with urlopen(f"{base}/api/run?ref={reference}", timeout=2) as response:  # noqa: S310
+            run_view = json.load(response)
+            assert run_view["viewport"]["frames"] == []
+        with urlopen(
+            f"{base}/api/run/frames?ref={reference}&start=1&count=2", timeout=2
+        ) as response:  # noqa: S310
+            payload = response.read()
+            assert response.headers["Content-Type"] == "application/octet-stream"
+            assert response.headers["X-ALife-Frame-Count"] == "2"
+            assert response.headers["X-ALife-Frame-Dtype"] == "uint8"
+            frames = np.frombuffer(payload, dtype=np.uint8).reshape(2, 2, 2)
+            assert frames[1, 1, 1] == 4
         with urlopen(f"{base}/api/live/options", timeout=2) as response:  # noqa: S310
             assert json.load(response)["experiment_id"] == "evogrid"
         live = post_json(
@@ -239,6 +255,7 @@ def test_local_server_exposes_health_catalog_and_static_ui(tmp_path: Path) -> No
             javascript = response.read()
             assert b"function renderComparisonSummary" in javascript
             assert b"DIRECT CELL DIFFERENCE UNAVAILABLE" in javascript
+            assert b"raw-little-endian-v0.1" in javascript
         post_json(
             f"{base}/api/live/control",
             {
@@ -361,9 +378,15 @@ def test_completed_live_session_exports_once_and_joins_catalog(tmp_path: Path) -
         assert (artifact / "scores.json").exists()
         assert len(list((artifact / "fixtures").glob("*/manifest.json"))) == 1
         assert catalog.run_view(exported["ref"])["identity"]["seed"] == 101
+        completed = manager.snapshot(session_id)
+        np.testing.assert_array_equal(
+            catalog.frame_chunk(exported["ref"], 0, 1)[0],
+            np.asarray(completed["viewport"]["frames"][0]),
+        )
         manifest_path = next((artifact / "fixtures").glob("*/manifest.json"))
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        completed = manager.snapshot(session_id)
+        assert manifest["state_transport"]["kind"] == "npz-chunks-v0.1"
+        assert not (manifest_path.parent / "states.npz").exists()
         assert manifest["source_revision"] == {
             "commit": completed["provenance"]["source_commit"],
             "dirty": completed["provenance"]["source_dirty"],
