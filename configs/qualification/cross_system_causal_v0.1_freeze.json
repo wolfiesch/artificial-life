@@ -1,0 +1,166 @@
+{
+  "schema_version": "cross-system-causal-qualification-freeze-v0.1",
+  "lane": "qualification_hidden",
+  "control_level": "future_public_randomness_beacon_after_cross_system_metric_gate_and_generator_freeze",
+  "control_boundary": "tuning-withheld and externally timed; public after derivation; not collaborator-hidden or sealed confirmation",
+  "no_retuning_after_beacon": true,
+  "claim_scope": "robust cross-system causal-divergence measurement on the declared cohorts; not adaptation, evolution, reproduction, heredity, or open-endedness",
+  "frozen_files": {
+    "pyproject.toml": "812d0567f30033fa81d71d195fd4c8c71e1a98e5f84b2df6e34036f09539f5c8",
+    "uv.lock": "ec7f077ac600e398ccf3018dfe1920a2404aaa63722f60e760160ef2d6bf6fff",
+    "src/amst/alife_exchange.py": "fa0abb268651b8d1f66e4d36137a6269a71a0b3596b2bc6570ae7e9ba5029edc",
+    "src/amst/artifacts.py": "0410a938ddcab794545a38ca7f74619c5ade0b7b145619b6dd142a28cd45f057",
+    "src/amst/cross_system_causal.py": "f6b82eea5336790c42c04362179a593e88c724bc37232116c78907fb7bde9fd2",
+    "src/amst/cross_system_qualification.py": "8c37132a8d33b87c78a8f58bb3f0061a5442dfea9393978a842b0e664c7c5d6f",
+    "src/amst/cross_system_qualification_cli.py": "1e0637495b76ec4db66a76c50ad043d08141159bb20de1b0a4c29634dfb1101e",
+    "src/amst/cross_system_redteam.py": "55c0c54dd869c0b958037d690b6689ac318c70c6c8a9e440fd51118586cbbf70",
+    "src/amst/evogrid.py": "5d5bfff81fd12b8310c0873a0691c5a6878b59f949848e8a7bf9b88cae4de406",
+    "src/amst/hashing.py": "5ee2005a9f1835bcbb9ee2a15064af3a08a8ed7b00c6a2a20b1acdeabe41e3ce",
+    "src/amst/schema.py": "add5438cd52637292a145d1eecac050acb4da90f6274dede45de4cedf466b349",
+    "src/amst/visual_qualification.py": "670ce92159ac015ab80be02a8e41d69f2ac0a723f0ef2d53687bb4bf4720c5d6",
+    "alien_garden/pyproject.toml": "b6698e1a8ccbf52e484db2b1858e4e09c748317a6094554c3c1acda45c0fb817",
+    "alien_garden/uv.lock": "26120fee75ae49b5ce1582906d8b51269083b378a8e972e13340c37660298d89",
+    "alien_garden/src/alien_garden/__init__.py": "3cbae7811c5792ec2013b7f0a7e1b427ecec81a5711d7fd2821a7a5303015f2c",
+    "alien_garden/src/alien_garden/_version.py": "a28faf37d6878125e1e95d6cc2bb4b3b015301e73f86039b565104027e2a96ed",
+    "alien_garden/src/alien_garden/accounting.py": "0834870dc13450737fc286b1bf65325024222b283cfc73526e18a8bc80951f75",
+    "alien_garden/src/alien_garden/batch.py": "8f0d218a0e914a827a6745d0515e16b5a45ce7640fae308e38cac0f2cb2f0a14",
+    "alien_garden/src/alien_garden/cli.py": "700cb5f2ae041da7a8b2b071f70fbc4edbe3d100f3ac145ff18a5ed0f89089a0",
+    "alien_garden/src/alien_garden/contracts.py": "075930d99ac9e66f5992f722fa6acd619c43a7a3a7fc7c2d7e6ecaf634feebbd",
+    "alien_garden/src/alien_garden/ecology.py": "d2ea39e9ea45bb2a25d1f2ca8772cc6dac097f2a65d0da906024c0e336d490dc",
+    "alien_garden/src/alien_garden/evidence.py": "1cf4d49129911e9e8c7a6a84133f32488e753d04e2ff26f3d006677ac6efc108",
+    "alien_garden/src/alien_garden/experiment_runner.py": "423ef80bf09d2491459a3f93bf0d5adc6f0a6550773a7472c115b2c3cbb0316d",
+    "alien_garden/src/alien_garden/experiments.py": "036d792ce0a20be25c96efd3fa4659f2b63904da537024ccb3b90fa61fcee43c",
+    "alien_garden/src/alien_garden/integration.py": "6bd9dd432674e7a9524ccbe24bfb980b19c8345320930d6e7809c4d864680809",
+    "alien_garden/src/alien_garden/provenance.py": "4020bb9201a9f0df93f2d9ee209a85daae891b78efb85e0aa0b1d8e8e1ec502b",
+    "alien_garden/src/alien_garden/qualification.py": "d7c3c738eedc070de25ec4b3996c53b80ad1faea07df0380b3ae564ad05dd0b7",
+    "alien_garden/src/alien_garden/reference_case.py": "c9c6fa288a00f3a165654fde2612824a42d12f190114a62260d86d40e0d72f23",
+    "alien_garden/src/alien_garden/run_artifact.py": "cc201fa116937ade3757386812830832ef547c3def02bf1f1c5e33a5ee77bcd8",
+    "alien_garden/src/alien_garden/trajectory.py": "b19f13974291f16e98e61f1de98630ef16c21a745fef5a2c6d38559d942f6409",
+    "alien_garden/src/alien_garden/flow_lenia/__init__.py": "012eee0b1b8225ad01c51442330774699dbbf2c39c8906c52e2e9d2bf1a344dc",
+    "alien_garden/src/alien_garden/flow_lenia/backend.py": "3f9dbc2d099f8363a2afb7f9e11f3ac378f061e597bcc05fc4b846ddc2911e07",
+    "alien_garden/src/alien_garden/flow_lenia/config.py": "dd385f73ff7714eeb9ee1932b04a3028247422ffaab77505d7edbd411a49fb49",
+    "alien_garden/src/alien_garden/flow_lenia/kernels.py": "96802b2bf470311fff6fc1d5cee5b01f7aba309c039c895305102b7d485b839a",
+    "alien_garden/src/alien_garden/flow_lenia/optimized.py": "f68f07cd36dc1525736a9a9dbc953cd5f56b3d68a8d76e6a0a881237507fee8d",
+    "alien_garden/src/alien_garden/flow_lenia/reference.py": "609fac6f9071eaa55f2ffaa85536228364e77a78d6e0d917f774d372160dcab7",
+    "alien_garden/src/alien_garden/flow_lenia/transport.py": "a84f07d40f1791057b3dc9add317dd396290234b530e1b15e8a935fd4a4d4c66",
+    "alien_garden/configs/reference_world.json": "5d547796bfaa3e7d2a668359ac88169177e74658252cb5758344fc6c77916d39",
+    "alien_garden/configs/pattern_persistence_metrics_v0.1.json": "7be5e35a8661d9070ee0c7670441cfff330a2cb133345e611ea6f6cda29d688f"
+  },
+  "metric_policy": {
+    "metric_id": "cross_system_causal_divergence",
+    "metric_version": "0.1.0",
+    "normalization": "divide_each_nonnegative_state_view_by_its_total_mass",
+    "distance": "total_variation",
+    "views": [
+      "exact_channel_y_x",
+      "channel_totals",
+      "spatial_total_density",
+      "two_by_two_block_sums",
+      "four_by_four_block_sums"
+    ],
+    "view_aggregation": "arithmetic_mean",
+    "time_outputs": [
+      "per_post_intervention_checkpoint",
+      "terminal",
+      "mean_post_intervention"
+    ],
+    "range": [0.0, 1.0]
+  },
+  "attack_policy": {
+    "invariance_absolute_tolerance": 2e-8,
+    "required_attack_ids": [
+      "common_positive_state_scale",
+      "declared_state_channel_permutation",
+      "required_checkpoint_removal",
+      "event_falsification",
+      "environment_state_mismatch",
+      "state_channel_merge",
+      "declared_seed_mismatch",
+      "post_intervention_spatial_scramble"
+    ]
+  },
+  "gate_policy": {
+    "require_all_declared_pairs_present": true,
+    "require_both_source_projects": true,
+    "require_all_pair_integrity_checks": true,
+    "require_positive_terminal_state_divergence_every_pair": true,
+    "require_no_development_seed_overlap": true,
+    "require_no_development_parameter_overlap": true,
+    "require_evaluation_only_lane": true,
+    "require_clean_frozen_source_provenance": true,
+    "require_all_reported_distances_bounded": true
+  },
+  "reporting_policy": {
+    "retain_and_report_every_failed_gate": true,
+    "rank_absolute_scores_across_systems": false,
+    "allow_adaptation_evolution_or_open_endedness_claim": false,
+    "allow_retuning_on_this_qualification_cohort": false
+  },
+  "cohort": {
+    "maximum_seed": 2000000000,
+    "excluded_seeds": [101, 202, 303],
+    "evogrid": {
+      "configuration_count": 4,
+      "seeds_per_configuration": 2,
+      "initial_radius": 2,
+      "parameter_values": {
+        "shift_step": [39, 47, 55],
+        "pre_shift_target": [2, 4],
+        "target_delta": [7, 11],
+        "reward_sigma": [1.25, 1.55],
+        "selection_power": [3.625, 4.375],
+        "step_mutation_rate_multiplier": [0.9, 1.1]
+      }
+    },
+    "alien_garden": {
+      "configuration_count": 2,
+      "seeds_per_configuration": 2,
+      "steps": 32,
+      "checkpoints": [0, 1, 2, 3, 4, 5, 6, 8, 12, 16, 24, 32],
+      "fixed_parameters": {
+        "resource": "nutrient",
+        "input_step": 1,
+        "capacity": 0.05
+      },
+      "parameter_values": {
+        "input_amount_per_cell": [0.008, 0.012],
+        "consumption_rate": [0.008, 0.012],
+        "regeneration_rate": [0.08, 0.12],
+        "loss_rate": [0.015, 0.025],
+        "matter_growth_rate": [0.015, 0.025],
+        "matter_growth_cap": [0.0008, 0.0012],
+        "coupling_activation_step": [4, 5, 6]
+      },
+      "excluded_development_parameter_vectors": [
+        {
+          "input_amount_per_cell": 0.01,
+          "consumption_rate": 0.01,
+          "regeneration_rate": 0.1,
+          "loss_rate": 0.02,
+          "matter_growth_rate": 0.02,
+          "matter_growth_cap": 0.001,
+          "coupling_activation_step": 3
+        }
+      ]
+    }
+  },
+  "beacon": {
+    "provider": "drand League of Entropy",
+    "beacon_id": "quicknet",
+    "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+    "scheme_id": "bls-unchained-g1-rfc9380",
+    "genesis_time": 1692803367,
+    "period_seconds": 3,
+    "selection_observed_at_utc": "2026-07-20T12:10:13Z",
+    "selection_observation_round": 30582016,
+    "selection_observation_randomness": "a4d222cc58ab739d0e62458f61535e39e3fe1bb6c294f5c2528cb2bc5e273092",
+    "target_round": 30584416,
+    "expected_publish_time_utc": "2026-07-20T14:10:12Z",
+    "relays": [
+      "https://api.drand.sh",
+      "https://api2.drand.sh",
+      "https://drand.cloudflare.com"
+    ],
+    "verification_scope": "three HTTPS relays must agree and randomness must equal SHA256(signature); BLS signature is not independently verified"
+  }
+}
