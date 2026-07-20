@@ -23,7 +23,8 @@ Updated: July 19, 2026
 | Exact-set MODES subset | Development-qualified | Four lineage-aware adapters; analytic genealogy conformance tests; full per-time profiles |
 | Full MODES causal cohort | Development-qualified | 252 trajectories, 2,016 results, 296/296 gates, and 0 metric errors in the pre-commit run |
 | Evaluator mutation suite | Passing | 4/4 corruptions caught by exactly the intended gates |
-| ALife Lab replay prototype | Passing | 252 real EvoGrid runs; black Canvas UI; generic adapter contract; 76/76 repository tests pass |
+| ALife Lab replay and live prototype | Passing | 252 saved EvoGrid runs plus real in-memory execution; black Canvas UI; shared adapter contract |
+| Expanded appearance panel | Implemented; model run pending | 12 sources x 12 renderings; 144 state-identical visual trajectories |
 
 ## Built in the project so far
 
@@ -45,7 +46,7 @@ Updated: July 19, 2026
 - Added exact paired sign-flip tests over the 12 world means, median paired differences, standardized effects, hierarchical bootstrap intervals, and Holm correction.
 - Added machine-readable `paired_analysis.json`, a Markdown results table, configuration-completeness gates, and regression tests for the control boundary.
 
-## Built in the previous sprint
+## Built in the MODES sprint
 
 - Audited the published MODES definitions and the archived C++ reference at its exact paper commit.
 - Implemented exact genealogy filtering for non-overlapping generations and exact hash-set novelty history.
@@ -55,7 +56,7 @@ Updated: July 19, 2026
 - Added an explicit high-churn-versus-evolving paired comparison.
 - Ran the four adapters across the frozen 12-world, three-seed EvoGrid cohort.
 
-## Built in this sprint
+## Built in the evaluator and ALife Lab sprint
 
 - Added exact checks that compare every declared appearance-source hash with the
   actual canonical arrays.
@@ -77,6 +78,35 @@ Updated: July 19, 2026
 - Documented the live-versus-replay architecture, future experiment renderer
   shapes, the measured M4 Pro baseline, and the missing spatial-identity boundary.
 
+## Built in the live ALife Lab sprint
+
+- Added a read-only generation observer to EvoGrid and proved that it leaves
+  state, event, and lineage hashes unchanged.
+- Added bounded in-memory live sessions that start paused and accept play,
+  pause, single-step, stop, and speed controls.
+- Reused the same browser view model for live and replay so the Canvas, charts,
+  timeline, inspection, causal badges, and metrics do not fork into two apps.
+- Kept causal badges pending during execution, then ran the existing smoke and
+  MODES adapters after completion to publish eight final metric records.
+- Added real live controls to the black browser interface and disclosed that
+  live runs are not automatically saved as immutable artifacts.
+
+## Built in the current visual robustness sprint
+
+- Expanded the rank-stability cohort from five smoke probes to five smoke probes
+  plus all seven matched EvoGrid conditions.
+- Expanded the appearance panel from six to 12 renderings, adding opposite
+  gamma, reduced contrast, soft rasterization, a second palette permutation,
+  grayscale, and inverted-palette views.
+- Added an explicit policy class to every transform so mild nuisances and
+  alternate renderers are judged by the intended development rule.
+- Added a versioned machine-readable v0.2 transform declaration while preserving
+  the original v0.1 file as historical evidence.
+- Added direct gates for source-cohort completeness and all 12 paired source
+  comparisons for every metric-transform combination.
+- Kept full state, event, lineage, labels, sample steps, source hashes, renderer
+  identity, and transform declarations under the provenance audit.
+
 ## Development observations, not conclusions
 
 - DINOv2 scored the evolving condition highest in this toy renderer, but also scored a palette-cycling rendering above its raw-state-identical fixed-palette pair.
@@ -96,10 +126,12 @@ Updated: July 19, 2026
 
 ## Planned next
 
-1. Add more diverse, state-identical renderers so rank stability is tested on more than five coarse smoke fixtures.
-2. Freeze transform bounds and metric versions, then create a new externally controlled qualification cohort.
-3. Begin bounded direct optimization attacks only after the qualification harness is frozen.
-4. Keep MSPD optional until an independent implementation can be validated.
+1. Finish and run the expanded visual-robustness model panel.
+2. Add side-by-side replay/live comparison and an explicit save/export action.
+3. Add a second, genuinely different experiment adapter before designing plugin discovery.
+4. Freeze transform bounds and metric versions, then create a new externally controlled qualification cohort.
+5. Begin bounded direct optimization attacks only after the qualification harness is frozen.
+6. Keep MSPD optional until an independent implementation can be validated.
 
 ## Not built yet
 

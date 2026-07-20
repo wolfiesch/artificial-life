@@ -83,6 +83,25 @@ also keeping interpretation close to the experiment that produced the data.
 The first prototype only implements the categorical-grid path because that is
 the current evidence-backed experiment.
 
+## Implementation update: real live EvoGrid
+
+The browser now supports both sides of the design above. Replay mode reads the
+252 saved EvoGrid runs. Live mode creates a real EvoGrid session in memory,
+starts it paused at generation zero, and lets the browser play, pause, advance
+one generation, or change the speed.
+
+The simulation exposes a read-only observation callback at generation
+boundaries. A regression test proves that adding this observer does not change
+the final state, event, or lineage hashes for the same seed and condition. The
+browser therefore receives genuine simulation state without becoming part of
+the scientific rules.
+
+Live causal badges remain pending while the trajectory is incomplete. Once it
+finishes, the same smoke and MODES adapters used elsewhere in the repository
+produce eight final metric records. The live session is intentionally not
+written into the immutable artifact collection yet; saving and naming a live
+run should be an explicit future action.
+
 ## Live versus replay
 
 Live and replay should use the same view model but different data transports.
@@ -134,19 +153,21 @@ measured bottleneck appears.
 The browser should not require the neural visual metrics on every displayed
 frame. DINO and CLIP can remain sampled, cached analysis channels.
 
-## Prototype scope
+## Implemented prototype scope
 
-The first version will:
+The first version now:
 
 - run locally with the Python standard library plus existing NumPy;
 - read one or more existing artifact directories;
 - detect and adapt EvoGrid artifacts;
-- animate real saved states on a Canvas;
+- animates real saved states and real live EvoGrid states on one Canvas;
+- starts live runs paused and supports play, pause, single-step, and speed;
 - filter runs by configuration, condition, and seed;
 - show causal labels, event charts, metrics, and provenance;
-- disclose missing per-cell ancestry;
-- contain no fabricated future experiments.
+- discloses missing per-cell ancestry;
+- contains no fabricated future experiments.
 
-Later work can add live streaming, comparisons, export, additional adapters,
-and a plugin discovery mechanism after the browser contract has been exercised
-by at least a second genuinely different experiment.
+Later work can add side-by-side comparisons, explicit artifact export,
+additional adapters, a push-based streaming transport for larger worlds, and a
+plugin discovery mechanism after the browser contract has been exercised by at
+least a second genuinely different experiment.

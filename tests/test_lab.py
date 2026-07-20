@@ -3,18 +3,32 @@ from __future__ import annotations
 import json
 import os
 import threading
+import time
 from pathlib import Path
+from urllib.request import Request
 from urllib.request import urlopen
 
 import numpy as np
 import pytest
 
-from amst.lab import ArtifactCatalog, build_server
+from amst.evogrid import CONDITIONS, run_evogrid_condition
+from amst.lab import ArtifactCatalog, LiveSessionManager, build_server
 from amst.lab.__main__ import _latest_supported_artifact
 
 
 def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value), encoding="utf-8")
+
+
+def post_json(url: str, value: object) -> dict:
+    request = Request(
+        url,
+        data=json.dumps(value).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urlopen(request, timeout=3) as response:  # noqa: S310
+        return json.load(response)
 
 
 def build_artifact(root: Path) -> tuple[Path, str]:
@@ -177,12 +191,93 @@ def test_local_server_exposes_health_catalog_and_static_ui(tmp_path: Path) -> No
 
     try:
         with urlopen(f"{base}/api/health", timeout=2) as response:  # noqa: S310
-            assert json.load(response) == {"status": "ok", "mode": "replay"}
+            assert json.load(response) == {
+                "status": "ok",
+                "modes": ["replay", "live"],
+            }
         with urlopen(f"{base}/api/catalog", timeout=2) as response:  # noqa: S310
             assert json.load(response)["runs"][0]["experiment_id"] == "evogrid"
+        with urlopen(f"{base}/api/live/options", timeout=2) as response:  # noqa: S310
+            assert json.load(response)["experiment_id"] == "evogrid"
+        live = post_json(
+            f"{base}/api/live/session",
+            {
+                "configuration_id": "baseline",
+                "condition_id": "evolving",
+                "seed": 101,
+            },
+        )
+        assert live["session"]["status"] == "paused"
+        controlled = post_json(
+            f"{base}/api/live/control",
+            {
+                "session_id": live["session"]["session_id"],
+                "action": "step",
+                "speed": 120,
+            },
+        )
+        assert controlled["session"]["status"] == "running"
         with urlopen(base, timeout=2) as response:  # noqa: S310
             assert b"ALIFE LAB" in response.read()
     finally:
         server.shutdown()
         server.server_close()
         thread.join(timeout=2)
+
+
+def wait_for_live_status(
+    manager: LiveSessionManager,
+    session_id: str,
+    predicate,
+    timeout: float = 3.0,
+) -> dict:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        snapshot = manager.snapshot(session_id)
+        if predicate(snapshot):
+            return snapshot
+        time.sleep(0.01)
+    raise AssertionError(f"live session did not reach expected state: {snapshot}")
+
+
+def test_live_session_steps_real_engine_and_publishes_final_evidence() -> None:
+    manager = LiveSessionManager()
+    expected = run_evogrid_condition(CONDITIONS[0], 101)
+    created = manager.create(
+        condition_id="evolving", seed=101, configuration_id="baseline"
+    )
+    session_id = created["session"]["session_id"]
+
+    try:
+        assert created["session"]["status"] == "paused"
+        assert created["session"]["latest_step"] == 0
+        assert created["viewport"]["frames"] == [expected.states[0].tolist()]
+        assert all(item["status"] == "pending" for item in created["audit"])
+
+        manager.control(session_id, "step", speed=120.0)
+        stepped = wait_for_live_status(
+            manager,
+            session_id,
+            lambda item: item["session"]["latest_step"] == 1
+            and item["session"]["status"] == "paused",
+        )
+        assert stepped["viewport"]["frames"][1] == expected.states[1].tolist()
+        assert stepped["charts"][0]["values"][-1] == pytest.approx(
+            float(expected.events[1]["mean_reward"])
+        )
+
+        manager.control(session_id, "play", speed=120.0)
+        completed = wait_for_live_status(
+            manager,
+            session_id,
+            lambda item: item["session"]["status"] == "completed",
+            timeout=5.0,
+        )
+        assert completed["session"]["latest_step"] == 127
+        assert completed["viewport"]["frames"][-1] == expected.states[-1].tolist()
+        assert completed["provenance"]["state_sha256"] == expected.state_sha256
+        assert {item["status"] for item in completed["audit"]} >= {"present"}
+        assert len(completed["metrics"]) == 8
+        assert all(item["status"] == "ok" for item in completed["metrics"])
+    finally:
+        manager.shutdown()

@@ -31,7 +31,7 @@ def _latest_supported_artifact(root: Path) -> Path:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Replay artificial-life artifacts in a local browser"
+        description="Run and replay artificial-life experiments in a local browser"
     )
     parser.add_argument(
         "--artifact",
@@ -54,7 +54,10 @@ def main() -> None:
     catalog = ArtifactCatalog(artifact_dirs)
     server = build_server(catalog, arguments.host, arguments.port)
     url = f"http://{arguments.host}:{server.server_address[1]}"
-    print(f"ALife Lab replaying {len(catalog.catalog()['runs'])} runs at {url}")
+    print(
+        "ALife Lab serving "
+        f"{len(catalog.catalog()['runs'])} replay runs plus live EvoGrid at {url}"
+    )
     print("Press Control-C to stop.")
     if not arguments.no_open:
         webbrowser.open(url)

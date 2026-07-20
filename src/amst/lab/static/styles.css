@@ -93,12 +93,39 @@ input {
   margin-top: 4px;
 }
 
-.mode-block strong,
 .status-block strong {
   color: var(--acid);
   font-family: var(--mono);
   font-size: 14px;
   letter-spacing: 0.1em;
+}
+
+.mode-switch {
+  display: flex;
+  gap: 3px;
+  margin-top: 5px;
+}
+
+.mode-button {
+  padding: 4px 6px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.mode-button:hover {
+  color: var(--text);
+}
+
+.mode-button.active {
+  border-bottom-color: var(--acid);
+  color: var(--acid);
 }
 
 .artifact-block strong {
@@ -276,12 +303,41 @@ input {
 
 .filterbar {
   display: grid;
-  grid-template-columns: 0.75fr 1.1fr 1fr 0.65fr;
+  grid-template-columns: 0.7fr 1fr 0.9fr 0.55fr 120px;
   gap: 16px;
   align-items: end;
   padding: 10px 24px 12px;
   border-bottom: 1px solid var(--line);
   background: rgba(8, 10, 11, 0.72);
+}
+
+.start-live {
+  height: 30px;
+  border: 1px solid rgba(182, 241, 63, 0.75);
+  border-radius: 2px;
+  background: rgba(182, 241, 63, 0.06);
+  color: var(--acid);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.start-live:hover {
+  background: var(--acid);
+  color: var(--black);
+}
+
+.start-live:disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--quiet);
+  cursor: wait;
+}
+
+.hidden {
+  display: none !important;
 }
 
 .filterbar label {
@@ -558,6 +614,15 @@ select:focus {
   font-family: var(--mono);
   font-size: 15px;
   font-weight: 500;
+}
+
+.metric-empty {
+  grid-column: 1 / -1;
+  padding: 15px 10px;
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 8px;
+  line-height: 1.5;
 }
 
 .transport {

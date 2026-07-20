@@ -129,10 +129,11 @@ This is a small CPU-only run suitable for a MacBook. See
 
 ## ALife Lab browser
 
-The local replay laboratory turns saved states, events, lineage summaries, and
-metric results into an interactive browser view. EvoGrid is its first adapter;
-the surrounding view model is designed to support different experiment shapes
-without hard-wiring the application to a 24 x 24 grid.
+The local laboratory can both replay saved evidence and run EvoGrid live. Saved
+states, events, lineage summaries, and metric results share one browser view
+with live state updates. EvoGrid is its first adapter; the surrounding view
+model is designed to support different experiment shapes without hard-wiring
+the application to a 24 x 24 grid.
 
 ```bash
 uv run amst-lab \
@@ -141,10 +142,14 @@ uv run amst-lab \
 ```
 
 The server binds to `127.0.0.1`, reads artifacts without modifying them, and
-opens `http://127.0.0.1:8765`. It provides real-state playback, configuration,
-condition, and seed filters, event charts, causal labels, MODES metrics,
-provenance, and grid-cell genome inspection. Per-cell ancestry is explicitly
-unavailable because the current artifacts do not save spatial organism IDs.
+opens `http://127.0.0.1:8765`. Replay mode provides real-state playback,
+configuration, condition, and seed filters, event charts, causal labels, MODES
+metrics, provenance, and grid-cell genome inspection. Live mode starts a real
+EvoGrid run paused at generation zero, then supports play, pause, single-step,
+and speed controls. Final causal checks and metrics appear only after the run
+completes. Live sessions remain in memory and are not silently added to the
+artifact collection. Per-cell ancestry is explicitly unavailable because the
+current model does not save spatial organism IDs.
 
 See [`docs/alife_lab_architecture.md`](docs/alife_lab_architecture.md) for the
 adapter contract and

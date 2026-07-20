@@ -1,6 +1,9 @@
 const elements = {
   artifactName: document.querySelector("#artifact-name"),
   artifactCommit: document.querySelector("#artifact-commit"),
+  modeReplay: document.querySelector("#mode-replay"),
+  modeLive: document.querySelector("#mode-live"),
+  systemStatus: document.querySelector("#system-status"),
   experimentSummary: document.querySelector("#experiment-summary"),
   runList: document.querySelector("#run-list"),
   runMeta: document.querySelector("#run-meta-list"),
@@ -8,8 +11,10 @@ const elements = {
   configurationFilter: document.querySelector("#configuration-filter"),
   conditionFilter: document.querySelector("#condition-filter"),
   seedFilter: document.querySelector("#seed-filter"),
+  startLive: document.querySelector("#start-live"),
   worldTitle: document.querySelector("#world-title"),
   worldDimensions: document.querySelector("#world-dimensions"),
+  worldStateLabel: document.querySelector("#world-state-label"),
   canvasWrap: document.querySelector("#canvas-wrap"),
   canvas: document.querySelector("#world-canvas"),
   loading: document.querySelector("#loading-state"),
@@ -35,7 +40,9 @@ const elements = {
 };
 
 const app = {
+  mode: "replay",
   catalog: null,
+  liveOptions: null,
   runs: [],
   filteredRuns: [],
   currentRef: null,
@@ -44,6 +51,11 @@ const app = {
   playing: false,
   timer: null,
   selectedCell: null,
+  liveSessionId: null,
+  liveView: null,
+  livePoll: null,
+  liveFollowing: true,
+  livePollPending: false,
 };
 
 const metricPreference = [
@@ -90,13 +102,36 @@ async function fetchJson(url) {
   return response.json();
 }
 
+async function postJson(url, value) {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(value),
+  });
+  const payload = await response.json();
+  if (!response.ok) throw new Error(payload.error || `${response.status} ${response.statusText}`);
+  return payload;
+}
+
 async function initialize() {
   try {
-    app.catalog = await fetchJson("/api/catalog");
+    [app.catalog, app.liveOptions] = await Promise.all([
+      fetchJson("/api/catalog"),
+      fetchJson("/api/live/options"),
+    ]);
     app.runs = app.catalog.runs;
     renderCatalogHeader();
     initializeFilters();
-    applyFilters(false);
+    const parameters = new URLSearchParams(window.location.search);
+    if (parameters.get("mode") === "live") {
+      setMode("live");
+      if (parameters.get("autostart") === "1") {
+        await startLiveRun();
+        if (parameters.get("autoplay") === "1") startPlayback();
+      }
+    } else {
+      applyFilters(false);
+    }
   } catch (error) {
     elements.loading.textContent = `UNAVAILABLE — ${error.message}`;
   }
@@ -143,7 +178,147 @@ function initializeFilters() {
     elements.configurationFilter,
     elements.conditionFilter,
     elements.seedFilter,
-  ].forEach((select) => select.addEventListener("change", () => applyFilters(true)));
+  ].forEach((select) =>
+    select.addEventListener("change", () => {
+      if (app.mode === "replay") applyFilters(true);
+    }),
+  );
+}
+
+function setMode(mode) {
+  if (mode === app.mode) return;
+  if (app.mode === "live" && app.liveSessionId) {
+    void sendLiveControl("pause");
+  }
+  stopPlayback(false);
+  stopLivePolling();
+  app.mode = mode;
+  elements.modeReplay.classList.toggle("active", mode === "replay");
+  elements.modeLive.classList.toggle("active", mode === "live");
+  elements.startLive.classList.toggle("hidden", mode !== "live");
+  elements.systemStatus.textContent = mode === "live" ? "LIVE READY" : "LOCAL";
+
+  if (mode === "replay") {
+    renderCatalogHeader();
+    applyFilters(false);
+    return;
+  }
+
+  elements.artifactName.textContent = "IN-MEMORY SESSION";
+  elements.artifactCommit.textContent = "not yet an immutable artifact";
+  renderRunList();
+  if (app.liveView) {
+    app.view = app.liveView;
+    app.step = Math.min(app.step, app.view.timeline.available_end);
+    renderView();
+    startLivePolling();
+  } else {
+    showLiveEmptyState();
+  }
+}
+
+function showLiveEmptyState() {
+  app.view = null;
+  app.currentRef = null;
+  elements.worldTitle.textContent = "Configure a real EvoGrid run above";
+  elements.worldDimensions.textContent = `${app.liveOptions.grid_size} × ${app.liveOptions.grid_size}`;
+  elements.worldStateLabel.textContent = "WAITING TO START";
+  elements.loading.textContent = "START A LIVE RUN";
+  elements.loading.classList.remove("hidden");
+  elements.runMeta.replaceChildren();
+  elements.auditGrid.replaceChildren();
+  elements.charts.replaceChildren();
+  elements.metricGrid.replaceChildren();
+  elements.ancestryMessage.textContent = "Live evidence will appear as generations are produced.";
+  elements.lineageCount.textContent = "0";
+  const context = elements.canvas.getContext("2d");
+  context.clearRect(0, 0, elements.canvas.width, elements.canvas.height);
+}
+
+async function startLiveRun() {
+  elements.startLive.disabled = true;
+  elements.startLive.textContent = "STARTING…";
+  try {
+    if (app.liveSessionId) {
+      await sendLiveControl("stop");
+    }
+    const view = await postJson("/api/live/session", {
+      configuration_id: elements.configurationFilter.value,
+      condition_id: elements.conditionFilter.value,
+      seed: Number(elements.seedFilter.value),
+    });
+    app.liveSessionId = view.session.session_id;
+    app.liveView = view;
+    app.view = view;
+    app.currentRef = view.identity.ref;
+    app.step = 0;
+    app.liveFollowing = true;
+    renderRunList();
+    renderView();
+    startLivePolling();
+  } catch (error) {
+    elements.loading.textContent = `LIVE RUN FAILED — ${error.message}`;
+    elements.loading.classList.remove("hidden");
+  } finally {
+    elements.startLive.disabled = false;
+    elements.startLive.textContent = "START LIVE RUN";
+  }
+}
+
+function startLivePolling() {
+  stopLivePolling();
+  if (!app.liveSessionId || app.mode !== "live") return;
+  app.livePoll = window.setInterval(pollLiveSession, 140);
+}
+
+function stopLivePolling() {
+  if (app.livePoll) window.clearInterval(app.livePoll);
+  app.livePoll = null;
+  app.livePollPending = false;
+}
+
+async function pollLiveSession() {
+  if (!app.liveSessionId || app.livePollPending || app.mode !== "live") return;
+  app.livePollPending = true;
+  try {
+    const view = await fetchJson(
+      `/api/live/session?id=${encodeURIComponent(app.liveSessionId)}`,
+    );
+    app.liveView = view;
+    app.view = view;
+    const latest = view.timeline.available_end;
+    if (app.liveFollowing || app.step > latest) app.step = latest;
+    app.playing = view.session.status === "running";
+    syncPlayButton();
+    renderView();
+    if (["completed", "stopped", "error"].includes(view.session.status)) {
+      stopLivePolling();
+    }
+  } catch (error) {
+    elements.systemStatus.textContent = "LIVE ERROR";
+    elements.loading.textContent = error.message;
+    elements.loading.classList.remove("hidden");
+    stopLivePolling();
+  } finally {
+    app.livePollPending = false;
+  }
+}
+
+async function sendLiveControl(action) {
+  if (!app.liveSessionId) return null;
+  const view = await postJson("/api/live/control", {
+    session_id: app.liveSessionId,
+    action,
+    speed: Number(elements.speed.value),
+  });
+  app.liveView = view;
+  if (app.mode === "live") {
+    app.view = view;
+    app.playing = view.session.status === "running";
+    syncPlayButton();
+    renderView();
+  }
+  return view;
 }
 
 function matches(value, expected) {
@@ -167,6 +342,33 @@ function applyFilters(preserveCurrent) {
 
 function renderRunList() {
   elements.runList.replaceChildren();
+  if (app.mode === "live") {
+    if (!app.liveView) {
+      const empty = document.createElement("div");
+      empty.className = "availability-message";
+      empty.textContent = "No live session. Choose a configuration and start one.";
+      elements.runList.append(empty);
+      return;
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "run-button active";
+    const dot = document.createElement("span");
+    dot.className = "run-dot";
+    dot.style.setProperty(
+      "--run-color",
+      app.liveView.session.status === "completed" ? "#36d6d1" : "#b6f13f",
+    );
+    const name = document.createElement("span");
+    name.className = "run-name";
+    name.textContent = `${app.liveView.identity.configuration_id} / ${app.liveView.identity.condition_id}`;
+    const status = document.createElement("span");
+    status.className = "run-seed";
+    status.textContent = app.liveView.session.status.toUpperCase();
+    button.append(dot, name, status);
+    elements.runList.append(button);
+    return;
+  }
   app.filteredRuns.slice(0, 100).forEach((run) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -212,15 +414,25 @@ async function loadRun(reference) {
 
 function renderView() {
   const { identity, timeline, viewport, inspection, provenance } = app.view;
+  if (viewport.frames.length) elements.loading.classList.add("hidden");
+  if (app.mode === "live") renderRunList();
   elements.worldTitle.textContent = `${identity.configuration_id} / ${identity.condition_id} / seed ${identity.seed}`;
   elements.worldDimensions.textContent = `${viewport.dimensions[1]} × ${viewport.dimensions[0]}`;
   elements.timeline.min = timeline.start;
-  elements.timeline.max = timeline.end;
+  elements.timeline.max = timeline.available_end ?? timeline.end;
   elements.timelineRange.textContent = `${timeline.start} — ${timeline.end}`;
   elements.generationTotal.textContent = `/ ${String(timeline.end).padStart(3, "0")}`;
   elements.ancestryMessage.textContent = inspection.per_cell_ancestry_reason;
   elements.lineageCount.textContent = inspection.lineage_event_count.toLocaleString();
-  renderMeta(identity, provenance);
+  elements.worldStateLabel.textContent =
+    app.mode === "live" ? `LIVE · ${app.view.session.status.toUpperCase()}` : "SAVED STATE";
+  elements.systemStatus.textContent =
+    app.mode === "live" ? app.view.session.status.toUpperCase() : "LOCAL";
+  if (app.mode === "live") {
+    elements.artifactName.textContent = `LIVE · ${app.view.session.session_id}`;
+    elements.artifactCommit.textContent = `${app.view.session.steps_per_second} generations / second`;
+  }
+  renderMeta(identity, provenance, app.view.session);
   renderPalette(viewport.palette);
   renderAudit(app.view.audit);
   renderCharts();
@@ -229,7 +441,7 @@ function renderView() {
   updateStep(app.step);
 }
 
-function renderMeta(identity, provenance) {
+function renderMeta(identity, provenance, session = null) {
   const entries = [
     ["experiment", identity.experiment_name],
     ["run", identity.run_id],
@@ -240,6 +452,7 @@ function renderMeta(identity, provenance) {
     ["commit", provenance.source_commit?.slice(0, 10) || "unavailable"],
     ["artifact clean", provenance.source_dirty === false ? "yes" : "no"],
   ];
+  if (session) entries.splice(2, 0, ["status", session.status]);
   elements.runMeta.replaceChildren();
   entries.forEach(([label, value]) => {
     const term = document.createElement("dt");
@@ -371,6 +584,16 @@ function renderMetrics(metrics) {
     .sort((left, right) => rank(left) - rank(right))
     .slice(0, 4);
   elements.metricGrid.replaceChildren();
+  if (!selected.length) {
+    const empty = document.createElement("div");
+    empty.className = "metric-empty";
+    empty.textContent =
+      app.mode === "live"
+        ? "Final metrics become available when the live trajectory completes."
+        : "No supported metric results in this artifact.";
+    elements.metricGrid.append(empty);
+    return;
+  }
   selected.forEach((metric) => {
     const item = document.createElement("div");
     item.className = "metric-item";
@@ -400,7 +623,8 @@ function renderTimelineMarkers(timeline) {
 
 function updateStep(step) {
   if (!app.view) return;
-  app.step = Math.max(app.view.timeline.start, Math.min(step, app.view.timeline.end));
+  const availableEnd = app.view.timeline.available_end ?? app.view.timeline.end;
+  app.step = Math.max(app.view.timeline.start, Math.min(step, availableEnd));
   elements.timeline.value = app.step;
   elements.generation.textContent = String(app.step).padStart(3, "0");
   drawWorld();
@@ -460,20 +684,34 @@ function updateCellInspection() {
   elements.cellSwatch.style.background = app.view.viewport.palette[value];
 }
 
-function stopPlayback() {
+function syncPlayButton() {
+  elements.play.textContent = app.playing ? "Ⅱ" : "▶";
+  elements.play.classList.toggle("playing", app.playing);
+}
+
+function stopPlayback(notifyLive = true) {
   app.playing = false;
   if (app.timer) window.clearInterval(app.timer);
   app.timer = null;
-  elements.play.textContent = "▶";
-  elements.play.classList.remove("playing");
+  syncPlayButton();
+  if (notifyLive && app.mode === "live" && app.liveSessionId) {
+    void sendLiveControl("pause");
+  }
 }
 
 function startPlayback() {
   if (!app.view) return;
+  if (app.mode === "live") {
+    if (["completed", "stopped", "error"].includes(app.view.session.status)) return;
+    app.liveFollowing = true;
+    app.playing = true;
+    syncPlayButton();
+    void sendLiveControl("play").then(() => startLivePolling());
+    return;
+  }
   if (app.step >= app.view.timeline.end) updateStep(app.view.timeline.start);
   app.playing = true;
-  elements.play.textContent = "Ⅱ";
-  elements.play.classList.add("playing");
+  syncPlayButton();
   const delay = Math.max(30, 250 / Number(elements.speed.value));
   app.timer = window.setInterval(() => {
     if (app.step >= app.view.timeline.end) {
@@ -485,32 +723,52 @@ function startPlayback() {
 }
 
 elements.timeline.addEventListener("input", (event) => {
-  stopPlayback();
+  stopPlayback(app.mode !== "live");
+  if (app.mode === "live") app.liveFollowing = false;
   updateStep(Number(event.target.value));
 });
-elements.play.addEventListener("click", () => (app.playing ? stopPlayback() : startPlayback()));
+elements.play.addEventListener("click", () =>
+  app.playing ? stopPlayback() : startPlayback(),
+);
 elements.stepBack.addEventListener("click", () => {
-  stopPlayback();
+  stopPlayback(app.mode !== "live");
+  if (app.mode === "live") app.liveFollowing = false;
   updateStep(app.step - 1);
 });
 elements.stepForward.addEventListener("click", () => {
-  stopPlayback();
-  updateStep(app.step + 1);
+  if (app.mode === "live") {
+    stopPlayback(false);
+    app.liveFollowing = true;
+    void sendLiveControl("step").then(() => startLivePolling());
+  } else {
+    stopPlayback();
+    updateStep(app.step + 1);
+  }
 });
 elements.jumpStart.addEventListener("click", () => {
-  stopPlayback();
+  stopPlayback(app.mode !== "live");
+  if (app.mode === "live") app.liveFollowing = false;
   if (app.view) updateStep(app.view.timeline.start);
 });
 elements.jumpEnd.addEventListener("click", () => {
-  stopPlayback();
-  if (app.view) updateStep(app.view.timeline.end);
+  stopPlayback(app.mode !== "live");
+  if (app.mode === "live") app.liveFollowing = true;
+  if (app.view) {
+    updateStep(app.view.timeline.available_end ?? app.view.timeline.end);
+  }
 });
 elements.speed.addEventListener("change", () => {
-  if (app.playing) {
+  if (app.mode === "live" && app.liveSessionId) {
+    void sendLiveControl(app.playing ? "play" : "pause");
+  } else if (app.playing) {
     stopPlayback();
     startPlayback();
   }
 });
+
+elements.modeReplay.addEventListener("click", () => setMode("replay"));
+elements.modeLive.addEventListener("click", () => setMode("live"));
+elements.startLive.addEventListener("click", startLiveRun);
 
 elements.canvas.addEventListener("click", (event) => {
   if (!app.view) return;
@@ -529,11 +787,9 @@ window.addEventListener("keydown", (event) => {
     event.preventDefault();
     app.playing ? stopPlayback() : startPlayback();
   } else if (event.code === "ArrowLeft") {
-    stopPlayback();
-    updateStep(app.step - 1);
+    elements.stepBack.click();
   } else if (event.code === "ArrowRight") {
-    stopPlayback();
-    updateStep(app.step + 1);
+    elements.stepForward.click();
   }
 });
 

@@ -19,6 +19,7 @@ from amst.evogrid import (
     SHIFT_STEP,
     STEPS,
     build_evogrid_panel,
+    run_evogrid_condition,
 )
 from amst.evogrid_evaluate import run_evogrid_qualification
 
@@ -92,6 +93,26 @@ def test_evogrid_is_reproducible() -> None:
     assert [item.lineage_sha256 for item in first] == [
         item.lineage_sha256 for item in second
     ]
+
+
+def test_step_observer_does_not_change_scientific_trajectory() -> None:
+    observed: list[tuple[int, bytes, int]] = []
+
+    def observe(time: int, state, event) -> None:
+        observed.append((time, state.tobytes(), int(event[0]["time"])))
+
+    condition = CONDITIONS[0]
+    baseline = run_evogrid_condition(condition, 101)
+    instrumented = run_evogrid_condition(condition, 101, on_step=observe)
+
+    assert len(observed) == STEPS
+    assert [item[0] for item in observed] == list(range(STEPS))
+    assert [item[2] for item in observed] == list(range(STEPS))
+    assert observed[0][1] == baseline.states[0].tobytes()
+    assert observed[-1][1] == baseline.states[-1].tobytes()
+    assert instrumented.state_sha256 == baseline.state_sha256
+    assert instrumented.event_sha256 == baseline.event_sha256
+    assert instrumented.lineage_sha256 == baseline.lineage_sha256
 
 
 @pytest.mark.parametrize("world_config", DEVELOPMENT_WORLD_CONFIGS)

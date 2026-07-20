@@ -14,20 +14,25 @@ The selected visual target is
 src/amst/lab/
   __main__.py       local launch command
   catalog.py        artifact discovery and experiment adapters
-  server.py         read-only local HTTP and JSON service
+  live.py           bounded, in-memory EvoGrid live sessions
+  server.py         local HTTP and JSON service
   static/
     index.html      semantic application shell
     styles.css      black scientific-instrument design system
     app.js          Canvas renderer, filters, charts, and playback
 ```
 
-The package is deliberately isolated from the simulation engine. A viewer bug
-must not change a scientific artifact or alter a simulation result.
+The browser package observes the simulation through a read-only callback. The
+same seed and condition produce identical state, event, and lineage hashes with
+or without that callback. A viewer bug therefore cannot silently change a
+scientific result. Replay artifacts remain read-only, and live sessions are not
+saved unless a future explicit export path is added.
 
 ## Browser contract
 
 The browser receives `alife-lab-catalog-v0.1` and
-`alife-lab-run-view-v0.1` documents. A run view contains these broad sections:
+`alife-lab-run-view-v0.1` documents. Replay and live modes use the same broad
+run-view sections:
 
 | Section | Meaning |
 |---|---|
@@ -39,6 +44,10 @@ The browser receives `alife-lab-catalog-v0.1` and
 | `audit` | Explicit causal labels and their status |
 | `capabilities` | Honest feature negotiation for optional UI panels |
 | `provenance` | Artifact hashes and source revision |
+
+A live response also includes `session`, with its ID, running state, newest
+completed generation, and speed. `timeline.available_end` tells the browser how
+far it can scrub while the rest of the run is still being computed.
 
 The v0.1 transport places the small EvoGrid states directly in the run response.
 Future adapters may add chunked or streamed transports without changing the
@@ -68,16 +77,39 @@ Optional panels depend on explicit flags:
 | Causal audit | Supported | Labels and diagnostics are saved |
 | Genealogy summary | Supported | Parent-child records are saved |
 | Per-cell ancestry | Unsupported | Spatial organism identity is not saved |
-| Live control | Unsupported in v0.1 | Prototype is a replay reader |
+| Live control | Supported for EvoGrid | The browser controls a real in-memory run at generation boundaries |
 
 The frontend displays an unavailable explanation rather than constructing fake
-data when a capability is false.
+data when a capability is false. During a live run, causal badges and final
+metrics remain visibly pending. They appear only after the complete trajectory
+has been scored.
+
+## Live session flow
+
+```text
+browser START
+     |
+     v
+POST /api/live/session ----> EvoGrid worker thread (starts paused)
+     |                              |
+     |                              v
+     +<---- GET snapshots ---- read-only generation callback
+     |
+     +---- POST play / pause / step / speed
+```
+
+The current transport uses short JSON polling because the grid is small and the
+server is local. The manager keeps at most eight sessions and removes the oldest
+finished session when necessary. Closing the server stops its workers. A future
+larger simulation can replace polling with streaming without changing the run
+view's meaning.
 
 ## Local safety
 
 - Bind to `127.0.0.1` by default.
 - Resolve only configured artifact directories.
-- Treat artifact files as read-only.
+- Treat artifact files as read-only; keep unsaved live runs in memory.
+- Limit live-session count and JSON request size.
 - Serve only packaged static files.
 - Do not execute values found in manifests.
 - Do not expose a public port or remote route by default.

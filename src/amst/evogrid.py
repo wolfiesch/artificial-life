@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Literal
+from typing import Callable, Literal
 
 import numpy as np
 
@@ -21,6 +21,7 @@ ADAPTATION_IMPROVEMENT_MIN = 0.05
 InheritanceMode = Literal["copy_with_mutation", "independent", "none"]
 SelectionDriver = Literal["genome_reward", "neutral", "position", "none"]
 MutationMode = Literal["step", "random", "none"]
+StepObserver = Callable[[int, np.ndarray, np.ndarray], None]
 
 LINEAGE_DTYPE = np.dtype(
     [
@@ -367,6 +368,21 @@ def _event_record(
     return event
 
 
+def _notify_step(
+    observer: StepObserver | None,
+    time: int,
+    genomes: np.ndarray,
+    event: np.ndarray,
+) -> None:
+    if observer is None:
+        return
+    state_snapshot = genomes.copy()
+    event_snapshot = event.copy()
+    state_snapshot.setflags(write=False)
+    event_snapshot.setflags(write=False)
+    observer(time, state_snapshot, event_snapshot)
+
+
 def audit_evogrid(
     trajectory: Trajectory,
 ) -> tuple[dict[str, PropertyStatus], dict[str, float | int | str]]:
@@ -481,6 +497,8 @@ def run_evogrid_condition(
     condition: EvoGridCondition,
     seed: int,
     world_config: EvoGridWorldConfig = BASELINE_WORLD_CONFIG,
+    *,
+    on_step: StepObserver | None = None,
 ) -> Trajectory:
     """Run one EvoGrid condition from a seed-shared initial population."""
 
@@ -508,6 +526,7 @@ def run_evogrid_condition(
             correlation=0.0,
         )
     )
+    _notify_step(on_step, 0, genomes, event_chunks[-1])
 
     for time in range(1, STEPS):
         target = (
@@ -531,6 +550,7 @@ def run_evogrid_condition(
                     correlation=0.0,
                 )
             )
+            _notify_step(on_step, time, genomes, event_chunks[-1])
             continue
 
         parent_genomes, parent_ids, _, correlation = _choose_parents(
@@ -580,6 +600,7 @@ def run_evogrid_condition(
                 correlation=correlation,
             )
         )
+        _notify_step(on_step, time, genomes, event_chunks[-1])
 
     events = np.concatenate(event_chunks)
     lineage = np.concatenate(lineage_chunks) if lineage_chunks else None

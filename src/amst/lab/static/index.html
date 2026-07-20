@@ -16,7 +16,10 @@
         </div>
         <div class="mode-block">
           <span class="eyebrow">MODE</span>
-          <strong>REPLAY</strong>
+          <div class="mode-switch" role="group" aria-label="Laboratory mode">
+            <button id="mode-replay" class="mode-button active" type="button">REPLAY</button>
+            <button id="mode-live" class="mode-button" type="button">LIVE</button>
+          </div>
         </div>
         <div class="artifact-block">
           <span class="eyebrow">ARTIFACT</span>
@@ -27,7 +30,7 @@
           <span class="status-dot"></span>
           <div>
             <span class="eyebrow">STATUS</span>
-            <strong>LOCAL</strong>
+            <strong id="system-status">LOCAL</strong>
           </div>
         </div>
         <div class="topbar-note">READ-ONLY ARTIFACT VIEW</div>
@@ -62,6 +65,9 @@
               <span>SEED</span>
               <select id="seed-filter"></select>
             </label>
+            <button id="start-live" class="start-live hidden" type="button">
+              START LIVE RUN
+            </button>
           </div>
 
           <section class="world-stage" aria-label="Experiment viewport">
@@ -73,7 +79,7 @@
               <div class="world-state">
                 <span id="world-dimensions">—</span>
                 <span class="live-pip"></span>
-                <span>SAVED STATE</span>
+                <span id="world-state-label">SAVED STATE</span>
               </div>
             </div>
             <div id="canvas-wrap" class="canvas-wrap">

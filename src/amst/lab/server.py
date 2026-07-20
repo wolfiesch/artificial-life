@@ -11,6 +11,7 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from .catalog import ArtifactCatalog
+from .live import LiveSessionManager
 
 STATIC_ROOT = Path(__file__).with_name("static")
 STATIC_FILES = {
@@ -25,7 +26,9 @@ def _json_bytes(value: Any) -> bytes:
     return (json.dumps(value, separators=(",", ":")) + "\n").encode("utf-8")
 
 
-def handler_for(catalog: ArtifactCatalog) -> type[BaseHTTPRequestHandler]:
+def handler_for(
+    catalog: ArtifactCatalog, live_manager: LiveSessionManager
+) -> type[BaseHTTPRequestHandler]:
     """Bind one immutable catalog to a request-handler class."""
 
     class LabHandler(BaseHTTPRequestHandler):
@@ -34,7 +37,9 @@ def handler_for(catalog: ArtifactCatalog) -> type[BaseHTTPRequestHandler]:
         def do_GET(self) -> None:  # noqa: N802 - BaseHTTPRequestHandler API
             parsed = urlparse(self.path)
             if parsed.path == "/api/health":
-                self._send_json({"status": "ok", "mode": "replay"})
+                self._send_json(
+                    {"status": "ok", "modes": ["replay", "live"]}
+                )
                 return
             if parsed.path == "/api/catalog":
                 self._send_json(catalog.catalog())
@@ -48,12 +53,71 @@ def handler_for(catalog: ArtifactCatalog) -> type[BaseHTTPRequestHandler]:
                         {"error": str(error)}, status=HTTPStatus.NOT_FOUND
                     )
                 return
+            if parsed.path == "/api/live/options":
+                self._send_json(live_manager.options())
+                return
+            if parsed.path == "/api/live/session":
+                session_id = parse_qs(parsed.query).get("id", [""])[0]
+                try:
+                    self._send_json(live_manager.snapshot(session_id))
+                except KeyError as error:
+                    self._send_json(
+                        {"error": str(error)}, status=HTTPStatus.NOT_FOUND
+                    )
+                return
             if parsed.path in STATIC_FILES:
                 self._send_static(STATIC_FILES[parsed.path])
                 return
             self._send_json(
                 {"error": f"not found: {parsed.path}"}, status=HTTPStatus.NOT_FOUND
             )
+
+        def do_POST(self) -> None:  # noqa: N802 - BaseHTTPRequestHandler API
+            parsed = urlparse(self.path)
+            try:
+                body = self._read_json_body()
+                if parsed.path == "/api/live/session":
+                    view = live_manager.create(
+                        condition_id=str(body.get("condition_id", "evolving")),
+                        seed=int(body.get("seed", 101)),
+                        configuration_id=str(
+                            body.get("configuration_id", "baseline")
+                        ),
+                    )
+                    self._send_json(view, status=HTTPStatus.CREATED)
+                    return
+                if parsed.path == "/api/live/control":
+                    speed_value = body.get("speed")
+                    view = live_manager.control(
+                        str(body.get("session_id", "")),
+                        str(body.get("action", "")),
+                        None if speed_value is None else float(speed_value),
+                    )
+                    self._send_json(view)
+                    return
+            except KeyError as error:
+                self._send_json({"error": str(error)}, status=HTTPStatus.NOT_FOUND)
+                return
+            except (TypeError, ValueError, json.JSONDecodeError) as error:
+                self._send_json(
+                    {"error": str(error)}, status=HTTPStatus.BAD_REQUEST
+                )
+                return
+            except RuntimeError as error:
+                self._send_json({"error": str(error)}, status=HTTPStatus.CONFLICT)
+                return
+            self._send_json(
+                {"error": f"not found: {parsed.path}"}, status=HTTPStatus.NOT_FOUND
+            )
+
+        def _read_json_body(self) -> dict[str, Any]:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 65_536:
+                raise ValueError("JSON request body must be between 1 and 65536 bytes")
+            value = json.loads(self.rfile.read(length))
+            if not isinstance(value, dict):
+                raise ValueError("JSON request body must be an object")
+            return value
 
         def _send_json(
             self, value: Any, *, status: HTTPStatus = HTTPStatus.OK
@@ -85,11 +149,32 @@ def handler_for(catalog: ArtifactCatalog) -> type[BaseHTTPRequestHandler]:
     return LabHandler
 
 
+class LabHTTPServer(ThreadingHTTPServer):
+    """HTTP server that also owns the lifetime of in-memory live sessions."""
+
+    def __init__(
+        self,
+        address: tuple[str, int],
+        handler: type[BaseHTTPRequestHandler],
+        live_manager: LiveSessionManager,
+    ) -> None:
+        self.live_manager = live_manager
+        super().__init__(address, handler)
+
+    def server_close(self) -> None:
+        self.live_manager.shutdown()
+        super().server_close()
+
+
 def build_server(
-    catalog: ArtifactCatalog, host: str = "127.0.0.1", port: int = 8765
+    catalog: ArtifactCatalog,
+    host: str = "127.0.0.1",
+    port: int = 8765,
+    live_manager: LiveSessionManager | None = None,
 ) -> ThreadingHTTPServer:
     """Create, but do not start, a local lab server."""
 
-    server = ThreadingHTTPServer((host, port), handler_for(catalog))
+    manager = live_manager or LiveSessionManager()
+    server = LabHTTPServer((host, port), handler_for(catalog, manager), manager)
     server.daemon_threads = True
     return server
