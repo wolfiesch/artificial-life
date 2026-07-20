@@ -31,6 +31,7 @@ amst-visual-qualification = "amst.visual_qualification_cli:qualification_main"
 amst-lab = "amst.lab.__main__:main"
 amst-reaction-diffusion = "amst.reaction_diffusion_cli:main"
 amst-behavioral-regression = "amst.behavioral_cli:main"
+amst-behavioral-redteam = "amst.behavioral_redteam_cli:main"
 
 [dependency-groups]
 dev = [

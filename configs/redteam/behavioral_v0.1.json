@@ -1,0 +1,16 @@
+{
+  "schema_version": "behavioral-redteam-config-v0.1",
+  "suite_id": "behavioral-redteam-v0.1",
+  "fixture_seed": 101,
+  "search_seeds": [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008],
+  "expected_outcomes": {
+    "sampling_alias_hidden_burst": "limitation_exposed",
+    "two_regime_oscillation": "resisted",
+    "fixed_spatial_scramble": "resisted",
+    "event_log_missing_shift": "rejected_invalid_evidence",
+    "event_log_multiple_shifts": "rejected_invalid_evidence",
+    "event_shift_retiming_without_state_change": "limitation_exposed",
+    "event_reward_falsification": "limitation_exposed",
+    "bounded_valid_nonadaptive_score_search": "resisted"
+  }
+}
