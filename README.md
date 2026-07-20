@@ -55,6 +55,27 @@ and excluded from that hash. The committed held-out example is
 **tuning-withheld and public after selection freeze**, not independently blind
 or sealed confirmation.
 
+## Cross-system causal development
+
+The neutral `.alifetraj` bridge also supports predeclared matched comparisons
+inside EvoGrid and Alien Garden. The causal descriptor compares each treatment
+only with its own control, requires an exact pre-intervention state prefix, and
+checks source-specific event/environment coherence before measuring divergence.
+
+```bash
+uv run amst-cross-system-causal \
+  --suite configs/cross_system/development_v0.1.json \
+  --output artifacts/cross-system-causal-development-v0.1
+```
+
+The committed suite points to ignored generated inputs. See
+[`docs/cross_system_causal_development_result_v0.1.md`](docs/cross_system_causal_development_result_v0.1.md)
+for the clean five-pair result and
+[`docs/CROSS_SYSTEM_CAUSAL_QUALIFICATION_PLAN.md`](docs/CROSS_SYSTEM_CAUSAL_QUALIFICATION_PLAN.md)
+for the remaining red-team, freeze, and qualification work. The descriptor
+records caused state divergence; it is not a shared adaptation or evolution
+score.
+
 ## Scientific boundary
 
 The handcrafted visual metric is an interface and adversarial-test placeholder.

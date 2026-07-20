@@ -99,7 +99,7 @@ retuned on the same cohort.
 |---|---|---|
 | 1. Define finish line | This plan, claim boundary, lanes, and completion criteria | Complete |
 | 2. Pair evaluator | Versioned declaration, strict loader, causal divergence, CLI, tests | Complete; focused tests pass |
-| 3. Visible development cohort | EvoGrid and Alien Garden matched pairs with reproducible artifacts | First five-pair run passed; result documentation pending |
+| 3. Visible development cohort | EvoGrid and Alien Garden matched pairs with reproducible artifacts | Complete; five pairs passed and repeated exactly |
 | 4. Metric red team | Representation-preserving and evidence-corrupting attacks with frozen expected outcomes | Planned |
 | 5. Freeze | Hash-bound code/config/policy plus future cohort derivation | Planned |
 | 6. Qualification | One untouched run, machine-readable report, failed gates preserved | Planned |
