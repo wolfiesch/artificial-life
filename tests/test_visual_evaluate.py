@@ -94,3 +94,37 @@ def test_transform_analysis_reports_every_noncanonical_pair() -> None:
         "mild_nuisance",
         "alternate_renderer",
     }
+
+
+def test_transform_analysis_averages_repeated_sources_inside_units() -> None:
+    sources = build_smoke_fixtures(23)[:2]
+    panel = build_appearance_panel(sources)
+    grouped = tuple(
+        replace(
+            trajectory,
+            metadata={**trajectory.metadata, "qualification_unit": "shared"},
+        )
+        for trajectory in panel
+    )
+    results = [
+        MetricResult(
+            metric_id="probe",
+            metric_version="0.1",
+            run_id=trajectory.run_id,
+            status="ok",
+            score=float(index),
+            score_direction="higher",
+        )
+        for index, trajectory in enumerate(grouped)
+    ]
+    analysis = build_transform_analysis(
+        grouped, results, unit_metadata_key="qualification_unit"
+    )
+    assert analysis["independent_unit_count"] == 1
+    assert analysis["source_trajectory_count"] == 2
+    assert analysis["source_trajectories_per_unit"] == [2]
+    assert all(record["pair_count"] == 1 for record in analysis["records"])
+    assert all(
+        record["pairs"][0]["source_trajectory_count"] == 2
+        for record in analysis["records"]
+    )

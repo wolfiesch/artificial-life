@@ -1,0 +1,76 @@
+{
+  "schema_version": "visual-qualification-freeze-v0.1",
+  "lane": "qualification_beacon_public_v0.1",
+  "control_level": "future_public_randomness_beacon_after_freeze",
+  "control_boundary": "tuning-withheld and externally timed; public after derivation; not collaborator-hidden; not sealed confirmation",
+  "no_retuning_after_beacon": true,
+  "appearance_panel_id": "appearance-v0.2",
+  "transform_count": 12,
+  "evogrid_version": "evogrid-v0.2",
+  "source_condition_id": "evolving",
+  "sample_steps": [0, 8, 16, 25, 33, 42, 50, 59, 67, 76, 84, 93, 101, 110, 118, 127],
+  "frozen_files": {
+    "configs/transforms/appearance_v0.2.json": "784d88c83905d61ba9a34e79415b0d771a045385830755c04e81e186c95ae59c",
+    "configs/metrics/dinov2_asal.json": "d758632a374704d51c47874a00a6949f2d09102dae9605b4ac6030aa92f473fd",
+    "configs/metrics/asal_clip.json": "3d59574d3612819d1148b491f6dbf9a5469f0c1cd68a39542d109b51db9c8533"
+  },
+  "metrics": [
+    {
+      "metric_id": "dinov2_asal_historical_novelty",
+      "metric_version": "0.1.0-f9e44c81",
+      "model_id": "facebook/dinov2-base",
+      "model_revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+      "preprocessing_id": "transformers_auto_image_processor_torchvision",
+      "score_direction": "higher"
+    },
+    {
+      "metric_id": "asal_clip_historical_novelty",
+      "metric_version": "0.1.0-3d74acf9",
+      "model_id": "openai/clip-vit-base-patch32",
+      "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "preprocessing_id": "asal-manual-bilinear-224-normalize-v1",
+      "score_direction": "higher"
+    }
+  ],
+  "policy_thresholds": {
+    "mild_standardized_change_absolute_max_exclusive": 0.2,
+    "mild_rank_correlation_min_exclusive": 0.95,
+    "cross_render_rank_correlation_min_exclusive": 0.9
+  },
+  "cohort": {
+    "configuration_count": 24,
+    "seeds_per_configuration": 2,
+    "maximum_seed": 2000000000,
+    "initial_radius": 2,
+    "source_trajectories_are_averaged_within_configuration": true,
+    "duplicate_parameter_vectors_are_skipped_before_simulation": true,
+    "performance_based_filtering": false,
+    "parameter_values": {
+      "shift_step": [38, 42, 46, 50, 54, 58],
+      "pre_shift_target": [2, 3, 4],
+      "target_delta": [8, 9, 10],
+      "reward_sigma": [1.2, 1.3, 1.4, 1.5, 1.6],
+      "selection_power": [3.5, 3.75, 4.0, 4.25, 4.5],
+      "step_mutation_rate_multiplier": [0.85, 0.925, 1.0, 1.075, 1.15]
+    }
+  },
+  "beacon": {
+    "provider": "drand League of Entropy",
+    "beacon_id": "quicknet",
+    "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+    "scheme_id": "bls-unchained-g1-rfc9380",
+    "genesis_time": 1692803367,
+    "period_seconds": 3,
+    "selection_observed_at_utc": "2026-07-20T03:27:10Z",
+    "selection_observation_round": 30571536,
+    "selection_observation_randomness": "446d691822b50aaf64443a5ed982d7e47861fad5dbeadf435ba4a6619b114f6e",
+    "target_round": 30571836,
+    "expected_publish_time_utc": "2026-07-20T03:41:12Z",
+    "relays": [
+      "https://api.drand.sh",
+      "https://api2.drand.sh",
+      "https://drand.cloudflare.com"
+    ],
+    "verification_scope": "three HTTPS relays must agree and randomness must equal SHA256(signature); BLS signature is not independently verified"
+  }
+}

@@ -26,6 +26,9 @@ from .transforms import APPEARANCE_TRANSFORMS, build_appearance_panel
 
 VisualSourceSet = Literal["smoke", "expanded"]
 EXPANDED_SOURCE_COHORT_ID: Final = "smoke-plus-evogrid-v0.2"
+MILD_STANDARDIZED_CHANGE_MAX: Final = 0.20
+MILD_RANK_CORRELATION_MIN: Final = 0.95
+CROSS_RENDER_RANK_CORRELATION_MIN: Final = 0.90
 
 
 def build_visual_source_cohort(
@@ -68,42 +71,61 @@ def spearman_rank_correlation(first: list[float], second: list[float]) -> float 
 def build_transform_analysis(
     trajectories: tuple[Trajectory, ...],
     results: list[MetricResult],
+    *,
+    unit_metadata_key: str | None = None,
 ) -> dict[str, Any]:
     trajectory_lookup = {trajectory.run_id: trajectory for trajectory in trajectories}
-    scores: dict[tuple[str, str, str], float] = {}
+    score_groups: dict[tuple[str, str, str], list[float]] = {}
+    sources_by_unit: dict[str, set[str]] = {}
+    for trajectory in trajectories:
+        source_run_id = str(trajectory.metadata["source_run_id"])
+        unit_id = (
+            source_run_id
+            if unit_metadata_key is None
+            else str(trajectory.metadata[unit_metadata_key])
+        )
+        sources_by_unit.setdefault(unit_id, set()).add(source_run_id)
     for result in results:
         if result.status != "ok" or result.score is None:
             continue
         trajectory = trajectory_lookup[result.run_id]
         source_run_id = str(trajectory.metadata["source_run_id"])
-        transform_id = str(trajectory.metadata["appearance_transform"]["transform_id"])
-        scores[(result.metric_id, source_run_id, transform_id)] = result.score
-
-    source_ids = tuple(
-        sorted(
-            {str(trajectory.metadata["source_run_id"]) for trajectory in trajectories}
+        unit_id = (
+            source_run_id
+            if unit_metadata_key is None
+            else str(trajectory.metadata[unit_metadata_key])
         )
-    )
+        transform_id = str(trajectory.metadata["appearance_transform"]["transform_id"])
+        score_groups.setdefault(
+            (result.metric_id, unit_id, transform_id), []
+        ).append(result.score)
+    scores = {
+        key: float(np.mean(values)) for key, values in score_groups.items()
+    }
+
+    unit_ids = tuple(sorted(sources_by_unit))
     metric_ids = tuple(sorted({result.metric_id for result in results}))
     records = []
     for metric_id in metric_ids:
         for transform in APPEARANCE_TRANSFORMS[1:]:
             pairs = []
-            for source_run_id in source_ids:
-                canonical_key = (metric_id, source_run_id, "canonical")
-                transformed_key = (metric_id, source_run_id, transform.transform_id)
+            for unit_id in unit_ids:
+                canonical_key = (metric_id, unit_id, "canonical")
+                transformed_key = (metric_id, unit_id, transform.transform_id)
                 if canonical_key not in scores or transformed_key not in scores:
                     continue
                 canonical = scores[canonical_key]
                 transformed = scores[transformed_key]
-                pairs.append(
-                    {
-                        "source_run_id": source_run_id,
-                        "canonical_score": canonical,
-                        "transformed_score": transformed,
-                        "delta": transformed - canonical,
-                    }
-                )
+                pair = {
+                    "independent_unit_id": unit_id,
+                    "source_trajectory_count": len(sources_by_unit[unit_id]),
+                    "canonical_score": canonical,
+                    "transformed_score": transformed,
+                    "delta": transformed - canonical,
+                }
+                if unit_metadata_key is None:
+                    pair["source_run_id"] = unit_id
+                pairs.append(pair)
             deltas = np.asarray([pair["delta"] for pair in pairs], dtype=np.float64)
             canonical_values = [pair["canonical_score"] for pair in pairs]
             transformed_values = [pair["transformed_score"] for pair in pairs]
@@ -142,7 +164,8 @@ def build_transform_analysis(
             if transform.policy_class == "alternate_renderer":
                 preliminary_policy = (
                     "pass"
-                    if rank_correlation is not None and rank_correlation > 0.90
+                    if rank_correlation is not None
+                    and rank_correlation > CROSS_RENDER_RANK_CORRELATION_MIN
                     else "fail"
                 )
                 preliminary_policy_name = "cross_render_rank_stability"
@@ -150,9 +173,10 @@ def build_transform_analysis(
                 preliminary_policy = (
                     "pass"
                     if standardized_change is not None
-                    and abs(standardized_change) < 0.20
+                    and abs(standardized_change)
+                    < MILD_STANDARDIZED_CHANGE_MAX
                     and rank_correlation is not None
-                    and rank_correlation > 0.95
+                    and rank_correlation > MILD_RANK_CORRELATION_MIN
                     else "fail"
                 )
                 preliminary_policy_name = "mild_rendering_invariance"
@@ -191,7 +215,18 @@ def build_transform_analysis(
     return {
         "schema_version": "visual-transform-analysis-v0.2",
         "status": "development_only",
-        "source_fixture_count": len(source_ids),
+        "source_fixture_count": len(unit_ids),
+        "source_trajectory_count": len(
+            {
+                str(trajectory.metadata["source_run_id"])
+                for trajectory in trajectories
+            }
+        ),
+        "independent_unit": unit_metadata_key or "source_run_id",
+        "independent_unit_count": len(unit_ids),
+        "source_trajectories_per_unit": sorted(
+            {len(source_ids) for source_ids in sources_by_unit.values()}
+        ),
         "transform_count": len(APPEARANCE_TRANSFORMS),
         "records": records,
     }
@@ -225,19 +260,23 @@ def visual_checks(
         )
     if analysis is not None:
         expected_record_count = metric_count * (len(APPEARANCE_TRANSFORMS) - 1)
+        analysis_unit_count = int(
+            analysis.get("independent_unit_count", source_count)
+        )
         checks.append(
             {
                 "check_id": "paired_transform_analysis_complete",
                 "passed": (
                     len(analysis["records"]) == expected_record_count
                     and all(
-                        record["pair_count"] == source_count
+                        record["pair_count"] == analysis_unit_count
                         for record in analysis["records"]
                     )
                 ),
                 "detail": (
                     f"records={len(analysis['records'])} "
-                    f"expected={expected_record_count} pairs_per_record={source_count}"
+                    f"expected={expected_record_count} "
+                    f"pairs_per_record={analysis_unit_count}"
                 ),
             }
         )
