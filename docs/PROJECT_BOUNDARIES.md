@@ -58,7 +58,9 @@ filenames.
 ## Current status
 
 - The root metric red-team and ALife Lab are active implementations.
-- Alien Garden is an isolated scaffold with foundational state and configuration
-  contracts.
-- The Flow-Lenia update equation, reference-creature parity suite, discovery
-  engine, and ALife Lab adapter are planned work, not shipped capabilities.
+- Alien Garden has a deterministic Flow-Lenia reference engine, resource pilot,
+  immutable run artifacts, replay tooling, and candidate observatory.
+- The `.alifetraj` v0.1 exchange contract and independent adapters now connect
+  the projects through hashed artifacts without private cross-imports.
+- Published-creature parity, automated discovery, lineage inference, and a
+  cross-system adaptation metric remain planned rather than shipped.

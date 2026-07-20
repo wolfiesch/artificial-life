@@ -10,7 +10,8 @@ adaptive lineage evidence, not beauty alone.
 - Keep implementation, tests, dependencies, configs, and generated data inside
   `alien_garden/`.
 - Do not import private modules from the root `amst` package.
-- Put any future ALife Lab exchange format in `integration/` and version it.
+- Keep the public `.alifetraj` exchange contract versioned in `integration/`.
+  Evolve it through explicit versions rather than private cross-project imports.
 - Keep scientific state separate from visual rendering. A shader or palette
   change must not alter the simulated trajectory.
 - Store generated runs under `alien_garden/artifacts/`; do not commit them.
@@ -30,9 +31,9 @@ adaptive lineage evidence, not beauty alone.
 
 The state/configuration contracts, NumPy reference equation, one Alien Garden
 reference pattern, trajectory and experiment artifacts, matched-seed cohorts,
-resource accounting, a static scientific replay viewer, and a parity-tested
-optimized NumPy backend exist now. The reference case is an equation-faithful
-local baseline, not verified parity with an official published creature. A
-cinematic renderer, discovery loop, resource feedback into the simulation,
-lineage inference, and integration adapter remain planned. Do not describe
-those as implemented until tests and saved evidence demonstrate them.
+resource accounting, a static scientific replay viewer, a candidate observatory,
+and the artifact-only `.alifetraj` exporter exist now. The reference case is an
+equation-faithful local baseline, not verified parity with an official published
+creature. A cinematic renderer, discovery loop, lineage inference, and
+cross-system adaptation metric remain planned. Do not describe those as
+implemented until tests and saved evidence demonstrate them.

@@ -10,6 +10,7 @@ from pathlib import Path
 from . import __version__
 from .batch import run_matched_cohort
 from .evidence import EvidenceLevel
+from .integration import export_run_artifact
 from .observatory import build_candidate_archive
 from .run_artifact import promote_run_artifact, read_run_artifact
 from .recording import record_reference_trajectory
@@ -68,6 +69,13 @@ def main(argv: list[str] | None = None) -> int:
         "inspect-run", help="validate and summarize a strict .agrun artifact"
     )
     inspect_run.add_argument("artifact", type=Path)
+
+    export_exchange = subparsers.add_parser(
+        "export-exchange",
+        help="export a validated .agrun as a neutral .alifetraj artifact",
+    )
+    export_exchange.add_argument("artifact", type=Path)
+    export_exchange.add_argument("--output", type=Path, required=True)
 
     promote = subparsers.add_parser(
         "promote-run", help="create a manually promoted immutable run artifact"
@@ -151,6 +159,13 @@ def main(argv: list[str] | None = None) -> int:
                 "events": len(artifact.events),
                 "accounting": artifact.accounting.to_dict(),
                 "evidence": artifact.evidence.to_dict(),
+            }
+        elif command == "export-exchange":
+            path = export_run_artifact(arguments.artifact, arguments.output)
+            payload = {
+                "artifact": str(path.resolve()),
+                "artifact_sha256": artifact_sha256(path),
+                "schema_version": "alife-trajectory-exchange-v0.1",
             }
         elif command == "index-cohort":
             path = build_candidate_archive(

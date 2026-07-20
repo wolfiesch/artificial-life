@@ -1,6 +1,6 @@
 # Sprint status
 
-Updated: July 19, 2026
+Updated: July 20, 2026
 
 ## Exists today
 
@@ -25,7 +25,9 @@ Updated: July 19, 2026
 | Evaluator mutation suite | Passing | 4/4 corruptions caught by exactly the intended gates |
 | ALife Lab replay and live prototype | Passing | 252 saved EvoGrid runs plus real in-memory execution; black Canvas UI; shared adapter contract |
 | Expanded appearance panel | Experiment valid; robustness failures exposed | 144 trajectories, 288 DINO/CLIP results, 126/126 experiment gates, 0 model errors |
-| Beacon-derived visual qualification | Frozen; awaiting committed future round | 24 configurations x 2 seeds; target drand quicknet round 30,571,836 |
+| Beacon-derived visual qualification | Completed | Public future-round cohort preserved as the visible regression source for later behavioral work |
+| Behavioral metrics v0.2 | Public-beacon qualification passed | 18/18 frozen gates across 16 new configurations, two seeds, seven conditions, and 448 metric results |
+| Cross-system scientific-state bridge | Development smoke passing | Independent EvoGrid and Alien Garden `.alifetraj` adapters; renderer-free shared-state score |
 
 ## Built in the project so far
 
@@ -165,16 +167,16 @@ Updated: July 19, 2026
 
 ## Planned next
 
-1. Retrieve the already-frozen future beacon round and run the 24-configuration visual qualification without retuning.
-2. Add chunked trajectory storage and browser transport before reconsidering Metal acceleration.
-3. Add a trained neural cellular automaton or particle-based evolutionary adapter.
-4. Begin bounded direct optimization attacks only after the qualification harness is frozen.
+1. Red-team the cross-system artifact contract and generic state-change score.
+2. Add paired within-system treatment-versus-control measurements without comparing raw scores across substrates.
+3. Freeze shared-prefix, checkpoint-density, event, and environment-coherence gates before new qualification evidence.
+4. Add chunked trajectory storage and browser transport before reconsidering Metal acceleration.
 5. Keep MSPD optional until an independent implementation can be validated.
 
 ## Not built yet
 
 - MSPD implementation;
-- Flow-Lenia fixtures;
+- cross-system adaptation or evolutionary metrics;
 - externally controlled hidden qualification or sealed confirmation;
 - direct metric-optimization attacks;
 - independently controlled confirmatory statistics or publication claims.

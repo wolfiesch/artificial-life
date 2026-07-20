@@ -63,7 +63,7 @@ scientific state   events       reconciled resources
 | `discovery/` | Quality-diversity archive and semantic expeditions | Later |
 | `ecology/` | Resource fields and feedback into simulated dynamics | Later |
 | `rendering/` | Visually rich but scientifically neutral display | Later |
-| `integration/` | Versioned trajectory exchange | Later |
+| `integration.py` and `integration/` | Versioned artifact-only trajectory exchange | Implemented v0.1 |
 
 ## Delivery order
 

@@ -1,0 +1,36 @@
+{
+  "schema_version": "alife-trajectory-exchange-contract-v0.1",
+  "artifact_schema": "alife-trajectory-exchange-v0.1",
+  "suffix": ".alifetraj",
+  "container": "deterministic_zip",
+  "hash_algorithm": "sha256",
+  "members": [
+    "configuration.json",
+    "environment.npy",
+    "events.json",
+    "manifest.json",
+    "states.npy"
+  ],
+  "array_layout": "time_channel_y_x",
+  "array_dtype": "float32",
+  "value_domain": "finite_nonnegative_density",
+  "claim_keys": ["A", "E", "H", "M", "N", "R", "S"],
+  "claim_statuses": ["absent", "not_applicable", "present", "unknown"],
+  "manifest_required_keys": [
+    "artifact_schema",
+    "boundary",
+    "claims",
+    "condition_id",
+    "configuration_sha256",
+    "environment",
+    "events",
+    "proof_boundary",
+    "run_id",
+    "seed",
+    "source",
+    "state",
+    "time"
+  ],
+  "no_renderer_inputs": true,
+  "reader_policy": "reject_unknown_or_missing_members_and_contract_fields"
+}

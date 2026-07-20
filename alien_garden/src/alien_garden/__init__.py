@@ -27,6 +27,7 @@ from .experiments import (
     InterventionSpec,
     NamedRngStreams,
 )
+from .integration import export_run_artifact
 from .flow_lenia import (
     FlowLeniaConfig,
     FlowLeniaRule,
@@ -75,6 +76,7 @@ __all__ = [
     "WorldState",
     "build_static_viewer",
     "execute_experiment",
+    "export_run_artifact",
     "compute_metrics",
     "load_reference_case",
     "read_trajectory",

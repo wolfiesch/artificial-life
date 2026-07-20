@@ -7,8 +7,8 @@ search, regeneration experiments, and eventually learned high-resolution
 appearance.
 
 It deliberately does not live inside the root `amst` metric-red-team package.
-The two projects may later exchange immutable trajectory artifacts, but they do
-not share private implementation code.
+The two projects exchange immutable `.alifetraj` scientific artifacts, but they
+do not share private implementation code.
 
 ## Status
 
@@ -28,7 +28,7 @@ not share private implementation code.
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
-| ALife Lab artifact adapter | Planned after engine parity |
+| Neutral `.alifetraj` exporter and metric-project adapter | Implemented v0.1 |
 | Automated creature discovery | Planned after the experiment spine |
 | Resource ecology claims, lineage, inheritance, adaptation, and evolution | Not implemented |
 | Neural appearance decoder | Stretch phase |
@@ -48,6 +48,8 @@ uv run alien-garden build-viewer artifacts/two_channel_teardrop_v0.1.agtraj
 uv run alien-garden run-cohort configs/smoke_resource_cohort.json \
   --output artifacts/experiment-spine-smoke
 uv run alien-garden inspect-run 'path/to/run.agrun'
+uv run alien-garden export-exchange 'path/to/run.agrun' \
+  --output 'path/to/run.alifetraj'
 uv run alien-garden promote-run 'path/to/run.agrun' \
   --output 'path/to/promoted.agrun' --target visual_candidate \
   --evidence-ref 'inspection:reference'
@@ -111,7 +113,7 @@ alien_garden/
   tests/                 project-local verification
   configs/               declared experiment configurations
   docs/                  architecture and scientific proof boundaries
-  integration/           future versioned cross-project artifacts
+  integration/           versioned public cross-project artifact contract
   artifacts/             ignored generated scientific runs
   output/                ignored visual previews
 ```

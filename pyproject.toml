@@ -33,6 +33,7 @@ amst-reaction-diffusion = "amst.reaction_diffusion_cli:main"
 amst-behavioral-regression = "amst.behavioral_cli:main"
 amst-behavioral-redteam = "amst.behavioral_redteam_cli:main"
 amst-behavioral-qualification = "amst.behavioral_qualification_cli:main"
+amst-cross-system-smoke = "amst.cross_system_cli:main"
 
 [dependency-groups]
 dev = [
