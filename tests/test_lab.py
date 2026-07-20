@@ -13,7 +13,7 @@ import pytest
 
 from amst.evogrid import CONDITIONS, run_evogrid_condition
 from amst.lab import ArtifactCatalog, LiveSessionManager, build_server
-from amst.lab.__main__ import _latest_supported_artifact
+from amst.lab.__main__ import _latest_supported_artifact, _saved_exports
 
 
 def write_json(path: Path, value: object) -> None:
@@ -181,10 +181,21 @@ def test_latest_artifact_skips_newer_unsupported_fixture(tmp_path: Path) -> None
     assert _latest_supported_artifact(tmp_path) == supported
 
 
+def test_saved_exports_discovers_only_complete_artifact_directories(
+    tmp_path: Path,
+) -> None:
+    export_root = tmp_path / "exports"
+    complete, _ = build_artifact(export_root)
+    (export_root / "partial" / "fixtures").mkdir(parents=True)
+    (export_root / "ordinary-file").write_text("not an artifact", encoding="utf-8")
+
+    assert _saved_exports(export_root) == (complete,)
+
+
 def test_local_server_exposes_health_catalog_and_static_ui(tmp_path: Path) -> None:
     artifact, _ = build_artifact(tmp_path)
     catalog = ArtifactCatalog((artifact,))
-    server = build_server(catalog, port=0)
+    server = build_server(catalog, port=0, export_root=tmp_path / "exports")
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     base = f"http://127.0.0.1:{server.server_address[1]}"
@@ -223,10 +234,38 @@ def test_local_server_exposes_health_catalog_and_static_ui(tmp_path: Path) -> No
             assert b'id="toggle-compare"' in html
             assert b'id="comparison-canvas"' in html
             assert b'id="comparison-select"' in html
+            assert b'id="save-live"' in html
         with urlopen(f"{base}/app.js", timeout=2) as response:  # noqa: S310
             javascript = response.read()
             assert b"function renderComparisonSummary" in javascript
             assert b"DIRECT CELL DIFFERENCE UNAVAILABLE" in javascript
+        post_json(
+            f"{base}/api/live/control",
+            {
+                "session_id": live["session"]["session_id"],
+                "action": "play",
+                "speed": 120,
+            },
+        )
+        deadline = time.monotonic() + 5.0
+        while time.monotonic() < deadline:
+            with urlopen(
+                f"{base}/api/live/session?id={live['session']['session_id']}",
+                timeout=2,
+            ) as response:  # noqa: S310
+                completed = json.load(response)
+            if completed["session"]["status"] == "completed":
+                break
+            time.sleep(0.02)
+        else:
+            raise AssertionError("server live session did not complete")
+        exported = post_json(
+            f"{base}/api/live/export",
+            {"session_id": live["session"]["session_id"]},
+        )
+        assert exported["created"] is True
+        with urlopen(f"{base}/api/catalog", timeout=2) as response:  # noqa: S310
+            assert len(json.load(response)["runs"]) == 2
     finally:
         server.shutdown()
         server.server_close()
@@ -287,5 +326,51 @@ def test_live_session_steps_real_engine_and_publishes_final_evidence() -> None:
         assert {item["status"] for item in completed["audit"]} >= {"present"}
         assert len(completed["metrics"]) == 8
         assert all(item["status"] == "ok" for item in completed["metrics"])
+    finally:
+        manager.shutdown()
+
+
+def test_completed_live_session_exports_once_and_joins_catalog(tmp_path: Path) -> None:
+    source_artifact, _ = build_artifact(tmp_path)
+    catalog = ArtifactCatalog((source_artifact,))
+    manager = LiveSessionManager(
+        export_root=tmp_path / "exports",
+        on_export=catalog.add_artifact,
+    )
+    created = manager.create(
+        condition_id="evolving", seed=101, configuration_id="baseline"
+    )
+    session_id = created["session"]["session_id"]
+
+    try:
+        with pytest.raises(RuntimeError, match="only a completed"):
+            manager.export(session_id)
+        manager.control(session_id, "play", speed=120.0)
+        wait_for_live_status(
+            manager,
+            session_id,
+            lambda item: item["session"]["status"] == "completed",
+            timeout=5.0,
+        )
+
+        exported = manager.export(session_id)
+        assert exported["created"] is True
+        artifact = Path(exported["artifact_path"])
+        assert artifact.parent == (tmp_path / "exports").resolve()
+        assert (artifact / "summary.json").exists()
+        assert (artifact / "scores.json").exists()
+        assert len(list((artifact / "fixtures").glob("*/manifest.json"))) == 1
+        assert catalog.run_view(exported["ref"])["identity"]["seed"] == 101
+        manifest_path = next((artifact / "fixtures").glob("*/manifest.json"))
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        completed = manager.snapshot(session_id)
+        assert manifest["source_revision"] == {
+            "commit": completed["provenance"]["source_commit"],
+            "dirty": completed["provenance"]["source_dirty"],
+        }
+
+        repeated = manager.export(session_id)
+        assert repeated == {**exported, "created": False}
+        assert len(list((tmp_path / "exports").iterdir())) == 1
     finally:
         manager.shutdown()

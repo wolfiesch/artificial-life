@@ -103,6 +103,24 @@ Updated: July 19, 2026
   the primary run so the right-hand reference cannot be mistaken for merged
   evidence.
 
+## Built in the ALife Lab multi-experiment sprint
+
+- Added explicit immutable export for completed live sessions, using a hashed
+  artifact identity, temporary sibling, atomic rename, and no-overwrite rule.
+- Registered newly exported artifacts in the running replay catalog without
+  changing the completed in-memory trajectory.
+- Added a deterministic Gray-Scott reaction-diffusion experiment with three
+  conditions, continuous fixed-precision states, event summaries, immutable
+  artifact generation, and a command-line entry point.
+- Added a second browser adapter and continuous-field renderer with interpolated
+  colors, numeric activity inspection, experiment-specific charts, and honest
+  non-organism ancestry language.
+- Measured complete 64-step trajectory publication from 64 x 64 through
+  1024 x 1024 on the 14-core M4 Pro with 24 GB of unified memory.
+- Kept CPU as the production backend: it met the 30-step target at 1024 x 1024,
+  while the isolated Metal prototype improved the median by only 1.12x, below
+  the predeclared 1.25x threshold.
+
 ## Built in the current visual robustness sprint
 
 - Expanded the rank-stability cohort from five smoke probes to five smoke probes

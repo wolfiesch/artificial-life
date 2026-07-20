@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
@@ -10,6 +11,7 @@ from typing import Any, Protocol
 import numpy as np
 
 from amst.hashing import json_compatible
+from amst.reaction_diffusion import FIELD_PALETTE, QUANTIZATION_MAX
 
 LAB_CATALOG_SCHEMA = "alife-lab-catalog-v0.1"
 LAB_RUN_SCHEMA = "alife-lab-run-view-v0.1"
@@ -305,6 +307,167 @@ class EvoGridAdapter:
         return charts
 
 
+class ReactionDiffusionAdapter:
+    """Adapter for continuous Gray-Scott reaction-diffusion fields."""
+
+    adapter_id = "reaction-diffusion-artifact-v0.1"
+    experiment_id = "reaction_diffusion"
+    display_name = "Reaction–Diffusion"
+
+    def recognizes(self, manifest: dict[str, Any]) -> bool:
+        metadata = manifest.get("metadata", {})
+        return (
+            manifest.get("fixture_id") == "reaction_diffusion"
+            or str(metadata.get("fixture_version", "")).startswith(
+                "reaction-diffusion-"
+            )
+        )
+
+    def run_summary(self, source: RunSource) -> dict[str, Any]:
+        manifest = source.manifest
+        metadata = manifest.get("metadata", {})
+        return {
+            "ref": source.ref,
+            "artifact_id": source.artifact_id,
+            "experiment_id": self.experiment_id,
+            "experiment_name": self.display_name,
+            "adapter_id": self.adapter_id,
+            "run_id": manifest["run_id"],
+            "configuration_id": str(metadata.get("configuration_id", "default")),
+            "condition_id": str(manifest.get("condition_id", "unknown")),
+            "seed": int(manifest.get("seed", 0)),
+            "generation_count": int(manifest["state_shape"][0]),
+            "viewport_kind": "continuous-field",
+            "labels": dict(manifest.get("labels", {})),
+        }
+
+    def run_view(self, source: RunSource) -> dict[str, Any]:
+        manifest = source.manifest
+        metadata = manifest.get("metadata", {})
+        with np.load(source.fixture_root / "states.npz", allow_pickle=False) as archive:
+            states = np.asarray(archive["states"])
+        events: np.ndarray | None = None
+        events_path = source.fixture_root / "events.npz"
+        if events_path.exists():
+            with np.load(events_path, allow_pickle=False) as archive:
+                events = np.asarray(archive["events"])
+
+        chart_definitions = (
+            ("mean_activity", "Mean activity", "#36d6d1"),
+            ("spatial_variance", "Spatial variance", "#f3b54a"),
+            ("temporal_change", "Temporal change", "#ff725c"),
+        )
+        charts: list[dict[str, Any]] = []
+        if events is not None:
+            times = _numeric_series(events, "time") or list(range(len(events)))
+            for field, label, color in chart_definitions:
+                values = _numeric_series(events, field)
+                if values is not None:
+                    charts.append(
+                        {
+                            "chart_id": field,
+                            "label": label,
+                            "color": color,
+                            "times": times,
+                            "values": values,
+                        }
+                    )
+
+        labels = dict(manifest.get("labels", {}))
+        audit_names = {
+            "R": "Reproduction",
+            "H": "Heredity",
+            "M": "Heritable mutation",
+            "S": "Selection",
+            "A": "Adaptation",
+            "N": "Novelty",
+            "E": "Open-endedness",
+        }
+        metrics = [
+            {
+                "metric_id": item.get("metric_id"),
+                "label": _humanize(str(item.get("metric_id", "metric"))),
+                "status": item.get("status"),
+                "score": item.get("score"),
+                "score_direction": item.get("score_direction"),
+                "reason": item.get("reason"),
+                "components": item.get("components", {}),
+            }
+            for item in source.scores
+        ]
+        source_revision = manifest.get("source_revision", {})
+        return json_compatible(
+            {
+                "schema_version": LAB_RUN_SCHEMA,
+                "identity": {
+                    "ref": source.ref,
+                    "experiment_id": self.experiment_id,
+                    "experiment_name": self.display_name,
+                    "adapter_id": self.adapter_id,
+                    "artifact_id": source.artifact_id,
+                    "run_id": manifest["run_id"],
+                    "configuration_id": str(
+                        metadata.get("configuration_id", "default")
+                    ),
+                    "condition_id": str(manifest.get("condition_id", "unknown")),
+                    "seed": int(manifest.get("seed", 0)),
+                },
+                "timeline": {
+                    "start": 0,
+                    "end": int(states.shape[0] - 1),
+                    "unit": "step",
+                    "markers": [],
+                },
+                "viewport": {
+                    "kind": "continuous-field",
+                    "dimensions": [int(states.shape[1]), int(states.shape[2])],
+                    "frame_count": int(states.shape[0]),
+                    "transport": "inline-quantized-v0.1",
+                    "palette": list(FIELD_PALETTE),
+                    "frames": states.tolist(),
+                    "value_label": "Activity",
+                    "value_range": [0, int(QUANTIZATION_MAX)],
+                    "display_range": [0.0, 1.0],
+                },
+                "charts": charts,
+                "metrics": metrics,
+                "audit": [
+                    {"code": code, "label": audit_names[code], "status": labels[code]}
+                    for code in ("R", "H", "M", "S", "A", "N", "E")
+                    if code in labels
+                ],
+                "capabilities": {
+                    "replay": True,
+                    "live_control": False,
+                    "cell_inspection": True,
+                    "event_charts": events is not None,
+                    "genealogy_summary": False,
+                    "spatial_organism_identity": False,
+                    "per_cell_ancestry": False,
+                },
+                "inspection": {
+                    "lineage_event_count": 0,
+                    "per_cell_ancestry_reason": (
+                        "Reaction-diffusion cells are field locations, not organisms, "
+                        "so organism ancestry does not apply."
+                    ),
+                    "label_diagnostics": {
+                        "scientific_scope": metadata.get("scientific_scope")
+                    },
+                },
+                "provenance": {
+                    "manifest_sha256": manifest.get("manifest_sha256"),
+                    "state_sha256": manifest.get("state_sha256"),
+                    "event_sha256": manifest.get("event_sha256"),
+                    "lineage_sha256": None,
+                    "source_commit": source_revision.get("commit"),
+                    "source_dirty": source_revision.get("dirty"),
+                    "artifact_schema": source.summary.get("schema_version"),
+                },
+            }
+        )
+
+
 class ArtifactCatalog:
     """Discover supported runs without mutating their artifact directories."""
 
@@ -315,9 +478,11 @@ class ArtifactCatalog:
     ) -> None:
         if not artifact_dirs:
             raise ValueError("at least one artifact directory is required")
-        self.adapters = adapters or (EvoGridAdapter(),)
+        self.adapters = adapters or (EvoGridAdapter(), ReactionDiffusionAdapter())
         self._sources: dict[str, tuple[RunSource, ExperimentAdapter]] = {}
         self._artifact_records: list[dict[str, Any]] = []
+        self._artifact_ids: set[str] = set()
+        self._lock = threading.RLock()
         self._discover(tuple(path.resolve() for path in artifact_dirs))
         if not self._sources:
             raise UnsupportedArtifactError(
@@ -325,14 +490,12 @@ class ArtifactCatalog:
             )
 
     def _discover(self, artifact_dirs: tuple[Path, ...]) -> None:
-        artifact_ids: set[str] = set()
         for artifact_root in artifact_dirs:
             if not artifact_root.is_dir():
                 raise FileNotFoundError(f"artifact directory not found: {artifact_root}")
             artifact_id = artifact_root.name
-            if artifact_id in artifact_ids:
+            if artifact_id in self._artifact_ids:
                 raise ValueError(f"duplicate artifact ID: {artifact_id}")
-            artifact_ids.add(artifact_id)
             summary = _read_json(artifact_root / "summary.json", {})
             scores = _read_json(artifact_root / "scores.json", [])
             scores_by_run: dict[str, list[dict[str, Any]]] = {}
@@ -381,12 +544,19 @@ class ArtifactCatalog:
                     "run_count": supported_count,
                 }
             )
+            self._artifact_ids.add(artifact_id)
+
+    def add_artifact(self, artifact_root: Path) -> None:
+        """Register one newly published immutable artifact."""
+
+        with self._lock:
+            self._discover((artifact_root.resolve(),))
 
     def catalog(self) -> dict[str, Any]:
-        runs = [
-            adapter.run_summary(source)
-            for source, adapter in self._sources.values()
-        ]
+        with self._lock:
+            sources = list(self._sources.values())
+            artifact_records = list(self._artifact_records)
+        runs = [adapter.run_summary(source) for source, adapter in sources]
         runs.sort(
             key=lambda item: (
                 item["experiment_name"],
@@ -418,12 +588,13 @@ class ArtifactCatalog:
             "mode": "replay",
             "local_only": True,
             "experiments": experiment_records,
-            "artifacts": self._artifact_records,
+            "artifacts": artifact_records,
             "runs": runs,
         }
 
     def run_view(self, ref: str) -> dict[str, Any]:
-        if ref not in self._sources:
-            raise KeyError(f"unknown run reference: {ref}")
-        source, adapter = self._sources[ref]
+        with self._lock:
+            if ref not in self._sources:
+                raise KeyError(f"unknown run reference: {ref}")
+            source, adapter = self._sources[ref]
         return adapter.run_view(source)

@@ -55,7 +55,12 @@ def prepare_output(path: Path) -> None:
     path.mkdir(parents=True, exist_ok=True)
 
 
-def write_trajectory(root: Path, trajectory: Trajectory) -> dict[str, Any]:
+def write_trajectory(
+    root: Path,
+    trajectory: Trajectory,
+    *,
+    revision: dict[str, str | bool] | None = None,
+) -> dict[str, Any]:
     fixture_root = root / "fixtures" / trajectory.run_id
     fixture_root.mkdir(parents=True, exist_ok=False)
     np.savez_compressed(fixture_root / "states.npz", states=trajectory.states)
@@ -90,7 +95,7 @@ def write_trajectory(root: Path, trajectory: Trajectory) -> dict[str, Any]:
         "labels": trajectory.labels,
         "metadata": trajectory.metadata,
         "lineage_present": trajectory.lineage is not None,
-        "source_revision": source_revision(),
+        "source_revision": source_revision() if revision is None else dict(revision),
     }
     manifest["manifest_sha256"] = canonical_json_sha256(manifest)
     write_json(fixture_root / "manifest.json", manifest)

@@ -73,10 +73,13 @@
           <section class="world-stage" aria-label="Experiment viewport">
             <div class="world-heading">
               <div>
-                <span class="eyebrow">CATEGORICAL GRID</span>
+                <span id="viewport-kind-label" class="eyebrow">EXPERIMENT VIEW</span>
                 <strong id="world-title">Select a run</strong>
               </div>
               <div class="world-heading-actions">
+                <button id="save-live" class="save-live hidden" type="button" disabled>
+                  SAVE AFTER COMPLETION
+                </button>
                 <button id="toggle-compare" class="compare-toggle" type="button">
                   COMPARE
                 </button>
@@ -175,6 +178,8 @@
               <option value="2">2×</option>
               <option value="4" selected>4×</option>
               <option value="8">8×</option>
+              <option value="30">30×</option>
+              <option value="120">120×</option>
             </select>
           </label>
           <div class="generation-readout">

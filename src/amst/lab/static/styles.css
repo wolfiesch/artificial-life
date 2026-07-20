@@ -394,7 +394,8 @@ select:focus {
   gap: 14px;
 }
 
-.compare-toggle {
+.compare-toggle,
+.save-live {
   height: 24px;
   padding: 0 9px;
   border: 1px solid var(--line);
@@ -412,6 +413,22 @@ select:focus {
 .compare-toggle.active {
   border-color: var(--cyan);
   color: var(--cyan);
+}
+
+.save-live {
+  border-color: rgba(182, 241, 63, 0.5);
+  color: var(--acid);
+}
+
+.save-live:hover:not(:disabled) {
+  background: var(--acid);
+  color: var(--black);
+}
+
+.save-live:disabled {
+  border-color: var(--line);
+  color: var(--quiet);
+  cursor: default;
 }
 
 .world-state {

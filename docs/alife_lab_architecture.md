@@ -25,8 +25,8 @@ src/amst/lab/
 The browser package observes the simulation through a read-only callback. The
 same seed and condition produce identical state, event, and lineage hashes with
 or without that callback. A viewer bug therefore cannot silently change a
-scientific result. Replay artifacts remain read-only, and live sessions are not
-saved unless a future explicit export path is added.
+scientific result. Replay artifacts remain read-only. A completed live session
+is saved only when the user presses the explicit immutable-export control.
 
 ## Browser contract
 
@@ -85,8 +85,10 @@ An experiment adapter must answer four questions:
 4. Which charts, audits, and inspection abilities are genuinely supported?
 
 The EvoGrid adapter recognizes the trajectory manifest and exposes a
-`categorical-grid` viewport. A future particle adapter might expose `particles`
-with positions and radii; the application shell would remain the same.
+`categorical-grid` viewport. The reaction-diffusion adapter recognizes its own
+manifest and exposes a quantized `continuous-field` viewport with an explicit
+numeric display range. A future particle adapter might expose `particles` with
+positions and radii; the application shell would remain the same.
 
 ## Capability negotiation
 
@@ -100,6 +102,7 @@ Optional panels depend on explicit flags:
 | Genealogy summary | Supported | Parent-child records are saved |
 | Per-cell ancestry | Unsupported | Spatial organism identity is not saved |
 | Live control | Supported for EvoGrid | The browser controls a real in-memory run at generation boundaries |
+| Continuous-field replay | Supported for reaction-diffusion | Quantized activity fields retain a declared 0 to 1 display range |
 
 The frontend displays an unavailable explanation rather than constructing fake
 data when a capability is false. During a live run, causal badges and final
@@ -125,6 +128,27 @@ server is local. The manager keeps at most eight sessions and removes the oldest
 finished session when necessary. Closing the server stops its workers. A future
 larger simulation can replace polling with streaming without changing the run
 view's meaning.
+
+## Immutable live export
+
+```text
+completed live trajectory
+          |
+          v
+temporary sibling directory -- hashes + manifest + scores
+          |
+          v
+atomic rename into export root -- register with replay catalog
+```
+
+Only completed sessions can be exported. The artifact ID includes the
+experiment, configuration, condition, seed, and a state-hash prefix. The writer
+never replaces a non-identical destination. Repeating the same export returns
+the existing identical artifact. Publication uses a temporary sibling and one
+atomic rename, so an interrupted write cannot appear as a finished artifact.
+
+The manifest records the source revision captured when the live session began,
+not whichever revision happens to be checked out when export is pressed.
 
 ## Local safety
 

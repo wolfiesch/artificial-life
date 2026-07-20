@@ -12,6 +12,8 @@ const elements = {
   conditionFilter: document.querySelector("#condition-filter"),
   seedFilter: document.querySelector("#seed-filter"),
   startLive: document.querySelector("#start-live"),
+  saveLive: document.querySelector("#save-live"),
+  viewportKindLabel: document.querySelector("#viewport-kind-label"),
   worldTitle: document.querySelector("#world-title"),
   worldDimensions: document.querySelector("#world-dimensions"),
   worldStateLabel: document.querySelector("#world-state-label"),
@@ -66,6 +68,7 @@ const app = {
   comparisonRef: null,
   comparisonView: null,
   comparisonRequest: 0,
+  exportedArtifact: null,
 };
 
 const metricPreference = [
@@ -171,22 +174,14 @@ function renderCatalogHeader() {
 function initializeFilters() {
   const experiments = unique(app.runs.map((run) => run.experiment_id));
   setOptions(elements.experimentFilter, experiments, "evogrid");
-  setOptions(
-    elements.configurationFilter,
-    unique(app.runs.map((run) => run.configuration_id)),
-    "baseline",
-    true,
-  );
-  setOptions(
-    elements.conditionFilter,
-    unique(app.runs.map((run) => run.condition_id)),
-    "evolving",
-    true,
-  );
-  setOptions(elements.seedFilter, unique(app.runs.map((run) => run.seed)), 101, true);
+  configureReplayFilters(false);
 
+  elements.experimentFilter.addEventListener("change", () => {
+    if (app.mode !== "replay") return;
+    configureReplayFilters(false);
+    applyFilters(false);
+  });
   [
-    elements.experimentFilter,
     elements.configurationFilter,
     elements.conditionFilter,
     elements.seedFilter,
@@ -195,6 +190,47 @@ function initializeFilters() {
       if (app.mode === "replay") applyFilters(true);
     }),
   );
+}
+
+function configureReplayFilters(preserve) {
+  elements.experimentFilter.disabled = false;
+  const scoped = app.runs.filter(
+    (run) => run.experiment_id === elements.experimentFilter.value,
+  );
+  setOptions(
+    elements.configurationFilter,
+    unique(scoped.map((run) => run.configuration_id)),
+    preserve ? elements.configurationFilter.value : "baseline",
+    true,
+  );
+  setOptions(
+    elements.conditionFilter,
+    unique(scoped.map((run) => run.condition_id)),
+    preserve ? elements.conditionFilter.value : "evolving",
+    true,
+  );
+  setOptions(
+    elements.seedFilter,
+    unique(scoped.map((run) => run.seed)),
+    preserve ? elements.seedFilter.value : 101,
+    true,
+  );
+}
+
+function configureLiveFilters() {
+  setOptions(elements.experimentFilter, ["evogrid"], "evogrid");
+  elements.experimentFilter.disabled = true;
+  setOptions(
+    elements.configurationFilter,
+    app.liveOptions.world_configurations.map((item) => item.configuration_id),
+    "baseline",
+  );
+  setOptions(
+    elements.conditionFilter,
+    app.liveOptions.conditions.map((item) => item.condition_id),
+    "evolving",
+  );
+  setOptions(elements.seedFilter, app.liveOptions.seed_suggestions, 101);
 }
 
 function comparisonLabel(run) {
@@ -264,13 +300,23 @@ function setMode(mode) {
   elements.modeReplay.classList.toggle("active", mode === "replay");
   elements.modeLive.classList.toggle("active", mode === "live");
   elements.startLive.classList.toggle("hidden", mode !== "live");
+  elements.saveLive.classList.toggle("hidden", mode !== "live");
   elements.systemStatus.textContent = mode === "live" ? "LIVE READY" : "LOCAL";
 
   if (mode === "replay") {
+    setOptions(
+      elements.experimentFilter,
+      unique(app.runs.map((run) => run.experiment_id)),
+      "evogrid",
+    );
+    configureReplayFilters(false);
     renderCatalogHeader();
     applyFilters(false);
     return;
   }
+
+  configureLiveFilters();
+  syncExportButton();
 
   elements.artifactName.textContent = "IN-MEMORY SESSION";
   elements.artifactCommit.textContent = "not yet an immutable artifact";
@@ -302,6 +348,7 @@ function showLiveEmptyState() {
   const context = elements.canvas.getContext("2d");
   context.clearRect(0, 0, elements.canvas.width, elements.canvas.height);
   drawComparison();
+  syncExportButton();
 }
 
 async function startLiveRun() {
@@ -322,6 +369,7 @@ async function startLiveRun() {
     app.currentRef = view.identity.ref;
     app.step = 0;
     app.liveFollowing = true;
+    app.exportedArtifact = null;
     renderRunList();
     renderView();
     startLivePolling();
@@ -490,6 +538,8 @@ function renderView() {
   if (viewport.frames.length) elements.loading.classList.add("hidden");
   if (app.mode === "live") renderRunList();
   elements.worldTitle.textContent = `${identity.configuration_id} / ${identity.condition_id} / seed ${identity.seed}`;
+  elements.viewportKindLabel.textContent =
+    viewport.kind === "continuous-field" ? "CONTINUOUS FIELD" : "CATEGORICAL GRID";
   elements.worldDimensions.textContent = `${viewport.dimensions[1]} × ${viewport.dimensions[0]}`;
   elements.timeline.min = timeline.start;
   elements.timeline.max = timeline.available_end ?? timeline.end;
@@ -505,6 +555,7 @@ function renderView() {
     elements.artifactName.textContent = `LIVE · ${app.view.session.session_id}`;
     elements.artifactCommit.textContent = `${app.view.session.steps_per_second} generations / second`;
   }
+  syncExportButton();
   renderMeta(identity, provenance, app.view.session);
   renderPalette(viewport.palette);
   renderAudit(app.view.audit);
@@ -512,6 +563,40 @@ function renderView() {
   renderMetrics(app.view.metrics);
   renderTimelineMarkers(timeline);
   updateStep(app.step);
+}
+
+function syncExportButton() {
+  if (app.mode !== "live") return;
+  const completed = app.liveView?.session.status === "completed";
+  elements.saveLive.disabled = !completed || Boolean(app.exportedArtifact);
+  if (app.exportedArtifact) {
+    elements.saveLive.textContent = app.exportedArtifact.created
+      ? "SAVED IMMUTABLY"
+      : "IMMUTABLE COPY EXISTS";
+  } else {
+    elements.saveLive.textContent = completed
+      ? "SAVE IMMUTABLE ARTIFACT"
+      : "SAVE AFTER COMPLETION";
+  }
+}
+
+async function exportLiveRun() {
+  if (!app.liveSessionId || app.liveView?.session.status !== "completed") return;
+  elements.saveLive.disabled = true;
+  elements.saveLive.textContent = "SAVING…";
+  try {
+    app.exportedArtifact = await postJson("/api/live/export", {
+      session_id: app.liveSessionId,
+    });
+    app.catalog = await fetchJson("/api/catalog");
+    app.runs = app.catalog.runs;
+    initializeComparison();
+  } catch (error) {
+    elements.saveLive.textContent = `SAVE FAILED — ${error.message}`;
+    elements.saveLive.disabled = false;
+    return;
+  }
+  syncExportButton();
 }
 
 function renderMeta(identity, provenance, session = null) {
@@ -737,10 +822,13 @@ function drawFrame(canvas, view, requestedStep, selectedCell = null) {
   context.fillRect(0, 0, size, size);
   const cellWidth = size / columns;
   const cellHeight = size / rows;
-  const gap = Math.max(0.55, Math.min(cellWidth, cellHeight) * 0.08);
+  const gap =
+    view.viewport.kind === "continuous-field"
+      ? 0
+      : Math.max(0.55, Math.min(cellWidth, cellHeight) * 0.08);
   frame.forEach((row, y) => {
     row.forEach((value, x) => {
-      context.fillStyle = view.viewport.palette[value % view.viewport.palette.length];
+      context.fillStyle = viewportColor(view.viewport, value);
       context.fillRect(
         x * cellWidth + gap,
         y * cellHeight + gap,
@@ -759,6 +847,48 @@ function drawFrame(canvas, view, requestedStep, selectedCell = null) {
       cellHeight - 1,
     );
   }
+}
+
+const parsedPaletteCache = new Map();
+
+function parsedPalette(palette) {
+  const key = palette.join("|");
+  if (!parsedPaletteCache.has(key)) {
+    parsedPaletteCache.set(
+      key,
+      palette.map((color) => [
+        Number.parseInt(color.slice(1, 3), 16),
+        Number.parseInt(color.slice(3, 5), 16),
+        Number.parseInt(color.slice(5, 7), 16),
+      ]),
+    );
+  }
+  return parsedPaletteCache.get(key);
+}
+
+function viewportColor(viewport, value) {
+  if (viewport.kind !== "continuous-field") {
+    return viewport.palette[value % viewport.palette.length];
+  }
+  const [minimum, maximum] = viewport.value_range || [0, 1];
+  const normalized = Math.max(0, Math.min(1, (value - minimum) / (maximum - minimum || 1)));
+  const palette = parsedPalette(viewport.palette);
+  const position = normalized * (palette.length - 1);
+  const lower = Math.floor(position);
+  const upper = Math.min(lower + 1, palette.length - 1);
+  const mix = position - lower;
+  const rgb = palette[lower].map((channel, index) =>
+    Math.round(channel * (1 - mix) + palette[upper][index] * mix),
+  );
+  return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+}
+
+function displayedCellValue(viewport, value) {
+  if (viewport.kind !== "continuous-field") return String(value);
+  const [minimum, maximum] = viewport.value_range || [0, 1];
+  const [displayMinimum, displayMaximum] = viewport.display_range || [0, 1];
+  const normalized = (value - minimum) / (maximum - minimum || 1);
+  return (displayMinimum + normalized * (displayMaximum - displayMinimum)).toFixed(4);
 }
 
 function drawComparison() {
@@ -810,8 +940,11 @@ function updateCellInspection() {
   }
   const { x, y } = app.selectedCell;
   const value = app.view.viewport.frames[app.step][y][x];
-  elements.cellPosition.textContent = `X ${String(x).padStart(2, "0")} · Y ${String(y).padStart(2, "0")} · GENOME ${value}`;
-  elements.cellSwatch.style.background = app.view.viewport.palette[value];
+  const label = app.view.viewport.value_label.toUpperCase();
+  elements.cellPosition.textContent =
+    `X ${String(x).padStart(2, "0")} · Y ${String(y).padStart(2, "0")} · ` +
+    `${label} ${displayedCellValue(app.view.viewport, value)}`;
+  elements.cellSwatch.style.background = viewportColor(app.view.viewport, value);
 }
 
 function syncPlayButton() {
@@ -899,6 +1032,7 @@ elements.speed.addEventListener("change", () => {
 elements.modeReplay.addEventListener("click", () => setMode("replay"));
 elements.modeLive.addEventListener("click", () => setMode("live"));
 elements.startLive.addEventListener("click", startLiveRun);
+elements.saveLive.addEventListener("click", exportLiveRun);
 elements.toggleCompare.addEventListener("click", () => {
   setComparison(!app.comparisonEnabled);
 });

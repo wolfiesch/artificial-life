@@ -29,6 +29,7 @@ amst-evaluator-redteam = "amst.evaluator_redteam_cli:main"
 amst-fetch-qualification-beacon = "amst.visual_qualification_cli:fetch_beacon_main"
 amst-visual-qualification = "amst.visual_qualification_cli:qualification_main"
 amst-lab = "amst.lab.__main__:main"
+amst-reaction-diffusion = "amst.reaction_diffusion_cli:main"
 
 [dependency-groups]
 dev = [

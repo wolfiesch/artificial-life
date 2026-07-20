@@ -131,15 +131,20 @@ This is a small CPU-only run suitable for a MacBook. See
 
 ## ALife Lab browser
 
-The local laboratory can both replay saved evidence and run EvoGrid live. Saved
-states, events, lineage summaries, and metric results share one browser view
-with live state updates. EvoGrid is its first adapter; the surrounding view
-model is designed to support different experiment shapes without hard-wiring
-the application to a 24 x 24 grid.
+The local laboratory can replay saved EvoGrid and continuous reaction-diffusion
+evidence while also running EvoGrid live. Saved states, events, lineage
+summaries, and metric results share one browser view with live state updates.
+The adapters drive categorical and continuous renderers without hard-wiring the
+application to one experiment or grid size.
 
 ```bash
+uv run amst-reaction-diffusion \
+  --output artifacts/reaction-diffusion-v0.1 \
+  --seeds 101 202 303
+
 uv run amst-lab \
   --artifact artifacts/evogrid-modes-v0.2-a98c396 \
+  --artifact artifacts/reaction-diffusion-v0.1 \
   --port 8765
 ```
 
@@ -151,11 +156,14 @@ EvoGrid run paused at generation zero, then supports play, pause, single-step,
 and speed controls. Either kind of primary run can be compared side by side
 against a saved run at the same generation, with an exact cell-difference
 count when their renderer and grid shape match. Final causal checks and metrics
-appear only after the run completes. Live sessions remain in memory and are not
-silently added to the artifact collection. Per-cell ancestry is explicitly
-unavailable because the current model does not save spatial organism IDs.
+appear only after the run completes. A completed live run remains in memory
+until the user explicitly saves it; immutable export uses atomic publication
+and refuses to overwrite a different artifact. Per-cell ancestry is explicitly
+unavailable where the experiment does not save organism identity.
 
 See [`docs/alife_lab_architecture.md`](docs/alife_lab_architecture.md) for the
-adapter contract and
+adapter and export contracts,
+[`docs/reaction_diffusion_performance.md`](docs/reaction_diffusion_performance.md)
+for the M4 Pro CPU-versus-Metal measurements, and
 [`research/ALIFE_VISUAL_LAB_RESEARCH_2026.md`](research/ALIFE_VISUAL_LAB_RESEARCH_2026.md)
 for the multi-experiment and hardware research note.

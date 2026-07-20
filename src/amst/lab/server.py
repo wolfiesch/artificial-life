@@ -95,6 +95,10 @@ def handler_for(
                     )
                     self._send_json(view)
                     return
+                if parsed.path == "/api/live/export":
+                    result = live_manager.export(str(body.get("session_id", "")))
+                    self._send_json(result, status=HTTPStatus.CREATED)
+                    return
             except KeyError as error:
                 self._send_json({"error": str(error)}, status=HTTPStatus.NOT_FOUND)
                 return
@@ -171,10 +175,14 @@ def build_server(
     host: str = "127.0.0.1",
     port: int = 8765,
     live_manager: LiveSessionManager | None = None,
+    export_root: Path | None = None,
 ) -> ThreadingHTTPServer:
     """Create, but do not start, a local lab server."""
 
-    manager = live_manager or LiveSessionManager()
+    manager = live_manager or LiveSessionManager(
+        export_root=export_root,
+        on_export=catalog.add_artifact,
+    )
     server = LabHTTPServer((host, port), handler_for(catalog, manager), manager)
     server.daemon_threads = True
     return server

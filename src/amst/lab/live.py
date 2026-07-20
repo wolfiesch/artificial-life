@@ -6,6 +6,8 @@ import secrets
 import threading
 import time
 from dataclasses import asdict
+from pathlib import Path
+from collections.abc import Callable
 from typing import Any
 
 import numpy as np
@@ -27,6 +29,7 @@ from amst.metrics import evogrid_modes_metrics
 from amst.schema import Trajectory
 
 from .catalog import GENOME_PALETTE
+from .export import export_trajectory
 
 LIVE_VIEW_SCHEMA = "alife-lab-live-view-v0.1"
 MAX_LIVE_SESSIONS = 8
@@ -308,6 +311,18 @@ class EvoGridLiveSession:
             }
         )
 
+    def export_payload(
+        self,
+    ) -> tuple[Trajectory, list[dict[str, Any]], dict[str, str | bool]]:
+        with self._condition:
+            if self._status != "completed" or self._trajectory is None:
+                raise RuntimeError("only a completed live session can be exported")
+            return (
+                self._trajectory,
+                list(self._metric_records),
+                dict(self._source_revision),
+            )
+
 
 def _charts(events: list[np.ndarray]) -> list[dict[str, Any]]:
     if not events:
@@ -353,13 +368,19 @@ def _metric_label(metric_id: str) -> str:
 class LiveSessionManager:
     """Own bounded in-memory sessions and validate browser control requests."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        export_root: Path | None = None,
+        on_export: Callable[[Path], None] | None = None,
+    ) -> None:
         self._sessions: dict[str, EvoGridLiveSession] = {}
         self._lock = threading.Lock()
         self._conditions = {item.condition_id: item for item in CONDITIONS}
         self._world_configs = {
             item.configuration_id: item for item in DEVELOPMENT_WORLD_CONFIGS
         }
+        self._export_root = export_root
+        self._on_export = on_export
 
     def options(self) -> dict[str, Any]:
         return {
@@ -420,6 +441,20 @@ class LiveSessionManager:
         session = self._get(session_id)
         session.control(action, speed)
         return session.snapshot()
+
+    def export(self, session_id: str) -> dict[str, Any]:
+        if self._export_root is None:
+            raise RuntimeError("live export is not configured for this server")
+        trajectory, metrics, revision = self._get(session_id).export_payload()
+        result = export_trajectory(
+            self._export_root,
+            trajectory,
+            metrics,
+            revision,
+        )
+        if result["created"] and self._on_export is not None:
+            self._on_export(Path(str(result["artifact_path"])))
+        return result
 
     def shutdown(self) -> None:
         with self._lock:
