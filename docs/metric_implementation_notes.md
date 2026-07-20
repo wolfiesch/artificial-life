@@ -63,3 +63,28 @@ Transformers version used to create it.
 
 The adapter supports claims about DINO-rendered trajectory novelty only. It does
 not support heredity, selection, adaptation, or open-ended evolution claims.
+
+## Exact-set MODES subset
+
+- Paper: `10.1162/artl_a_00280`
+- Audited C++ reference commit: `5171c8713e2fcba9dd58b5b77abefe7529050f1d`
+- Persistence window: 8 generations
+- Observation spacing: 1 generation
+- Component: exact genome value on a persistent organism lineage
+- Scalar benchmark summary: arithmetic mean of the per-time values
+
+The historical implementation used a Bloom filter for the permanent novelty
+history, with a declared false-positive probability of 0.0001. That saves memory
+but can conservatively call a new component old. This small Python subset uses an
+exact hash set, so its analytic fixtures have no approximate membership errors.
+
+Change and novelty count unique genome values. Ecological diversity is Shannon
+entropy over the genome counts among the surviving lineage roots. Complexity is
+the largest value returned by a named user-supplied function. EvoGrid contains
+one informative categorical genome locus, so its declared complexity is exactly
+1 in every supported observation. This is a plumbing check, not complexity
+growth.
+
+The adapter requires non-overlapping generations and complete parent-child
+records. It returns `unsupported` when genealogy is absent or shorter than the
+filter window, and `error` when a purported ancestry chain is malformed.

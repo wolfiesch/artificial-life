@@ -22,6 +22,12 @@ from .evogrid import (
 from .hashing import canonical_json_sha256
 from .metrics.clip import AsalClipHistoricalNovelty
 from .metrics.dino import DinoV2HistoricalNovelty
+from .metrics.modes import (
+    DEFAULT_FILTER_LENGTH,
+    DEFAULT_RESOLUTION,
+    ModesProfileCache,
+    evogrid_modes_metrics,
+)
 from .schema import MetricResult, Trajectory
 from .statistics import build_paired_analysis
 
@@ -113,6 +119,15 @@ def build_report(
         metric_columns.append(("dinov2_asal_historical_novelty", "DINOv2 novelty"))
     if any(result.metric_id == "asal_clip_historical_novelty" for result in results):
         metric_columns.append(("asal_clip_historical_novelty", "ASAL CLIP novelty"))
+    modes_columns = (
+        ("modes_exact_change", "MODES change"),
+        ("modes_exact_novelty", "MODES novelty"),
+        ("modes_exact_ecology", "MODES ecology"),
+        ("modes_exact_complexity", "MODES complexity"),
+    )
+    for metric_id, label in modes_columns:
+        if any(result.metric_id == metric_id for result in results):
+            metric_columns.append((metric_id, label))
     metric_ids = [metric_id for metric_id, _ in metric_columns]
     lines.extend(
         [
@@ -151,7 +166,7 @@ def build_report(
                 "",
                 "## Paired configuration-level analysis",
                 "",
-                f"Each value first averages matched seeds inside a world configuration. The {len(paired_analysis['configuration_ids'])} world configurations, not the seeds, are the independent units. A positive delta means the evolving condition scored higher in the measure's declared direction; it does not by itself mean the measure detects evolution.",
+                f"Each value first averages matched seeds inside a world configuration. The {len(paired_analysis['configuration_ids'])} world configurations, not the seeds, are the independent units. A positive delta means the first-named condition scored higher in the measure's declared direction; it does not by itself mean the measure detects evolution.",
                 "",
                 "| Comparison | Measure | Configurations | Median delta (95% bootstrap interval) | Positive fraction | Exact p | Holm p |",
                 "|---|---|---:|---:|---:|---:|---:|",
@@ -209,6 +224,7 @@ def run_evogrid_qualification(
     cache_dir: Path | None = None,
     include_clip: bool = False,
     clip_cache_dir: Path | None = None,
+    include_modes: bool = False,
     device: str = "auto",
     world_configs: tuple[EvoGridWorldConfig, ...] = (BASELINE_WORLD_CONFIG,),
 ) -> tuple[tuple[Trajectory, ...], list[dict[str, Any]]]:
@@ -230,6 +246,7 @@ def run_evogrid_qualification(
     )
     manifests = [write_trajectory(output, trajectory) for trajectory in trajectories]
     metrics = list(smoke_metrics())
+    modes_cache: ModesProfileCache | None = None
     if include_dino:
         if cache_dir is None:
             raise ValueError("cache_dir is required when include_dino is true")
@@ -240,6 +257,9 @@ def run_evogrid_qualification(
         metrics.append(
             AsalClipHistoricalNovelty(cache_dir=clip_cache_dir, device=device)
         )
+    if include_modes:
+        modes_cache = ModesProfileCache()
+        metrics.extend(evogrid_modes_metrics(cache=modes_cache))
     results = score_all(trajectories, metrics)
     checks = qualification_checks(trajectories)
     paired_analysis = (
@@ -282,6 +302,64 @@ def run_evogrid_qualification(
             },
         ]
     )
+    if include_modes:
+        modes_ids = {
+            "modes_exact_change",
+            "modes_exact_novelty",
+            "modes_exact_ecology",
+            "modes_exact_complexity",
+        }
+        condition_by_run = {
+            trajectory.run_id: trajectory.condition_id for trajectory in trajectories
+        }
+        modes_results = [result for result in results if result.metric_id in modes_ids]
+        frozen_results = [
+            result
+            for result in modes_results
+            if condition_by_run[result.run_id] == "frozen"
+        ]
+        reproducing_results = [
+            result
+            for result in modes_results
+            if condition_by_run[result.run_id] != "frozen"
+        ]
+        complexity_results = [
+            result
+            for result in reproducing_results
+            if result.metric_id == "modes_exact_complexity"
+        ]
+        checks.extend(
+            [
+                {
+                    "check_id": "modes_requires_explicit_genealogy",
+                    "passed": all(
+                        result.status == "unsupported" for result in frozen_results
+                    ),
+                    "detail": (
+                        f"unsupported_frozen_results={sum(result.status == 'unsupported' for result in frozen_results)} "
+                        f"expected={len(frozen_results)}"
+                    ),
+                },
+                {
+                    "check_id": "modes_scores_every_reproducing_trajectory",
+                    "passed": all(
+                        result.status == "ok" for result in reproducing_results
+                    ),
+                    "detail": (
+                        f"ok={sum(result.status == 'ok' for result in reproducing_results)} "
+                        f"expected={len(reproducing_results)}"
+                    ),
+                },
+                {
+                    "check_id": "evogrid_complexity_is_one_declared_locus",
+                    "passed": all(result.score == 1.0 for result in complexity_results),
+                    "detail": (
+                        f"constant_one={sum(result.score == 1.0 for result in complexity_results)} "
+                        f"expected={len(complexity_results)}"
+                    ),
+                },
+            ]
+        )
     records = [
         {
             "run_id": trajectory.run_id,
@@ -293,6 +371,60 @@ def run_evogrid_qualification(
         }
         for trajectory in trajectories
     ]
+    modes_profile_records: list[dict[str, Any]] = []
+    if modes_cache is not None:
+        for trajectory in trajectories:
+            if trajectory.lineage is None:
+                continue
+            profile = modes_cache.get(
+                trajectory, DEFAULT_FILTER_LENGTH, DEFAULT_RESOLUTION
+            )
+            modes_profile_records.append(
+                {
+                    "run_id": trajectory.run_id,
+                    "filter_length_generations": DEFAULT_FILTER_LENGTH,
+                    "resolution_generations": DEFAULT_RESOLUTION,
+                    "observation_times": profile.observation_times,
+                    "change": profile.change,
+                    "novelty": profile.novelty,
+                    "ecology": profile.ecology,
+                    "complexity": [1.0 for _ in profile.persistent_component_counts],
+                    "persistent_component_counts": [
+                        {
+                            "time": time,
+                            "counts": [
+                                {"component": component, "count": count}
+                                for component, count in counts
+                            ],
+                        }
+                        for time, counts in zip(
+                            profile.observation_times,
+                            profile.persistent_component_counts,
+                            strict=True,
+                        )
+                    ],
+                }
+            )
+        expected_profiles = sum(
+            trajectory.lineage is not None for trajectory in trajectories
+        )
+        checks.append(
+            {
+                "check_id": "modes_time_series_artifact_complete",
+                "passed": (
+                    len(modes_profile_records) == expected_profiles
+                    and all(
+                        len(record["observation_times"])
+                        == len(record["persistent_component_counts"])
+                        for record in modes_profile_records
+                    )
+                ),
+                "detail": (
+                    f"profiles={len(modes_profile_records)} "
+                    f"expected={expected_profiles}"
+                ),
+            }
+        )
     summary = {
         "schema_version": "evogrid-qualification-v0.2",
         "environment": environment_record(),
@@ -305,6 +437,7 @@ def run_evogrid_qualification(
         "trajectory_count": len(trajectories),
         "metric_result_count": len(results),
         "metric_ids": [metric.metric_id for metric in metrics],
+        "modes_profile_count": len(modes_profile_records),
         "ok_metric_result_count": sum(result.status == "ok" for result in results),
         "unsupported_metric_result_count": sum(
             result.status == "unsupported" for result in results
@@ -321,6 +454,8 @@ def run_evogrid_qualification(
     summary["summary_sha256"] = canonical_json_sha256(summary)
     write_json(output / "labels.json", records)
     write_json(output / "scores.json", [result_record(result) for result in results])
+    if modes_profile_records:
+        write_json(output / "modes_profiles.json", modes_profile_records)
     write_json(output / "checks.json", checks)
     if paired_analysis is not None:
         write_json(output / "paired_analysis.json", paired_analysis)

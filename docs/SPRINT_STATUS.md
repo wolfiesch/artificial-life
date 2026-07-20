@@ -20,6 +20,8 @@ Updated: July 19, 2026
 | DINOv2 visual adapter | Development-qualified | Exact model revision, MPS execution, cache provenance, and Tier-0 gates pass |
 | Appearance-only robustness panel | Development-qualified | Six renderings per smoke source; all 22 raw-state and metric gates pass |
 | Full visual causal cohort | Development-qualified | DINO and CLIP scored 252 EvoGrid trajectories with 0 metric errors |
+| Exact-set MODES subset | Development-qualified | Four lineage-aware adapters; analytic genealogy conformance tests; full per-time profiles |
+| Full MODES causal cohort | Development-qualified | 252 trajectories, 2,016 results, 296/296 gates, and 0 metric errors in the pre-commit run |
 
 ## Built in the project so far
 
@@ -43,14 +45,13 @@ Updated: July 19, 2026
 
 ## Built in this sprint
 
-- Audited ASAL's exact CLIP model, preprocessing, resize path, embedding normalization, and upstream dependency versions.
-- Pinned the previously unpinned Hugging Face model revision and expanded the isolated Flax reference environment.
-- Added a PyTorch/MPS ASAL CLIP adapter with model-and-frame-bound embedding caches.
-- Generated two Flax golden sequences and verified the PyTorch adapter on CPU and MPS.
-- Added six deterministic renderings per smoke source: canonical, two brightness levels, gamma, translation, and an alternate palette.
-- Added hard gates proving raw states, events, lineages, sample steps, and labels do not change across rendered variants.
-- Added paired transform-effect reporting and preliminary development-only invariance policy results.
-- Scored DINO and CLIP across all 252 trajectories in the 12-world EvoGrid cohort.
+- Audited the published MODES definitions and the archived C++ reference at its exact paper commit.
+- Implemented exact genealogy filtering for non-overlapping generations and exact hash-set novelty history.
+- Added separate change, novelty, ecological-diversity, and user-defined-complexity adapters.
+- Added analytical family trees covering persistence, recurrence, exact novelty, entropy, complexity, missing genealogy, and malformed ancestry.
+- Saved complete per-time values and persistent genome counts in `modes_profiles.json` instead of keeping only the scalar summaries.
+- Added an explicit high-churn-versus-evolving paired comparison.
+- Ran the four adapters across the frozen 12-world, three-seed EvoGrid cohort.
 
 ## Development observations, not conclusions
 
@@ -63,19 +64,22 @@ Updated: July 19, 2026
 - DINO's median causal difference was about 0.047 versus broken heredity and 0.036 versus neutral selection. A tiny rendered translation changed its score by 0.029 at the median and as much as 0.056 on one smoke fixture.
 - CLIP's median causal difference was about 0.0038 versus broken heredity and 0.0041 versus neutral selection. The alternate palette changed its score by about 0.0079 at the median and as much as 0.0113.
 - Both visual models preserved the five-fixture ordering under every tested transform, so the current failure is magnitude sensitivity rather than a demonstrated rank reversal.
+- Broken heredity exceeded genuine evolution on MODES change, novelty, and ecology in all 12 worlds. This is not a formula failure: MODES measures those hallmarks, not adaptation.
+- Evolving exceeded neutral selection on MODES change in all 12 worlds and novelty in 11 of 12, but neutral selection had much higher ecological diversity in all 12.
+- High neutral churn exceeded evolving on MODES ecology in all 12 worlds and novelty in 11 of 12, while its 8-generation-filtered change was lower in all 12.
+- EvoGrid complexity was exactly tied at 1 because every genome has one declared informative categorical locus; this substrate cannot test complexity growth.
 - These are fixture-development results. They have not passed the hidden or sealed lanes and must not be presented as confirmatory findings.
 
 ## Planned next
 
-1. Add the Python MODES subset for explicit genealogy data and validate its exact-set behavior.
+1. Add evaluator mutation tests that deliberately corrupt transform provenance, genealogy, and score direction.
 2. Add more diverse, state-identical renderers so rank stability is tested on more than five coarse smoke fixtures.
 3. Freeze transform bounds and metric versions, then create a new externally controlled qualification cohort.
-4. Add evaluator mutation tests that deliberately corrupt transform provenance and score direction.
-5. Begin bounded direct optimization attacks only after the qualification harness is frozen.
+4. Begin bounded direct optimization attacks only after the qualification harness is frozen.
+5. Keep MSPD optional until an independent implementation can be validated.
 
 ## Not built yet
 
-- MODES subset;
 - MSPD implementation;
 - Flow-Lenia fixtures;
 - externally controlled hidden qualification or sealed confirmation;

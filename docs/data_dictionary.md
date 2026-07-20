@@ -41,7 +41,7 @@ Development-cohort runs write `paired_analysis.json`.
 |---|---|
 | `independent_unit` | Always `world_configuration` in EvoGrid v0.2 |
 | `seed_values` | Raw positive, control, and paired-difference values for each matched seed |
-| `canonical_delta` | Difference after normalizing the metric direction so positive means the evolving condition scored higher |
+| `canonical_delta` | Difference after normalizing the metric direction so positive means the first-named condition scored higher |
 | `median_canonical_delta` | Median of the 12 configuration-level mean differences |
 | `median_hierarchical_bootstrap_95_interval` | Interval from resampling configurations, then seeds within configurations |
 | `exact_two_sided_sign_flip_p` | Exact paired randomization result over configuration means |
@@ -50,6 +50,22 @@ Development-cohort runs write `paired_analysis.json`.
 A positive metric delta does not automatically mean the metric detects
 evolution. The causal reference is reported alongside the proxies precisely so
 their behavior can be compared rather than assumed.
+
+## MODES profiles
+
+Runs with `--include-modes` write `modes_profiles.json` for every trajectory with
+explicit genealogy.
+
+| Field | Meaning |
+|---|---|
+| `filter_length_generations` | How far the evaluator looks ahead for descendants; 8 in v0.1 |
+| `resolution_generations` | Spacing between evaluated root generations; 1 in v0.1 |
+| `observation_times` | Root generations whose descendants survived the filter |
+| `change` | Per-time count of persistent genome values absent from the previous persistent set |
+| `novelty` | Per-time count of persistent genome values never previously admitted |
+| `ecology` | Per-time Shannon entropy of persistent genome counts |
+| `complexity` | Per-time maximum of the declared component-complexity function |
+| `persistent_component_counts` | Exact genome counts after tracing descendants back through the genealogy |
 
 ## Appearance variants
 

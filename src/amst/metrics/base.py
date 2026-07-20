@@ -8,6 +8,10 @@ from time import perf_counter
 from amst.schema import MetricResult, ScoreDirection, Trajectory
 
 
+class UnsupportedMetricInput(ValueError):
+    """Raised when a present input cannot support a metric's declared method."""
+
+
 class MetricAdapter(ABC):
     metric_id: str
     version: str
@@ -42,6 +46,19 @@ class MetricAdapter(ABC):
         started = perf_counter()
         try:
             value, components = self._score(trajectory)
+        except UnsupportedMetricInput as error:
+            return MetricResult(
+                metric_id=self.metric_id,
+                metric_version=self.version,
+                run_id=trajectory.run_id,
+                status="unsupported",
+                score=None,
+                score_direction=self.score_direction,
+                reason=str(error),
+                runtime_seconds=perf_counter() - started,
+                input_hashes=hashes,
+                implementation=self.implementation_metadata(),
+            )
         except Exception as error:
             return MetricResult(
                 metric_id=self.metric_id,

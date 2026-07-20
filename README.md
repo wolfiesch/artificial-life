@@ -56,6 +56,8 @@ narrow label definitions and non-claims.
 
 After installing the optional vision dependencies, add pinned DINOv2 and ASAL
 CLIP scores to the same causal panel with `--include-dino --include-clip`.
+The lineage-aware MODES subset is dependency-free and can be added separately
+with `--include-modes`.
 
 The v0.2 development cohort varies 12 world settings and averages three matched
 seeds inside each setting before comparing the evolving condition with broken
@@ -66,14 +68,22 @@ uv run amst-evogrid \
   --output artifacts/evogrid-development-v0.2 \
   --configuration-set development \
   --seeds 101 202 303 \
+  --include-modes \
   --include-dino \
   --include-clip
 ```
 
-That run also writes `paired_analysis.json`. Its exact paired test treats the 12
+That run also writes `paired_analysis.json`; a MODES run additionally writes the
+full filtered time series and component counts to `modes_profiles.json`. The
+exact paired test treats the 12
 world settings as the sample; it does not count 36 seeds as 36 independent
 experiments. Confidence intervals resample world settings first and seeds inside
 them second. See [`docs/paired_analysis_protocol.md`](docs/paired_analysis_protocol.md).
+
+The MODES adapter uses exact genome sets and an 8-generation survival filter.
+It measures four candidate hallmarks—change, novelty, ecological diversity, and
+user-defined complexity—without claiming that any one is adaptation. See
+[`docs/modes_protocol.md`](docs/modes_protocol.md).
 
 ## Optional frozen visual metrics
 

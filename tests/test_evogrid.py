@@ -164,9 +164,28 @@ def test_multiworld_qualification_writes_paired_analysis(tmp_path: Path) -> None
     analysis = json.loads((output / "paired_analysis.json").read_text())
     assert analysis["independent_unit"] == "world_configuration"
     assert analysis["configuration_ids"] == ["baseline", "early_shift"]
-    assert len(analysis["comparisons"]) == 2
+    assert len(analysis["comparisons"]) == 3
     assert all(
         measure["configuration_count"] == 2
         for comparison in analysis["comparisons"]
         for measure in comparison["measures"]
     )
+
+
+def test_modes_qualification_writes_auditable_time_series(tmp_path: Path) -> None:
+    output = tmp_path / "evogrid-modes"
+    trajectories, checks = run_evogrid_qualification(
+        output,
+        (101,),
+        include_modes=True,
+    )
+    assert len(trajectories) == 7
+    assert all(item["passed"] for item in checks)
+    profiles = json.loads((output / "modes_profiles.json").read_text())
+    assert len(profiles) == 6
+    assert all(len(profile["observation_times"]) == 120 for profile in profiles)
+    assert all(
+        len(profile["persistent_component_counts"]) == 120 for profile in profiles
+    )
+    summary = json.loads((output / "summary.json").read_text())
+    assert summary["modes_profile_count"] == 6

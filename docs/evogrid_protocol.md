@@ -51,6 +51,12 @@ Persistent novelty (`N`) remains `unknown`. Ecological interaction (`E`) is
 `not_applicable` because v0.2 contains only one resource-competition mechanism and
 does not yet include lineage-removal interaction assays.
 
+The MODES novelty number does not change `N` to `present`. MODES asks whether an
+exact genome value is new among lineages that survive its filter. EvoGrid's
+causal `N` label is stricter: it requires a new phenotype or behavior class with
+prespecified persistence evidence. Those are related questions, not identical
+claims.
+
 ## Frozen development cohort
 
 The baseline world is repeated under 11 bounded parameter changes. Grid size,

@@ -13,6 +13,7 @@ PAIRED_ANALYSIS_VERSION = "paired-development-v0.2"
 DEFAULT_COMPARISONS = (
     ("evolving", "broken_heredity"),
     ("evolving", "neutral_selection"),
+    ("high_churn", "evolving"),
 )
 
 
