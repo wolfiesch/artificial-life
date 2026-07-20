@@ -9,3 +9,7 @@ artifacts/
 dist/
 output/
 *.egg-info/
+!/alien_garden/artifacts/
+!/alien_garden/artifacts/.gitkeep
+!/alien_garden/output/
+!/alien_garden/output/.gitkeep

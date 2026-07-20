@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "alife-alien-garden"
+version = "0.1.0"
+description = "Flow-Lenia worlds and automated discovery of artificial organisms"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "numpy>=2.1,<3",
+]
+
+[project.scripts]
+alien-garden = "alien_garden.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<10",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alien_garden"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.typos.default.extend-identifiers]
+writeable = "writeable"

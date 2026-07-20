@@ -1,0 +1,22 @@
+{
+  "schema_version": "alien-garden-world-config-v0.1",
+  "experiment_id": "flow_lenia_reference",
+  "engine": "flow_lenia",
+  "status": "engine_planned",
+  "seed": 101,
+  "world": {
+    "height": 128,
+    "width": 128,
+    "channels": [
+      "organism_matter",
+      "renewable_resource"
+    ],
+    "time_step": 0.1,
+    "kernel_radius": 13
+  },
+  "run": {
+    "steps": 512,
+    "save_every": 1
+  },
+  "notes": "World-level scaffold only. Creature kernels and update rules will be frozen with the reference-engine sprint."
+}
