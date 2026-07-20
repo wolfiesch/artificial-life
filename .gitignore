@@ -7,5 +7,5 @@ __pycache__/
 *.py[cod]
 artifacts/
 dist/
+output/
 *.egg-info/
-

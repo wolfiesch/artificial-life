@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>ALife Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand">ALIFE LAB</div>
+          <div class="brand-subtitle">LOCAL RESEARCH ENVIRONMENT</div>
+        </div>
+        <div class="mode-block">
+          <span class="eyebrow">MODE</span>
+          <strong>REPLAY</strong>
+        </div>
+        <div class="artifact-block">
+          <span class="eyebrow">ARTIFACT</span>
+          <strong id="artifact-name">Loading…</strong>
+          <span id="artifact-commit" class="muted mono"></span>
+        </div>
+        <div class="status-block">
+          <span class="status-dot"></span>
+          <div>
+            <span class="eyebrow">STATUS</span>
+            <strong>LOCAL</strong>
+          </div>
+        </div>
+        <div class="topbar-note">READ-ONLY ARTIFACT VIEW</div>
+      </header>
+
+      <div class="workspace">
+        <aside class="run-rail">
+          <div class="rail-title">EXPERIMENTS &amp; RUNS</div>
+          <div id="experiment-summary" class="experiment-summary"></div>
+          <div id="run-list" class="run-list" aria-label="Available runs"></div>
+          <div class="run-meta">
+            <div class="rail-title">RUN META</div>
+            <dl id="run-meta-list"></dl>
+          </div>
+        </aside>
+
+        <main class="world-column">
+          <div class="filterbar">
+            <label>
+              <span>EXPERIMENT</span>
+              <select id="experiment-filter"></select>
+            </label>
+            <label>
+              <span>CONFIGURATION</span>
+              <select id="configuration-filter"></select>
+            </label>
+            <label>
+              <span>CONDITION</span>
+              <select id="condition-filter"></select>
+            </label>
+            <label>
+              <span>SEED</span>
+              <select id="seed-filter"></select>
+            </label>
+          </div>
+
+          <section class="world-stage" aria-label="Experiment viewport">
+            <div class="world-heading">
+              <div>
+                <span class="eyebrow">CATEGORICAL GRID</span>
+                <strong id="world-title">Select a run</strong>
+              </div>
+              <div class="world-state">
+                <span id="world-dimensions">—</span>
+                <span class="live-pip"></span>
+                <span>SAVED STATE</span>
+              </div>
+            </div>
+            <div id="canvas-wrap" class="canvas-wrap">
+              <canvas id="world-canvas" aria-label="EvoGrid state"></canvas>
+              <div id="loading-state" class="loading-state">READING ARTIFACT</div>
+            </div>
+            <div id="palette-key" class="palette-key"></div>
+          </section>
+        </main>
+
+        <aside class="inspection-rail">
+          <section class="inspection-head">
+            <div>
+              <span class="rail-title">INSPECTION</span>
+              <strong id="cell-position">NO CELL SELECTED</strong>
+            </div>
+            <div id="cell-swatch" class="cell-swatch"></div>
+          </section>
+
+          <section class="audit-section">
+            <div class="section-heading">CAUSAL AUDIT</div>
+            <div id="audit-grid" class="audit-grid"></div>
+          </section>
+
+          <section id="charts" class="charts-section"></section>
+
+          <section class="ancestry-section">
+            <div class="section-heading">ANCESTRY</div>
+            <p id="ancestry-message" class="availability-message">—</p>
+            <div class="lineage-count">
+              <span>RECORDED RELATIONSHIPS</span>
+              <strong id="lineage-count">—</strong>
+            </div>
+          </section>
+
+          <section class="metrics-section">
+            <div class="section-heading">METRICS</div>
+            <div id="metric-grid" class="metric-grid"></div>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="transport">
+        <div class="timeline-area">
+          <div class="timeline-labels">
+            <span>GENERATION TIMELINE</span>
+            <span id="timeline-range">0 — 0</span>
+          </div>
+          <div class="slider-wrap">
+            <input id="timeline" type="range" min="0" max="0" value="0" />
+            <div id="timeline-markers" class="timeline-markers"></div>
+          </div>
+        </div>
+        <div class="transport-controls">
+          <button id="jump-start" class="icon-button" title="First generation">|◀</button>
+          <button id="step-back" class="icon-button" title="Previous generation">◀</button>
+          <button id="play" class="play-button" title="Play or pause">▶</button>
+          <button id="step-forward" class="icon-button" title="Next generation">▶</button>
+          <button id="jump-end" class="icon-button" title="Last generation">▶|</button>
+          <label class="speed-control">
+            <span>SPEED</span>
+            <select id="speed">
+              <option value="0.5">0.5×</option>
+              <option value="1">1×</option>
+              <option value="2">2×</option>
+              <option value="4" selected>4×</option>
+              <option value="8">8×</option>
+            </select>
+          </label>
+          <div class="generation-readout">
+            <span>GENERATION</span>
+            <strong id="generation">000</strong>
+            <span id="generation-total">/ 000</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -126,3 +126,27 @@ uv run amst-evaluator-redteam \
 
 This is a small CPU-only run suitable for a MacBook. See
 [`docs/evaluator_mutation_protocol.md`](docs/evaluator_mutation_protocol.md).
+
+## ALife Lab browser
+
+The local replay laboratory turns saved states, events, lineage summaries, and
+metric results into an interactive browser view. EvoGrid is its first adapter;
+the surrounding view model is designed to support different experiment shapes
+without hard-wiring the application to a 24 x 24 grid.
+
+```bash
+uv run amst-lab \
+  --artifact artifacts/evogrid-modes-v0.2-a98c396 \
+  --port 8765
+```
+
+The server binds to `127.0.0.1`, reads artifacts without modifying them, and
+opens `http://127.0.0.1:8765`. It provides real-state playback, configuration,
+condition, and seed filters, event charts, causal labels, MODES metrics,
+provenance, and grid-cell genome inspection. Per-cell ancestry is explicitly
+unavailable because the current artifacts do not save spatial organism IDs.
+
+See [`docs/alife_lab_architecture.md`](docs/alife_lab_architecture.md) for the
+adapter contract and
+[`research/ALIFE_VISUAL_LAB_RESEARCH_2026.md`](research/ALIFE_VISUAL_LAB_RESEARCH_2026.md)
+for the multi-experiment and hardware research note.

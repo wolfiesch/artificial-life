@@ -22,7 +22,8 @@ Updated: July 19, 2026
 | Full visual causal cohort | Development-qualified | DINO and CLIP scored 252 EvoGrid trajectories with 0 metric errors |
 | Exact-set MODES subset | Development-qualified | Four lineage-aware adapters; analytic genealogy conformance tests; full per-time profiles |
 | Full MODES causal cohort | Development-qualified | 252 trajectories, 2,016 results, 296/296 gates, and 0 metric errors in the pre-commit run |
-| Evaluator mutation suite | Passing | 4/4 corruptions caught by exactly the intended gates; 72/72 repository tests pass |
+| Evaluator mutation suite | Passing | 4/4 corruptions caught by exactly the intended gates |
+| ALife Lab replay prototype | Passing | 252 real EvoGrid runs; black Canvas UI; generic adapter contract; 76/76 repository tests pass |
 
 ## Built in the project so far
 
@@ -69,6 +70,12 @@ Updated: July 19, 2026
 - Added four deterministic evaluator mutations and immutable JSON/Markdown
   artifacts that prove the clean baseline passes and each corruption fails only
   its expected gate.
+- Added the local, read-only ALife Lab browser with a generic experiment view
+  model and EvoGrid as its first adapter.
+- Added real-state animation, run filters, causal audit badges, synchronized
+  event charts, MODES scores, provenance, timeline controls, and cell inspection.
+- Documented the live-versus-replay architecture, future experiment renderer
+  shapes, the measured M4 Pro baseline, and the missing spatial-identity boundary.
 
 ## Development observations, not conclusions
 
