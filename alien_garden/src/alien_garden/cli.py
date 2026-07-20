@@ -130,6 +130,11 @@ def main(argv: list[str] | None = None) -> int:
                 "condition": artifact.spec.condition,
                 "seed": artifact.spec.seed,
                 "frames": artifact.manifest["frames"],
+                "resource_equations": [
+                    equation.to_dict() for equation in artifact.equations
+                ],
+                "metric_declaration_sha256": artifact.metric_declaration.sha256,
+                "metrics": artifact.metrics.to_dict(),
                 "events": len(artifact.events),
                 "accounting": artifact.accounting.to_dict(),
                 "evidence": artifact.evidence.to_dict(),

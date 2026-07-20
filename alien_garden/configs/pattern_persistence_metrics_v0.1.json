@@ -1,0 +1,25 @@
+{
+  "schema_version": "alien-garden-pattern-metrics-v0.1",
+  "name": "pattern-persistence-collapse-v0.1",
+  "subject": "pattern persistence/collapse",
+  "checkpoint_policy": "initial_and_final_declared_checkpoints",
+  "metrics": [
+    {
+      "name": "mass_persistence_ratio",
+      "formula": "0 if sum(initial_matter_fields) == 0 else sum(final_matter_fields) / sum(initial_matter_fields)",
+      "direction": "higher_is_more_persistent"
+    },
+    {
+      "name": "pattern_persistence",
+      "formula": "mass_persistence_ratio >= persistence_threshold",
+      "direction": "true_means_persistent",
+      "threshold": 0.9
+    },
+    {
+      "name": "pattern_collapse",
+      "formula": "mass_persistence_ratio <= collapse_threshold",
+      "direction": "true_means_collapse",
+      "threshold": 0.05
+    }
+  ]
+}

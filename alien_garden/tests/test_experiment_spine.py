@@ -162,24 +162,19 @@ def test_matched_cohort_resumes_and_artifact_drives_viewer(tmp_path) -> None:
     first = run_matched_cohort(COHORT_PATH, output, project_root=PROJECT)
     second = run_matched_cohort(COHORT_PATH, output, project_root=PROJECT)
 
-    assert (first.created, first.resumed) == (4, 0)
-    assert (second.created, second.resumed) == (0, 4)
+    assert (first.created, first.resumed) == (8, 0)
+    assert (second.created, second.resumed) == (0, 8)
     assert first.cohort_id == second.cohort_id
     runs = [read_run_artifact(path) for path in first.run_paths]
-    paired_hashes = {
-        seed: {
-            run.spec.condition: run.states[-1].state_sha256
-            for run in runs
-            if run.spec.seed == seed
-        }
-        for seed in (101, 202)
-    }
-    assert all(
-        values["control"] == values["resource_treatment"]
-        for values in paired_hashes.values()
-    )
+    for seed in (101, 202):
+        seed_runs = [run for run in runs if run.spec.seed == seed]
+        assert len(seed_runs) == 4
+        for checkpoint_index in range(3):
+            assert len({run.states[checkpoint_index].state_sha256 for run in seed_runs}) == 1
 
-    treatment = next(run for run in runs if run.spec.condition == "resource_treatment")
+    treatment = next(
+        run for run in runs if run.spec.condition == "dynamic_consumable_resource"
+    )
     treatment_path = next(
         path
         for path in first.run_paths
@@ -187,4 +182,4 @@ def test_matched_cohort_resumes_and_artifact_drives_viewer(tmp_path) -> None:
     )
     viewer = build_static_viewer(treatment_path, tmp_path / "viewer", pixel_scale=1)
     assert (viewer / "data/run.json").is_file()
-    assert len(tuple((viewer / "data/frames").glob("*.png"))) == 9
+    assert len(tuple((viewer / "data/frames").glob("*.png"))) == 15

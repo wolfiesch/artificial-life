@@ -7,25 +7,29 @@ change in Flow-Lenia rather than producing only beautiful transient motion?
 
 ## First pilot
 
-The first resource study will compare:
+The implemented resource pilot compares exactly four matched-seed conditions:
 
-1. No resource field.
-2. A resource field that cannot be consumed.
-3. A static consumable resource.
-4. A slowly changing consumable resource.
+1. An uncoupled no-resource-effect control.
+2. An inert, non-consumable resource field.
+3. A static consumable resource field.
+4. A dynamic consumable resource field with declared regeneration and loss.
 
-Every comparable world should receive the same total resource input. Initial
-success means deterministic replay, stable accounting, and interpretable
-survival or collapse differences. It does not mean evolution has been shown.
+Every condition receives the identical scheduled uniform resource-input field and
+total input budget. Each run records finite immutable resource checkpoints plus
+per-step input, regeneration, consumption, and loss totals. The declared
+equation is `next = previous + input + regeneration - consumption - loss`,
+validated within the stored numerical tolerance.
 
-## Experiment-spine boundary
+The versioned metric declaration reports only pattern persistence/collapse:
+final-to-initial matter mass ratio and a declared collapse threshold, at the
+initial and final declared checkpoints. Matter growth from consumption is
+bounded and activates only at the declared coupling step; the Flow-Lenia
+reference equation itself is unchanged. Before that step, the runner rejects a
+cohort unless all matched-condition matter hashes are identical.
 
-The implemented smoke cohort exercises matched seeds, scheduled resource input,
-consumption and loss, reconciled ledgers, immutable artifacts, resume behavior,
-and replay. Resource balances remain external to Flow-Lenia fields, so treatment
-and control matter trajectories are intentionally identical for a matched seed.
-This validates experiment infrastructure. It does not yet test resource effects
-on survival, behavior, or ecology.
+This is deterministic resource-accounting and pattern-persistence evidence. It
+does not establish organism identity, survival, reproduction, heredity,
+adaptation, evolution, or ecological fitness.
 
 Evidence promotion is manual and incremental. A recorded run may be promoted
 only one level at a time with explicit artifact or inspection references. The
