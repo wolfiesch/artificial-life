@@ -10,6 +10,7 @@ from pathlib import Path
 from . import __version__
 from .batch import run_matched_cohort
 from .evidence import EvidenceLevel
+from .observatory import build_candidate_archive
 from .run_artifact import promote_run_artifact, read_run_artifact
 from .recording import record_reference_trajectory
 from .trajectory import artifact_sha256, read_trajectory
@@ -53,6 +54,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     cohort.add_argument("config", type=Path)
     cohort.add_argument("--output", type=Path, required=True)
+    index_cohort = subparsers.add_parser(
+        "index-cohort",
+        help="build an immutable candidate archive from validated cohort summaries",
+    )
+    index_cohort.add_argument("summary", nargs="+", type=Path)
+    index_cohort.add_argument("--output", type=Path, required=True)
+    index_cohort.add_argument(
+        "--project-root", type=Path, default=_project_path(".")
+    )
 
     inspect_run = subparsers.add_parser(
         "inspect-run", help="validate and summarize a strict .agrun artifact"
@@ -80,18 +90,21 @@ def main(argv: list[str] | None = None) -> int:
             payload = {
                 "project": "Alien Garden",
                 "version": __version__,
-                "status": "reference engine, replay, and experiment spine",
+                "status": "reference engine, resource ecology, replay, and observatory",
                 "implemented": [
                     "mass-conserving NumPy Flow-Lenia",
                     "deterministic reference case",
                     "validated .agtraj recording",
-                    "strict .agrun experiment artifacts",
-                    "resumable matched-seed cohorts",
-                    "scheduled intervention and resource accounting",
+                    "strict scientific .agrun experiment artifacts",
+                    "four-condition matched-seed resource ecology cohorts",
+                    "pre-coupling matter identity checks",
+                    "pattern persistence and collapse metrics",
+                    "deterministic candidate descriptors and deduplication",
+                    "immutable replay-only candidate archives",
                     "manual evidence promotion",
                     "static scientific replay viewer",
                 ],
-                "next": "resource ecology pilot and automated candidate discovery",
+                "next": "held-out candidate evaluation without biological claims",
             }
         elif command == "record":
             path = record_reference_trajectory(arguments.case, arguments.output)
@@ -138,6 +151,18 @@ def main(argv: list[str] | None = None) -> int:
                 "events": len(artifact.events),
                 "accounting": artifact.accounting.to_dict(),
                 "evidence": artifact.evidence.to_dict(),
+            }
+        elif command == "index-cohort":
+            path = build_candidate_archive(
+                arguments.summary,
+                arguments.output,
+                project_root=arguments.project_root,
+            )
+            archive = json.loads(path.read_text(encoding="utf-8"))
+            payload = {
+                "archive": str(path.resolve()),
+                "schema_version": archive["schema_version"],
+                "candidates": len(archive["candidates"]),
             }
         elif command == "promote-run":
             path = promote_run_artifact(

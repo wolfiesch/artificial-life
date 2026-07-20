@@ -18,7 +18,7 @@ from alien_garden.run_artifact import RunArtifact, read_run_artifact
 DESCRIPTOR_SCHEMA = "alien-garden-observatory-descriptor-v0.1"
 DESCRIPTOR_DISTANCE_SCHEMA = "alien-garden-observatory-distance-v0.1"
 ARCHIVE_SCHEMA = "alien-garden-observatory-candidate-archive-v0.1"
-CURRENT_COHORT_SUMMARY_SCHEMA = "alien-garden-matched-cohort-summary-v0.1"
+CURRENT_COHORT_SUMMARY_SCHEMA = "alien-garden-matched-cohort-summary-v0.2"
 DEFAULT_DESCRIPTOR_DISTANCE_TOLERANCE = 1e-6
 
 
@@ -28,7 +28,8 @@ class PatternDescriptor:
 
     world_shape: tuple[int, int, int]
     checkpoint_steps: tuple[int, ...]
-    terminal_state_sha256: str
+    terminal_matter_state_sha256: str
+    terminal_scientific_state_sha256: str
     initial_bounded_mass_fraction: float
     terminal_bounded_mass_fraction: float
     matter_persistence_fraction: float
@@ -42,14 +43,19 @@ class PatternDescriptor:
     event_count: int
     events_by_kind: tuple[tuple[str, int], ...]
     events_by_resource: tuple[tuple[str, int], ...]
-    resource_accounts: tuple[tuple[str, float, float, float, float, float], ...]
+    resource_accounts: tuple[
+        tuple[str, float, float, float, float, float, float], ...
+    ]
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "schema_version": DESCRIPTOR_SCHEMA,
             "world_shape": list(self.world_shape),
             "checkpoint_steps": list(self.checkpoint_steps),
-            "terminal_state_sha256": self.terminal_state_sha256,
+            "terminal_matter_state_sha256": self.terminal_matter_state_sha256,
+            "terminal_scientific_state_sha256": (
+                self.terminal_scientific_state_sha256
+            ),
             "bounded_matter": {
                 "initial_mass_fraction": self.initial_bounded_mass_fraction,
                 "terminal_mass_fraction": self.terminal_bounded_mass_fraction,
@@ -84,11 +90,20 @@ class PatternDescriptor:
                     "resource": resource,
                     "initial": initial,
                     "inputs": inputs,
+                    "regeneration": regeneration,
                     "consumed": consumed,
                     "lost": lost,
                     "final": final,
                 }
-                for resource, initial, inputs, consumed, lost, final in self.resource_accounts
+                for (
+                    resource,
+                    initial,
+                    inputs,
+                    regeneration,
+                    consumed,
+                    lost,
+                    final,
+                ) in self.resource_accounts
             ],
         }
 
@@ -126,6 +141,7 @@ def describe_run(artifact: RunArtifact) -> PatternDescriptor:
             name,
             account.initial,
             account.inputs,
+            account.regeneration,
             account.consumed,
             account.lost,
             account.final,
@@ -136,7 +152,10 @@ def describe_run(artifact: RunArtifact) -> PatternDescriptor:
     return PatternDescriptor(
         world_shape=(int(shape[0]), int(shape[1]), int(shape[2])),
         checkpoint_steps=tuple(state.step for state in states),
-        terminal_state_sha256=states[-1].state_sha256,
+        terminal_matter_state_sha256=states[-1].state_sha256,
+        terminal_scientific_state_sha256=str(
+            artifact.manifest["frames"][-1]["scientific_state_sha256"]
+        ),
         initial_bounded_mass_fraction=initial_mass,
         terminal_bounded_mass_fraction=terminal_mass,
         matter_persistence_fraction=(
@@ -162,6 +181,10 @@ def descriptor_distance(first: PatternDescriptor, second: PatternDescriptor) -> 
     if first.world_shape != second.world_shape:
         return math.inf
     if first.centroid_defined != second.centroid_defined:
+        return math.inf
+    if tuple(item[0] for item in first.resource_accounts) != tuple(
+        item[0] for item in second.resource_accounts
+    ):
         return math.inf
     first_values = _distance_values(first)
     second_values = _distance_values(second)
@@ -213,7 +236,15 @@ def _read_summary(summary_path: Path, project_root: Path) -> list[dict[str, Any]
     source = summary_path.resolve()
     _require_within(source, project_root, "cohort summary")
     values = _load_json(source, "cohort summary")
-    expected = {"schema_version", "cohort_id", "matched_seeds", "conditions", "runs"}
+    expected = {
+        "schema_version",
+        "cohort_id",
+        "matched_seeds",
+        "conditions",
+        "metric_declaration_sha256",
+        "pre_coupling_matter_identity",
+        "runs",
+    }
     if set(values) != expected:
         raise ValueError("cohort summary has unexpected or missing keys")
     if values["schema_version"] != CURRENT_COHORT_SUMMARY_SCHEMA:
@@ -221,6 +252,11 @@ def _read_summary(summary_path: Path, project_root: Path) -> list[dict[str, Any]
     cohort_id = _require_sha256(values["cohort_id"], "cohort_id")
     seeds = _validated_seeds(values["matched_seeds"])
     conditions = _validated_conditions(values["conditions"])
+    metric_declaration_sha256 = _require_sha256(
+        values["metric_declaration_sha256"], "metric_declaration_sha256"
+    )
+    if values["pre_coupling_matter_identity"] is not True:
+        raise ValueError("cohort summary must prove pre-coupling matter identity")
     runs = values["runs"]
     if not isinstance(runs, list):
         raise ValueError("cohort summary runs must be a list")
@@ -254,6 +290,17 @@ def _read_summary(summary_path: Path, project_root: Path) -> list[dict[str, Any]
             raise ValueError("cohort artifact terminal state hash does not match its summary")
         if artifact.evidence.level.value != run["evidence_level"]:
             raise ValueError("cohort artifact evidence level does not match its summary")
+        if artifact.metric_declaration.sha256 != metric_declaration_sha256:
+            raise ValueError(
+                "cohort artifact metric declaration does not match its summary"
+            )
+        expected_metrics = {
+            "pattern_persistence_ratio": artifact.metrics.mass_persistence_ratio,
+            "pattern_persistence": artifact.metrics.pattern_persistence,
+            "pattern_collapse": artifact.metrics.pattern_collapse,
+        }
+        if any(run[name] != value for name, value in expected_metrics.items()):
+            raise ValueError("cohort artifact pattern metrics do not match its summary")
         descriptor = describe_run(artifact)
         entries.append(
             {
@@ -265,9 +312,19 @@ def _read_summary(summary_path: Path, project_root: Path) -> list[dict[str, Any]
                 "artifact_path": _relative_path(artifact_path, project_root),
                 "artifact_sha256": actual_artifact_hash,
                 "evidence_level": artifact.evidence.level.value,
+                "pattern_metrics": expected_metrics,
                 "replay": {
                     "checkpoint_steps": [state.step for state in artifact.states],
-                    "state_sha256": [state.state_sha256 for state in artifact.states],
+                    "matter_state_sha256": [
+                        state.state_sha256 for state in artifact.states
+                    ],
+                    "resource_state_sha256": [
+                        state.state_sha256 for state in artifact.resource_states
+                    ],
+                    "scientific_state_sha256": [
+                        frame["scientific_state_sha256"]
+                        for frame in artifact.manifest["frames"]
+                    ],
                 },
                 "descriptor": descriptor,
             }
@@ -287,12 +344,14 @@ def _deduplicate(
     for indexed in indexed_runs:
         descriptor = indexed.pop("descriptor")
         duplicate: dict[str, Any] | None = None
-        exact_match = exact_matches.get(descriptor.terminal_state_sha256)
+        exact_match = exact_matches.get(
+            descriptor.terminal_scientific_state_sha256
+        )
         if exact_match is not None:
             duplicate = {
                 "duplicate_of": exact_match,
                 "match_run_id": exact_match,
-                "reason": "exact_terminal_state_sha256",
+                "reason": "exact_terminal_scientific_state_sha256",
             }
         else:
             for representative_id, representative_descriptor in representatives:
@@ -307,7 +366,9 @@ def _deduplicate(
                         "tolerance": tolerance,
                     }
                     break
-        exact_matches.setdefault(descriptor.terminal_state_sha256, indexed["run_id"])
+        exact_matches.setdefault(
+            descriptor.terminal_scientific_state_sha256, indexed["run_id"]
+        )
         if duplicate is None:
             representatives.append((indexed["run_id"], descriptor))
         entries.append(
@@ -371,9 +432,15 @@ def _distance_values(descriptor: PatternDescriptor) -> tuple[float, ...]:
         descriptor.centroid_displacement,
         descriptor.mean_temporal_change,
     )
-    if descriptor.centroid_defined:
-        return values + descriptor.initial_centroid + descriptor.terminal_centroid
-    return values
+    centroid_values = (
+        descriptor.initial_centroid + descriptor.terminal_centroid
+        if descriptor.centroid_defined
+        else ()
+    )
+    resource_values = tuple(
+        value for account in descriptor.resource_accounts for value in account[1:]
+    )
+    return values + centroid_values + resource_values
 
 
 def _validate_summary_run(run: object) -> None:
@@ -387,6 +454,9 @@ def _validate_summary_run(run: object) -> None:
         "artifact_sha256",
         "final_state_sha256",
         "evidence_level",
+        "pattern_persistence_ratio",
+        "pattern_persistence",
+        "pattern_collapse",
     }
     if set(run) != expected:
         raise ValueError("cohort summary run has unexpected or missing keys")
@@ -401,6 +471,15 @@ def _validate_summary_run(run: object) -> None:
         raise ValueError("cohort summary artifact must be a non-empty path")
     if not isinstance(run["evidence_level"], str) or not run["evidence_level"]:
         raise ValueError("cohort summary evidence_level must be a non-empty string")
+    ratio = run["pattern_persistence_ratio"]
+    if not isinstance(ratio, (int, float)) or not math.isfinite(ratio) or ratio < 0:
+        raise ValueError(
+            "cohort summary pattern_persistence_ratio must be finite and non-negative"
+        )
+    if not isinstance(run["pattern_persistence"], bool) or not isinstance(
+        run["pattern_collapse"], bool
+    ):
+        raise ValueError("cohort summary pattern status values must be booleans")
 
 
 def _validated_seeds(values: object) -> tuple[int, ...]:

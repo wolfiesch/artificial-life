@@ -6,9 +6,18 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from alien_garden.cli import main
 
 from alien_garden.accounting import ResourceTracker
 from alien_garden.contracts import WorldState
+from alien_garden.ecology import (
+    EcologySpec,
+    ResourceCondition,
+    ResourceDynamics,
+    ResourceInput,
+    compute_metrics,
+    default_metric_declaration,
+)
 from alien_garden.experiments import ExperimentSpec, InterventionKind, InterventionSpec
 from alien_garden.flow_lenia import FlowLeniaConfig
 from alien_garden.observatory import (
@@ -38,6 +47,19 @@ def _run_artifact(
     terminal_column: int = 5,
 ) -> Path:
     case_document = b"observatory-test-case\n"
+    ecology = EcologySpec(
+        condition=ResourceCondition.INERT,
+        resource="energy",
+        input_schedule=(ResourceInput(step=1, amount_per_cell=2.0 / 1024),),
+        consumable=False,
+        regeneration_rate=0.0,
+        loss_rate=0.0,
+        consumption_rate=0.0,
+        capacity=1.0,
+        coupling_activation_step=2,
+        matter_growth_rate=0.0,
+        matter_growth_cap=0.0,
+    )
     spec = ExperimentSpec(
         case_id="observatory_test_case",
         case_sha256=hashlib.sha256(case_document).hexdigest(),
@@ -45,23 +67,31 @@ def _run_artifact(
         seed=seed,
         steps=2,
         checkpoints=(0, 1, 2),
-        interventions=(
-            InterventionSpec(
-                step=1,
-                kind=InterventionKind.RESOURCE_INPUT,
-                resource="energy",
-                amount=2.0,
-            ),
-        ),
+        ecology=ecology,
     )
     initial = _state(0.5)
     middle = _state(0.5, step=1)
     terminal_fields = np.zeros((1, 32, 32), dtype=np.float32)
     terminal_fields[0, terminal_row, terminal_column] = terminal_value
     terminal = WorldState(step=2, fields=terminal_fields)
+    dynamics = ResourceDynamics(ecology, (32, 32))
+    resource_states = [dynamics.initial_state()]
+    equations = []
     tracker = ResourceTracker(spec.run_id)
-    for intervention in spec.interventions:
-        tracker.apply(intervention)
+    for matter in (initial, middle):
+        resource, equation, _ = dynamics.advance(resource_states[-1], matter)
+        resource_states.append(resource)
+        equations.append(equation)
+        if equation.input_total:
+            tracker.apply(
+                InterventionSpec(
+                    step=equation.step,
+                    kind=InterventionKind.RESOURCE_INPUT,
+                    resource=ecology.resource,
+                    amount=equation.input_total,
+                )
+            )
+    declaration = default_metric_declaration()
     artifact = create_run_artifact(
         spec=spec,
         provenance=RunProvenance(
@@ -79,6 +109,10 @@ def _run_artifact(
             seed=spec.named_rng.seed_for("initialization"),
         ),
         states=(initial, middle, terminal),
+        resource_states=tuple(resource_states),
+        equations=tuple(equations),
+        metric_declaration=declaration,
+        metrics=compute_metrics(declaration, (initial, middle, terminal)),
         events=tracker.events,
         accounting=tracker.accounting,
     )
@@ -98,14 +132,19 @@ def _cohort_summary(directory: Path, artifacts: list[Path]) -> Path:
             "artifact_sha256": _sha256(path),
             "final_state_sha256": artifact.states[-1].state_sha256,
             "evidence_level": artifact.evidence.level.value,
+            "pattern_persistence_ratio": artifact.metrics.mass_persistence_ratio,
+            "pattern_persistence": artifact.metrics.pattern_persistence,
+            "pattern_collapse": artifact.metrics.pattern_collapse,
         }
         for path, artifact in reversed(list(zip(artifacts, loaded, strict=True)))
     ]
     summary = {
-        "schema_version": "alien-garden-matched-cohort-summary-v0.1",
+        "schema_version": "alien-garden-matched-cohort-summary-v0.2",
         "cohort_id": hashlib.sha256(b"observatory-cohort").hexdigest(),
         "matched_seeds": sorted({artifact.spec.seed for artifact in loaded}),
-        "conditions": [artifact.spec.condition for artifact in loaded],
+        "conditions": sorted({artifact.spec.condition for artifact in loaded}),
+        "metric_declaration_sha256": loaded[0].metric_declaration.sha256,
+        "pre_coupling_matter_identity": True,
         "runs": runs,
     }
     path = directory / "summary.json"
@@ -150,7 +189,9 @@ def test_descriptors_are_deterministic_and_include_recorded_summaries(tmp_path) 
     assert first.centroid_displacement == 0.0
     assert first.mean_temporal_change == 0.0
     assert first.events_by_kind == (("resource_input", 1),)
-    assert first.resource_accounts == (("energy", 0.0, 2.0, 0.0, 0.0, 2.0),)
+    assert first.resource_accounts == (
+        ("energy", 0.0, 2.0, 0.0, 0.0, 0.0, 2.0),
+    )
 
 
 def test_archive_uses_exact_terminal_hash_before_descriptor_distance(tmp_path) -> None:
@@ -163,7 +204,7 @@ def test_archive_uses_exact_terminal_hash_before_descriptor_distance(tmp_path) -
     duplicates = [candidate["duplicate"] for candidate in candidates]
     assert sum(duplicate is not None for duplicate in duplicates) == 1
     duplicate = next(value for value in duplicates if value is not None)
-    assert duplicate["reason"] == "exact_terminal_state_sha256"
+    assert duplicate["reason"] == "exact_terminal_scientific_state_sha256"
 
 
 def test_archive_uses_versioned_descriptor_tolerance_after_exact_hash(tmp_path) -> None:
@@ -218,6 +259,9 @@ def test_archive_is_stable_relative_and_replay_only(tmp_path) -> None:
     assert all(not Path(candidate["artifact_path"]).is_absolute() for candidate in candidates)
     assert all(
         candidate["replay"]["checkpoint_steps"] == [0, 1, 2]
+        and len(candidate["replay"]["matter_state_sha256"]) == 3
+        and len(candidate["replay"]["resource_state_sha256"]) == 3
+        and len(candidate["replay"]["scientific_state_sha256"]) == 3
         for candidate in candidates
     )
     assert {path: _sha256(path) for path in (first, second)} == before
@@ -241,3 +285,26 @@ def test_archive_refuses_clobber_and_inconsistent_summary_input(tmp_path) -> Non
             tmp_path / "rejected-archive.json",
             project_root=tmp_path,
         )
+
+
+def test_index_cohort_cli_builds_replay_archive(tmp_path, capsys) -> None:
+    artifact = _run_artifact(tmp_path, condition="control", seed=11)
+    summary = _cohort_summary(tmp_path, [artifact])
+    archive_path = tmp_path / "cli-candidate-archive.json"
+
+    assert (
+        main(
+            [
+                "index-cohort",
+                str(summary),
+                "--output",
+                str(archive_path),
+                "--project-root",
+                str(tmp_path),
+            ]
+        )
+        == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["candidates"] == 1
+    assert payload["schema_version"] == "alien-garden-observatory-candidate-archive-v0.1"
