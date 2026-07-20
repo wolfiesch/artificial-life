@@ -89,6 +89,25 @@ See
 [`docs/cross_system_causal_redteam_result_v0.1.md`](docs/cross_system_causal_redteam_result_v0.1.md)
 for the clean 40/40 development result and its numerical-tolerance boundary.
 
+After a frozen cross-system qualification and its exact repeat exist, generate
+an independent evidence receipt without changing or recomputing the metric:
+
+```bash
+uv run python -m amst.cross_system_evidence_cli \
+  --qualification artifacts/cross-system-causal-qualification-v0.1-r30584416 \
+  --evogrid-directory artifacts/cross-system-qualification-evogrid-v0.1-r30584416 \
+  --alien-directory artifacts/cross-system-qualification-alien-v0.1-r30584416 \
+  --repeat artifacts/cross-system-causal-qualification-v0.1-r30584416-repeat \
+  --freeze-source configs/qualification/cross_system_causal_v0.1_freeze.json \
+  --repository . \
+  --output artifacts/cross-system-causal-evidence-audit-v0.1-r30584416
+```
+
+The auditor verifies the saved hashes, exact gate records, generator artifacts,
+clean frozen provenance, and repeated scientific payload. It renders separate
+within-system summaries and cannot turn a failed qualification into a pass. See
+[`docs/cross_system_causal_evidence_audit_v0.1.md`](docs/cross_system_causal_evidence_audit_v0.1.md).
+
 ## Scientific boundary
 
 The handcrafted visual metric is an interface and adversarial-test placeholder.

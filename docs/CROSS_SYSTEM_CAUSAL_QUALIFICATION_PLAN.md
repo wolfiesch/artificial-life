@@ -44,6 +44,7 @@ only the public `.alifetraj` artifact; neither imports the other's private code.
 | Cross-system paired causal descriptor | Built and development-tested | Five clean pairs across both systems |
 | Cross-system red-team suite | Passed visible development | 40 / 40 attacks passed twice |
 | Frozen cross-system qualification | Not run | Must use unseen seeds/configurations after freeze |
+| Post-processing evidence auditor | Built and development-rehearsed | Verifies saved hashes, gate retention, artifact provenance, and exact repeat without changing the metric |
 
 ## Measurement contract to build
 
@@ -104,6 +105,11 @@ retuned on the same cohort.
 | 5. Freeze | Hash-bound code/config/policy plus future cohort derivation | Complete at `e4f67f6`; target round was still unpublished |
 | 6. Qualification | One untouched run, machine-readable report, failed gates preserved | Planned |
 | 7. Final audit | Full tests/builds, reproducibility rerun, limitations, and clean local commit | Planned |
+
+Post-processing development continues on the current branch while Phase 6 waits
+for the external clock. The official run remains isolated in a clean detached
+worktree at `e4f67f6`; the later evidence auditor is not a qualification gate and
+cannot alter the frozen result.
 
 ## Required red-team attacks
 
