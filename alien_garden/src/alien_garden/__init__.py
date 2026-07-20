@@ -8,6 +8,16 @@ from .batch import (
     MatchedCohortSpec,
     run_matched_cohort,
 )
+from .ecology import (
+    EcologySpec,
+    MetricDeclaration,
+    MetricResults,
+    ResourceCondition,
+    ResourceEquation,
+    ResourceFieldState,
+    compute_metrics,
+    load_metric_declaration,
+)
 from .contracts import WorldState
 from .evidence import EvidenceLevel, EvidenceRecord
 from .experiment_runner import execute_experiment
@@ -41,6 +51,9 @@ __all__ = [
     "ConditionSpec",
     "EvidenceLevel",
     "EvidenceRecord",
+    "EcologySpec",
+    "MetricDeclaration",
+    "MetricResults",
     "ExperimentSpec",
     "FlowLeniaConfig",
     "FlowLeniaRule",
@@ -55,12 +68,17 @@ __all__ = [
     "ResourceAccount",
     "ResourceAccounting",
     "RunArtifact",
+    "ResourceCondition",
+    "ResourceEquation",
+    "ResourceFieldState",
     "ScientificEvent",
     "WorldState",
     "build_static_viewer",
     "execute_experiment",
+    "compute_metrics",
     "load_reference_case",
     "read_trajectory",
+    "load_metric_declaration",
     "promote_run_artifact",
     "read_run_artifact",
     "record_reference_trajectory",

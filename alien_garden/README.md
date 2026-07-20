@@ -24,14 +24,13 @@ not share private implementation code.
 | Versioned `.agtraj` recording and validation | Implemented |
 | Versioned `.agrun` experiment artifacts | Implemented |
 | Deterministic experiment specs and named RNG streams | Implemented |
-| Scheduled interventions and resource/event accounting | Implemented |
-| Resumable matched-seed cohort runner | Implemented |
+| Deterministic resource fields, equation accounting, and matched-seed cohort runner | Implemented |
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
 | ALife Lab artifact adapter | Planned after engine parity |
 | Automated creature discovery | Planned after the experiment spine |
-| Resource ecology and localized inheritance | Resource accounting implemented; ecology remains research |
+| Resource ecology claims, lineage, inheritance, adaptation, and evolution | Not implemented |
 | Neural appearance decoder | Stretch phase |
 
 ## Local setup
@@ -74,11 +73,18 @@ python3 -m http.server 8765 --bind 127.0.0.1
 Recording and viewer generation refuse to overwrite existing evidence. Move or
 rename an old output intentionally before generating a replacement.
 
-The experiment-spine smoke cohort pairs control and resource-treatment runs
-over the same seeds. Resource interventions currently affect only the audited
-environmental ledger; they do not feed back into Flow-Lenia matter dynamics.
-That separation validates scheduling, accounting, replay, and resume behavior
-without claiming that resource ecology exists yet.
+The smoke cohort runs four declared conditions over identical seeds: uncoupled
+control, inert resource, static consumable resource, and dynamic consumable
+resource. They use the same scheduled resource-input field and total budget.
+`.agrun` stores immutable resource checkpoints, every resource-equation total,
+the preregistered pattern-persistence/collapse metric declaration, and its
+results. Bounded consumption-fed matter growth begins only at the declared
+coupling step; `ReferenceFlowLenia` remains unchanged. Before coupling, matched
+matter hashes must be identical.
+
+These artifacts support pattern persistence/collapse measurements only. They do
+not establish organisms, survival, reproduction, heredity, adaptation,
+evolution, or ecological fitness.
 
 ## Current proof boundary
 

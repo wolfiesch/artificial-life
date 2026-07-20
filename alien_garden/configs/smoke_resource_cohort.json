@@ -1,26 +1,79 @@
 {
-  "schema_version": "alien-garden-matched-cohort-config-v0.1",
-  "name": "resource-accounting-smoke-v0.1",
+  "schema_version": "alien-garden-matched-cohort-config-v0.2",
+  "name": "resource-pattern-persistence-smoke-v0.1",
   "case": "reference_world.json",
+  "metric_declaration": "pattern_persistence_metrics_v0.1.json",
   "steps": 4,
-  "checkpoints": [0, 2, 4],
+  "checkpoints": [0, 1, 2, 3, 4],
   "seeds": [101, 202],
   "conditions": [
     {
-      "name": "control",
-      "interventions": [
-        {"step": 1, "kind": "noop", "resource": "energy", "amount": 0.0},
-        {"step": 2, "kind": "noop", "resource": "energy", "amount": 0.0},
-        {"step": 3, "kind": "noop", "resource": "energy", "amount": 0.0}
-      ]
+      "name": "uncoupled_control",
+      "ecology": {
+        "schema_version": "alien-garden-resource-ecology-v0.1",
+        "condition": "uncoupled_control",
+        "resource": "nutrient",
+        "input_schedule": [{"step": 1, "amount_per_cell": 0.01}],
+        "consumable": false,
+        "regeneration_rate": 0.0,
+        "loss_rate": 0.0,
+        "consumption_rate": 0.0,
+        "capacity": 0.05,
+        "coupling_activation_step": 3,
+        "matter_growth_rate": 0.0,
+        "matter_growth_cap": 0.0
+      }
     },
     {
-      "name": "resource_treatment",
-      "interventions": [
-        {"step": 1, "kind": "resource_input", "resource": "energy", "amount": 5.0},
-        {"step": 2, "kind": "resource_consume", "resource": "energy", "amount": 1.0},
-        {"step": 3, "kind": "resource_loss", "resource": "energy", "amount": 0.5}
-      ]
+      "name": "inert_resource",
+      "ecology": {
+        "schema_version": "alien-garden-resource-ecology-v0.1",
+        "condition": "inert_resource",
+        "resource": "nutrient",
+        "input_schedule": [{"step": 1, "amount_per_cell": 0.01}],
+        "consumable": false,
+        "regeneration_rate": 0.0,
+        "loss_rate": 0.0,
+        "consumption_rate": 0.0,
+        "capacity": 0.05,
+        "coupling_activation_step": 3,
+        "matter_growth_rate": 0.0,
+        "matter_growth_cap": 0.0
+      }
+    },
+    {
+      "name": "static_consumable_resource",
+      "ecology": {
+        "schema_version": "alien-garden-resource-ecology-v0.1",
+        "condition": "static_consumable_resource",
+        "resource": "nutrient",
+        "input_schedule": [{"step": 1, "amount_per_cell": 0.01}],
+        "consumable": true,
+        "regeneration_rate": 0.0,
+        "loss_rate": 0.0,
+        "consumption_rate": 0.01,
+        "capacity": 0.05,
+        "coupling_activation_step": 3,
+        "matter_growth_rate": 0.02,
+        "matter_growth_cap": 0.001
+      }
+    },
+    {
+      "name": "dynamic_consumable_resource",
+      "ecology": {
+        "schema_version": "alien-garden-resource-ecology-v0.1",
+        "condition": "dynamic_consumable_resource",
+        "resource": "nutrient",
+        "input_schedule": [{"step": 1, "amount_per_cell": 0.01}],
+        "consumable": true,
+        "regeneration_rate": 0.1,
+        "loss_rate": 0.02,
+        "consumption_rate": 0.01,
+        "capacity": 0.05,
+        "coupling_activation_step": 3,
+        "matter_growth_rate": 0.02,
+        "matter_growth_cap": 0.001
+      }
     }
   ]
 }
