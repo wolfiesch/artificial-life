@@ -53,7 +53,9 @@ class ResourceInput:
     @classmethod
     def from_dict(cls, values: Mapping[str, Any]) -> ResourceInput:
         _require_keys(values, {"step", "amount_per_cell"}, "resource input")
-        return cls(step=int(values["step"]), amount_per_cell=float(values["amount_per_cell"]))
+        return cls(
+            step=int(values["step"]), amount_per_cell=float(values["amount_per_cell"])
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,12 +94,17 @@ class EcologySpec:
             raise ValueError("ecology rates and bounds must be finite and non-negative")
         if self.regeneration_rate > 1 or self.loss_rate > 1:
             raise ValueError("regeneration and loss rates must be at most one")
-        if self.coupling_activation_step is not None and self.coupling_activation_step < 1:
+        if (
+            self.coupling_activation_step is not None
+            and self.coupling_activation_step < 1
+        ):
             raise ValueError("coupling activation step must be positive")
         if not self.consumable and self.consumption_rate != 0:
             raise ValueError("non-consumable resources must have zero consumption rate")
         if self.matter_growth_rate and self.coupling_activation_step is None:
-            raise ValueError("matter growth requires an explicit coupling activation step")
+            raise ValueError(
+                "matter growth requires an explicit coupling activation step"
+            )
 
     @classmethod
     def disabled(cls) -> EcologySpec:
@@ -157,7 +164,9 @@ class EcologySpec:
         return cls(
             condition=ResourceCondition(str(values["condition"])),
             resource=str(values["resource"]),
-            input_schedule=tuple(ResourceInput.from_dict(item) for item in values["input_schedule"]),
+            input_schedule=tuple(
+                ResourceInput.from_dict(item) for item in values["input_schedule"]
+            ),
             consumable=bool(values["consumable"]),
             regeneration_rate=float(values["regeneration_rate"]),
             loss_rate=float(values["loss_rate"]),
@@ -196,7 +205,9 @@ class ResourceFieldState:
         digest = hashlib.sha256()
         digest.update(str(self.step).encode("ascii"))
         digest.update(self.field.dtype.str.encode("utf-8"))
-        digest.update(json.dumps(self.field.shape, separators=(",", ":")).encode("utf-8"))
+        digest.update(
+            json.dumps(self.field.shape, separators=(",", ":")).encode("utf-8")
+        )
         digest.update(self.field.tobytes(order="C"))
         return digest.hexdigest()
 
@@ -316,10 +327,10 @@ class ResourceDynamics:
     ) -> tuple[ResourceFieldState, ResourceEquation, np.ndarray]:
         step = previous.step + 1
         if matter.step != previous.step or matter.fields.shape[1:] != self.shape:
-            raise ValueError("resource and matter states must describe the same world step")
-        input_field = np.full(
-            self.shape, self._inputs.get(step, 0.0), dtype=np.float32
-        )
+            raise ValueError(
+                "resource and matter states must describe the same world step"
+            )
+        input_field = np.full(self.shape, self._inputs.get(step, 0.0), dtype=np.float32)
         pre_regeneration = previous.field + input_field
         regeneration = np.float32(self.spec.regeneration_rate) * np.maximum(
             np.float32(self.spec.capacity) - pre_regeneration, 0.0
@@ -328,7 +339,11 @@ class ResourceDynamics:
         demand = np.float32(self.spec.consumption_rate) * matter.fields.sum(
             axis=0, dtype=np.float32
         )
-        consumption = np.minimum(available, demand) if self.spec.consumable else np.zeros_like(available)
+        consumption = (
+            np.minimum(available, demand)
+            if self.spec.consumable
+            else np.zeros_like(available)
+        )
         after_consumption = available - consumption
         loss = np.float32(self.spec.loss_rate) * after_consumption
         next_field = after_consumption - loss
@@ -390,10 +405,15 @@ class MetricDeclaration:
     collapse_threshold: float
 
     def __post_init__(self) -> None:
-        if not self.name or self.checkpoint_policy != "initial_and_final_declared_checkpoints":
+        if (
+            not self.name
+            or self.checkpoint_policy != "initial_and_final_declared_checkpoints"
+        ):
             raise ValueError("metric declaration has an unsupported checkpoint policy")
         if not 0 <= self.collapse_threshold <= self.persistence_threshold:
-            raise ValueError("metric thresholds must satisfy 0 <= collapse <= persistence")
+            raise ValueError(
+                "metric thresholds must satisfy 0 <= collapse <= persistence"
+            )
 
     @property
     def document(self) -> bytes:
@@ -443,7 +463,9 @@ class MetricDeclaration:
         if values["schema_version"] != METRIC_DECLARATION_SCHEMA:
             raise ValueError("unsupported metric declaration schema_version")
         if values["subject"] != "pattern persistence/collapse":
-            raise ValueError("metric declaration subject must be pattern persistence/collapse")
+            raise ValueError(
+                "metric declaration subject must be pattern persistence/collapse"
+            )
         metrics = values["metrics"]
         if not isinstance(metrics, list) or len(metrics) != 3:
             raise ValueError("metric declaration must contain exactly three metrics")
@@ -498,7 +520,11 @@ class MetricResults:
             raise ValueError("metric declaration hash must be SHA-256")
         if any(
             not math.isfinite(value) or value < 0
-            for value in (self.initial_mass, self.final_mass, self.mass_persistence_ratio)
+            for value in (
+                self.initial_mass,
+                self.final_mass,
+                self.mass_persistence_ratio,
+            )
         ):
             raise ValueError("metric results must be finite and non-negative")
 
@@ -596,7 +622,9 @@ def _total(field: np.ndarray) -> float:
 
 
 def _canonical_json(values: Mapping[str, Any]) -> bytes:
-    return (json.dumps(values, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+    return (json.dumps(values, sort_keys=True, separators=(",", ":")) + "\n").encode(
+        "utf-8"
+    )
 
 
 def _require_keys(values: Mapping[str, Any], expected: set[str], label: str) -> None:

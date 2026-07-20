@@ -36,8 +36,12 @@ class EvidenceTransition:
     def __post_init__(self) -> None:
         if _LEVELS.index(self.target) != _LEVELS.index(self.source) + 1:
             raise ValueError("evidence promotion must advance exactly one level")
-        if not self.evidence_refs or any(not item.strip() for item in self.evidence_refs):
-            raise ValueError("evidence promotion requires non-empty evidence references")
+        if not self.evidence_refs or any(
+            not item.strip() for item in self.evidence_refs
+        ):
+            raise ValueError(
+                "evidence promotion requires non-empty evidence references"
+            )
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -57,7 +61,9 @@ class EvidenceRecord:
         current = EvidenceLevel.RECORDED
         for transition in self.transitions:
             if transition.source is not current:
-                raise ValueError("evidence promotion history must form one contiguous chain")
+                raise ValueError(
+                    "evidence promotion history must form one contiguous chain"
+                )
             current = transition.target
 
     @property

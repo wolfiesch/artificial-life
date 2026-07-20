@@ -51,12 +51,22 @@ class InterventionSpec:
             raise ValueError("resource intervention amount must be positive")
 
     def to_dict(self) -> dict[str, Any]:
-        return {"step": self.step, "kind": self.kind.value, "resource": self.resource, "amount": self.amount}
+        return {
+            "step": self.step,
+            "kind": self.kind.value,
+            "resource": self.resource,
+            "amount": self.amount,
+        }
 
     @classmethod
     def from_dict(cls, values: Mapping[str, Any]) -> InterventionSpec:
         _require_keys(values, {"step", "kind", "resource", "amount"}, "intervention")
-        return cls(step=int(values["step"]), kind=InterventionKind(values["kind"]), resource=str(values["resource"]), amount=float(values["amount"]))
+        return cls(
+            step=int(values["step"]),
+            kind=InterventionKind(values["kind"]),
+            resource=str(values["resource"]),
+            amount=float(values["amount"]),
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,14 +91,26 @@ class NamedRngStreams:
     def seed_for(self, name: str) -> int:
         if name not in self.names:
             raise KeyError(f"undeclared RNG stream: {name}")
-        payload = _canonical_json({"schema_version": RNG_SCHEMA, "master_seed": self.master_seed, "name": name})
+        payload = _canonical_json(
+            {
+                "schema_version": RNG_SCHEMA,
+                "master_seed": self.master_seed,
+                "name": name,
+            }
+        )
         return int.from_bytes(hashlib.sha256(payload).digest()[:8], "big")
 
     def generator(self, name: str) -> np.random.Generator:
         return np.random.default_rng(self.seed_for(name))
 
     def to_dict(self) -> dict[str, Any]:
-        return {"schema_version": RNG_SCHEMA, "master_seed": self.master_seed, "streams": [{"name": name, "seed": self.seed_for(name)} for name in self.names]}
+        return {
+            "schema_version": RNG_SCHEMA,
+            "master_seed": self.master_seed,
+            "streams": [
+                {"name": name, "seed": self.seed_for(name)} for name in self.names
+            ],
+        }
 
 
 @dataclass(frozen=True, slots=True)
@@ -113,15 +135,27 @@ class ExperimentSpec:
             raise ValueError("case_sha256 must be a lowercase SHA-256 value")
         if self.seed < 0 or self.steps < 0:
             raise ValueError("seed and steps must be non-negative")
-        if not self.checkpoints or self.checkpoints[0] != 0 or self.checkpoints != tuple(sorted(set(self.checkpoints))) or self.checkpoints[-1] > self.steps:
-            raise ValueError("checkpoints must be unique, ordered, start at 0, and fit the run")
-        if tuple(item.step for item in self.interventions) != tuple(sorted(item.step for item in self.interventions)):
+        if (
+            not self.checkpoints
+            or self.checkpoints[0] != 0
+            or self.checkpoints != tuple(sorted(set(self.checkpoints)))
+            or self.checkpoints[-1] > self.steps
+        ):
+            raise ValueError(
+                "checkpoints must be unique, ordered, start at 0, and fit the run"
+            )
+        if tuple(item.step for item in self.interventions) != tuple(
+            sorted(item.step for item in self.interventions)
+        ):
             raise ValueError("interventions must be ordered by step")
         if any(item.step > self.steps for item in self.interventions):
             raise ValueError("interventions must fit inside the run")
         if any(item.step > self.steps for item in self.ecology.input_schedule):
             raise ValueError("resource inputs must fit inside the run")
-        if self.ecology.coupling_activation_step is not None and self.ecology.coupling_activation_step > self.steps:
+        if (
+            self.ecology.coupling_activation_step is not None
+            and self.ecology.coupling_activation_step > self.steps
+        ):
             raise ValueError("coupling activation step must fit inside the run")
         NamedRngStreams(self.seed, self.rng_streams)
 
@@ -156,10 +190,27 @@ class ExperimentSpec:
         try:
             values = json.loads(document)
         except (UnicodeDecodeError, json.JSONDecodeError) as error:
-            raise ValueError("experiment specification must contain UTF-8 JSON") from error
+            raise ValueError(
+                "experiment specification must contain UTF-8 JSON"
+            ) from error
         if not isinstance(values, dict):
             raise ValueError("experiment specification must be a JSON object")
-        _require_keys(values, {"schema_version", "case_id", "case_sha256", "condition", "seed", "steps", "checkpoints", "interventions", "ecology", "rng"}, "experiment specification")
+        _require_keys(
+            values,
+            {
+                "schema_version",
+                "case_id",
+                "case_sha256",
+                "condition",
+                "seed",
+                "steps",
+                "checkpoints",
+                "interventions",
+                "ecology",
+                "rng",
+            },
+            "experiment specification",
+        )
         if values["schema_version"] != EXPERIMENT_SPEC_SCHEMA:
             raise ValueError("unsupported experiment specification schema_version")
         rng = values["rng"]
@@ -170,12 +221,23 @@ class ExperimentSpec:
             raise ValueError("unsupported named RNG schema_version")
         names = tuple(str(stream["name"]) for stream in rng["streams"])
         result = cls(
-            case_id=str(values["case_id"]), case_sha256=str(values["case_sha256"]), condition=str(values["condition"]), seed=int(values["seed"]), steps=int(values["steps"]), checkpoints=tuple(int(step) for step in values["checkpoints"]),
-            interventions=tuple(InterventionSpec.from_dict(item) for item in values["interventions"]), ecology=EcologySpec.from_dict(values["ecology"]), rng_streams=names,
+            case_id=str(values["case_id"]),
+            case_sha256=str(values["case_sha256"]),
+            condition=str(values["condition"]),
+            seed=int(values["seed"]),
+            steps=int(values["steps"]),
+            checkpoints=tuple(int(step) for step in values["checkpoints"]),
+            interventions=tuple(
+                InterventionSpec.from_dict(item) for item in values["interventions"]
+            ),
+            ecology=EcologySpec.from_dict(values["ecology"]),
+            rng_streams=names,
         )
         if int(rng["master_seed"]) != result.seed:
             raise ValueError("RNG master seed must match the experiment seed")
-        declared_seeds = {str(item["name"]): int(item["seed"]) for item in rng["streams"]}
+        declared_seeds = {
+            str(item["name"]): int(item["seed"]) for item in rng["streams"]
+        }
         if declared_seeds != dict(result.named_rng.seeds):
             raise ValueError("declared RNG stream seeds do not match their derivation")
         if result.canonical_document != document:
@@ -184,11 +246,15 @@ class ExperimentSpec:
 
 
 def _canonical_json(values: Mapping[str, Any]) -> bytes:
-    return (json.dumps(values, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+    return (json.dumps(values, sort_keys=True, separators=(",", ":")) + "\n").encode(
+        "utf-8"
+    )
 
 
 def _is_sha256(value: str) -> bool:
-    return len(value) == 64 and all(character in "0123456789abcdef" for character in value)
+    return len(value) == 64 and all(
+        character in "0123456789abcdef" for character in value
+    )
 
 
 def _require_keys(values: Mapping[str, Any], expected: set[str], label: str) -> None:

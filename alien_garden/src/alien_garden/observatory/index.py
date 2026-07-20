@@ -43,9 +43,7 @@ class PatternDescriptor:
     event_count: int
     events_by_kind: tuple[tuple[str, int], ...]
     events_by_resource: tuple[tuple[str, int], ...]
-    resource_accounts: tuple[
-        tuple[str, float, float, float, float, float, float], ...
-    ]
+    resource_accounts: tuple[tuple[str, float, float, float, float, float, float], ...]
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -53,9 +51,7 @@ class PatternDescriptor:
             "world_shape": list(self.world_shape),
             "checkpoint_steps": list(self.checkpoint_steps),
             "terminal_matter_state_sha256": self.terminal_matter_state_sha256,
-            "terminal_scientific_state_sha256": (
-                self.terminal_scientific_state_sha256
-            ),
+            "terminal_scientific_state_sha256": (self.terminal_scientific_state_sha256),
             "bounded_matter": {
                 "initial_mass_fraction": self.initial_bounded_mass_fraction,
                 "terminal_mass_fraction": self.terminal_bounded_mass_fraction,
@@ -189,7 +185,12 @@ def descriptor_distance(first: PatternDescriptor, second: PatternDescriptor) -> 
     first_values = _distance_values(first)
     second_values = _distance_values(second)
     return math.sqrt(
-        sum((first_value - second_value) ** 2 for first_value, second_value in zip(first_values, second_values, strict=True))
+        sum(
+            (first_value - second_value) ** 2
+            for first_value, second_value in zip(
+                first_values, second_values, strict=True
+            )
+        )
     )
 
 
@@ -204,8 +205,13 @@ def build_candidate_archive(
 
     if not cohort_summary_paths:
         raise ValueError("at least one cohort summary path is required")
-    if not math.isfinite(descriptor_distance_tolerance) or descriptor_distance_tolerance < 0:
-        raise ValueError("descriptor distance tolerance must be finite and non-negative")
+    if (
+        not math.isfinite(descriptor_distance_tolerance)
+        or descriptor_distance_tolerance < 0
+    ):
+        raise ValueError(
+            "descriptor distance tolerance must be finite and non-negative"
+        )
     root = Path(project_root).resolve()
     if not root.is_dir():
         raise ValueError("project_root must be an existing directory")
@@ -262,7 +268,9 @@ def _read_summary(summary_path: Path, project_root: Path) -> list[dict[str, Any]
         raise ValueError("cohort summary runs must be a list")
     expected_pairs = {(seed, condition) for seed in seeds for condition in conditions}
     if len(runs) != len(expected_pairs):
-        raise ValueError("cohort summary does not contain one run for every seed and condition")
+        raise ValueError(
+            "cohort summary does not contain one run for every seed and condition"
+        )
 
     entries = []
     observed_pairs = set()
@@ -270,7 +278,9 @@ def _read_summary(summary_path: Path, project_root: Path) -> list[dict[str, Any]
         _validate_summary_run(run)
         pair = (run["seed"], run["condition"])
         if pair not in expected_pairs or pair in observed_pairs:
-            raise ValueError("cohort summary run pairs do not match declared seeds and conditions")
+            raise ValueError(
+                "cohort summary run pairs do not match declared seeds and conditions"
+            )
         observed_pairs.add(pair)
         declared_path = Path(run["artifact"])
         if declared_path.is_absolute() or ".." in declared_path.parts:
@@ -284,12 +294,21 @@ def _read_summary(summary_path: Path, project_root: Path) -> list[dict[str, Any]
             raise ValueError("cohort artifact SHA-256 does not match its summary")
         if artifact.spec.run_id != run["run_id"]:
             raise ValueError("cohort artifact run_id does not match its summary")
-        if artifact.spec.condition != run["condition"] or artifact.spec.seed != run["seed"]:
-            raise ValueError("cohort artifact condition or seed does not match its summary")
+        if (
+            artifact.spec.condition != run["condition"]
+            or artifact.spec.seed != run["seed"]
+        ):
+            raise ValueError(
+                "cohort artifact condition or seed does not match its summary"
+            )
         if artifact.states[-1].state_sha256 != run["final_state_sha256"]:
-            raise ValueError("cohort artifact terminal state hash does not match its summary")
+            raise ValueError(
+                "cohort artifact terminal state hash does not match its summary"
+            )
         if artifact.evidence.level.value != run["evidence_level"]:
-            raise ValueError("cohort artifact evidence level does not match its summary")
+            raise ValueError(
+                "cohort artifact evidence level does not match its summary"
+            )
         if artifact.metric_declaration.sha256 != metric_declaration_sha256:
             raise ValueError(
                 "cohort artifact metric declaration does not match its summary"
@@ -330,7 +349,9 @@ def _read_summary(summary_path: Path, project_root: Path) -> list[dict[str, Any]
             }
         )
     if observed_pairs != expected_pairs:
-        raise ValueError("cohort summary run pairs do not match declared seeds and conditions")
+        raise ValueError(
+            "cohort summary run pairs do not match declared seeds and conditions"
+        )
     _validate_common_run_shape(entries)
     return entries
 
@@ -344,9 +365,7 @@ def _deduplicate(
     for indexed in indexed_runs:
         descriptor = indexed.pop("descriptor")
         duplicate: dict[str, Any] | None = None
-        exact_match = exact_matches.get(
-            descriptor.terminal_scientific_state_sha256
-        )
+        exact_match = exact_matches.get(descriptor.terminal_scientific_state_sha256)
         if exact_match is not None:
             duplicate = {
                 "duplicate_of": exact_match,
@@ -392,7 +411,11 @@ def _mass_fraction(fields: np.ndarray) -> float:
 
 
 def _occupied_fraction(fields: np.ndarray) -> float:
-    return float(np.count_nonzero(np.sum(fields, axis=0, dtype=np.float64) > 0.0) / fields.shape[1] / fields.shape[2])
+    return float(
+        np.count_nonzero(np.sum(fields, axis=0, dtype=np.float64) > 0.0)
+        / fields.shape[1]
+        / fields.shape[2]
+    )
 
 
 def _centroid(fields: np.ndarray) -> tuple[tuple[float, float], bool]:
@@ -516,7 +539,9 @@ def _validate_common_run_shape(entries: Sequence[dict[str, Any]]) -> None:
             tuple(entry["replay"]["checkpoint_steps"]),
         )
         if observed != expected:
-            raise ValueError("cohort artifact replay checkpoints or world shapes disagree")
+            raise ValueError(
+                "cohort artifact replay checkpoints or world shapes disagree"
+            )
 
 
 def _load_json(path: Path, label: str) -> dict[str, Any]:
@@ -530,8 +555,10 @@ def _load_json(path: Path, label: str) -> dict[str, Any]:
 
 
 def _require_sha256(value: object, label: str) -> str:
-    if not isinstance(value, str) or len(value) != 64 or any(
-        character not in "0123456789abcdef" for character in value
+    if (
+        not isinstance(value, str)
+        or len(value) != 64
+        or any(character not in "0123456789abcdef" for character in value)
     ):
         raise ValueError(f"{label} must be a lowercase SHA-256 value")
     return value

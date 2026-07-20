@@ -26,12 +26,14 @@ from alien_garden.observatory import (
     describe_run,
 )
 from alien_garden.provenance import RunProvenance
-from alien_garden.run_artifact import create_run_artifact, read_run_artifact, write_run_artifact
+from alien_garden.run_artifact import (
+    create_run_artifact,
+    read_run_artifact,
+    write_run_artifact,
+)
 
 
-def _state(
-    value: float, *, step: int = 0, row: int = 4, column: int = 5
-) -> WorldState:
+def _state(value: float, *, step: int = 0, row: int = 4, column: int = 5) -> WorldState:
     fields = np.zeros((1, 32, 32), dtype=np.float32)
     fields[0, row, column] = value
     return WorldState(step=step, fields=fields)
@@ -189,9 +191,7 @@ def test_descriptors_are_deterministic_and_include_recorded_summaries(tmp_path) 
     assert first.centroid_displacement == 0.0
     assert first.mean_temporal_change == 0.0
     assert first.events_by_kind == (("resource_input", 1),)
-    assert first.resource_accounts == (
-        ("energy", 0.0, 2.0, 0.0, 0.0, 0.0, 2.0),
-    )
+    assert first.resource_accounts == (("energy", 0.0, 2.0, 0.0, 0.0, 0.0, 2.0),)
 
 
 def test_archive_uses_exact_terminal_hash_before_descriptor_distance(tmp_path) -> None:
@@ -225,7 +225,9 @@ def test_archive_uses_versioned_descriptor_tolerance_after_exact_hash(tmp_path) 
         if candidate["duplicate"] is not None
     )
     assert duplicate["reason"] == "descriptor_distance"
-    assert duplicate["distance_schema_version"] == "alien-garden-observatory-distance-v0.1"
+    assert (
+        duplicate["distance_schema_version"] == "alien-garden-observatory-distance-v0.1"
+    )
     assert duplicate["distance"] <= duplicate["tolerance"]
 
 
@@ -247,7 +249,9 @@ def test_archive_keeps_distinct_terminal_patterns(tmp_path) -> None:
 
 def test_archive_is_stable_relative_and_replay_only(tmp_path) -> None:
     first = _run_artifact(tmp_path, condition="control", seed=11)
-    second = _run_artifact(tmp_path, condition="shifted_terminal", seed=11, terminal_row=9)
+    second = _run_artifact(
+        tmp_path, condition="shifted_terminal", seed=11, terminal_row=9
+    )
     before = {path: _sha256(path) for path in (first, second)}
 
     archive = _archive(tmp_path, [first, second])
@@ -256,7 +260,9 @@ def test_archive_is_stable_relative_and_replay_only(tmp_path) -> None:
     assert [candidate["run_id"] for candidate in candidates] == sorted(
         candidate["run_id"] for candidate in candidates
     )
-    assert all(not Path(candidate["artifact_path"]).is_absolute() for candidate in candidates)
+    assert all(
+        not Path(candidate["artifact_path"]).is_absolute() for candidate in candidates
+    )
     assert all(
         candidate["replay"]["checkpoint_steps"] == [0, 1, 2]
         and len(candidate["replay"]["matter_state_sha256"]) == 3
@@ -307,4 +313,6 @@ def test_index_cohort_cli_builds_replay_archive(tmp_path, capsys) -> None:
     )
     payload = json.loads(capsys.readouterr().out)
     assert payload["candidates"] == 1
-    assert payload["schema_version"] == "alien-garden-observatory-candidate-archive-v0.1"
+    assert (
+        payload["schema_version"] == "alien-garden-observatory-candidate-archive-v0.1"
+    )

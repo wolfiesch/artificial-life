@@ -28,9 +28,14 @@ def test_resource_field_is_immutable_and_validated() -> None:
         ResourceFieldState(step=0, field=np.array([[np.nan]], dtype=np.float32))
 
 
-def test_declared_ecology_cohort_reconciles_and_replays_without_runner(tmp_path, monkeypatch) -> None:
+def test_declared_ecology_cohort_reconciles_and_replays_without_runner(
+    tmp_path, monkeypatch
+) -> None:
     loaded = load_cohort_config(COHORT_PATH)
-    conditions = {condition.ecology.condition.value: condition for condition in loaded.spec.conditions}
+    conditions = {
+        condition.ecology.condition.value: condition
+        for condition in loaded.spec.conditions
+    }
 
     assert set(conditions) == {
         "uncoupled_control",
@@ -39,7 +44,10 @@ def test_declared_ecology_cohort_reconciles_and_replays_without_runner(tmp_path,
         "dynamic_consumable_resource",
     }
     schedules = {
-        tuple((item.step, item.amount_per_cell) for item in condition.ecology.input_schedule)
+        tuple(
+            (item.step, item.amount_per_cell)
+            for item in condition.ecology.input_schedule
+        )
         for condition in loaded.spec.conditions
     }
     budgets = {
@@ -75,18 +83,33 @@ def test_declared_ecology_cohort_reconciles_and_replays_without_runner(tmp_path,
         paired = [run for run in runs if run.spec.seed == seed]
         for checkpoint_index, step in enumerate(loaded.spec.checkpoints):
             if step < activation:
-                assert len({run.states[checkpoint_index].state_sha256 for run in paired}) == 1
+                assert (
+                    len({run.states[checkpoint_index].state_sha256 for run in paired})
+                    == 1
+                )
 
     artifact_path = result.run_paths[0]
     import alien_garden.experiment_runner as runner
 
-    monkeypatch.setattr(runner, "execute_experiment", lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("runner must not be invoked")))
+    monkeypatch.setattr(
+        runner,
+        "execute_experiment",
+        lambda *args, **kwargs: (_ for _ in ()).throw(
+            AssertionError("runner must not be invoked")
+        ),
+    )
     replayed = read_run_artifact(artifact_path)
     assert replayed.metrics.to_dict() == runs[0].metrics.to_dict()
-    assert replayed.resource_states[-1].state_sha256 == runs[0].resource_states[-1].state_sha256
+    assert (
+        replayed.resource_states[-1].state_sha256
+        == runs[0].resource_states[-1].state_sha256
+    )
 
     tampered = tmp_path / "tampered.agrun"
-    with zipfile.ZipFile(artifact_path, "r") as source, zipfile.ZipFile(tampered, "w") as destination:
+    with (
+        zipfile.ZipFile(artifact_path, "r") as source,
+        zipfile.ZipFile(tampered, "w") as destination,
+    ):
         for name in source.namelist():
             payload = source.read(name)
             if name == "metrics.json":
