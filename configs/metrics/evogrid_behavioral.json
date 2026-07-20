@@ -1,0 +1,22 @@
+{
+  "schema_version": "metric-panel-v0.1",
+  "panel_id": "evogrid-behavioral-development-v0.1",
+  "control_boundary": "development candidates; not hidden, sealed, or confirmatory",
+  "renderer_inputs_allowed": false,
+  "metrics": [
+    {
+      "metric_id": "evogrid_state_dynamics_novelty",
+      "metric_version": "0.1.0-development",
+      "required_fields": ["states"],
+      "score_direction": "higher",
+      "interpretation": "historical change in genotype mix, spatial organization, and state activity"
+    },
+    {
+      "metric_id": "evogrid_adaptive_response",
+      "metric_version": "0.1.0-development",
+      "required_fields": ["events"],
+      "score_direction": "higher",
+      "interpretation": "mean reward recovery between the environment shift and the final eight steps"
+    }
+  ]
+}

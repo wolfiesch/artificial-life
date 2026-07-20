@@ -1,6 +1,11 @@
 """Metric adapters included in the smoke gate."""
 
 from .base import MetricAdapter, UnsupportedMetricInput
+from .behavioral import (
+    EvoGridAdaptiveResponse,
+    EvoGridStateDynamicsNovelty,
+    evogrid_behavioral_metrics,
+)
 from .asal import ASAL_UPSTREAM_COMMIT, asal_canonical_novelty, asal_open_endedness_raw
 from .clip import CLIP_MODEL_ID, CLIP_MODEL_REVISION, AsalClipHistoricalNovelty
 from .compression import CompressionResistance
@@ -26,6 +31,8 @@ __all__ = [
     "DINO_MODEL_ID",
     "DINO_MODEL_REVISION",
     "DinoV2HistoricalNovelty",
+    "EvoGridAdaptiveResponse",
+    "EvoGridStateDynamicsNovelty",
     "AsalClipHistoricalNovelty",
     "ASAL_UPSTREAM_COMMIT",
     "HandcraftedVisualNovelty",
@@ -41,6 +48,7 @@ __all__ = [
     "asal_canonical_novelty",
     "asal_open_endedness_raw",
     "evogrid_modes_metrics",
+    "evogrid_behavioral_metrics",
     "exact_modes_profile",
     "validate_lineage_integrity",
 ]
