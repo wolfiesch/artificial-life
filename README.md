@@ -129,6 +129,18 @@ uv run amst-evaluator-redteam \
 This is a small CPU-only run suitable for a MacBook. See
 [`docs/evaluator_mutation_protocol.md`](docs/evaluator_mutation_protocol.md).
 
+## Beacon-derived visual qualification
+
+The next lane freezes the renderer bounds, DINO/CLIP revisions, policy
+thresholds, sample plan, and a future drand randomness round before deriving 24
+new EvoGrid world configurations. Two seeds are averaged inside each world, so
+the worlds—not frames or repeated runs—remain the independent units.
+
+See
+[`docs/visual_qualification_protocol.md`](docs/visual_qualification_protocol.md)
+for the exact control boundary and two-step commands. This lane is
+tuning-withheld and externally timed; it is not hidden or sealed confirmation.
+
 ## ALife Lab browser
 
 The local laboratory can replay saved EvoGrid and continuous reaction-diffusion

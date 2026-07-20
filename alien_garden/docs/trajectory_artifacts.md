@@ -33,27 +33,33 @@ The manifest hashes both `case.json` and `fields.npy`. Loading also reconstructs
 every immutable `WorldState` and verifies its state hash and channel masses.
 Unknown, missing, duplicated, reordered, or changed contents are rejected.
 
-## Experiment run format v0.1
+## Experiment run format v0.2
 
-`.agrun` is the strict evidence container produced by the experiment spine. It
-has exactly eight members:
+`.agrun` is the strict evidence container for an experiment run. It has exactly
+twelve members:
 
 | Member | Contents |
 |---|---|
-| `manifest.json` | Run identity, backend, world, frame hashes, resources, evidence level, and component hashes |
-| `spec.json` | Canonical experiment specification and derived named RNG seeds |
+| `manifest.json` | Run identity, matter/resource/scientific frame hashes, metric-declaration hash, and component hashes |
+| `spec.json` | Canonical experiment specification, explicit ecology parameters, and derived named RNG seeds |
 | `provenance.json` | Source revision/dirty state, backend, package, Python, NumPy, and platform versions |
 | `case.json` | Exact reference-case document |
-| `fields.npy` | Float32 scientific checkpoints consumable by replay and rendering |
-| `events.json` | Ordered intervention event stream |
-| `accounting.json` | Resource inputs, consumption, loss, and final reconciled balances |
+| `fields.npy` | Float32 matter checkpoints used by replay and rendering |
+| `resource_fields.npy` | Float32 immutable scientific resource checkpoints; never a rendering input |
+| `equations.json` | Per-step resource input, regeneration, consumption, loss, totals, tolerance, and state-chain hashes |
+| `metric_declaration.json` | Versioned pattern-persistence/collapse formulas, directions, checkpoints, and thresholds |
+| `metrics.json` | Deterministic metric results under that declaration |
+| `events.json` | Ordered resource event stream |
+| `accounting.json` | Resource inputs, regeneration, consumption, loss, and final reconciled balances |
 | `evidence.json` | Explicit promotion history with automated claims disabled |
 
 The run ID is the SHA-256 hash of canonical `spec.json`. Loading verifies every
-member hash, reconstructs every state, regenerates scheduled events, reconciles
-resource accounting, and rejects undeclared members. Promotion creates a new
-no-clobber artifact and advances exactly one evidence level with caller-supplied
-references. It does not infer scientific claims.
+member hash, reconstructs immutable matter and resource states, validates
+resource equations and checkpoints, recomputes metric results, reconciles
+accounting, and rejects undeclared members. It performs these checks from the
+artifact alone; it does not invoke a runner. Promotion creates a new no-clobber
+artifact and advances exactly one evidence level with caller-supplied references.
+It does not infer scientific claims.
 
 ## Safe publication behavior
 
