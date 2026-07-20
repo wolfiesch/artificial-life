@@ -15,6 +15,11 @@ adaptive lineage evidence, not beauty alone.
 - Keep scientific state separate from visual rendering. A shader or palette
   change must not alter the simulated trajectory.
 - Store generated runs under `alien_garden/artifacts/`; do not commit them.
+- The root metric project's cross-system qualification freeze pins hashes of
+  selected Alien Garden files. Legitimate Alien Garden changes can therefore
+  make its freeze-integrity test fail. Do not silently refresh that external
+  experiment from an Alien Garden sprint; report the invalidation for a later,
+  deliberate qualification round.
 
 ## Scientific defaults
 
@@ -24,16 +29,20 @@ adaptive lineage evidence, not beauty alone.
   truth.
 - Record seeds, parameters, state hashes, environment changes, and backend
   details for every evidence-bearing run.
+- `source_dirty` currently reflects the whole enclosing Git repository. Unrelated
+  root-project files can therefore make it true even when Alien Garden's source
+  is committed. Use the recorded source revision and scoped source-tree hash to
+  identify the actual simulation code.
 - Distinguish visually interesting motion from reproduction, heredity,
   adaptation, or open-ended evolution.
 
 ## Current versus planned
 
-The state/configuration contracts, NumPy reference equation, one Alien Garden
-reference pattern, trajectory and experiment artifacts, matched-seed cohorts,
-resource accounting, a static scientific replay viewer, a candidate observatory,
-and the artifact-only `.alifetraj` exporter exist now. The reference case is an
-equation-faithful local baseline, not verified parity with an official published
-creature. A cinematic renderer, discovery loop, lineage inference, and
-cross-system adaptation metric remain planned. Do not describe those as
-implemented until tests and saved evidence demonstrate them.
+The state/configuration contracts, NumPy reference and optimized equations,
+trajectory and experiment artifacts, matched-seed cohorts, resource accounting,
+static replay viewer, deterministic cinematic renderer, archive-guided discovery
+loop, expedition explorer, and artifact-only `.alifetraj` exporter exist now.
+The reference case is an equation-faithful local baseline, not verified parity
+with an official published creature. The explorer records visually interesting
+patterns; it does not establish organisms. Lineage inference, reproduction,
+heredity, ecology, and cross-system adaptation evidence remain planned.

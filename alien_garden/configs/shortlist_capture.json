@@ -1,0 +1,19 @@
+{
+  "schema_version": "alien-garden-cinematic-tour-v0.1",
+  "title": "Alien Garden shortlist evidence still",
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "transition_frames": 0,
+  "shots": [
+    {
+      "step": 512,
+      "hold_frames": 1,
+      "center_x": 0.5,
+      "center_y": 0.5,
+      "zoom": 2.0,
+      "exposure": 2.4,
+      "palette": "aurora"
+    }
+  ]
+}

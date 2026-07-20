@@ -203,7 +203,7 @@ and `docs/reference_benchmarks.md` for current NumPy performance.
 
 ```text
 alien_garden/
-  src/alien_garden/      simulation contracts and future engines
+  src/alien_garden/      engines, artifacts, discovery, rendering, and explorer
   tests/                 project-local verification
   configs/               declared experiment configurations
   docs/                  architecture and scientific proof boundaries
@@ -212,5 +212,6 @@ alien_garden/
   output/                ignored visual previews
 ```
 
-See `docs/architecture.md` for the planned system and
-`../docs/PROJECT_BOUNDARIES.md` for the repository-level split.
+See `docs/architecture.md` for the planned system,
+`docs/first_garden_expedition_v0.2.md` for the first full expedition result,
+and `../docs/PROJECT_BOUNDARIES.md` for the repository-level split.
