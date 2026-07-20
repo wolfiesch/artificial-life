@@ -101,7 +101,7 @@ retuned on the same cohort.
 | 2. Pair evaluator | Versioned declaration, strict loader, causal divergence, CLI, tests | Complete; focused tests pass |
 | 3. Visible development cohort | EvoGrid and Alien Garden matched pairs with reproducible artifacts | Complete; five pairs passed and repeated exactly |
 | 4. Metric red team | Representation-preserving and evidence-corrupting attacks with frozen expected outcomes | Complete; 40/40 visible attacks passed twice |
-| 5. Freeze | Hash-bound code/config/policy plus future cohort derivation | In progress; full dress rehearsal passed, final hashes and commit pending |
+| 5. Freeze | Hash-bound code/config/policy plus future cohort derivation | Complete at `e4f67f6`; target round was still unpublished |
 | 6. Qualification | One untouched run, machine-readable report, failed gates preserved | Planned |
 | 7. Final audit | Full tests/builds, reproducibility rerun, limitations, and clean local commit | Planned |
 
