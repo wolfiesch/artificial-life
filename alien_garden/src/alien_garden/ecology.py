@@ -516,11 +516,27 @@ class ResourceDynamics:
     ) -> tuple[WorldState, float, float]:
         """Apply shared metabolic cost and resource-funded bounded growth."""
 
+        next_state, growth, metabolic_cost = self.coupled_matter_fields(
+            previous,
+            transported,
+            consumption,
+        )
+        return next_state, _total(growth), _total(metabolic_cost)
+
+    def coupled_matter_fields(
+        self,
+        previous: WorldState,
+        transported: WorldState,
+        consumption: np.ndarray,
+    ) -> tuple[WorldState, np.ndarray, np.ndarray]:
+        """Return the next matter plus the exact local growth and cost fields."""
+
         if (
             self.spec.coupling_activation_step is None
             or transported.step < self.spec.coupling_activation_step
         ):
-            return transported, 0.0, 0.0
+            zeros = np.zeros_like(transported.fields)
+            return transported, zeros, zeros
         if (
             previous.step + 1 != transported.step
             or previous.fields.shape != transported.fields.shape
@@ -532,7 +548,7 @@ class ResourceDynamics:
         metabolic_cost = (
             np.float32(self.spec.matter_metabolic_cost_rate) * transported.fields
         )
-        growth = np.minimum(
+        growth_total_field = np.minimum(
             np.float32(self.spec.matter_growth_cap),
             np.float32(self.spec.matter_growth_rate) * consumption,
         )
@@ -543,9 +559,10 @@ class ResourceDynamics:
             out=np.zeros_like(previous.fields),
             where=previous_density[None, :, :] > 0,
         )
-        fields = transported.fields - metabolic_cost + shares * growth[None, :, :]
+        growth = shares * growth_total_field[None, :, :]
+        fields = transported.fields - metabolic_cost + growth
         next_state = WorldState(step=transported.step, fields=fields)
-        return next_state, _total(growth), _total(metabolic_cost)
+        return next_state, growth, metabolic_cost
 
 
 def validate_equations(equations: tuple[ResourceEquation, ...], steps: int) -> None:

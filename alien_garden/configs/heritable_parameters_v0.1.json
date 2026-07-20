@@ -1,0 +1,20 @@
+{
+  "schema_version": "alien-garden-heritable-parameter-spec-v0.1",
+  "parameters": [
+    {
+      "name": "mobility",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    {
+      "name": "resource_affinity",
+      "minimum": -1.0,
+      "maximum": 1.0
+    }
+  ],
+  "maximum_mutation_delta": [
+    0.1,
+    0.25
+  ],
+  "matter_match_tolerance": 0.00002
+}

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Protocol, runtime_checkable
 
+import numpy as np
+
 from alien_garden.contracts import WorldState
 
 from .config import FlowLeniaConfig
@@ -20,6 +22,14 @@ class FlowLeniaBackend(Protocol):
 
     def step(self, state: WorldState) -> WorldState:
         """Advance a world by one simulation step."""
+        ...
+
+    def advance(self, state: WorldState) -> tuple[WorldState, np.ndarray]:
+        """Advance a world and expose its exact transport velocity."""
+        ...
+
+    def transport(self, fields: np.ndarray, velocity: np.ndarray) -> np.ndarray:
+        """Move a matter-shaped extensive field through the same flow."""
         ...
 
     def run(self, initial: WorldState, steps: int) -> tuple[WorldState, ...]:

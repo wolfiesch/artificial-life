@@ -215,6 +215,25 @@ class ComponentObservation:
 
 
 @dataclass(frozen=True, slots=True)
+class SegmentedComponent:
+    """One component observation plus its in-memory checkpoint mask."""
+
+    observation: ComponentObservation
+    mask: np.ndarray
+
+    def __post_init__(self) -> None:
+        mask = np.ascontiguousarray(self.mask, dtype=np.bool_)
+        if mask.ndim != 2 or int(mask.sum()) != self.observation.area_cells:
+            raise ValueError("component mask must match its observed area")
+        if hashlib.sha256(mask.tobytes(order="C")).hexdigest() != (
+            self.observation.mask_sha256
+        ):
+            raise ValueError("component mask hash does not match its observation")
+        mask.setflags(write=False)
+        object.__setattr__(self, "mask", mask)
+
+
+@dataclass(frozen=True, slots=True)
 class SplitCandidateObservation:
     """A conservative one-component to many-components checkpoint transition."""
 
@@ -680,6 +699,20 @@ def _observe_components(
     run_id: str,
     specification: LineageObservationSpec,
 ) -> tuple[ComponentObservation, ...]:
+    return tuple(
+        item.observation for item in segment_components(state, run_id, specification)
+    )
+
+
+def segment_components(
+    state: WorldState,
+    run_id: str,
+    specification: LineageObservationSpec,
+) -> tuple[SegmentedComponent, ...]:
+    """Return qualified periodic components and immutable masks for one checkpoint."""
+
+    if len(run_id) != 64:
+        raise ValueError("component segmentation requires a SHA-256 run_id")
     density = state.fields.sum(axis=0, dtype=np.float64)
     total_mass = float(density.sum(dtype=np.float64))
     peak = float(density.max(initial=0.0))
@@ -706,20 +739,19 @@ def _observe_components(
         identity = hashlib.sha256(
             f"{run_id}:{state.step}:{mask_sha256}".encode("ascii")
         ).hexdigest()
-        observations.append(
-            ComponentObservation(
-                component_id=identity,
-                step=state.step,
-                rank=rank,
-                area_cells=int(mask.sum()),
-                mass=mass,
-                mass_fraction=mass / total_mass,
-                center_x=center_x,
-                center_y=center_y,
-                channel_fractions=fractions,
-                mask_sha256=mask_sha256,
-            )
+        observation = ComponentObservation(
+            component_id=identity,
+            step=state.step,
+            rank=rank,
+            area_cells=int(mask.sum()),
+            mass=mass,
+            mass_fraction=mass / total_mass,
+            center_x=center_x,
+            center_y=center_y,
+            channel_fractions=fractions,
+            mask_sha256=mask_sha256,
         )
+        observations.append(SegmentedComponent(observation=observation, mask=mask))
     return tuple(observations)
 
 

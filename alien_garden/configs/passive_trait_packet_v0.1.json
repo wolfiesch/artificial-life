@@ -1,0 +1,11 @@
+{
+  "schema_version": "alien-garden-trait-packet-spec-v0.1",
+  "name": "matter_marker",
+  "initial_value": 0.5,
+  "minimum_value": 0.0,
+  "maximum_value": 1.0,
+  "mutation_scale": 0.05,
+  "copy_tolerance": 0.0001,
+  "mutation_seed": 20260720,
+  "passive": true
+}

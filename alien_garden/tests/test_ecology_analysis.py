@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from alien_garden import __version__
 from alien_garden.batch import run_matched_cohort
 from alien_garden.ecology_analysis import (
     ECOLOGY_ANALYSIS_SCHEMA,
@@ -30,7 +31,7 @@ def test_ecology_analysis_is_paired_source_bound_and_no_clobber(
     values = json.loads(path.read_text(encoding="utf-8"))
 
     assert values["schema_version"] == ECOLOGY_ANALYSIS_SCHEMA
-    assert values["analysis_implementation"]["alien_garden_version"] == "0.4.0"
+    assert values["analysis_implementation"]["alien_garden_version"] == __version__
     assert (
         len(values["analysis_implementation"]["ecology_analysis_source_sha256"]) == 64
     )

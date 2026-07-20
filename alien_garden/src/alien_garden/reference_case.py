@@ -29,8 +29,18 @@ class ReferenceCase:
 def load_reference_case(path: str | Path) -> ReferenceCase:
     """Parse and validate a reference-case JSON document."""
 
-    case_path = Path(path)
-    data = json.loads(case_path.read_text(encoding="utf-8"))
+    return parse_reference_case(Path(path).read_bytes())
+
+
+def parse_reference_case(document: bytes) -> ReferenceCase:
+    """Parse and validate an in-memory reference-case document."""
+
+    try:
+        data = json.loads(document)
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ValueError("reference case must contain UTF-8 JSON") from error
+    if not isinstance(data, dict):
+        raise ValueError("reference case must be a JSON object")
     if data.get("schema_version") != "alien-garden-flow-lenia-case-v0.1":
         raise ValueError("unsupported reference-case schema_version")
 

@@ -25,6 +25,13 @@ from .exploration import (
 from .exploration_benchmark import run_benchmark
 from .explorer import build_explorer_site
 from .integration import export_run_artifact
+from .heritage import (
+    generate_heritage_artifact,
+    load_trait_packet_spec,
+    read_heritage_artifact,
+    write_heritage_artifact,
+)
+from .identity import load_identity_tracking_spec
 from .lineage import (
     load_lineage_spec,
     observe_run_lineage,
@@ -201,6 +208,39 @@ def main(argv: list[str] | None = None) -> int:
     )
     lineage.add_argument("--output", type=Path, required=True)
 
+    heritage = subparsers.add_parser(
+        "trace-heritage",
+        help="replay a run with a passive matter-bound trait packet",
+    )
+    heritage.add_argument("artifact", type=Path)
+    heritage.add_argument(
+        "--trait-spec",
+        type=Path,
+        default=_project_path("configs/passive_trait_packet_v0.1.json"),
+    )
+    heritage.add_argument(
+        "--lineage-spec",
+        type=Path,
+        default=_project_path("configs/lineage_observation_v0.1.json"),
+    )
+    heritage.add_argument(
+        "--identity-spec",
+        type=Path,
+        default=_project_path("configs/identity_tracking_v0.1.json"),
+    )
+    heritage.add_argument("--output", type=Path, required=True)
+
+    inspect_heritage = subparsers.add_parser(
+        "inspect-heritage",
+        help="validate and summarize a passive-trait heritage artifact",
+    )
+    inspect_heritage.add_argument("artifact", type=Path)
+    inspect_heritage.add_argument(
+        "--source",
+        type=Path,
+        help="also verify the exact source .agrun binding",
+    )
+
     export_exchange = subparsers.add_parser(
         "export-exchange",
         help="export a validated .agrun as a neutral .alifetraj artifact",
@@ -239,6 +279,7 @@ def main(argv: list[str] | None = None) -> int:
                     "bounded resource fields with matter-side metabolic accounting",
                     "source-bound component split and heredity-boundary observations",
                     "paired source-bound ecology and lineage analysis bundles",
+                    "passive matter-bound trait packets with bounded split variation",
                     "pre-coupling matter identity checks",
                     "pattern persistence and collapse metrics",
                     "deterministic candidate descriptors and deduplication",
@@ -247,7 +288,7 @@ def main(argv: list[str] | None = None) -> int:
                     "static scientific replay viewer",
                 ],
                 "next": (
-                    "localized inherited parameters and persistent identity controls, "
+                    "functional localized traits and held-out selection controls, "
                     "without biological claims"
                 ),
             }
@@ -429,6 +470,42 @@ def main(argv: list[str] | None = None) -> int:
                 "reproduction_supported": False,
                 "heredity_supported": False,
                 "proof_boundary": observation.to_dict()["proof_boundary"],
+            }
+        elif command == "trace-heritage":
+            trait_specification = load_trait_packet_spec(arguments.trait_spec)
+            lineage_specification = load_lineage_spec(arguments.lineage_spec)
+            identity_specification = load_identity_tracking_spec(
+                arguments.identity_spec
+            )
+            heritage_artifact = generate_heritage_artifact(
+                arguments.artifact,
+                trait_specification,
+                lineage_specification,
+                identity_specification,
+            )
+            path = write_heritage_artifact(arguments.output, heritage_artifact)
+            summary = heritage_artifact.observations["summary"]
+            payload = {
+                "artifact": str(path.resolve()),
+                "artifact_sha256": artifact_sha256(path),
+                "source_artifact_sha256": (heritage_artifact.source_artifact_sha256),
+                "run_id": heritage_artifact.source_run_id,
+                **summary,
+                "functional_heredity_supported": False,
+                "proof_boundary": heritage_artifact.observations["proof_boundary"],
+            }
+        elif command == "inspect-heritage":
+            heritage_artifact = read_heritage_artifact(
+                arguments.artifact, arguments.source
+            )
+            payload = {
+                "artifact": str(arguments.artifact.resolve()),
+                "artifact_sha256": artifact_sha256(arguments.artifact),
+                "source_artifact_sha256": (heritage_artifact.source_artifact_sha256),
+                "run_id": heritage_artifact.source_run_id,
+                **heritage_artifact.observations["summary"],
+                "functional_heredity_supported": False,
+                "proof_boundary": heritage_artifact.observations["proof_boundary"],
             }
         elif command == "export-exchange":
             path = export_run_artifact(arguments.artifact, arguments.output)

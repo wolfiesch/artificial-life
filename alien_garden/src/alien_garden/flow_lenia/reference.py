@@ -112,16 +112,28 @@ class ReferenceFlowLenia:
     def step(self, state: WorldState) -> WorldState:
         """Advance one deterministic step."""
 
+        next_state, _ = self.advance(state)
+        return next_state
+
+    def advance(self, state: WorldState) -> tuple[WorldState, np.ndarray]:
+        """Advance matter and return the exact velocity used for transport."""
+
         values = self._validated_fields(state.fields)
         affinity = self.affinity(values)
         velocity = self.flow(values, affinity)
-        next_fields = reintegrate(
+        next_fields = self.transport(values, velocity)
+        return WorldState(step=state.step + 1, fields=next_fields), velocity
+
+    def transport(self, fields: np.ndarray, velocity: np.ndarray) -> np.ndarray:
+        """Move a matter-shaped extensive field through the declared flow."""
+
+        values = self._validated_fields(fields)
+        return reintegrate(
             values,
             velocity,
             time_step=self.config.time_step,
             temperature=self.rule.temperature,
         )
-        return WorldState(step=state.step + 1, fields=next_fields)
 
     def run(self, initial: WorldState, steps: int) -> tuple[WorldState, ...]:
         """Return the initial state followed by every requested simulation step."""
