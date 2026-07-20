@@ -25,6 +25,7 @@ Updated: July 19, 2026
 | Evaluator mutation suite | Passing | 4/4 corruptions caught by exactly the intended gates |
 | ALife Lab replay and live prototype | Passing | 252 saved EvoGrid runs plus real in-memory execution; black Canvas UI; shared adapter contract |
 | Expanded appearance panel | Experiment valid; robustness failures exposed | 144 trajectories, 288 DINO/CLIP results, 126/126 experiment gates, 0 model errors |
+| Beacon-derived visual qualification | Frozen; awaiting committed future round | 24 configurations x 2 seeds; target drand quicknet round 30,571,836 |
 
 ## Built in the project so far
 
@@ -164,12 +165,11 @@ Updated: July 19, 2026
 
 ## Planned next
 
-1. Finish and run the expanded visual-robustness model panel.
-2. Add side-by-side replay/live comparison and an explicit save/export action.
-3. Add a second, genuinely different experiment adapter before designing plugin discovery.
-4. Freeze transform bounds and metric versions, then create a new externally controlled qualification cohort.
-5. Begin bounded direct optimization attacks only after the qualification harness is frozen.
-6. Keep MSPD optional until an independent implementation can be validated.
+1. Retrieve the already-frozen future beacon round and run the 24-configuration visual qualification without retuning.
+2. Add chunked trajectory storage and browser transport before reconsidering Metal acceleration.
+3. Add a trained neural cellular automaton or particle-based evolutionary adapter.
+4. Begin bounded direct optimization attacks only after the qualification harness is frozen.
+5. Keep MSPD optional until an independent implementation can be validated.
 
 ## Not built yet
 

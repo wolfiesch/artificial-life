@@ -29,9 +29,10 @@ adaptive lineage evidence, not beauty alone.
 ## Current versus planned
 
 The state/configuration contracts, NumPy reference equation, one Alien Garden
-reference pattern, versioned trajectory recording, and a static scientific
-replay viewer exist now. The reference case is an equation-faithful local
-baseline, not verified parity with an official published creature. An optimized
-backend, cinematic renderer, discovery loop, ecology, lineage inference, and
-integration adapter remain planned. Do not describe those as implemented until
-tests and saved evidence demonstrate them.
+reference pattern, trajectory and experiment artifacts, matched-seed cohorts,
+resource accounting, a static scientific replay viewer, and a parity-tested
+optimized NumPy backend exist now. The reference case is an equation-faithful
+local baseline, not verified parity with an official published creature. A
+cinematic renderer, discovery loop, resource feedback into the simulation,
+lineage inference, and integration adapter remain planned. Do not describe
+those as implemented until tests and saved evidence demonstrate them.
