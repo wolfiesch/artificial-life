@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from .raw_preview import two_channel_rgb, write_rgb_png
+from .run_artifact import RunArtifact, read_run_artifact
 from .trajectory import artifact_sha256, read_trajectory
 
 
@@ -27,7 +28,11 @@ def build_static_viewer(
     destination = Path(output_directory)
     if destination.exists():
         raise FileExistsError(f"refusing to overwrite viewer directory: {destination}")
-    artifact = read_trajectory(artifact_source)
+    artifact = (
+        read_run_artifact(artifact_source)
+        if artifact_source.suffix == ".agrun"
+        else read_trajectory(artifact_source)
+    )
     if artifact.manifest["world"]["channels"] != 2:
         raise ValueError("the current static viewer requires exactly two channels")
     case_data = json.loads(artifact.case_document)
@@ -75,6 +80,11 @@ def build_static_viewer(
             "viewer_schema": "alien-garden-static-viewer-v0.1",
             "artifact_schema": artifact.manifest["schema_version"],
             "artifact_sha256": artifact_sha256(artifact_source),
+            "run_id": artifact.manifest.get("run_id"),
+            "condition": artifact.spec.condition
+            if isinstance(artifact, RunArtifact)
+            else None,
+            "evidence_level": artifact.manifest.get("evidence_level"),
             "case_id": case_data["case_id"],
             "engine": artifact.manifest["engine"],
             "backend": artifact.manifest["backend"],

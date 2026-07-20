@@ -18,6 +18,19 @@ Every comparable world should receive the same total resource input. Initial
 success means deterministic replay, stable accounting, and interpretable
 survival or collapse differences. It does not mean evolution has been shown.
 
+## Experiment-spine boundary
+
+The implemented smoke cohort exercises matched seeds, scheduled resource input,
+consumption and loss, reconciled ledgers, immutable artifacts, resume behavior,
+and replay. Resource balances remain external to Flow-Lenia fields, so treatment
+and control matter trajectories are intentionally identical for a matched seed.
+This validates experiment infrastructure. It does not yet test resource effects
+on survival, behavior, or ecology.
+
+Evidence promotion is manual and incremental. A recorded run may be promoted
+only one level at a time with explicit artifact or inspection references. The
+software records support status; it does not generate scientific claims.
+
 ## Proof boundaries
 
 | Observation | What it may support | What it does not establish |

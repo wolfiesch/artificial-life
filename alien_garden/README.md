@@ -22,11 +22,16 @@ not share private implementation code.
 | Published-creature parity | Not yet established |
 | Raw two-channel frame export | Implemented |
 | Versioned `.agtraj` recording and validation | Implemented |
+| Versioned `.agrun` experiment artifacts | Implemented |
+| Deterministic experiment specs and named RNG streams | Implemented |
+| Scheduled interventions and resource/event accounting | Implemented |
+| Resumable matched-seed cohort runner | Implemented |
+| Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
 | ALife Lab artifact adapter | Planned after engine parity |
-| Automated creature discovery | Planned after replay works |
-| Resource ecology and localized inheritance | Research phase |
+| Automated creature discovery | Planned after the experiment spine |
+| Resource ecology and localized inheritance | Resource accounting implemented; ecology remains research |
 | Neural appearance decoder | Stretch phase |
 
 ## Local setup
@@ -41,6 +46,12 @@ uv run python scripts/export_reference_frames.py
 uv run alien-garden record
 uv run alien-garden inspect artifacts/two_channel_teardrop_v0.1.agtraj
 uv run alien-garden build-viewer artifacts/two_channel_teardrop_v0.1.agtraj
+uv run alien-garden run-cohort configs/smoke_resource_cohort.json \
+  --output artifacts/experiment-spine-smoke
+uv run alien-garden inspect-run 'path/to/run.agrun'
+uv run alien-garden promote-run 'path/to/run.agrun' \
+  --output 'path/to/promoted.agrun' --target visual_candidate \
+  --evidence-ref 'inspection:reference'
 ```
 
 The initial scaffold depends only on NumPy at runtime. GPU frameworks are not
@@ -51,16 +62,23 @@ The frame export writes ignored files under `output/reference-creature-v0.1/`.
 Red shows channel 0 and cyan shows channel 1 using a declared linear scale. This
 is deliberately a plain scientific view, not the future cinematic renderer.
 
-The replay viewer writes ignored files under `output/replay-viewer/`. Serve the
-`output/` directory locally, then open `/replay-viewer/`:
+The replay viewer accepts validated `.agtraj` and `.agrun` artifacts. It writes
+ignored files under `output/replay-viewer/`. Serve the `output/` directory
+locally, then open `/replay-viewer/`:
 
 ```bash
 cd output
-python -m http.server 8765 --bind 127.0.0.1
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
 Recording and viewer generation refuse to overwrite existing evidence. Move or
 rename an old output intentionally before generating a replacement.
+
+The experiment-spine smoke cohort pairs control and resource-treatment runs
+over the same seeds. Resource interventions currently affect only the audited
+environmental ledger; they do not feed back into Flow-Lenia matter dynamics.
+That separation validates scheduling, accounting, replay, and resume behavior
+without claiming that resource ecology exists yet.
 
 ## Current proof boundary
 
@@ -76,8 +94,8 @@ the paper does not freeze every low-level numerical convention, official
 creature parity remains a separate future milestone. See
 `docs/reference_engine.md` for the exact boundary.
 
-See `docs/trajectory_artifacts.md` for the replay format and
-`docs/reference_benchmarks.md` for current NumPy performance.
+See `docs/trajectory_artifacts.md` for the trajectory and experiment-run formats
+and `docs/reference_benchmarks.md` for current NumPy performance.
 
 ## Project shape
 

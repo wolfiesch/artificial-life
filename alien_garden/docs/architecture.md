@@ -23,6 +23,23 @@ deterministic Flow-Lenia reference engine
 
 A rendering change cannot be allowed to change the scientific trajectory.
 
+The experiment spine wraps the reference engine without changing its equation:
+
+```text
+canonical experiment spec + named RNG streams
+                    |
+                    v
+reference engine + scheduled interventions
+                    |
+                    v
+strict .agrun artifact
+     |              |              |
+     v              v              v
+scientific state   events       reconciled resources
+     |
+     +--> replay viewer
+```
+
 ## Planned components
 
 | Component | Responsibility | Status |
@@ -37,9 +54,14 @@ A rendering change cannot be allowed to change the scientific trajectory.
 | `trajectory.py` | Atomic, validated `.agtraj` evidence files | Implemented |
 | `recording.py` | Reference-case recording workflow | Implemented |
 | `viewer.py` and `viewer_assets/` | Static artifact-backed replay viewer | Implemented |
+| `experiments.py` | Canonical specs, run identities, named RNG streams, interventions | Implemented |
+| `accounting.py` | Deterministic events and reconciled resource ledgers | Implemented |
+| `run_artifact.py` | Strict `.agrun` evidence container and manual promotion | Implemented |
+| `experiment_runner.py` | Reference-backed deterministic experiment execution | Implemented |
+| `batch.py` | Resumable matched-seed cohort execution | Implemented |
 | `flow_lenia/backends/` | Measured optimized implementations | Later |
 | `discovery/` | Quality-diversity archive and semantic expeditions | Later |
-| `ecology/` | Resources, loss, consumption, and interventions | Later |
+| `ecology/` | Resource fields and feedback into simulated dynamics | Later |
 | `rendering/` | Visually rich but scientifically neutral display | Later |
 | `integration/` | Versioned trajectory exchange | Later |
 
@@ -51,9 +73,10 @@ A rendering change cannot be allowed to change the scientific trajectory.
    numerical conventions are available.
 4. Build artifact replay and a scientifically neutral multi-channel viewer. Done.
 5. Benchmark 128, 256, and 512 square worlds on the MacBook. Done.
-6. Add an optimized backend only after measurements and reference parity tests.
-7. Add automated creature discovery.
-8. Introduce resources, environmental variation, and lineage experiments.
+6. Add the versioned experiment spine and matched-seed smoke cohort. Done.
+7. Add an optimized backend only after measurements and reference parity tests.
+8. Add automated creature discovery.
+9. Introduce resource feedback, environmental variation, and lineage experiments.
 
 The first engine should favor clarity over speed. An optimized backend is valid
 only when its saved trajectories remain within declared numerical tolerances of

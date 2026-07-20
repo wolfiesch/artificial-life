@@ -1,0 +1,26 @@
+{
+  "schema_version": "alien-garden-matched-cohort-config-v0.1",
+  "name": "resource-accounting-smoke-v0.1",
+  "case": "reference_world.json",
+  "steps": 4,
+  "checkpoints": [0, 2, 4],
+  "seeds": [101, 202],
+  "conditions": [
+    {
+      "name": "control",
+      "interventions": [
+        {"step": 1, "kind": "noop", "resource": "energy", "amount": 0.0},
+        {"step": 2, "kind": "noop", "resource": "energy", "amount": 0.0},
+        {"step": 3, "kind": "noop", "resource": "energy", "amount": 0.0}
+      ]
+    },
+    {
+      "name": "resource_treatment",
+      "interventions": [
+        {"step": 1, "kind": "resource_input", "resource": "energy", "amount": 5.0},
+        {"step": 2, "kind": "resource_consume", "resource": "energy", "amount": 1.0},
+        {"step": 3, "kind": "resource_loss", "resource": "energy", "amount": 0.5}
+      ]
+    }
+  ]
+}

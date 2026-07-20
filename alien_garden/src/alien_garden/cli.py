@@ -8,6 +8,9 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .batch import run_matched_cohort
+from .evidence import EvidenceLevel
+from .run_artifact import promote_run_artifact, read_run_artifact
 from .recording import record_reference_trajectory
 from .trajectory import artifact_sha256, read_trajectory
 from .viewer import build_static_viewer
@@ -45,6 +48,31 @@ def main(argv: list[str] | None = None) -> int:
         default=_project_path("output/replay-viewer"),
     )
 
+    cohort = subparsers.add_parser(
+        "run-cohort", help="run or resume a declared matched-seed cohort"
+    )
+    cohort.add_argument("config", type=Path)
+    cohort.add_argument("--output", type=Path, required=True)
+
+    inspect_run = subparsers.add_parser(
+        "inspect-run", help="validate and summarize a strict .agrun artifact"
+    )
+    inspect_run.add_argument("artifact", type=Path)
+
+    promote = subparsers.add_parser(
+        "promote-run", help="create a manually promoted immutable run artifact"
+    )
+    promote.add_argument("artifact", type=Path)
+    promote.add_argument("--output", type=Path, required=True)
+    promote.add_argument(
+        "--target",
+        choices=[level.value for level in tuple(EvidenceLevel)[1:]],
+        required=True,
+    )
+    promote.add_argument(
+        "--evidence-ref", action="append", required=True, dest="evidence_refs"
+    )
+
     arguments = parser.parse_args(argv if argv is not None else sys.argv[1:])
     command = arguments.command or "info"
     try:
@@ -52,14 +80,18 @@ def main(argv: list[str] | None = None) -> int:
             payload = {
                 "project": "Alien Garden",
                 "version": __version__,
-                "status": "reference engine and replay artifacts",
+                "status": "reference engine, replay, and experiment spine",
                 "implemented": [
                     "mass-conserving NumPy Flow-Lenia",
                     "deterministic reference case",
                     "validated .agtraj recording",
+                    "strict .agrun experiment artifacts",
+                    "resumable matched-seed cohorts",
+                    "scheduled intervention and resource accounting",
+                    "manual evidence promotion",
                     "static scientific replay viewer",
                 ],
-                "next": "optimized-backend parity and automated creature discovery",
+                "next": "resource ecology pilot and automated candidate discovery",
             }
         elif command == "record":
             path = record_reference_trajectory(arguments.case, arguments.output)
@@ -79,13 +111,50 @@ def main(argv: list[str] | None = None) -> int:
                 "backend": artifact.manifest["backend"],
                 "frames": artifact.manifest["frames"],
             }
+        elif command == "run-cohort":
+            result = run_matched_cohort(arguments.config, arguments.output)
+            payload = {
+                "cohort_id": result.cohort_id,
+                "created": result.created,
+                "resumed": result.resumed,
+                "summary": str(result.summary_path.resolve()),
+                "runs": [str(path.resolve()) for path in result.run_paths],
+            }
+        elif command == "inspect-run":
+            artifact = read_run_artifact(arguments.artifact)
+            payload = {
+                "artifact": str(arguments.artifact.resolve()),
+                "artifact_sha256": artifact_sha256(arguments.artifact),
+                "schema_version": artifact.manifest["schema_version"],
+                "run_id": artifact.spec.run_id,
+                "condition": artifact.spec.condition,
+                "seed": artifact.spec.seed,
+                "frames": artifact.manifest["frames"],
+                "events": len(artifact.events),
+                "accounting": artifact.accounting.to_dict(),
+                "evidence": artifact.evidence.to_dict(),
+            }
+        elif command == "promote-run":
+            path = promote_run_artifact(
+                arguments.artifact,
+                arguments.output,
+                target=EvidenceLevel(arguments.target),
+                evidence_refs=tuple(arguments.evidence_refs),
+            )
+            artifact = read_run_artifact(path)
+            payload = {
+                "artifact": str(path.resolve()),
+                "artifact_sha256": artifact_sha256(path),
+                "run_id": artifact.spec.run_id,
+                "evidence": artifact.evidence.to_dict(),
+            }
         elif command == "build-viewer":
             path = build_static_viewer(arguments.artifact, arguments.output)
             payload = {
                 "viewer": str(path.resolve()),
                 "open": f"http://127.0.0.1:8765/{path.name}/",
                 "serve_from": str(path.parent.resolve()),
-                "serve_command": "python -m http.server 8765 --bind 127.0.0.1",
+                "serve_command": "python3 -m http.server 8765 --bind 127.0.0.1",
             }
         else:  # pragma: no cover - argparse prevents this branch
             parser.error(f"unsupported command: {command}")
