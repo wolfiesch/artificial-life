@@ -135,3 +135,10 @@ metabolism, reproduction, or inheritance. The next sprint should introduce one
 bounded resource field and a simple uptake cost, define explicit reproduction
 and heredity observations, then rerun the same equal-budget and replay discipline
 without calling a visual pattern an organism.
+
+That follow-up is now complete as a bounded first pilot. Resource capacity,
+shared matter cost, complete matter accounting, and conservative split
+observations were added in Alien Garden v0.4.0. The result and its narrow proof
+boundary are recorded in `ecology_lineage_sprint_v0.2.md`. Reproduction and
+heredity remain unestablished because the world still lacks localized inherited
+information and a validated persistent identity rule.

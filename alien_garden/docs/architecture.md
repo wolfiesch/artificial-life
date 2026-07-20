@@ -38,6 +38,8 @@ strict .agrun artifact
 scientific state   events       reconciled resources
      |
      +--> replay viewer
+     +--> source-bound component/split observations
+     +--> matched-seed ecology analysis
 ```
 
 The discovery and visual surface consume the same immutable run artifacts:
@@ -86,8 +88,10 @@ writing back to a simulation artifact.
 | `exploration_benchmark.py` | Equal-budget descriptive search comparison | Implemented v0.1 |
 | `explorer.py` and `explorer_assets/` | No-clobber searchable archive and interactive cinematic microscope | Implemented v0.1 |
 | `capture.py` | Versioned tours and deterministic offline PNG capture | Implemented v0.1 |
-| `ecology.py` | Resource fields, declared equations, and scientific metrics | Implemented v0.1 |
-| Localized inherited rules and lineage inference | Organism identity, reproduction, heredity, and ancestry | Later |
+| `ecology.py` | Hard-bounded resource fields, shared matter cost, and complete resource/matter equations | Implemented v0.2 |
+| `lineage.py` | Periodic checkpoint components, conservative split candidates, and resemblance measurements | Implemented v0.1; no organism or heredity claim |
+| `ecology_analysis.py` | Source-bound paired cohort report plus one lineage sidecar per run | Implemented v0.1 |
+| Localized inherited rules and persistent identity | Reproduction, heredity, and ancestry across generations | Later |
 | `integration.py` and `integration/` | Versioned artifact-only trajectory exchange | Implemented v0.1 |
 
 ## Delivery order
@@ -101,8 +105,10 @@ writing back to a simulation artifact.
 6. Add the versioned experiment spine and matched-seed smoke cohort. Done.
 7. Add an optimized backend only after measurements and reference parity tests. Done.
 8. Add automated candidate discovery, cinematic exploration, and capture. Done for v0.1.
-9. Expand resource feedback and environmental variation, then validate organism
-   identity before lineage experiments.
+9. Add bounded resource feedback, shared matter cost, conservative split
+   observations, and a frozen paired pilot. Done for v0.2.
+10. Add localized inherited parameters, a persistent identity rule, and
+    multi-generation tests before making reproduction or heredity claims.
 
 The first engine should favor clarity over speed. An optimized backend is valid
 only when its saved trajectories remain within declared numerical tolerances of

@@ -46,7 +46,7 @@ twelve members:
 | `case.json` | Exact reference-case document |
 | `fields.npy` | Float32 matter checkpoints used by replay and rendering |
 | `resource_fields.npy` | Float32 immutable scientific resource checkpoints; never a rendering input |
-| `equations.json` | Per-step resource input, regeneration, consumption, loss, totals, tolerance, and state-chain hashes |
+| `equations.json` | Per-step resource input/regeneration/consumption/loss plus matter transport/growth/cost totals, tolerances, and state-chain hashes |
 | `metric_declaration.json` | Versioned pattern-persistence/collapse formulas, directions, checkpoints, and thresholds |
 | `metrics.json` | Deterministic metric results under that declaration |
 | `events.json` | Ordered resource event stream |
@@ -60,6 +60,22 @@ accounting, and rejects undeclared members. It performs these checks from the
 artifact alone; it does not invoke a runner. Promotion creates a new no-clobber
 artifact and advances exactly one evidence level with caller-supplied references.
 It does not infer scientific claims.
+
+The v0.2 equation component adds complete matter accounting while the `.agrun`
+container remains v0.2. Readers still accept the earlier v0.1 equation component
+so the first expedition remains inspectable.
+
+## Lineage and ecology analysis sidecars
+
+`.aglineage.json` is a strict, source-bound observation document. It records the
+source `.agrun` hash, the exact observation settings, checkpoint components,
+candidate splits, and conservative heredity assessments. It is written
+atomically and refuses to replace an existing file.
+
+`analysis.json` validates a complete matched-seed cohort, rechecks every run
+hash, publishes one lineage sidecar per run, and summarizes condition means and
+paired differences from the uncoupled control. It includes hashes of the
+analysis and lineage source files. The whole output directory is no-clobber.
 
 ## Safe publication behavior
 
@@ -78,6 +94,12 @@ uv run alien-garden inspect artifacts/two_channel_teardrop_v0.1.agtraj
 uv run alien-garden build-viewer artifacts/two_channel_teardrop_v0.1.agtraj
 uv run alien-garden run-cohort configs/smoke_resource_cohort.json \
   --output artifacts/experiment-spine-smoke
+uv run alien-garden observe-lineage 'path/to/run.agrun' \
+  --spec configs/lineage_observation_v0.1.json \
+  --output 'path/to/run.aglineage.json'
+uv run alien-garden analyze-ecology 'path/to/cohort/summary.json' \
+  --lineage-spec configs/lineage_observation_v0.1.json \
+  --output 'path/to/new-analysis-directory'
 uv run alien-garden inspect-run 'path/to/run.agrun'
 cd output
 python3 -m http.server 8765 --bind 127.0.0.1

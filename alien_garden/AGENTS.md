@@ -39,10 +39,15 @@ adaptive lineage evidence, not beauty alone.
 ## Current versus planned
 
 The state/configuration contracts, NumPy reference and optimized equations,
-trajectory and experiment artifacts, matched-seed cohorts, resource accounting,
-static replay viewer, deterministic cinematic renderer, archive-guided discovery
-loop, expedition explorer, and artifact-only `.alifetraj` exporter exist now.
+trajectory and experiment artifacts, matched-seed cohorts, hard-bounded resource
+fields, shared matter cost, complete resource/matter accounting, conservative
+checkpoint split observations, paired ecology reports, static replay viewer,
+deterministic cinematic renderer, archive-guided discovery loop, expedition
+explorer, and artifact-only `.alifetraj` exporter exist now.
 The reference case is an equation-faithful local baseline, not verified parity
 with an official published creature. The explorer records visually interesting
-patterns; it does not establish organisms. Lineage inference, reproduction,
-heredity, ecology, and cross-system adaptation evidence remain planned.
+patterns; it does not establish organisms. A component split is only a candidate
+event, and channel resemblance is only a shape/composition measurement.
+Persistent organism identity, localized inherited information, reproduction,
+heredity, adaptation, evolution, and cross-system adaptation evidence remain
+planned.

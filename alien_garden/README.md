@@ -24,7 +24,9 @@ do not share private implementation code.
 | Versioned `.agtraj` recording and validation | Implemented |
 | Versioned `.agrun` experiment artifacts | Implemented |
 | Deterministic experiment specs and named RNG streams | Implemented |
-| Deterministic resource fields, equation accounting, and matched-seed cohort runner | Implemented |
+| Deterministic resource fields, hard capacity, metabolic cost, and matched-seed cohort runner | Implemented v0.2 |
+| Complete per-step resource and matter accounting | Implemented v0.2 |
+| Checkpoint component/split observer and paired ecology analyzer | Implemented v0.1; observations are not organism claims |
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
@@ -35,7 +37,7 @@ do not share private implementation code.
 | Equal-budget guided-versus-random benchmark report | Implemented; descriptive quality evidence only |
 | Neutral `.alifetraj` exporter and metric-project adapter | Implemented v0.1 |
 | Automated creature discovery | Implemented v0.1; discoveries remain pattern candidates |
-| Resource ecology claims, organism identity, lineage, inheritance, adaptation, and evolution | Not established |
+| Organism identity, reproduction, heredity, adaptation, and evolution | Not established |
 | Neural appearance decoder | Stretch phase |
 
 ## Local setup
@@ -52,6 +54,12 @@ uv run alien-garden inspect artifacts/two_channel_teardrop_v0.1.agtraj
 uv run alien-garden build-viewer artifacts/two_channel_teardrop_v0.1.agtraj
 uv run alien-garden run-cohort configs/smoke_resource_cohort.json \
   --output artifacts/experiment-spine-smoke
+uv run alien-garden observe-lineage 'path/to/run.agrun' \
+  --spec configs/lineage_observation_v0.1.json \
+  --output 'path/to/run.aglineage.json'
+uv run alien-garden analyze-ecology 'path/to/cohort/summary.json' \
+  --lineage-spec configs/lineage_observation_v0.1.json \
+  --output 'path/to/new-analysis-directory'
 uv run alien-garden inspect-run 'path/to/run.agrun'
 uv run alien-garden export-exchange 'path/to/run.agrun' \
   --output 'path/to/run.alifetraj'
@@ -169,14 +177,24 @@ python3 -m http.server 8765 --bind 127.0.0.1
 Recording and viewer generation refuse to overwrite existing evidence. Move or
 rename an old output intentionally before generating a replacement.
 
-The smoke cohort runs four declared conditions over identical seeds: uncoupled
+The resource cohorts run four declared conditions over identical seeds: uncoupled
 control, inert resource, static consumable resource, and dynamic consumable
 resource. They use the same scheduled resource-input field and total budget.
 `.agrun` stores immutable resource checkpoints, every resource-equation total,
-the preregistered pattern-persistence/collapse metric declaration, and its
-results. Bounded consumption-fed matter growth begins only at the declared
-coupling step; `ReferenceFlowLenia` remains unchanged. Before coupling, matched
-matter hashes must be identical.
+every matter transport/growth/cost total, the preregistered
+pattern-persistence/collapse metric declaration, and its results. Resource
+fields cannot exceed their declared capacity. Bounded consumption-fed matter
+growth and a shared matter cost begin only at the declared coupling step;
+`ReferenceFlowLenia` remains unchanged. Before coupling, matched matter hashes
+must be identical.
+
+The frozen two-seed v0.2 pilot produced the same ordering for both seeds. The
+dynamic resource condition ended 0.04710 higher in final-to-initial matter ratio
+than the uncoupled control; the static resource condition ended 0.00417 higher.
+The inert resource and uncoupled control were identical. This is descriptive
+evidence that the declared resource coupling changes matter retention. Two seeds
+are not enough for a broad claim, and the observer found no split candidate in
+the dynamic condition.
 
 These artifacts support pattern persistence/collapse measurements only. They do
 not establish organisms, survival, reproduction, heredity, adaptation,
@@ -197,7 +215,8 @@ creature parity remains a separate future milestone. See
 `docs/reference_engine.md` for the exact boundary.
 
 See `docs/trajectory_artifacts.md` for the trajectory and experiment-run formats
-and `docs/reference_benchmarks.md` for current NumPy performance.
+and `docs/reference_benchmarks.md` for current NumPy performance. The bounded
+ecology and lineage sprint is recorded in `docs/ecology_lineage_sprint_v0.2.md`.
 
 ## Project shape
 
@@ -214,4 +233,5 @@ alien_garden/
 
 See `docs/architecture.md` for the planned system,
 `docs/first_garden_expedition_v0.2.md` for the first full expedition result,
+`docs/ecology_lineage_sprint_v0.2.md` for the first bounded ecology result,
 and `../docs/PROJECT_BOUNDARIES.md` for the repository-level split.
