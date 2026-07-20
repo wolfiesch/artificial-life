@@ -107,6 +107,9 @@ The auditor verifies the saved hashes, exact gate records, generator artifacts,
 clean frozen provenance, and repeated scientific payload. It renders separate
 within-system summaries and cannot turn a failed qualification into a pass. See
 [`docs/cross_system_causal_evidence_audit_v0.1.md`](docs/cross_system_causal_evidence_audit_v0.1.md).
+The completed 16-pair result, evidence hashes, exact commands, and limitations
+are in
+[`docs/cross_system_causal_qualification_result_v0.1.md`](docs/cross_system_causal_qualification_result_v0.1.md).
 
 ## Scientific boundary
 

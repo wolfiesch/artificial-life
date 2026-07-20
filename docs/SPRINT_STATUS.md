@@ -31,7 +31,8 @@ Updated: July 20, 2026
 | Cross-system paired causal descriptor | Development-qualified | Five matched pairs across both systems; exact-prefix, event, environment, channel, checkpoint, and hash checks |
 | Cross-system causal red team | Passing | 40/40 required attacks passed twice across both systems |
 | Cross-system qualification freeze | Complete | Code, metric, attacks, cohort derivation, gates, claims, and future drand round fixed at `e4f67f6` |
-| Cross-system evidence auditor | Development rehearsal passed | 34/34 receipt checks over 28 real exchange files, 16 pairs, and an exact repeated scientific hash |
+| Cross-system causal qualification | Passed | 16/16 unseen pairs, 24/24 frozen gates, no overlap, and exact repeated scientific hash `87cc15c4…cb07` |
+| Cross-system evidence auditor | Qualification receipt passed | 34/34 checks over 28 official exchange files, 16 pairs, and the exact repeated payload |
 
 ## Built in the project so far
 
@@ -171,11 +172,9 @@ Updated: July 20, 2026
 
 ## Planned next
 
-1. Run the untouched 16-pair cross-system qualification after frozen drand round `30584416` publishes.
-2. Repeat evaluation over the exact saved trajectories and require the scientific payload hashes to match.
-3. Run the post-processing evidence auditor and preserve every failed qualification or receipt check.
-4. Complete the nine-item evidence audit in `docs/CROSS_SYSTEM_CAUSAL_QUALIFICATION_PLAN.md`.
-5. Treat any later sealed confirmation or v0.2 metric work as a new protocol, never as a rewrite of the observed v0.1 result.
+1. Preserve v0.1 unchanged as the completed tuning-withheld qualification.
+2. If stronger confirmation is needed, preregister a separate sealed or independently controlled protocol with new evidence.
+3. Treat any v0.2 metric or exchange-contract work as a new protocol, never as a rewrite of the observed v0.1 result.
 
 ## Not built yet
 
