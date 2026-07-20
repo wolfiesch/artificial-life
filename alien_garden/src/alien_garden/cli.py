@@ -94,7 +94,11 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=_project_path("artifacts/default-expedition"),
     )
-    explore.add_argument("--strategy", choices=("novelty", "random"), default="novelty")
+    explore.add_argument(
+        "--strategy",
+        choices=("archive_guided", "random"),
+        default="archive_guided",
+    )
     explore.add_argument("--max-candidates", type=int)
     explore.add_argument(
         "--site",
@@ -129,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
 
     benchmark = subparsers.add_parser(
         "benchmark-explorer",
-        help="compare novelty-guided and random search at equal evaluation budgets",
+        help="compare archive-guided and random search at equal evaluation budgets",
     )
     benchmark.add_argument(
         "--config",
@@ -234,7 +238,7 @@ def main(argv: list[str] | None = None) -> int:
             spec = load_expedition_spec(arguments.config)
             runner = (
                 run_expedition
-                if arguments.strategy == "novelty"
+                if arguments.strategy == "archive_guided"
                 else run_random_baseline
             )
             archive = runner(

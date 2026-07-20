@@ -28,7 +28,7 @@ do not share private implementation code.
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
-| Resumable novelty-guided and random discovery expeditions | Implemented v0.1 |
+| Resumable archive-guided and random discovery expeditions | Implemented v0.2 |
 | Deterministic branch and remix requests with parent provenance | Implemented v0.1 |
 | Searchable static archive and interactive cinematic microscope | Implemented v0.1 |
 | Deterministic offline PNG tour renderer and real-time browser recording | Implemented v0.1 |
@@ -115,7 +115,7 @@ uv run alien-garden capture-tour 'path/to/run.agrun' \
 
 ### Honest search comparison
 
-The paired benchmark gives novelty-guided and independently seeded random
+The paired benchmark gives archive-guided and independently seeded random
 search the same candidate budget:
 
 ```bash
@@ -126,11 +126,19 @@ uv run alien-garden benchmark-explorer \
   --max-candidates 24
 ```
 
+“Archive-guided” is intentionally narrower than pure behavioral novelty search.
+Parents are selected from measured pattern descriptors, while unevaluated
+mutation proposals are spread out using normalized parameter distance. The
+archive descriptor stores named, bounded measurements for persistence, occupied
+area, compactness, temporal activity, movement, density contrast, and channel
+balance.
+
 `benchmark.json` records an exact execution-source tree hash, source and run
 provenance, environment, build mode, iteration count, timeout policy, archive
 hashes, raw search timing, archive-quality summaries, and validated artifact
-counts. It persists one scientific rerun comparison and one representative
-640x360 PNG, then records their hashes alongside repeated offline-render
+counts. It persists one scientific rerun comparison, one optimized-versus-
+reference candidate audit, and one representative 640x360 PNG, then records
+their hashes alongside repeated offline-render
 timing, retained-artifact bytes, the process RSS high-water mark, and capture
 bounds.
 The strategies execute sequentially with uncontrolled cache state, so timing is

@@ -34,7 +34,7 @@ from .experiment_runner import execute_experiment
 from .raw_preview import write_rgb_png
 from .run_artifact import read_run_artifact
 
-BENCHMARK_SCHEMA = "alien-garden-exploration-benchmark-v0.6"
+BENCHMARK_SCHEMA = "alien-garden-exploration-benchmark-v0.7"
 
 
 def run_benchmark(
@@ -90,15 +90,24 @@ def run_benchmark(
                     "benchmark archive hashes do not match the published report"
                 )
             replay = report.get("replay_fidelity", {}).get("rerun", {})
+            parity = report.get("backend_parity", {})
             rendering = report.get("rendering", {})
             evidence_hashes_match = (
-                not replay.get("available")
-                or _evidence_sha256(root, replay.get("evidence_artifact"))
-                == replay.get("evidence_sha256")
-            ) and (
-                not rendering.get("available")
-                or _evidence_sha256(root, rendering.get("frame_artifact"))
-                == rendering.get("frame_artifact_sha256")
+                (
+                    not replay.get("available")
+                    or _evidence_sha256(root, replay.get("evidence_artifact"))
+                    == replay.get("evidence_sha256")
+                )
+                and (
+                    not parity.get("available")
+                    or _evidence_sha256(root, parity.get("evidence_artifact"))
+                    == parity.get("evidence_sha256")
+                )
+                and (
+                    not rendering.get("available")
+                    or _evidence_sha256(root, rendering.get("frame_artifact"))
+                    == rendering.get("frame_artifact_sha256")
+                )
             )
             if not evidence_hashes_match:
                 raise ValueError(
@@ -140,7 +149,7 @@ def run_benchmark(
     provenance["source_tree_scope"] = (
         "src/alien_garden package source and browser assets"
     )
-    replay_fidelity, rendering, resource_use = _runtime_evidence(
+    replay_fidelity, backend_parity, rendering, resource_use = _runtime_evidence(
         guided_root,
         guided,
         random_root,
@@ -154,7 +163,7 @@ def run_benchmark(
         command += f" --max-candidates {max_candidates}"
     report = {
         "schema_version": BENCHMARK_SCHEMA,
-        "scenario": "paired novelty-guided versus independently seeded random Flow-Lenia search",
+        "scenario": "paired archive-guided versus independently seeded random Flow-Lenia search",
         "expedition_id": spec.expedition_id,
         "config_sha256": config_sha256,
         "reference_case_sha256": reference_sha256,
@@ -193,6 +202,7 @@ def run_benchmark(
         },
         "quality": quality,
         "replay_fidelity": replay_fidelity,
+        "backend_parity": backend_parity,
         "rendering": rendering,
         "resource_use": resource_use,
         "artifacts": {
@@ -215,7 +225,7 @@ def _runtime_evidence(
     guided: Archive,
     random_root: Path,
     random: Archive,
-) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
     validations: dict[str, dict[str, int | bool]] = {}
     retained_artifact_bytes = 0
     render_source: tuple[ArchiveRecord, Any, Path] | None = None
@@ -262,6 +272,10 @@ def _runtime_evidence(
         },
     }
     rendering: dict[str, Any] = {
+        "available": False,
+        "reason": "guided archive is empty",
+    }
+    backend_parity: dict[str, Any] = {
         "available": False,
         "reason": "guided archive is empty",
     }
@@ -319,6 +333,59 @@ def _runtime_evidence(
             **rerun_document,
             "evidence_artifact": replay_path.relative_to(guided_root.parent).as_posix(),
             "evidence_sha256": _file_sha256(replay_path),
+        }
+
+        reference_started = time.perf_counter()
+        reference = execute_experiment(
+            artifact.spec,
+            case_path,
+            project_root=Path(__file__).resolve().parents[2],
+            backend="numpy_reference",
+        )
+        reference_seconds = time.perf_counter() - reference_started
+        field_differences = [
+            float(np.max(np.abs(optimized.fields - expected.fields)))
+            for optimized, expected in zip(
+                artifact.states, reference.states, strict=True
+            )
+        ]
+        within_tolerance = all(
+            np.allclose(
+                optimized.fields,
+                expected.fields,
+                rtol=1e-6,
+                atol=1e-7,
+            )
+            for optimized, expected in zip(
+                artifact.states, reference.states, strict=True
+            )
+        )
+        parity_document = {
+            "available": True,
+            "candidate_id": record.candidate_id,
+            "run_artifact_sha256": record.run_sha256,
+            "optimized_backend": artifact.provenance.backend,
+            "reference_backend": "numpy_reference",
+            "reference_seconds": reference_seconds,
+            "relative_tolerance": 1e-6,
+            "absolute_tolerance": 1e-7,
+            "maximum_absolute_field_difference": max(field_differences, default=0.0),
+            "within_declared_tolerance": within_tolerance,
+            "optimized_state_sha256": [state.state_sha256 for state in artifact.states],
+            "reference_state_sha256": [
+                state.state_sha256 for state in reference.states
+            ],
+            "claim_wording": (
+                "one generated candidate checked locally against the readable "
+                "reference backend; not a cross-platform parity claim"
+            ),
+        }
+        parity_path = evidence_root / "backend-parity.json"
+        _atomic_replace(parity_path, _canonical_json(parity_document))
+        backend_parity = {
+            **parity_document,
+            "evidence_artifact": parity_path.relative_to(guided_root.parent).as_posix(),
+            "evidence_sha256": _file_sha256(parity_path),
         }
 
         width, height, repeat_iterations = 640, 360, 3
@@ -390,7 +457,7 @@ def _runtime_evidence(
         },
         "claim_wording": "descriptive process-level resource evidence; not strategy-attributed",
     }
-    return replay, rendering, resource_use
+    return replay, backend_parity, rendering, resource_use
 
 
 def _archive_member(root: Path, relative: str) -> Path:

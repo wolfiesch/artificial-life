@@ -68,6 +68,10 @@ def test_benchmark_records_equal_budget_quality_and_provenance(tmp_path: Path) -
     assert report["warmup_count"] == 0
     assert "does not support a performance difference claim" in report["claim_wording"]
     assert report["replay_fidelity"]["rerun"]["exact_scientific_replay"] is True
+    assert report["backend_parity"]["available"] is True
+    assert report["backend_parity"]["within_declared_tolerance"] is True
+    assert report["backend_parity"]["optimized_backend"] == "numpy_optimized"
+    assert report["backend_parity"]["reference_backend"] == "numpy_reference"
     assert report["rendering"]["deterministic_output"] is True
     assert report["rendering"]["repeat_iterations"] == 3
     replay_evidence = output / report["replay_fidelity"]["rerun"]["evidence_artifact"]

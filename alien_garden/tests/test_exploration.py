@@ -13,6 +13,8 @@ from alien_garden.exploration import (
     BranchRequest,
     CandidateGenotype,
     CheckpointRecord,
+    DESCRIPTOR_COMPONENTS,
+    DESCRIPTOR_SCHEMA,
     ExpeditionSpec,
     NumericRange,
     RemixRequest,
@@ -20,6 +22,7 @@ from alien_garden.exploration import (
     branch_genotype,
     benchmark_expedition,
     candidate_identity,
+    descriptor_from_artifact,
     generate_candidate_case,
     load_expedition_spec,
     random_genotype,
@@ -28,7 +31,7 @@ from alien_garden.exploration import (
     run_expedition,
     run_remix_expedition,
 )
-from alien_garden.run_artifact import write_run_artifact
+from alien_garden.run_artifact import read_run_artifact, write_run_artifact
 
 ROOT = Path(__file__).parents[1]
 REFERENCE = ROOT / "configs" / "reference_world.json"
@@ -244,6 +247,27 @@ def test_bounded_archive_has_deterministic_retention_and_objective_summary(
     assert document["clusters"]
 
 
+def test_descriptor_is_named_versioned_and_normalized(tmp_path: Path) -> None:
+    reference = _reference_fixture(tmp_path)
+    workspace = tmp_path / "descriptor"
+    archive = run_expedition(
+        workspace,
+        _spec(reference, budget=1, capacity=1),
+        reference,
+    )
+    record = archive.records[0]
+    artifact = read_run_artifact(workspace / record.run_path)
+
+    descriptor = descriptor_from_artifact(artifact)
+
+    assert tuple(descriptor.components) == DESCRIPTOR_COMPONENTS
+    assert all(0.0 <= value <= 1.0 for value in descriptor.components.values())
+    assert descriptor.to_dict()["schema_version"] == DESCRIPTOR_SCHEMA
+    assert descriptor.vector == tuple(
+        descriptor.components[name] for name in DESCRIPTOR_COMPONENTS
+    )
+
+
 def test_branch_and_remix_requests_are_reproducible(tmp_path: Path) -> None:
     reference = _reference_fixture(tmp_path)
     spec = _spec(reference, budget=4, capacity=4)
@@ -310,12 +334,12 @@ def test_guided_sequence_is_at_least_as_diverse_as_paired_random_fixture(
         tmp_path / "guided", tmp_path / "random", spec, reference
     )
     guided, random = benchmark.guided, benchmark.random
-    assert guided.strategy == "novelty"
+    assert guided.strategy == "archive_guided"
     assert random.strategy == "random"
     assert guided.evaluated_count == random.evaluated_count == spec.budget
     assert benchmark.to_dict()["evaluated_count"] == spec.budget
-    # The paired fixture fixes the seed/ranges and exercises guided parent mutation
-    # against independently seeded equal-budget random draws.
+    # The paired fixture fixes the seed/ranges and exercises archive-guided parent
+    # mutation against independently seeded equal-budget random draws.
     assert _mean_parameter_distance(guided) >= _mean_parameter_distance(random)
 
 

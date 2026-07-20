@@ -82,7 +82,7 @@ writing back to a simulation artifact.
 | `experiment_runner.py` | Backend-selectable deterministic experiment execution | Implemented |
 | `flow_lenia/optimized.py` | Faster NumPy backend with reference parity coverage | Implemented |
 | `batch.py` | Resumable matched-seed cohort execution | Implemented |
-| `exploration.py` | Resumable novelty-guided/random expeditions, bounded archive, branch/remix provenance | Implemented v0.1 |
+| `exploration.py` | Resumable archive-guided/random expeditions, normalized descriptors, bounded archive, branch/remix provenance | Implemented v0.2 |
 | `exploration_benchmark.py` | Equal-budget descriptive search comparison | Implemented v0.1 |
 | `explorer.py` and `explorer_assets/` | No-clobber searchable archive and interactive cinematic microscope | Implemented v0.1 |
 | `capture.py` | Versioned tours and deterministic offline PNG capture | Implemented v0.1 |

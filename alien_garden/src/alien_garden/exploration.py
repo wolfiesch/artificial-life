@@ -24,9 +24,19 @@ from .experiment_runner import execute_experiment
 from .experiments import ExperimentSpec
 from .run_artifact import RunArtifact, read_run_artifact, write_run_artifact
 
-EXPEDITION_SCHEMA = "alien-garden-expedition-v0.1"
-CHECKPOINT_SCHEMA = "alien-garden-expedition-checkpoint-v0.1"
-ARCHIVE_SCHEMA = "alien-garden-expedition-archive-v0.1"
+EXPEDITION_SCHEMA = "alien-garden-expedition-v0.2"
+CHECKPOINT_SCHEMA = "alien-garden-expedition-checkpoint-v0.2"
+ARCHIVE_SCHEMA = "alien-garden-expedition-archive-v0.2"
+DESCRIPTOR_SCHEMA = "alien-garden-candidate-descriptor-v0.1"
+DESCRIPTOR_COMPONENTS = (
+    "mass_stability",
+    "occupied_fraction",
+    "spatial_compactness",
+    "temporal_activity",
+    "center_displacement",
+    "density_contrast",
+    "channel_balance",
+)
 GENOTYPE_SCHEMA = "alien-garden-candidate-genotype-v0.1"
 GENERATED_CASE_SCHEMA = "alien-garden-generated-flow-lenia-case-v0.1"
 BRANCH_REQUEST_SCHEMA = "alien-garden-branch-request-v0.1"
@@ -402,13 +412,23 @@ class RemixRequest:
 
 @dataclass(frozen=True, slots=True)
 class Descriptor:
-    vector: tuple[float, ...]
+    """Named, normalized measurements used to compare candidate patterns."""
+
+    components: Mapping[str, float]
     mass_persistence_ratio: float
     state_sha256: str
 
     def __post_init__(self) -> None:
-        if not self.vector or any(not math.isfinite(value) for value in self.vector):
-            raise ValueError("descriptor vector must be non-empty and finite")
+        components = {
+            str(name): float(value) for name, value in self.components.items()
+        }
+        if tuple(components) != DESCRIPTOR_COMPONENTS:
+            raise ValueError("descriptor components must use the declared order")
+        if any(
+            not math.isfinite(value) or not 0.0 <= value <= 1.0
+            for value in components.values()
+        ):
+            raise ValueError("descriptor components must be finite values in [0, 1]")
         if (
             not math.isfinite(self.mass_persistence_ratio)
             or self.mass_persistence_ratio < 0
@@ -416,10 +436,16 @@ class Descriptor:
             raise ValueError("descriptor ratio must be finite and non-negative")
         if not _is_sha256(self.state_sha256):
             raise ValueError("descriptor state_sha256 must be lowercase SHA-256")
+        object.__setattr__(self, "components", MappingProxyType(components))
+
+    @property
+    def vector(self) -> tuple[float, ...]:
+        return tuple(self.components[name] for name in DESCRIPTOR_COMPONENTS)
 
     def to_dict(self) -> dict[str, Any]:
         return {
-            "vector": list(self.vector),
+            "schema_version": DESCRIPTOR_SCHEMA,
+            "components": dict(self.components),
             "mass_persistence_ratio": self.mass_persistence_ratio,
             "state_sha256": self.state_sha256,
         }
@@ -427,12 +453,21 @@ class Descriptor:
     @classmethod
     def from_dict(cls, values: Mapping[str, Any]) -> Descriptor:
         _require_keys(
-            values, {"vector", "mass_persistence_ratio", "state_sha256"}, "descriptor"
+            values,
+            {
+                "schema_version",
+                "components",
+                "mass_persistence_ratio",
+                "state_sha256",
+            },
+            "descriptor",
         )
-        if not isinstance(values["vector"], list):
-            raise ValueError("descriptor vector must be a list")
+        if values["schema_version"] != DESCRIPTOR_SCHEMA or not isinstance(
+            values["components"], dict
+        ):
+            raise ValueError("unsupported candidate descriptor")
         return cls(
-            tuple(float(value) for value in values["vector"]),
+            {name: float(values["components"][name]) for name in DESCRIPTOR_COMPONENTS},
             float(values["mass_persistence_ratio"]),
             str(values["state_sha256"]),
         )
@@ -662,9 +697,10 @@ class Archive:
         )
         if not _is_sha256(self.expedition_id):
             raise ValueError("archive expedition_id must be lowercase SHA-256")
-        if self.strategy not in {"novelty", "random"} or self.evaluated_count < len(
-            self.records
-        ):
+        if self.strategy not in {
+            "archive_guided",
+            "random",
+        } or self.evaluated_count < len(self.records):
             raise ValueError("archive strategy or evaluated count is invalid")
         if (
             self.capacity < 1
@@ -755,7 +791,7 @@ class ExpeditionBenchmark:
     random: Archive
 
     def __post_init__(self) -> None:
-        if self.guided.strategy != "novelty" or self.random.strategy != "random":
+        if self.guided.strategy != "archive_guided" or self.random.strategy != "random":
             raise ValueError(
                 "benchmark archives must be guided and random respectively"
             )
@@ -891,21 +927,104 @@ def _set_path(values: dict[str, Any], path: str, value: float) -> None:
 
 
 def descriptor_from_artifact(artifact: RunArtifact) -> Descriptor:
-    """Extract a compact deterministic descriptor after the .agrun was validated."""
+    """Extract bounded shape and motion measurements from validated checkpoints."""
+
+    densities = tuple(
+        state.fields.astype(np.float64, copy=False).sum(axis=0)
+        for state in artifact.states
+    )
     final = artifact.states[-1]
     masses = np.asarray(final.channel_mass, dtype=np.float64)
-    total = float(masses.sum())
-    channel_fractions = (
-        tuple((masses / total).tolist()) if total else tuple(0.0 for _ in masses)
-    )
-    fields = final.fields.astype(np.float64, copy=False)
-    active = float(np.count_nonzero(fields > 1e-4)) / float(fields.size)
-    mean = float(fields.mean())
-    variance = float(fields.var())
     ratio = artifact.metrics.mass_persistence_ratio
-    return Descriptor(
-        (ratio, active, mean, variance, *channel_fractions), ratio, final.state_sha256
+    mass_stability = 1.0 / (1.0 + abs(math.log(max(ratio, 1e-12))))
+    final_density = densities[-1]
+    peak = float(final_density.max(initial=0.0))
+    occupied_fraction = (
+        float(np.count_nonzero(final_density > peak * 0.01)) / final_density.size
+        if peak > 0.0
+        else 0.0
     )
+    spatial_compactness, final_center = _spatial_summary(final_density)
+    _, initial_center = _spatial_summary(densities[0])
+    center_displacement = _periodic_center_distance(initial_center, final_center)
+    normalized = tuple(_normalized_density(density) for density in densities)
+    temporal_activity = (
+        float(
+            np.mean(
+                [
+                    0.5 * np.abs(current - previous).sum()
+                    for previous, current in zip(
+                        normalized[:-1], normalized[1:], strict=True
+                    )
+                ]
+            )
+        )
+        if len(normalized) > 1
+        else 0.0
+    )
+    mean_density = float(final_density.mean())
+    coefficient = (
+        float(final_density.std()) / mean_density if mean_density > 0.0 else 0.0
+    )
+    density_contrast = coefficient / (1.0 + coefficient)
+    channel_balance = _normalized_channel_entropy(masses)
+    components = {
+        "mass_stability": mass_stability,
+        "occupied_fraction": occupied_fraction,
+        "spatial_compactness": spatial_compactness,
+        "temporal_activity": temporal_activity,
+        "center_displacement": center_displacement,
+        "density_contrast": density_contrast,
+        "channel_balance": channel_balance,
+    }
+    return Descriptor(
+        components,
+        ratio,
+        final.state_sha256,
+    )
+
+
+def _normalized_density(density: np.ndarray) -> np.ndarray:
+    total = float(density.sum())
+    return density / total if total > 0.0 else np.zeros_like(density)
+
+
+def _spatial_summary(density: np.ndarray) -> tuple[float, tuple[float, float]]:
+    weights = _normalized_density(density)
+    if not np.any(weights):
+        return 0.0, (0.0, 0.0)
+    row_weights = weights.sum(axis=1)
+    column_weights = weights.sum(axis=0)
+    row_phase = np.exp(2j * np.pi * np.arange(density.shape[0]) / density.shape[0])
+    column_phase = np.exp(2j * np.pi * np.arange(density.shape[1]) / density.shape[1])
+    row_resultant = np.sum(row_weights * row_phase)
+    column_resultant = np.sum(column_weights * column_phase)
+    compactness = float((abs(row_resultant) + abs(column_resultant)) / 2.0)
+    center = (
+        float(np.angle(row_resultant) / (2.0 * np.pi) % 1.0),
+        float(np.angle(column_resultant) / (2.0 * np.pi) % 1.0),
+    )
+    return min(1.0, max(0.0, compactness)), center
+
+
+def _periodic_center_distance(
+    start: tuple[float, float], end: tuple[float, float]
+) -> float:
+    offsets = [
+        min(abs(left - right), 1.0 - abs(left - right))
+        for left, right in zip(start, end, strict=True)
+    ]
+    return min(1.0, math.hypot(*offsets) / math.sqrt(0.5))
+
+
+def _normalized_channel_entropy(masses: np.ndarray) -> float:
+    total = float(masses.sum())
+    if total <= 0.0 or masses.size <= 1:
+        return 0.0
+    fractions = masses / total
+    positive = fractions[fractions > 0.0]
+    entropy = -float(np.sum(positive * np.log(positive)))
+    return min(1.0, max(0.0, entropy / math.log(masses.size)))
 
 
 def score_descriptor(
@@ -919,15 +1038,14 @@ def score_descriptor(
     stability = 1.0 / (
         1.0 + abs(math.log(max(descriptor.mass_persistence_ratio, 1e-12)))
     )
-    surprise = (
-        min(1.0, abs(descriptor.vector[3]) / (abs(descriptor.vector[2]) + 1e-12))
-        if len(descriptor.vector) > 3
-        else 0.0
-    )
-    visual_interest = (
-        min(1.0, descriptor.vector[1] * 8.0) * stability
-        if len(descriptor.vector) > 1
-        else 0.0
+    components = descriptor.components
+    surprise = components["temporal_activity"] * components["density_contrast"]
+    occupied_interest = min(1.0, components["occupied_fraction"] * 8.0)
+    visual_interest = stability * (
+        0.35 * components["temporal_activity"]
+        + 0.25 * components["spatial_compactness"]
+        + 0.20 * components["density_contrast"]
+        + 0.20 * occupied_interest
     )
     total = (
         steering.novelty
@@ -949,7 +1067,11 @@ def score_descriptor(
 def _distance(left: Sequence[float], right: Sequence[float]) -> float:
     if len(left) != len(right):
         raise ValueError("descriptor dimensions do not match")
-    return math.sqrt(sum((a - b) ** 2 for a, b in zip(left, right, strict=True)))
+    if not left:
+        return 0.0
+    return math.sqrt(
+        sum((a - b) ** 2 for a, b in zip(left, right, strict=True)) / len(left)
+    )
 
 
 def branch_genotype(
@@ -1006,7 +1128,7 @@ def run_expedition(
     spec: ExpeditionSpec,
     reference_case: str | Path,
     *,
-    mode: str = "novelty",
+    mode: str = "archive_guided",
     max_candidates: int | None = None,
     evaluator: Callable[[ExperimentSpec, Path, Path], Path] | None = None,
     initial_genotypes: Sequence[CandidateGenotype] = (),
@@ -1017,8 +1139,8 @@ def run_expedition(
     intended .agrun path and must return that exact path.  Its output is always
     re-read with ``read_run_artifact`` before scoring.
     """
-    if mode not in {"novelty", "random"}:
-        raise ValueError("mode must be novelty or random")
+    if mode not in {"archive_guided", "random"}:
+        raise ValueError("mode must be archive_guided or random")
     if max_candidates is not None and max_candidates < 0:
         raise ValueError("max_candidates must be non-negative")
     root = Path(workspace)
@@ -1105,7 +1227,7 @@ def benchmark_expedition(
     if "mode" in kwargs:
         raise ValueError("benchmark_expedition selects both modes itself")
     guided = run_expedition(
-        guided_workspace, spec, reference_case, mode="novelty", **kwargs
+        guided_workspace, spec, reference_case, mode="archive_guided", **kwargs
     )
     random = run_expedition(
         random_workspace, spec, reference_case, mode="random", **kwargs
@@ -1175,7 +1297,7 @@ def _run_steered_expedition(
     root = Path(workspace)
     checkpoint_path = root / "checkpoint.json"
     if checkpoint_path.exists():
-        checkpoint, archive = _load_workspace_state(root, spec, "novelty")
+        checkpoint, archive = _load_workspace_state(root, spec, "archive_guided")
         if checkpoint.completed != 1:
             raise ValueError(
                 "steered workspace must contain exactly its one seeded candidate"
@@ -1322,7 +1444,7 @@ def _next_genotype(
                 index * 32 + proposal,
             ),
             (parent.candidate_id,),
-            "novelty_mutation",
+            "archive_mutation",
         )
         for proposal in range(32)
     ]
@@ -1331,10 +1453,10 @@ def _next_genotype(
             random_genotype(
                 spec,
                 index * 32 + proposal,
-                stream="novelty_global",
+                stream="archive_global",
             ),
             (),
-            "novelty_global",
+            "archive_global",
         )
         for proposal in range(32)
     )
@@ -1478,7 +1600,10 @@ def _with_retained(record: ArchiveRecord, retained: bool) -> ArchiveRecord:
 
 
 def _cluster(descriptor: Descriptor) -> str:
-    return f"cluster-{int(descriptor.vector[0] * 4):02d}-{int(descriptor.vector[1] * 8):02d}"
+    return (
+        f"cluster-{int(descriptor.components['spatial_compactness'] * 4):02d}-"
+        f"{int(descriptor.components['temporal_activity'] * 8):02d}"
+    )
 
 
 def _bin(descriptor: Descriptor) -> str:
