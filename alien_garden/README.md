@@ -17,8 +17,10 @@ not share private implementation code.
 | Independent Python package and lockfile | Implemented |
 | Immutable world-state contract | Implemented |
 | Validated world configuration | Implemented |
-| Flow-Lenia reference equation | Planned next |
-| Known-creature parity fixtures | Planned next |
+| Flow-Lenia reference equation | Implemented in deterministic NumPy |
+| Alien Garden reference case | Implemented; frozen through step 512 |
+| Published-creature parity | Not yet established |
+| Raw two-channel frame export | Implemented |
 | ALife Lab artifact adapter | Planned after engine parity |
 | Automated creature discovery | Planned after replay works |
 | Resource ecology and localized inheritance | Research phase |
@@ -32,11 +34,30 @@ From this directory:
 uv sync
 uv run pytest
 uv run alien-garden info
+uv run python scripts/export_reference_frames.py
 ```
 
 The initial scaffold depends only on NumPy at runtime. GPU frameworks are not
-included yet; backend choices will follow measurements from the correct
-reference implementation.
+included yet; backend choices will follow measurements from the reference
+implementation.
+
+The frame export writes ignored files under `output/reference-creature-v0.1/`.
+Red shows channel 0 and cyan shows channel 1 using a declared linear scale. This
+is deliberately a plain scientific view, not the future cinematic renderer.
+
+## Current proof boundary
+
+The fixed `two_channel_teardrop_v0.1` case starts from seeded random matter and
+settles into a persistent localized loop. Its mass and hashes are checked at
+steps 0, 64, 128, 256, and 512. That supports deterministic replay and stable
+self-organization. It does not show reproduction, heredity, adaptation, or
+organism identity.
+
+The engine follows equations 1-7 in the published Flow-Lenia paper. It does not
+copy the authors' source repository, which currently lacks a license. Because
+the paper does not freeze every low-level numerical convention, official
+creature parity remains a separate future milestone. See
+`docs/reference_engine.md` for the exact boundary.
 
 ## Project shape
 

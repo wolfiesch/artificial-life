@@ -17,9 +17,14 @@ def main() -> int:
             {
                 "project": "Alien Garden",
                 "version": __version__,
-                "status": "isolated scaffold",
-                "implemented": ["world-state contract", "world configuration"],
-                "next": "deterministic NumPy Flow-Lenia reference engine",
+                "status": "deterministic reference engine",
+                "implemented": [
+                    "world-state contract",
+                    "radial kernels and growth mappings",
+                    "mass-conserving reintegration tracking",
+                    "fixed two-channel reference case",
+                ],
+                "next": "reference replay and scientifically neutral renderer",
             },
             indent=2,
         )

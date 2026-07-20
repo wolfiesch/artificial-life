@@ -29,8 +29,11 @@ A rendering change cannot be allowed to change the scientific trajectory.
 |---|---|---|
 | `contracts.py` | Immutable, hashed multi-channel world state | Implemented |
 | `flow_lenia/config.py` | Shared numerical world bounds | Implemented |
-| `flow_lenia/reference.py` | Readable NumPy source-of-truth equation | Next |
-| `flow_lenia/kernels.py` | Declared radial kernels and growth functions | Next |
+| `flow_lenia/reference.py` | Readable NumPy source-of-truth equation | Implemented |
+| `flow_lenia/kernels.py` | Declared radial kernels and growth functions | Implemented |
+| `flow_lenia/transport.py` | Periodic Sobel flow and mass-conserving transport | Implemented |
+| `reference_case.py` | Versioned fixed-case loader and hash milestones | Implemented |
+| `raw_preview.py` | Plain two-channel PNG inspection | Implemented |
 | `flow_lenia/backends/` | Measured optimized implementations | Later |
 | `discovery/` | Quality-diversity archive and semantic expeditions | Later |
 | `ecology/` | Resources, loss, consumption, and interventions | Later |
@@ -39,13 +42,15 @@ A rendering change cannot be allowed to change the scientific trajectory.
 
 ## Delivery order
 
-1. Reproduce canonical Flow-Lenia dynamics with a deterministic NumPy engine.
-2. Freeze known-creature parity cases and mass-conservation checks.
-3. Build replay and a scientifically neutral multi-channel renderer.
-4. Benchmark 128, 256, and 512 square worlds on the MacBook.
-5. Add an optimized backend only after parity and measurements.
-6. Add automated creature discovery.
-7. Introduce resources, environmental variation, and lineage experiments.
+1. Reproduce the published Flow-Lenia equations with a deterministic NumPy engine. Done.
+2. Freeze an independent Alien Garden case and mass-conservation checks. Done.
+3. Establish published-creature parity when a licensed fixture and complete
+   numerical conventions are available.
+4. Build replay and a scientifically neutral multi-channel renderer.
+5. Benchmark 128, 256, and 512 square worlds on the MacBook.
+6. Add an optimized backend only after parity and measurements.
+7. Add automated creature discovery.
+8. Introduce resources, environmental variation, and lineage experiments.
 
 The first engine should favor clarity over speed. An optimized backend is valid
 only when its saved trajectories remain within declared numerical tolerances of

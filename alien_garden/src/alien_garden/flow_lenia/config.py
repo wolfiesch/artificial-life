@@ -12,7 +12,7 @@ class FlowLeniaConfig:
     height: int = 128
     width: int = 128
     channels: int = 2
-    time_step: float = 0.1
+    time_step: float = 0.2
     kernel_radius: int = 13
     seed: int = 101
 

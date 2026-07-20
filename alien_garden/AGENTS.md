@@ -28,7 +28,9 @@ adaptive lineage evidence, not beauty alone.
 
 ## Current versus planned
 
-The state/configuration contracts and project shell exist now. The Flow-Lenia
-equation, renderer, discovery loop, ecology, lineage inference, and integration
-adapter are planned. Do not describe those as implemented until tests and saved
-evidence demonstrate them.
+The state/configuration contracts, NumPy reference equation, raw two-channel
+preview, and one Alien Garden reference pattern exist now. The reference case is
+an equation-faithful local baseline, not verified parity with an official
+published creature. Replay tooling, a cinematic renderer, discovery loop,
+ecology, lineage inference, and integration adapter remain planned. Do not
+describe those as implemented until tests and saved evidence demonstrate them.

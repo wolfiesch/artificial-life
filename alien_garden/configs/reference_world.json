@@ -1,22 +1,129 @@
 {
-  "schema_version": "alien-garden-world-config-v0.1",
-  "experiment_id": "flow_lenia_reference",
-  "engine": "flow_lenia",
-  "status": "engine_planned",
-  "seed": 101,
+  "schema_version": "alien-garden-flow-lenia-case-v0.1",
+  "case_id": "two_channel_teardrop_v0.1",
+  "status": "candidate_creature_reference",
+  "provenance": {
+    "equations": "Plantec et al., Flow-Lenia, arXiv:2212.07906, equations 1-7",
+    "parameter_origin": "Alien Garden deterministic random search seed 1014; not copied from the authors' unlicensed source repository",
+    "proof_boundary": "A persistent localized pattern is visible. Reproduction, heredity, adaptation, and organism identity are not established."
+  },
   "world": {
     "height": 128,
     "width": 128,
-    "channels": [
-      "organism_matter",
-      "renewable_resource"
-    ],
-    "time_step": 0.1,
+    "channels": 2,
+    "time_step": 0.2,
     "kernel_radius": 13
+  },
+  "initial_state": {
+    "kind": "centered_uniform_random_patch",
+    "seed": 101,
+    "patch_size": 40,
+    "amplitude": 0.45
+  },
+  "rule": {
+    "concentration_threshold": 1.0,
+    "concentration_power": 2.0,
+    "temperature": 0.65,
+    "kernels": [
+      {
+        "source_channel": 0,
+        "target_channel": 0,
+        "radius_scale": 0.63309060105482,
+        "ring_centers": [0.5719899364523483, 0.8342904378674336, 0.9137677379504401],
+        "ring_weights": [0.5846846654422613, 0.3480188970635774, 0.866828343105301],
+        "ring_widths": [0.16949566269364086, 0.15688011720188444, 0.15330666109035268],
+        "growth_center": 0.3026745793385355,
+        "growth_width": 0.07848131741269679,
+        "growth_weight": 0.4708499548227583
+      },
+      {
+        "source_channel": 0,
+        "target_channel": 0,
+        "radius_scale": 0.6916219304966036,
+        "ring_centers": [0.5830906287682017, 0.23444091396814312, 0.5277513766265352],
+        "ring_weights": [0.9578001754367403, 0.5947588279304146, 0.5216952343959413],
+        "ring_widths": [0.23943234322492649, 0.09871437723322847, 0.1821175762942576],
+        "growth_center": 0.1599076147015904,
+        "growth_width": 0.13599025383531144,
+        "growth_weight": 0.696732449397413
+      },
+      {
+        "source_channel": 0,
+        "target_channel": 1,
+        "radius_scale": 0.35421732426466834,
+        "ring_centers": [0.2514363620318516, 0.24804426088442555, 0.3080585477055695],
+        "ring_weights": [0.5262797945379789, 0.6687713888022319, 0.5287611490403622],
+        "ring_widths": [0.0624972442524003, 0.1826747853586777, 0.10075464964917472],
+        "growth_center": 0.3694890936631442,
+        "growth_width": 0.12453652144035107,
+        "growth_weight": 0.7460235186084497
+      },
+      {
+        "source_channel": 0,
+        "target_channel": 1,
+        "radius_scale": 0.6548539002161691,
+        "ring_centers": [0.4839650237747507, 0.8982993688124131, 0.5485286109532359],
+        "ring_weights": [0.3340872075289736, 0.7421849202913289, 0.9006538365727917],
+        "ring_widths": [0.06836554625811, 0.14136781347840682, 0.23131835950600696],
+        "growth_center": 0.2985270989595063,
+        "growth_width": 0.06030649811442824,
+        "growth_weight": 0.3049748338664431
+      },
+      {
+        "source_channel": 1,
+        "target_channel": 0,
+        "radius_scale": 0.8131656037990964,
+        "ring_centers": [0.852348996085897, 0.808404100739317, 0.6805295698699848],
+        "ring_weights": [0.33442380188816134, 0.3600594277888679, 0.7440288291526312],
+        "ring_widths": [0.09123795442805985, 0.22192616805193724, 0.11350669500968284],
+        "growth_center": 0.12197864895859271,
+        "growth_width": 0.02659909042529638,
+        "growth_weight": 0.2771341599290483
+      },
+      {
+        "source_channel": 1,
+        "target_channel": 0,
+        "radius_scale": 0.5505360908341133,
+        "ring_centers": [0.12895557928530357, 0.346635640754926, 0.6219383591037604],
+        "ring_weights": [0.6693979060567079, 0.5500233021628497, 0.7491545495106925],
+        "ring_widths": [0.18794368985874668, 0.22891258105581572, 0.06914289016514069],
+        "growth_center": 0.30722893669441514,
+        "growth_width": 0.07733283656223237,
+        "growth_weight": 0.8241566359064713
+      },
+      {
+        "source_channel": 1,
+        "target_channel": 1,
+        "radius_scale": 0.7209216828564832,
+        "ring_centers": [0.21690667810902853, 0.8685976024270912, 0.7192667055122072],
+        "ring_weights": [0.2908707588848522, 0.21166150371551662, 0.6767170494384971],
+        "ring_widths": [0.10437727543596942, 0.22973809891128216, 0.11224063830505515],
+        "growth_center": 0.13601996847846723,
+        "growth_width": 0.1241632812971323,
+        "growth_weight": 0.7172893658000093
+      },
+      {
+        "source_channel": 1,
+        "target_channel": 1,
+        "radius_scale": 0.3601653626523468,
+        "ring_centers": [0.34095824871790825, 0.5282555543820081, 0.7866132026499414],
+        "ring_weights": [0.9986320210374929, 0.2025236822921307, 0.716074513002199],
+        "ring_widths": [0.08440344595033925, 0.19193954296800544, 0.04859396577384923],
+        "growth_center": 0.2942272721991892,
+        "growth_width": 0.049574580121665754,
+        "growth_weight": 0.2630955225507067
+      }
+    ]
   },
   "run": {
     "steps": 512,
-    "save_every": 1
-  },
-  "notes": "World-level scaffold only. Creature kernels and update rules will be frozen with the reference-engine sprint."
+    "checkpoints": [0, 64, 128, 256, 512],
+    "expected_sha256": {
+      "0": "82cdb586563548f06d966004ad7deb5b4767ed80c040e5d35be008bc9f9d350d",
+      "64": "784205ab61df6ae3a4447454c08b10203483bd0b776ed4bc88310083df446930",
+      "128": "b54863ef0dbaf06cac05ec0b0d2c94545a1995a413570afee4b878de1d78bc78",
+      "256": "905491352621fb6bc64b93f7ca2b30341bfe02cff805484b0f5b94bad54b575b",
+      "512": "8831d0d163911860aa5b41b1fd08cea3fc4578e9c9c582a4a38fd1e64eb3e5fe"
+    }
+  }
 }

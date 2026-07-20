@@ -10,6 +10,7 @@ def test_reference_world_configuration_is_valid() -> None:
 
     assert (config.height, config.width) == (128, 128)
     assert config.channels == 2
+    assert config.time_step == 0.2
     assert config.seed == 101
 
 
