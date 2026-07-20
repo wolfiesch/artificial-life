@@ -151,7 +151,8 @@ trajectories are generated or inspected.
 ## Completion criteria
 
 The large goal is complete only when every item below has current, saved
-evidence:
+evidence. The live requirement-by-requirement ledger is
+`docs/cross_system_causal_completion_audit_v0.1.md`:
 
 1. A versioned paired declaration and evaluator work for at least one EvoGrid
    pair type and one Alien Garden pair type through `.alifetraj`, without
