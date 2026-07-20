@@ -14,7 +14,7 @@ deterministic Flow-Lenia reference engine
                  +--> immutable scientific trajectory
                  |              |
                  |              +--> hashes, mass accounting, events
-                 |              +--> future ALife Lab artifact bridge
+                 |              +--> versioned ALife Lab artifact bridge
                  |
                  +--> visual renderer
                                 |
@@ -40,7 +40,29 @@ scientific state   events       reconciled resources
      +--> replay viewer
 ```
 
-## Planned components
+The discovery and visual surface consume the same immutable run artifacts:
+
+```text
+versioned expedition spec
+          |
+          v
+resumable guided or random search
+          |
+          +--> checkpoint + bounded retained archive
+                              |
+                              +--> static searchable explorer
+                              |       |
+                              |       +--> binary replay microscope
+                              |       +--> branch/remix request JSON
+                              |
+                              +--> deterministic offline tour capture
+```
+
+Search state, scientific state, and visual state remain separate. The browser
+can alter palettes, channel ramps, overlays, camera framing, and tours without
+writing back to a simulation artifact.
+
+## Components
 
 | Component | Responsibility | Status |
 |---|---|---|
@@ -57,12 +79,15 @@ scientific state   events       reconciled resources
 | `experiments.py` | Canonical specs, run identities, named RNG streams, interventions | Implemented |
 | `accounting.py` | Deterministic events and reconciled resource ledgers | Implemented |
 | `run_artifact.py` | Strict `.agrun` evidence container and manual promotion | Implemented |
-| `experiment_runner.py` | Reference-backed deterministic experiment execution | Implemented |
+| `experiment_runner.py` | Backend-selectable deterministic experiment execution | Implemented |
+| `flow_lenia/optimized.py` | Faster NumPy backend with reference parity coverage | Implemented |
 | `batch.py` | Resumable matched-seed cohort execution | Implemented |
-| `flow_lenia/backends/` | Measured optimized implementations | Later |
-| `discovery/` | Quality-diversity archive and semantic expeditions | Later |
-| `ecology/` | Resource fields and feedback into simulated dynamics | Later |
-| `rendering/` | Visually rich but scientifically neutral display | Later |
+| `exploration.py` | Resumable novelty-guided/random expeditions, bounded archive, branch/remix provenance | Implemented v0.1 |
+| `exploration_benchmark.py` | Equal-budget descriptive search comparison | Implemented v0.1 |
+| `explorer.py` and `explorer_assets/` | No-clobber searchable archive and interactive cinematic microscope | Implemented v0.1 |
+| `capture.py` | Versioned tours and deterministic offline PNG capture | Implemented v0.1 |
+| `ecology.py` | Resource fields, declared equations, and scientific metrics | Implemented v0.1 |
+| Localized inherited rules and lineage inference | Organism identity, reproduction, heredity, and ancestry | Later |
 | `integration.py` and `integration/` | Versioned artifact-only trajectory exchange | Implemented v0.1 |
 
 ## Delivery order
@@ -74,9 +99,10 @@ scientific state   events       reconciled resources
 4. Build artifact replay and a scientifically neutral multi-channel viewer. Done.
 5. Benchmark 128, 256, and 512 square worlds on the MacBook. Done.
 6. Add the versioned experiment spine and matched-seed smoke cohort. Done.
-7. Add an optimized backend only after measurements and reference parity tests.
-8. Add automated creature discovery.
-9. Introduce resource feedback, environmental variation, and lineage experiments.
+7. Add an optimized backend only after measurements and reference parity tests. Done.
+8. Add automated candidate discovery, cinematic exploration, and capture. Done for v0.1.
+9. Expand resource feedback and environmental variation, then validate organism
+   identity before lineage experiments.
 
 The first engine should favor clarity over speed. An optimized backend is valid
 only when its saved trajectories remain within declared numerical tolerances of

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alien Garden — Expedition Explorer</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="topbar" id="topbar">
+        <div class="brand">
+          <h1>Alien Garden</h1>
+          <p class="subtitle">Expedition explorer · cinematic microscope</p>
+        </div>
+        <dl class="expedition-meta" id="expedition-meta" aria-label="Expedition metadata"></dl>
+        <div class="topbar-actions">
+          <button id="back-to-archive" type="button" hidden>&larr; Archive</button>
+          <button id="toggle-chrome" type="button" hidden aria-pressed="false">Hide interface</button>
+        </div>
+      </header>
+
+      <p id="support-notices" class="support-notices" role="status" hidden></p>
+      <p id="sr-announcer" class="sr-only" aria-live="polite"></p>
+
+      <main id="gallery-view" class="gallery-view" aria-label="Discovery archive">
+        <section id="archive-status" class="archive-status" role="status">
+          <p>Loading expedition archive&hellip;</p>
+        </section>
+
+        <section id="filters" class="filters" aria-label="Archive filters" hidden>
+          <div class="filter-row">
+            <label class="search-field">Search
+              <input id="search" type="search" autocomplete="off"
+                     placeholder="id, cluster, bin, seed, parameter&hellip;"
+                     aria-label="Full-text search over discoveries">
+            </label>
+            <label class="sort-field">Sort
+              <select id="sort" aria-label="Sort discoveries">
+                <option value="composite">Composite &darr;</option>
+                <option value="novelty">Novelty &darr;</option>
+                <option value="diversity">Diversity &darr;</option>
+                <option value="stability">Stability &darr;</option>
+                <option value="surprise">Surprise &darr;</option>
+                <option value="visual_interest">Visual interest &darr;</option>
+                <option value="generation-asc">Generation &uarr;</option>
+                <option value="generation-desc">Generation &darr;</option>
+                <option value="id">Identifier A&ndash;Z</option>
+              </select>
+            </label>
+            <label class="bookmarked-only">
+              <input id="bookmarked-only" type="checkbox"> Bookmarked only
+            </label>
+            <button id="reset-filters" type="button">Reset filters</button>
+          </div>
+          <div id="cluster-chips" class="cluster-chips" role="group" aria-label="Filter by cluster"></div>
+          <details class="score-filters">
+            <summary>Score thresholds</summary>
+            <div id="score-filters-body" class="score-filters-body"></div>
+          </details>
+          <details class="score-filters">
+            <summary>Next expedition steering</summary>
+            <p class="panel-note">Edit parameter ranges and search priorities, then export a resumable expedition specification.</p>
+            <div id="range-editors" class="steering-editors"></div>
+            <div id="weight-editors" class="steering-editors"></div>
+            <button id="steering-export" type="button">Export expedition JSON</button>
+          </details>
+        </section>
+
+        <p id="result-count" class="result-count" role="status"></p>
+        <ul id="card-grid" class="card-grid"></ul>
+
+        <section id="empty-state" class="empty-state" hidden>
+          <h2>No discoveries match</h2>
+          <p>The current filters exclude every candidate in this archive.</p>
+          <button id="empty-reset" type="button">Reset filters</button>
+        </section>
+      </main>
+
+      <main id="microscope-view" class="microscope-view" aria-label="Cinematic microscope" hidden>
+        <div class="stage-row">
+          <div class="stage-wrap" id="stage-wrap">
+            <canvas id="stage" tabindex="0" role="img"
+                    aria-label="Matter field microscope canvas. Use arrow keys to step frames, plus and minus to zoom, W A S D to pan."></canvas>
+            <p id="stage-overlay" class="stage-overlay" role="status" hidden></p>
+            <p id="stage-hud" class="stage-hud" aria-hidden="true"></p>
+            <p id="probe-readout" class="probe-readout" aria-hidden="true" hidden></p>
+          </div>
+
+          <aside class="console" aria-label="Microscope console">
+            <details class="panel" id="panel-candidate" open>
+              <summary>Candidate</summary>
+              <div class="panel-body">
+                <div class="candidate-head">
+                  <code id="candidate-id" class="candidate-id">&mdash;</code>
+                  <button id="candidate-bookmark" type="button" class="bookmark-button"
+                          aria-pressed="false" aria-label="Bookmark this candidate">&#9734;</button>
+                </div>
+                <dl class="candidate-facts" id="candidate-facts"></dl>
+                <div id="candidate-scores" class="candidate-scores"></div>
+                <details class="sub-panel">
+                  <summary>Parameters</summary>
+                  <pre id="candidate-parameters" class="code-block"></pre>
+                </details>
+                <details class="sub-panel">
+                  <summary>Replay provenance</summary>
+                  <dl id="candidate-provenance" class="kv-list"></dl>
+                </details>
+              </div>
+            </details>
+
+            <details class="panel" id="panel-display">
+              <summary>Display &amp; channels</summary>
+              <div class="panel-body">
+                <label class="field-row">Palette
+                  <select id="palette-select" aria-label="Channel palette">
+                    <option value="aurora">Aurora</option>
+                    <option value="ember">Ember</option>
+                    <option value="abyss">Abyss</option>
+                    <option value="mono">Mono</option>
+                  </select>
+                </label>
+                <label class="field-row">Exposure
+                  <input id="exposure" type="range" min="0.25" max="4" step="0.05" value="1"
+                         aria-label="Exposure">
+                  <output id="exposure-value" for="exposure">1.00&times;</output>
+                </label>
+                <div id="channel-controls" class="channel-controls" role="group" aria-label="Channel visibility and ramps"></div>
+                <fieldset class="overlay-controls">
+                  <legend>Overlays</legend>
+                  <label class="field-row">
+                    <input id="resources-toggle" type="checkbox"> Resource fields
+                  </label>
+                  <label class="field-row">Resource opacity
+                    <input id="resources-opacity" type="range" min="0.05" max="1" step="0.05" value="0.45"
+                           aria-label="Resource overlay opacity">
+                  </label>
+                  <label class="field-row">
+                    <input id="grid-toggle" type="checkbox"> Density grid
+                  </label>
+                  <label class="field-row">
+                    <input id="probe-toggle" type="checkbox" checked> Probe
+                  </label>
+                </fieldset>
+              </div>
+            </details>
+
+            <details class="panel" id="panel-diagnostics">
+              <summary>Diagnostics</summary>
+              <div class="panel-body">
+                <dl id="diagnostics-list" class="kv-list"></dl>
+                <details class="sub-panel">
+                  <summary>Rule &amp; kernel metadata</summary>
+                  <pre id="rule-metadata" class="code-block"></pre>
+                </details>
+              </div>
+            </details>
+
+            <details class="panel" id="panel-camera">
+              <summary>Camera</summary>
+              <div class="panel-body">
+                <dl class="kv-list">
+                  <div><dt>Center</dt><dd id="camera-center">&mdash;</dd></div>
+                  <div><dt>Zoom</dt><dd id="camera-zoom">&mdash;</dd></div>
+                </dl>
+                <div class="button-row">
+                  <button id="zoom-out" type="button" aria-label="Zoom out">&minus;</button>
+                  <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+                  <button id="camera-focus" type="button">Focus on matter</button>
+                  <button id="camera-reset" type="button">Reset view</button>
+                </div>
+                <p class="panel-note">Drag to pan, scroll or pinch to zoom. Keyboard: W A S D pan, +/&minus; zoom, 0 reset, F focus.</p>
+              </div>
+            </details>
+
+            <details class="panel" id="panel-shots">
+              <summary>Shots &amp; tour</summary>
+              <div class="panel-body">
+                <div class="tour-settings">
+                  <label class="field-row">Title
+                    <input id="tour-title" type="text" value="Untitled tour" autocomplete="off">
+                  </label>
+                  <label class="field-row">FPS
+                    <input id="tour-fps" type="number" min="1" max="120" step="1" value="30">
+                  </label>
+                  <label class="field-row">Width
+                    <input id="tour-width" type="number" min="64" max="3840" step="1" value="1920">
+                  </label>
+                  <label class="field-row">Height
+                    <input id="tour-height" type="number" min="64" max="2160" step="1" value="1080">
+                  </label>
+                  <label class="field-row">Transition frames
+                    <input id="tour-transition" type="number" min="0" max="600" step="1" value="24">
+                  </label>
+                </div>
+                <div class="button-row">
+                  <button id="shot-add" type="button">Add shot from view</button>
+                  <button id="tour-play" type="button" disabled>Play tour</button>
+                </div>
+                <label class="field-row">
+                  <input id="tour-hide-chrome" type="checkbox" checked> Hide interface during tour
+                </label>
+                <ol id="shot-list" class="shot-list" aria-label="Tour shots"></ol>
+                <p id="shot-empty" class="panel-note">No shots yet. Frame a view, then add a shot. Two or more shots make a tour.</p>
+                <div class="button-row">
+                  <button id="tour-export" type="button" disabled>Export tour JSON</button>
+                  <label class="import-label">
+                    Import tour JSON
+                    <input id="tour-import" type="file" accept="application/json,.json" class="sr-only">
+                  </label>
+                </div>
+                <div class="button-row">
+                  <button id="export-png" type="button">Export PNG still</button>
+                  <button id="record-tour" type="button" disabled>Record tour (real-time)</button>
+                </div>
+                <p id="record-note" class="panel-note"></p>
+                <p id="tour-status" class="panel-status" role="status"></p>
+              </div>
+            </details>
+
+            <details class="panel" id="panel-branch">
+              <summary>Branch &amp; remix</summary>
+              <div class="panel-body">
+                <fieldset class="branch-mode">
+                  <legend>Request mode</legend>
+                  <label><input type="radio" name="branch-mode" value="branch" checked> Branch from this candidate</label>
+                  <label><input type="radio" name="branch-mode" value="remix"> Remix with a second parent</label>
+                </fieldset>
+                <label class="field-row" id="remix-parent-row" hidden>Second parent
+                  <select id="remix-parent"></select>
+                </label>
+                <label class="field-row">Seed
+                  <input id="branch-seed" type="number" min="0" step="1">
+                </label>
+                <div id="branch-parameters" class="steering-editors"></div>
+                <button id="branch-download" type="button">Download request JSON</button>
+                <p class="panel-note">The request captures candidate identity, parents, seed, and parameters for the expedition backend. It does not run anything by itself.</p>
+                <p id="branch-status" class="panel-status" role="status"></p>
+              </div>
+            </details>
+
+            <details class="panel" id="panel-help">
+              <summary>Keyboard &amp; touch</summary>
+              <div class="panel-body">
+                <dl class="kv-list help-list">
+                  <div><dt>&larr; / &rarr;</dt><dd>Previous / next frame</dd></div>
+                  <div><dt>Shift + &larr; / &rarr;</dt><dd>Jump ten frames</dd></div>
+                  <div><dt>Space</dt><dd>Play / pause</dd></div>
+                  <div><dt>W A S D</dt><dd>Pan camera</dd></div>
+                  <div><dt>+ / &minus;</dt><dd>Zoom</dd></div>
+                  <div><dt>0</dt><dd>Reset view</dd></div>
+                  <div><dt>F</dt><dd>Focus on matter</dd></div>
+                  <div><dt>G</dt><dd>Toggle density grid</dd></div>
+                  <div><dt>R</dt><dd>Toggle resource overlay</dd></div>
+                  <div><dt>B</dt><dd>Toggle bookmark</dd></div>
+                  <div><dt>H</dt><dd>Hide / show interface</dd></div>
+                  <div><dt>E</dt><dd>Export PNG still</dd></div>
+                  <div><dt>Esc</dt><dd>Show interface / back to archive</dd></div>
+                </dl>
+                <p class="panel-note">Touch: drag to pan, pinch to zoom, tap a card to open the microscope.</p>
+              </div>
+            </details>
+          </aside>
+        </div>
+
+        <section class="transport" aria-label="Replay controls">
+          <div class="playback-controls">
+            <button id="previous" type="button" aria-label="Previous frame">&#9664;</button>
+            <button id="play" type="button" aria-label="Play replay">&#9654;</button>
+            <button id="next" type="button" aria-label="Next frame">&#9654;&#9654;</button>
+          </div>
+          <label class="scrub-field">
+            <span class="sr-only">Scrub frames</span>
+            <input id="scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Scrub frames">
+          </label>
+          <p class="step-readout">Step <strong id="step-number">&mdash;</strong>
+            <span id="frame-count" class="frame-count"></span></p>
+          <label class="speed-control">Speed
+            <select id="speed" aria-label="Playback speed">
+              <option value="0.25">0.25&times;</option>
+              <option value="0.5">0.5&times;</option>
+              <option value="1" selected>1&times;</option>
+              <option value="2">2&times;</option>
+              <option value="4">4&times;</option>
+              <option value="8">8&times;</option>
+            </select>
+          </label>
+        </section>
+      </main>
+
+      <button id="chrome-restore" type="button" class="chrome-restore" hidden>Show interface</button>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

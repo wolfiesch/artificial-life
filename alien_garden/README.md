@@ -28,9 +28,14 @@ do not share private implementation code.
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
+| Resumable novelty-guided and random discovery expeditions | Implemented v0.1 |
+| Deterministic branch and remix requests with parent provenance | Implemented v0.1 |
+| Searchable static archive and interactive cinematic microscope | Implemented v0.1 |
+| Deterministic offline PNG tour renderer and real-time browser recording | Implemented v0.1 |
+| Equal-budget guided-versus-random benchmark report | Implemented; descriptive quality evidence only |
 | Neutral `.alifetraj` exporter and metric-project adapter | Implemented v0.1 |
-| Automated creature discovery | Planned after the experiment spine |
-| Resource ecology claims, lineage, inheritance, adaptation, and evolution | Not implemented |
+| Automated creature discovery | Implemented v0.1; discoveries remain pattern candidates |
+| Resource ecology claims, organism identity, lineage, inheritance, adaptation, and evolution | Not established |
 | Neural appearance decoder | Stretch phase |
 
 ## Local setup
@@ -55,13 +60,94 @@ uv run alien-garden promote-run 'path/to/run.agrun' \
   --evidence-ref 'inspection:reference'
 ```
 
-The initial scaffold depends only on NumPy at runtime. GPU frameworks are not
-included yet; backend choices will follow measurements from the reference
-implementation.
+### Discovery expedition
+
+Run a bounded search, checkpoint after every completed candidate, and publish
+the retained archive as a static explorer:
+
+```bash
+uv run alien-garden explore \
+  --config configs/default_expedition.json \
+  --workspace artifacts/default-expedition \
+  --max-candidates 24 \
+  --site output/default-expedition
+cd output
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8765/default-expedition/`. Repeating the `explore`
+command with the same workspace resumes from its immutable checkpoint. Omit
+`--max-candidates` to run through the specification's complete budget. The
+explorer offers full-text search, score and cluster filters, bookmarks, channel
+ramps, resource overlays, diagnostics, pan and zoom, tour composition, PNG
+stills, and exact branch/remix request downloads.
+
+To republish an existing workspace without rerunning it:
+
+```bash
+uv run alien-garden build-explorer artifacts/default-expedition \
+  --output output/default-expedition
+```
+
+Explorer and capture destinations are no-clobber. Choose a new destination
+rather than silently replacing a scientific or visual artifact.
+
+### Human steering and cinematic capture
+
+Download a branch or remix request from the microscope, then start its child
+expedition while preserving parent identity:
+
+```bash
+uv run alien-garden steer-expedition branch-request.json \
+  --source-archive artifacts/default-expedition/archive.json \
+  --workspace artifacts/default-expedition-branch
+```
+
+Browser recording produces a convenient real-time WebM when the browser
+supports `MediaRecorder`. Evidence-bearing capture uses the exported tour JSON
+and deterministic offline PNG rendering:
+
+```bash
+uv run alien-garden capture-tour 'path/to/run.agrun' \
+  --tour alien-garden-tour.json \
+  --output output/cinematic-tour
+```
+
+### Honest search comparison
+
+The paired benchmark gives novelty-guided and independently seeded random
+search the same candidate budget:
+
+```bash
+uv run alien-garden benchmark-explorer \
+  --config configs/default_expedition.json \
+  --reference-case configs/reference_world.json \
+  --output artifacts/explorer-benchmark \
+  --max-candidates 24
+```
+
+`benchmark.json` records an exact execution-source tree hash, source and run
+provenance, environment, build mode, iteration count, timeout policy, archive
+hashes, raw search timing, archive-quality summaries, and validated artifact
+counts. It persists one scientific rerun comparison and one representative
+640x360 PNG, then records their hashes alongside repeated offline-render
+timing, retained-artifact bytes, the process RSS high-water mark, and capture
+bounds.
+The strategies execute sequentially with uncontrolled cache state, so timing is
+descriptive and supports neither a strategy performance claim nor a
+cross-machine renderer claim. Browser interaction latency is outside this
+benchmark. Search-quality results remain evidence from the declared budget,
+not proof of open-ended discovery.
+
+The runtime depends only on NumPy. Scientific reference runs use
+`numpy_reference`; discovery expeditions use the parity-tested
+`numpy_optimized` backend while preserving the same run-artifact contract.
+GPU frameworks remain outside the source-of-truth path.
 
 The frame export writes ignored files under `output/reference-creature-v0.1/`.
 Red shows channel 0 and cyan shows channel 1 using a declared linear scale. This
-is deliberately a plain scientific view, not the future cinematic renderer.
+is deliberately a plain scientific view; expedition artifacts use the separate
+cinematic explorer and offline capture pipeline.
 
 The replay viewer accepts validated `.agtraj` and `.agrun` artifacts. It writes
 ignored files under `output/replay-viewer/`. Serve the `output/` directory

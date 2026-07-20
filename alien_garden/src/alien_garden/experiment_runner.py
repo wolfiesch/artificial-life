@@ -15,7 +15,11 @@ from .ecology import (
     load_metric_declaration,
 )
 from .experiments import ExperimentSpec, InterventionKind, InterventionSpec
-from .flow_lenia import ReferenceFlowLenia, seeded_patch_state
+from .flow_lenia import (
+    OptimizedNumpyFlowLenia,
+    ReferenceFlowLenia,
+    seeded_patch_state,
+)
 from .provenance import RunProvenance, capture_run_provenance
 from .reference_case import load_reference_case
 from .run_artifact import RunArtifact, create_run_artifact
@@ -29,11 +33,20 @@ def execute_experiment(
     provenance: RunProvenance | None = None,
     metric_declaration: MetricDeclaration | None = None,
     metric_declaration_path: str | Path | None = None,
+    backend: str = "numpy_reference",
 ) -> RunArtifact:
     """Execute matter and its declared scientific resource field deterministically."""
 
     if metric_declaration is not None and metric_declaration_path is not None:
         raise ValueError("provide either a metric declaration or its path, not both")
+    engines = {
+        "numpy_reference": ReferenceFlowLenia,
+        "numpy_optimized": OptimizedNumpyFlowLenia,
+    }
+    if backend not in engines:
+        raise ValueError(f"unsupported Flow-Lenia backend: {backend}")
+    if provenance is not None and provenance.backend != backend:
+        raise ValueError("declared provenance backend does not match execution backend")
     declaration = metric_declaration or (
         load_metric_declaration(metric_declaration_path)
         if metric_declaration_path is not None
@@ -42,14 +55,18 @@ def execute_experiment(
     source = Path(case_path)
     case_document = source.read_bytes()
     if hashlib.sha256(case_document).hexdigest() != spec.case_sha256:
-        raise ValueError("case document hash does not match the experiment specification")
+        raise ValueError(
+            "case document hash does not match the experiment specification"
+        )
     case = load_reference_case(source)
     if case.identifier != spec.case_id:
         raise ValueError("case_id does not match the experiment specification")
 
     config = replace(case.config, seed=spec.named_rng.seed_for("initialization"))
-    engine = ReferenceFlowLenia(config, case.rule)
-    state = seeded_patch_state(config, patch_size=case.patch_size, amplitude=case.initial_amplitude)
+    engine = engines[backend](config, case.rule)
+    state = seeded_patch_state(
+        config, patch_size=case.patch_size, amplitude=case.initial_amplitude
+    )
     dynamics = ResourceDynamics(spec.ecology, (config.height, config.width))
     resource = dynamics.initial_state()
     tracker = ResourceTracker(spec.run_id)
@@ -76,7 +93,9 @@ def execute_experiment(
             (InterventionKind.RESOURCE_LOSS, equation.loss_total),
         ):
             if amount > 0:
-                tracker.apply(InterventionSpec(step, kind, spec.ecology.resource, amount))
+                tracker.apply(
+                    InterventionSpec(step, kind, spec.ecology.resource, amount)
+                )
         state = dynamics.coupled_matter(engine.step(state), consumption)
         for intervention in scheduled.get(step, ()):
             tracker.apply(intervention)
@@ -86,6 +105,8 @@ def execute_experiment(
 
     root = Path(project_root) if project_root is not None else Path(__file__).parents[2]
     captured = provenance or capture_run_provenance(spec.run_id, root)
+    if provenance is None:
+        captured = replace(captured, backend=backend)
     states = tuple(checkpoints)
     return create_run_artifact(
         spec=spec,

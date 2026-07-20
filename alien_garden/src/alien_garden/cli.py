@@ -9,7 +9,20 @@ from pathlib import Path
 
 from . import __version__
 from .batch import run_matched_cohort
+from .capture import default_tour, load_tour, render_offline_tour
 from .evidence import EvidenceLevel
+from .exploration import (
+    BranchRequest,
+    RemixRequest,
+    load_archive,
+    load_expedition_spec,
+    run_branch_expedition,
+    run_expedition,
+    run_random_baseline,
+    run_remix_expedition,
+)
+from .exploration_benchmark import run_benchmark
+from .explorer import build_explorer_site
 from .integration import export_run_artifact
 from .observatory import build_candidate_archive
 from .qualification import run_cross_system_qualification_cohort
@@ -50,6 +63,86 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=_project_path("output/replay-viewer"),
     )
+    capture = subparsers.add_parser(
+        "capture-tour",
+        help="render a deterministic offline cinematic PNG sequence from a run",
+    )
+    capture.add_argument("artifact", type=Path)
+    capture.add_argument(
+        "--tour",
+        type=Path,
+        help="canonical cinematic tour JSON; defaults to a generated three-shot tour",
+    )
+    capture.add_argument("--output", type=Path, required=True)
+
+    explore = subparsers.add_parser(
+        "explore",
+        help="run or resume a bounded autonomous Flow-Lenia expedition",
+    )
+    explore.add_argument(
+        "--config",
+        type=Path,
+        default=_project_path("configs/default_expedition.json"),
+    )
+    explore.add_argument(
+        "--reference-case",
+        type=Path,
+        default=_project_path("configs/reference_world.json"),
+    )
+    explore.add_argument(
+        "--workspace",
+        type=Path,
+        default=_project_path("artifacts/default-expedition"),
+    )
+    explore.add_argument("--strategy", choices=("novelty", "random"), default="novelty")
+    explore.add_argument("--max-candidates", type=int)
+    explore.add_argument(
+        "--site",
+        type=Path,
+        help="also publish the current retained archive as a static explorer",
+    )
+
+    build_explorer = subparsers.add_parser(
+        "build-explorer",
+        help="build a static expedition gallery and cinematic microscope",
+    )
+    build_explorer.add_argument("workspace", type=Path)
+    build_explorer.add_argument("--output", type=Path, required=True)
+
+    steer = subparsers.add_parser(
+        "steer-expedition",
+        help="start or recover a branch/remix expedition from downloaded request JSON",
+    )
+    steer.add_argument("request", type=Path)
+    steer.add_argument("--source-archive", type=Path, required=True)
+    steer.add_argument("--workspace", type=Path, required=True)
+    steer.add_argument(
+        "--config",
+        type=Path,
+        default=_project_path("configs/default_expedition.json"),
+    )
+    steer.add_argument(
+        "--reference-case",
+        type=Path,
+        default=_project_path("configs/reference_world.json"),
+    )
+
+    benchmark = subparsers.add_parser(
+        "benchmark-explorer",
+        help="compare novelty-guided and random search at equal evaluation budgets",
+    )
+    benchmark.add_argument(
+        "--config",
+        type=Path,
+        default=_project_path("configs/default_expedition.json"),
+    )
+    benchmark.add_argument(
+        "--reference-case",
+        type=Path,
+        default=_project_path("configs/reference_world.json"),
+    )
+    benchmark.add_argument("--output", type=Path, required=True)
+    benchmark.add_argument("--max-candidates", type=int)
 
     cohort = subparsers.add_parser(
         "run-cohort", help="run or resume a declared matched-seed cohort"
@@ -68,9 +161,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     index_cohort.add_argument("summary", nargs="+", type=Path)
     index_cohort.add_argument("--output", type=Path, required=True)
-    index_cohort.add_argument(
-        "--project-root", type=Path, default=_project_path(".")
-    )
+    index_cohort.add_argument("--project-root", type=Path, default=_project_path("."))
 
     inspect_run = subparsers.add_parser(
         "inspect-run", help="validate and summarize a strict .agrun artifact"
@@ -139,6 +230,94 @@ def main(argv: list[str] | None = None) -> int:
                 "backend": artifact.manifest["backend"],
                 "frames": artifact.manifest["frames"],
             }
+        elif command == "explore":
+            spec = load_expedition_spec(arguments.config)
+            runner = (
+                run_expedition
+                if arguments.strategy == "novelty"
+                else run_random_baseline
+            )
+            archive = runner(
+                arguments.workspace,
+                spec,
+                arguments.reference_case,
+                max_candidates=arguments.max_candidates,
+            )
+            site = (
+                build_explorer_site(arguments.workspace, arguments.site)
+                if arguments.site is not None
+                else None
+            )
+            payload = {
+                "workspace": str(arguments.workspace.resolve()),
+                "archive": str((arguments.workspace / "archive.json").resolve()),
+                "expedition_id": archive.expedition_id,
+                "strategy": archive.strategy,
+                "evaluated": archive.evaluated_count,
+                "budget": spec.budget,
+                "retained": len(archive.records),
+                "complete": archive.evaluated_count == spec.budget,
+                "site": None if site is None else str(site.resolve()),
+            }
+        elif command == "build-explorer":
+            path = build_explorer_site(
+                arguments.workspace,
+                arguments.output,
+            )
+            payload = {
+                "explorer": str(path.resolve()),
+                "open": f"http://127.0.0.1:8765/{path.name}/",
+                "serve_from": str(path.parent.resolve()),
+                "serve_command": "python3 -m http.server 8765 --bind 127.0.0.1",
+            }
+        elif command == "steer-expedition":
+            spec = load_expedition_spec(arguments.config)
+            source = load_archive(arguments.source_archive)
+            request_values = json.loads(arguments.request.read_text(encoding="utf-8"))
+            if not isinstance(request_values, dict):
+                raise ValueError("steering request must be a JSON object")
+            schema = request_values.get("schema_version")
+            if schema == "alien-garden-branch-request-v0.1":
+                request = BranchRequest.from_dict(request_values)
+                archive = run_branch_expedition(
+                    arguments.workspace,
+                    spec,
+                    arguments.reference_case,
+                    source,
+                    request,
+                )
+            elif schema == "alien-garden-remix-request-v0.1":
+                request = RemixRequest.from_dict(request_values)
+                archive = run_remix_expedition(
+                    arguments.workspace,
+                    spec,
+                    arguments.reference_case,
+                    source,
+                    request,
+                )
+            else:
+                raise ValueError("unsupported steering request schema_version")
+            payload = {
+                "workspace": str(arguments.workspace.resolve()),
+                "archive": str((arguments.workspace / "archive.json").resolve()),
+                "seeded_candidate": archive.records[0].candidate_id,
+                "parent_ids": list(archive.records[0].parent_ids),
+                "request_schema": schema,
+            }
+        elif command == "benchmark-explorer":
+            path = run_benchmark(
+                arguments.config,
+                arguments.reference_case,
+                arguments.output,
+                max_candidates=arguments.max_candidates,
+            )
+            report = json.loads(path.read_text(encoding="utf-8"))
+            payload = {
+                "benchmark": str(path.resolve()),
+                "evaluation_budget": report["evaluation_budget"],
+                "quality": report["quality"],
+                "timing": report["timing"],
+            }
         elif command == "run-cohort":
             result = run_matched_cohort(arguments.config, arguments.output)
             payload = {
@@ -155,9 +334,7 @@ def main(argv: list[str] | None = None) -> int:
             payload = {
                 "output": str(arguments.output.resolve()),
                 "artifact_count": summary["artifact_count"],
-                "scientific_payload_sha256": summary[
-                    "scientific_payload_sha256"
-                ],
+                "scientific_payload_sha256": summary["scientific_payload_sha256"],
             }
         elif command == "inspect-run":
             artifact = read_run_artifact(arguments.artifact)
@@ -210,6 +387,25 @@ def main(argv: list[str] | None = None) -> int:
                 "artifact_sha256": artifact_sha256(path),
                 "run_id": artifact.spec.run_id,
                 "evidence": artifact.evidence.to_dict(),
+            }
+        elif command == "capture-tour":
+            artifact = read_run_artifact(arguments.artifact)
+            tour = (
+                load_tour(arguments.tour)
+                if arguments.tour is not None
+                else default_tour(artifact)
+            )
+            path = render_offline_tour(
+                arguments.artifact,
+                tour,
+                arguments.output,
+            )
+            manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+            payload = {
+                "capture": str(path.resolve()),
+                "manifest": str((path / "manifest.json").resolve()),
+                "frames": manifest["frame_count"],
+                "ffmpeg_command": manifest["ffmpeg_command"],
             }
         elif command == "build-viewer":
             path = build_static_viewer(arguments.artifact, arguments.output)

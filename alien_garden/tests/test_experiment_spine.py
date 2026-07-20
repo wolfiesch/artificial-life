@@ -4,6 +4,7 @@ import hashlib
 import zipfile
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from alien_garden import (
@@ -67,9 +68,10 @@ def test_specification_identity_and_named_rng_streams_are_deterministic() -> Non
         "initialization"
     )
     assert streams.seed_for("initialization") != streams.seed_for("interventions")
-    assert streams.generator("initialization").random() == NamedRngStreams(
-        101
-    ).generator("initialization").random()
+    assert (
+        streams.generator("initialization").random()
+        == NamedRngStreams(101).generator("initialization").random()
+    )
 
 
 def test_noop_intervention_is_scientifically_invariant() -> None:
@@ -96,6 +98,32 @@ def test_noop_intervention_is_scientifically_invariant() -> None:
     ]
     assert len(noop.events) == 1
     assert noop.accounting.accounts["energy"].final == 0.0
+
+
+def test_experiment_executor_records_selected_parity_backend() -> None:
+    spec = _spec("backend-parity")
+    reference = execute_experiment(
+        spec,
+        CASE_PATH,
+        project_root=PROJECT,
+        backend="numpy_reference",
+    )
+    optimized = execute_experiment(
+        spec,
+        CASE_PATH,
+        project_root=PROJECT,
+        backend="numpy_optimized",
+    )
+
+    assert reference.provenance.backend == "numpy_reference"
+    assert optimized.provenance.backend == "numpy_optimized"
+    for expected, actual in zip(reference.states, optimized.states, strict=True):
+        np.testing.assert_allclose(
+            actual.fields,
+            expected.fields,
+            rtol=2e-5,
+            atol=2e-6,
+        )
 
 
 def test_resource_events_reconcile_and_run_artifact_is_strict(tmp_path) -> None:
@@ -170,15 +198,16 @@ def test_matched_cohort_resumes_and_artifact_drives_viewer(tmp_path) -> None:
         seed_runs = [run for run in runs if run.spec.seed == seed]
         assert len(seed_runs) == 4
         for checkpoint_index in range(3):
-            assert len({run.states[checkpoint_index].state_sha256 for run in seed_runs}) == 1
+            assert (
+                len({run.states[checkpoint_index].state_sha256 for run in seed_runs})
+                == 1
+            )
 
     treatment = next(
         run for run in runs if run.spec.condition == "dynamic_consumable_resource"
     )
     treatment_path = next(
-        path
-        for path in first.run_paths
-        if path.stem == treatment.spec.run_id
+        path for path in first.run_paths if path.stem == treatment.spec.run_id
     )
     viewer = build_static_viewer(treatment_path, tmp_path / "viewer", pixel_scale=1)
     assert (viewer / "data/run.json").is_file()
