@@ -11,6 +11,7 @@ from . import __version__
 from .batch import run_matched_cohort
 from .capture import default_tour, load_tour, render_offline_tour
 from .evidence import EvidenceLevel
+from .ecology_analysis import analyze_ecology_cohort
 from .exploration import (
     BranchRequest,
     RemixRequest,
@@ -158,6 +159,17 @@ def main(argv: list[str] | None = None) -> int:
     )
     cohort.add_argument("config", type=Path)
     cohort.add_argument("--output", type=Path, required=True)
+    analyze_ecology = subparsers.add_parser(
+        "analyze-ecology",
+        help="validate a matched cohort and publish paired ecology and lineage evidence",
+    )
+    analyze_ecology.add_argument("summary", type=Path)
+    analyze_ecology.add_argument(
+        "--lineage-spec",
+        type=Path,
+        default=_project_path("configs/lineage_observation_v0.1.json"),
+    )
+    analyze_ecology.add_argument("--output", type=Path, required=True)
     cross_qualification = subparsers.add_parser(
         "run-cross-qualification",
         help="generate Alien Garden exchange inputs from a frozen cross-system cohort",
@@ -349,6 +361,27 @@ def main(argv: list[str] | None = None) -> int:
                 "resumed": result.resumed,
                 "summary": str(result.summary_path.resolve()),
                 "runs": [str(path.resolve()) for path in result.run_paths],
+            }
+        elif command == "analyze-ecology":
+            specification = load_lineage_spec(arguments.lineage_spec)
+            path = analyze_ecology_cohort(
+                arguments.summary,
+                specification,
+                arguments.output,
+            )
+            report = json.loads(path.read_text(encoding="utf-8"))
+            payload = {
+                "analysis": str(path.resolve()),
+                "analysis_sha256": artifact_sha256(path),
+                "cohort_id": report["cohort_id"],
+                "runs": report["run_count"],
+                "condition_summary": report["condition_summary"],
+                "paired_differences_vs_uncoupled": report[
+                    "paired_differences_vs_uncoupled"
+                ],
+                "reproduction_supported": report["reproduction_supported"],
+                "heredity_supported": report["heredity_supported"],
+                "proof_boundary": report["proof_boundary"],
             }
         elif command == "run-cross-qualification":
             summary = run_cross_system_qualification_cohort(

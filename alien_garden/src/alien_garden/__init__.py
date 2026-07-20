@@ -27,6 +27,7 @@ from .ecology import (
     compute_metrics,
     load_metric_declaration,
 )
+from .ecology_analysis import analyze_ecology_cohort
 from .contracts import WorldState
 from .evidence import EvidenceLevel, EvidenceRecord
 from .experiment_runner import execute_experiment
@@ -124,6 +125,7 @@ __all__ = [
     "SplitCandidateObservation",
     "SteeringWeights",
     "WorldState",
+    "analyze_ecology_cohort",
     "build_static_viewer",
     "build_explorer_site",
     "execute_experiment",
