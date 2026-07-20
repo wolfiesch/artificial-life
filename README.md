@@ -33,6 +33,28 @@ non-empty directory. Each fixture includes states, sampled frames, and a manifes
 with hashes. The top-level folder includes machine-readable scores and a Markdown
 report.
 
+## Declarative held-out evaluation
+
+The experiment interface keeps development and held-out split manifests in
+separate commands. Development runs may inform metric selection. A held-out plan
+cannot be instantiated until that selection is frozen, and it is rejected if
+its world parameters or seeds overlap development.
+
+```bash
+uv run amst-experiment instantiate --experiment configs/experiments/evogrid_behavioral_v0.1.json --split configs/splits/evogrid_development_v0.1.json --output artifacts/heldout-demo/development-plan.json
+uv run amst-experiment run --plan artifacts/heldout-demo/development-plan.json --output artifacts/heldout-demo/development
+uv run amst-experiment freeze-selection --development-artifact artifacts/heldout-demo/development --output artifacts/heldout-demo/selection.json
+uv run amst-experiment instantiate --experiment configs/experiments/evogrid_behavioral_v0.1.json --split configs/splits/evogrid_held_out_v0.1.json --selection artifacts/heldout-demo/selection.json --output artifacts/heldout-demo/held-out-plan.json
+uv run amst-experiment run --plan artifacts/heldout-demo/held-out-plan.json --output artifacts/heldout-demo/held-out
+```
+
+Each immutable run contains the normalized experiment, split, plan, optional
+selection freeze, per-run scores, condition aggregates, paired effects, checks,
+and a deterministic scientific-payload hash. Runtime diagnostics are labeled
+and excluded from that hash. The committed held-out example is
+**tuning-withheld and public after selection freeze**, not independently blind
+or sealed confirmation.
+
 ## Scientific boundary
 
 The handcrafted visual metric is an interface and adversarial-test placeholder.

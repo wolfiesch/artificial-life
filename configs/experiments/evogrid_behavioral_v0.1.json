@@ -1,0 +1,31 @@
+{
+  "schema_version": "amst-experiment-v0.1",
+  "experiment_id": "evogrid-behavioral-held-out-v0.1",
+  "substrate": {
+    "id": "evogrid",
+    "version": "evogrid-v0.2"
+  },
+  "condition_ids": [
+    "evolving",
+    "broken_heredity",
+    "frozen"
+  ],
+  "metrics": [
+    {
+      "metric_id": "evogrid_state_dynamics_novelty",
+      "metric_version": "0.2.0-development"
+    },
+    {
+      "metric_id": "evogrid_adaptive_response",
+      "metric_version": "0.2.0-development"
+    }
+  ],
+  "evaluation": {
+    "primary_condition_id": "evolving",
+    "comparison_condition_ids": [
+      "broken_heredity",
+      "frozen"
+    ],
+    "aggregate": "mean_by_condition"
+  }
+}
