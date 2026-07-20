@@ -7,6 +7,7 @@ from typing import Any, Iterable
 
 import numpy as np
 
+from .integrity import validate_metric_directions
 from .schema import MetricResult, Trajectory
 
 PAIRED_ANALYSIS_VERSION = "paired-development-v0.2"
@@ -212,6 +213,7 @@ def build_paired_analysis(
 ) -> dict[str, Any]:
     """Compare matched conditions while treating world configuration as the unit."""
 
+    metric_directions = validate_metric_directions(results)
     run_lookup = {trajectory.run_id: trajectory for trajectory in trajectories}
     configuration_ids = tuple(
         sorted(
@@ -222,7 +224,6 @@ def build_paired_analysis(
         )
     )
     metric_values: dict[str, dict[tuple[str, int, str], float]] = defaultdict(dict)
-    metric_directions: dict[str, str] = {}
     for result in results:
         if result.status != "ok" or result.score is None:
             continue
@@ -233,7 +234,6 @@ def build_paired_analysis(
             trajectory.condition_id,
         )
         metric_values[result.metric_id][key] = result.score
-        metric_directions[result.metric_id] = result.score_direction
 
     reference_values: dict[tuple[str, int, str], float] = {}
     for trajectory in trajectories:

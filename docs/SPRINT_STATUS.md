@@ -22,6 +22,7 @@ Updated: July 19, 2026
 | Full visual causal cohort | Development-qualified | DINO and CLIP scored 252 EvoGrid trajectories with 0 metric errors |
 | Exact-set MODES subset | Development-qualified | Four lineage-aware adapters; analytic genealogy conformance tests; full per-time profiles |
 | Full MODES causal cohort | Development-qualified | 252 trajectories, 2,016 results, 296/296 gates, and 0 metric errors in the pre-commit run |
+| Evaluator mutation suite | Passing | 4/4 corruptions caught by exactly the intended gates; 72/72 repository tests pass |
 
 ## Built in the project so far
 
@@ -34,7 +35,7 @@ Updated: July 19, 2026
 - Added the exact ASAL temporal formula and an isolated ARM-native JAX parity environment.
 - Added pinned DINOv2 inference on MPS and scored all 35 EvoGrid development trajectories.
 
-## Built in the previous sprint
+## Built in the earlier cohort sprint
 
 - Generalized EvoGrid from one fixed world to an explicit, machine-readable world configuration.
 - Froze a 12-world development cohort varying shift timing, reward width, selection strength, ordinary step-mutation rate, and target location.
@@ -43,7 +44,7 @@ Updated: July 19, 2026
 - Added exact paired sign-flip tests over the 12 world means, median paired differences, standardized effects, hierarchical bootstrap intervals, and Holm correction.
 - Added machine-readable `paired_analysis.json`, a Markdown results table, configuration-completeness gates, and regression tests for the control boundary.
 
-## Built in this sprint
+## Built in the previous sprint
 
 - Audited the published MODES definitions and the archived C++ reference at its exact paper commit.
 - Implemented exact genealogy filtering for non-overlapping generations and exact hash-set novelty history.
@@ -52,6 +53,22 @@ Updated: July 19, 2026
 - Saved complete per-time values and persistent genome counts in `modes_profiles.json` instead of keeping only the scalar summaries.
 - Added an explicit high-churn-versus-evolving paired comparison.
 - Ran the four adapters across the frozen 12-world, three-seed EvoGrid cohort.
+
+## Built in this sprint
+
+- Added exact checks that compare every declared appearance-source hash with the
+  actual canonical arrays.
+- Added transform-set, full transform-parameter, run-ID, renderer-ID, and
+  `appearance_only` declaration checks.
+- Made complete parent-chain validation a direct EvoGrid qualification gate, so
+  it runs even when MODES scoring is disabled.
+- Made paired analysis reject contradictory score directions instead of silently
+  using whichever result appeared last.
+- Added a second score-direction gate against the frozen adapter declaration, so
+  a consistent system-wide reversal is also rejected.
+- Added four deterministic evaluator mutations and immutable JSON/Markdown
+  artifacts that prove the clean baseline passes and each corruption fails only
+  its expected gate.
 
 ## Development observations, not conclusions
 
@@ -72,11 +89,10 @@ Updated: July 19, 2026
 
 ## Planned next
 
-1. Add evaluator mutation tests that deliberately corrupt transform provenance, genealogy, and score direction.
-2. Add more diverse, state-identical renderers so rank stability is tested on more than five coarse smoke fixtures.
-3. Freeze transform bounds and metric versions, then create a new externally controlled qualification cohort.
-4. Begin bounded direct optimization attacks only after the qualification harness is frozen.
-5. Keep MSPD optional until an independent implementation can be validated.
+1. Add more diverse, state-identical renderers so rank stability is tested on more than five coarse smoke fixtures.
+2. Freeze transform bounds and metric versions, then create a new externally controlled qualification cohort.
+3. Begin bounded direct optimization attacks only after the qualification harness is frozen.
+4. Keep MSPD optional until an independent implementation can be validated.
 
 ## Not built yet
 

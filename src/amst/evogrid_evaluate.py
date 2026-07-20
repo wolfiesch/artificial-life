@@ -20,6 +20,7 @@ from .evogrid import (
     build_evogrid_panel,
 )
 from .hashing import canonical_json_sha256
+from .integrity import genealogy_integrity_check, metric_direction_checks
 from .metrics.clip import AsalClipHistoricalNovelty
 from .metrics.dino import DinoV2HistoricalNovelty
 from .metrics.modes import (
@@ -262,6 +263,13 @@ def run_evogrid_qualification(
         metrics.extend(evogrid_modes_metrics(cache=modes_cache))
     results = score_all(trajectories, metrics)
     checks = qualification_checks(trajectories)
+    checks.append(genealogy_integrity_check(trajectories))
+    checks.extend(
+        metric_direction_checks(
+            results,
+            {metric.metric_id: metric.score_direction for metric in metrics},
+        )
+    )
     paired_analysis = (
         build_paired_analysis(trajectories, results) if len(world_configs) > 1 else None
     )

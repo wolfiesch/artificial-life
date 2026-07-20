@@ -11,6 +11,7 @@ from amst.metrics import (
     ModesExactNovelty,
     evogrid_modes_metrics,
     exact_modes_profile,
+    validate_lineage_integrity,
 )
 from amst.schema import Trajectory
 
@@ -131,6 +132,8 @@ def test_modes_reports_malformed_ancestry_as_error() -> None:
     assert result.reason == (
         "ValueError: every parent must be active in the immediately previous generation"
     )
+    with pytest.raises(ValueError, match="immediately previous generation"):
+        validate_lineage_integrity(trajectory)
 
 
 def test_modes_rejects_reused_child_identity() -> None:

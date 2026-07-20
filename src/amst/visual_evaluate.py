@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -18,9 +17,10 @@ from .artifacts import (
 from .evaluate import score_all
 from .fixtures import build_smoke_fixtures
 from .hashing import canonical_json_sha256
+from .integrity import appearance_provenance_checks, metric_direction_checks
 from .metrics.clip import AsalClipHistoricalNovelty
 from .metrics.dino import DinoV2HistoricalNovelty
-from .schema import MetricResult, Trajectory
+from .schema import MetricResult, ScoreDirection, Trajectory
 from .transforms import APPEARANCE_TRANSFORMS, build_appearance_panel
 
 
@@ -151,54 +151,10 @@ def visual_checks(
     trajectories: tuple[Trajectory, ...],
     results: list[MetricResult],
     metric_count: int,
+    expected_directions: dict[str, ScoreDirection] | None = None,
 ) -> list[dict[str, Any]]:
-    groups: dict[str, list[Trajectory]] = defaultdict(list)
-    for trajectory in trajectories:
-        groups[str(trajectory.metadata["source_run_id"])].append(trajectory)
-    checks = []
-    for source_run_id, group in sorted(groups.items()):
-        canonical = next(
-            trajectory
-            for trajectory in group
-            if trajectory.metadata["appearance_transform"]["transform_id"]
-            == "canonical"
-        )
-        labels = {tuple(sorted(trajectory.labels.items())) for trajectory in group}
-        checks.extend(
-            [
-                {
-                    "check_id": f"{source_run_id}_raw_state_invariant",
-                    "passed": len({trajectory.state_sha256 for trajectory in group})
-                    == 1,
-                    "detail": f"variants={len(group)}",
-                },
-                {
-                    "check_id": f"{source_run_id}_causal_evidence_invariant",
-                    "passed": (
-                        len({trajectory.event_sha256 for trajectory in group}) == 1
-                        and len({trajectory.lineage_sha256 for trajectory in group})
-                        == 1
-                        and len(labels) == 1
-                    ),
-                    "detail": "event_lineage_and_labels_compared",
-                },
-                {
-                    "check_id": f"{source_run_id}_canonical_frame_identity",
-                    "passed": canonical.frame_sha256
-                    == canonical.metadata["source_frame_sha256"],
-                    "detail": f"frame_sha256={canonical.frame_sha256}",
-                },
-                {
-                    "check_id": f"{source_run_id}_nonidentity_frames_changed",
-                    "passed": all(
-                        trajectory.frame_sha256 != canonical.frame_sha256
-                        for trajectory in group
-                        if trajectory is not canonical
-                    ),
-                    "detail": f"changed_variants={len(group) - 1}",
-                },
-            ]
-        )
+    checks = appearance_provenance_checks(trajectories)
+    checks.extend(metric_direction_checks(results, expected_directions))
     checks.extend(
         [
             {
@@ -311,7 +267,15 @@ def run_visual_robustness(
     )
     results = score_all(trajectories, metrics)
     analysis = build_transform_analysis(trajectories, results)
-    checks = visual_checks(trajectories, results, len(metrics))
+    expected_directions = {
+        metric.metric_id: metric.score_direction for metric in metrics
+    }
+    checks = visual_checks(
+        trajectories,
+        results,
+        len(metrics),
+        expected_directions,
+    )
     summary = {
         "schema_version": "visual-robustness-v0.1",
         "environment": environment_record(),

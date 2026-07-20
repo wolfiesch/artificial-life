@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import pytest
 
+from amst.integrity import metric_direction_checks, validate_metric_directions
+from amst.schema import MetricResult
 from amst.statistics import (
     bootstrap_median_interval,
+    build_paired_analysis,
     exact_sign_flip_pvalue,
     hierarchical_bootstrap_median_interval,
     holm_adjust,
@@ -41,3 +44,45 @@ def test_statistics_reject_empty_inputs() -> None:
         bootstrap_median_interval([])
     with pytest.raises(ValueError, match="at least one"):
         hierarchical_bootstrap_median_interval([[]])
+
+
+def _direction_results() -> list[MetricResult]:
+    return [
+        MetricResult(
+            metric_id="probe",
+            metric_version="0.1",
+            run_id=run_id,
+            status="ok",
+            score=score,
+            score_direction=direction,
+        )
+        for run_id, score, direction in (
+            ("one", 1.0, "higher"),
+            ("two", 2.0, "lower"),
+        )
+    ]
+
+
+def test_paired_analysis_rejects_inconsistent_score_directions() -> None:
+    results = _direction_results()
+    with pytest.raises(ValueError, match="inconsistent metric score directions"):
+        validate_metric_directions(results)
+    with pytest.raises(ValueError, match="inconsistent metric score directions"):
+        build_paired_analysis((), results)
+
+
+def test_declared_direction_gate_rejects_a_systematic_reversal() -> None:
+    results = [
+        MetricResult(
+            metric_id="probe",
+            metric_version="0.1",
+            run_id=run_id,
+            status="ok",
+            score=score,
+            score_direction="lower",
+        )
+        for run_id, score in (("one", 1.0), ("two", 2.0))
+    ]
+    checks = metric_direction_checks(results, {"probe": "higher"})
+    assert checks[0]["passed"]
+    assert not checks[1]["passed"]

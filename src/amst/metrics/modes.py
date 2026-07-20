@@ -37,6 +37,15 @@ class ModesCoreProfile:
     ecology: tuple[float, ...]
 
 
+@dataclass(frozen=True, slots=True)
+class LineageIntegritySummary:
+    """Small audit record proving a genealogy can be followed generation by generation."""
+
+    generation_count: int
+    birth_count: int
+    organism_count: int
+
+
 def _as_component(value: object) -> Component:
     if isinstance(value, np.generic):
         value = value.item()
@@ -176,6 +185,19 @@ def _trace_ancestors(
             except KeyError as error:
                 raise ValueError("lineage contains a broken ancestry chain") from error
     return np.unique(ancestors)
+
+
+def validate_lineage_integrity(trajectory: Trajectory) -> LineageIntegritySummary:
+    """Reject missing, duplicated, or disconnected parent-child records."""
+
+    if trajectory.lineage is None:
+        raise ValueError("missing required field: lineage")
+    active_ids, _, genome_by_id = _validate_and_index_lineage(trajectory)
+    return LineageIntegritySummary(
+        generation_count=max(active_ids),
+        birth_count=len(trajectory.lineage),
+        organism_count=len(genome_by_id),
+    )
 
 
 def exact_modes_profile(

@@ -15,6 +15,7 @@ from .modes import (
     ModesExactNovelty,
     evogrid_modes_metrics,
     exact_modes_profile,
+    validate_lineage_integrity,
 )
 from .visual_novelty import HandcraftedVisualNovelty
 
@@ -41,4 +42,5 @@ __all__ = [
     "asal_open_endedness_raw",
     "evogrid_modes_metrics",
     "exact_modes_profile",
+    "validate_lineage_integrity",
 ]

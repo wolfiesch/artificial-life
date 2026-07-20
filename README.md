@@ -111,3 +111,18 @@ them as evolutionary labels.
 
 See [`docs/metric_implementation_notes.md`](docs/metric_implementation_notes.md)
 for the exact ASAL formula behavior, including its frame-count-dependent baseline.
+
+## Evaluator mutation self-test
+
+The evaluator also attacks its own bookkeeping. It lies about an appearance
+variant's source hash, breaks one parent chain, reverses one result's score
+direction, and reverses every result's score direction. The run succeeds only
+when the clean data pass and each lie is rejected by exactly the intended gate.
+
+```bash
+uv run amst-evaluator-redteam \
+  --output artifacts/evaluator-redteam-v0.1
+```
+
+This is a small CPU-only run suitable for a MacBook. See
+[`docs/evaluator_mutation_protocol.md`](docs/evaluator_mutation_protocol.md).

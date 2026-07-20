@@ -25,6 +25,7 @@ amst-smoke = "amst.cli:main"
 amst-evogrid = "amst.evogrid_cli:main"
 amst-dino-smoke = "amst.dino_cli:main"
 amst-visual-robustness = "amst.visual_cli:main"
+amst-evaluator-redteam = "amst.evaluator_redteam_cli:main"
 
 [dependency-groups]
 dev = [
