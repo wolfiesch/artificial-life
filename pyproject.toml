@@ -36,6 +36,7 @@ amst-behavioral-qualification = "amst.behavioral_qualification_cli:main"
 amst-experiment = "amst.experiment_cli:main"
 amst-cross-system-smoke = "amst.cross_system_cli:main"
 amst-cross-system-causal = "amst.cross_system_causal_cli:main"
+amst-cross-system-redteam = "amst.cross_system_redteam_cli:main"
 
 [dependency-groups]
 dev = [

@@ -180,3 +180,14 @@ evidence:
 
 These decisions become fixed at Phase 5. Qualification results may motivate a
 new protocol version, but never a revision of the already-observed evaluation.
+
+### Visible numerical decision log
+
+The first production red-team run found that multiplying float32 states by 37
+and writing them back changed the normalized divergence series by at most
+`1.07593123656e-8` across the five visible pairs. This comes from float32
+rounding, not the formula's scale dependence. The development policy therefore
+sets the representation-invariance absolute tolerance to `2e-8`, roughly twice
+the worst visible error and still below one float32 machine epsilon. This value
+must be frozen before qualification and must not be widened in response to
+qualification results.

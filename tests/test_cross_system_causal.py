@@ -13,6 +13,7 @@ import pytest
 from amst.alife_exchange import write_evogrid_exchange
 from amst.cross_system_causal import CausalSuite, evaluate_suite
 from amst.cross_system_causal_cli import main
+from amst.cross_system_redteam import run_cross_system_redteam
 from amst.evogrid import BASELINE_WORLD_CONFIG, build_evogrid_panel
 
 
@@ -254,3 +255,26 @@ def test_suite_declaration_rejects_duplicate_pair_ids(tmp_path: Path) -> None:
     suite.write_text(json.dumps(document), encoding="utf-8")
     with pytest.raises(ValueError, match="pair_id values must be unique"):
         CausalSuite.load(suite)
+
+
+def test_redteam_runner_enforces_all_declared_attack_outcomes(tmp_path: Path) -> None:
+    control, treatment = _write_pair(tmp_path)
+    suite = _suite(tmp_path, control, treatment)
+    summary = run_cross_system_redteam(suite, tmp_path / "redteam")
+
+    assert summary["attack_count"] == 8
+    assert summary["passed_attack_count"] == 8
+    assert summary["failed_attack_count"] == 0
+    assert {check["attack_id"] for check in summary["checks"]} == {
+        "common_positive_state_scale",
+        "declared_state_channel_permutation",
+        "required_checkpoint_removal",
+        "event_falsification",
+        "environment_state_mismatch",
+        "state_channel_merge",
+        "declared_seed_mismatch",
+        "post_intervention_spatial_scramble",
+    }
+    assert (tmp_path / "redteam" / "summary.json").is_file()
+    assert (tmp_path / "redteam" / "checks.json").is_file()
+    assert (tmp_path / "redteam" / "report.md").is_file()
