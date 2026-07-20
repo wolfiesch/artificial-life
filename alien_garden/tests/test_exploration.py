@@ -260,7 +260,19 @@ def test_descriptor_is_named_versioned_and_normalized(tmp_path: Path) -> None:
 
     descriptor = descriptor_from_artifact(artifact)
 
-    assert tuple(descriptor.components) == DESCRIPTOR_COMPONENTS
+    assert (
+        tuple(descriptor.components)
+        == DESCRIPTOR_COMPONENTS
+        == (
+            "pattern_stability",
+            "occupied_fraction",
+            "spatial_compactness",
+            "temporal_activity",
+            "center_displacement",
+            "density_contrast",
+            "channel_balance",
+        )
+    )
     assert all(0.0 <= value <= 1.0 for value in descriptor.components.values())
     assert descriptor.to_dict()["schema_version"] == DESCRIPTOR_SCHEMA
     assert descriptor.vector == tuple(

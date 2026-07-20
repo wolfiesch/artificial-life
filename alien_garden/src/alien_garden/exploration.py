@@ -29,7 +29,7 @@ CHECKPOINT_SCHEMA = "alien-garden-expedition-checkpoint-v0.2"
 ARCHIVE_SCHEMA = "alien-garden-expedition-archive-v0.2"
 DESCRIPTOR_SCHEMA = "alien-garden-candidate-descriptor-v0.1"
 DESCRIPTOR_COMPONENTS = (
-    "mass_stability",
+    "pattern_stability",
     "occupied_fraction",
     "spatial_compactness",
     "temporal_activity",
@@ -936,7 +936,6 @@ def descriptor_from_artifact(artifact: RunArtifact) -> Descriptor:
     final = artifact.states[-1]
     masses = np.asarray(final.channel_mass, dtype=np.float64)
     ratio = artifact.metrics.mass_persistence_ratio
-    mass_stability = 1.0 / (1.0 + abs(math.log(max(ratio, 1e-12))))
     final_density = densities[-1]
     peak = float(final_density.max(initial=0.0))
     occupied_fraction = (
@@ -945,7 +944,19 @@ def descriptor_from_artifact(artifact: RunArtifact) -> Descriptor:
         else 0.0
     )
     spatial_compactness, final_center = _spatial_summary(final_density)
-    _, initial_center = _spatial_summary(densities[0])
+    initial_density = densities[0]
+    initial_peak = float(initial_density.max(initial=0.0))
+    initial_occupied = (
+        float(np.count_nonzero(initial_density > initial_peak * 0.01))
+        / initial_density.size
+        if initial_peak > 0.0
+        else 0.0
+    )
+    initial_compactness, initial_center = _spatial_summary(initial_density)
+    pattern_stability = 1.0 - 0.5 * (
+        abs(spatial_compactness - initial_compactness)
+        + abs(occupied_fraction - initial_occupied)
+    )
     center_displacement = _periodic_center_distance(initial_center, final_center)
     normalized = tuple(_normalized_density(density) for density in densities)
     temporal_activity = (
@@ -969,7 +980,7 @@ def descriptor_from_artifact(artifact: RunArtifact) -> Descriptor:
     density_contrast = coefficient / (1.0 + coefficient)
     channel_balance = _normalized_channel_entropy(masses)
     components = {
-        "mass_stability": mass_stability,
+        "pattern_stability": min(1.0, max(0.0, pattern_stability)),
         "occupied_fraction": occupied_fraction,
         "spatial_compactness": spatial_compactness,
         "temporal_activity": temporal_activity,
@@ -1035,10 +1046,8 @@ def score_descriptor(
     ]
     novelty = min(distances) if distances else 1.0
     diversity = (sum(distances) / len(distances)) if distances else 1.0
-    stability = 1.0 / (
-        1.0 + abs(math.log(max(descriptor.mass_persistence_ratio, 1e-12)))
-    )
     components = descriptor.components
+    stability = components["pattern_stability"]
     surprise = components["temporal_activity"] * components["density_contrast"]
     occupied_interest = min(1.0, components["occupied_fraction"] * 8.0)
     visual_interest = stability * (
@@ -1607,7 +1616,10 @@ def _cluster(descriptor: Descriptor) -> str:
 
 
 def _bin(descriptor: Descriptor) -> str:
-    return f"ratio-{int(descriptor.mass_persistence_ratio * 10):03d}"
+    return (
+        f"motion-{int(descriptor.components['temporal_activity'] * 10):02d}-"
+        f"shape-{int(descriptor.components['spatial_compactness'] * 10):02d}"
+    )
 
 
 def _write_immutable(path: Path, payload: bytes) -> None:

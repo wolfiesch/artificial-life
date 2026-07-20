@@ -156,6 +156,18 @@ code, pre, .kv-list, .candidate-facts, output, .stage-hud, .probe-readout,
 
 .topbar-actions { margin-left: auto; display: flex; gap: 0.5rem; }
 
+.proof-boundary {
+  margin: 0 0 0 auto;
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.proof-boundary::before { content: "●"; margin-right: 0.45rem; }
+.proof-boundary + .topbar-actions { margin-left: 0; }
+
 /* ————— Notices ————— */
 
 .support-notices {
@@ -721,6 +733,7 @@ code, pre, .kv-list, .candidate-facts, output, .stage-hud, .probe-readout,
 @media (max-width: 40rem) {
   .topbar { gap: 0.75rem; padding: 0.6rem 0.9rem; }
   .expedition-meta { gap: 0.7rem; }
+  .proof-boundary { order: 4; width: 100%; white-space: normal; }
   .gallery-view { padding: 0.9rem; }
   .card-grid { grid-template-columns: 1fr; }
   .filter-row { flex-direction: column; align-items: stretch; }

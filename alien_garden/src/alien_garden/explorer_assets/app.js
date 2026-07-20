@@ -433,6 +433,7 @@ async function openCandidate(record) {
   state.shots = [];
   $("gallery-view").hidden = true;
   $("microscope-view").hidden = false;
+  window.scrollTo(0, 0);
   $("back-to-archive").hidden = false;
   $("toggle-chrome").hidden = false;
   setStatus($("stage-overlay"), "Loading verified discovery…");
@@ -450,13 +451,14 @@ async function openCandidate(record) {
     populateBranchControls();
     updateTourControls();
     $("scrub").max = String(discovery.frames.length - 1);
-    $("frame-count").textContent = `/ ${discovery.frames.length}`;
+    $("frame-count").textContent = `· frame 1 of ${discovery.frames.length}`;
     removeNotice(RESOURCE_NOTICE);
     $("resources-toggle").disabled = !discovery.world.resource_available;
     $("resources-opacity").disabled = !discovery.world.resource_available;
     if (!discovery.world.resource_available) addNotice(RESOURCE_NOTICE);
     await setFrame(0);
     if (loadGeneration !== state.loadGeneration || state.record !== record) return;
+    focusMatter();
     $("stage-overlay").hidden = true;
     resizeCanvas();
     $("stage").focus();
@@ -479,6 +481,7 @@ function backToArchive() {
   removeNotice(RESOURCE_NOTICE);
   $("microscope-view").hidden = true;
   $("gallery-view").hidden = false;
+  window.scrollTo(0, 0);
   $("back-to-archive").hidden = true;
   $("toggle-chrome").hidden = true;
   history.replaceState(null, "", location.pathname + location.search);
@@ -641,6 +644,7 @@ async function setFrame(index) {
   $("scrub").value = String(bounded);
   const frame = discovery.frames[bounded];
   $("step-number").textContent = String(frame.step);
+  $("frame-count").textContent = `· frame ${bounded + 1} of ${discovery.frames.length}`;
   setStatus($("stage-overlay"), "Verifying frame…");
   $("stage-overlay").hidden = false;
   try {
