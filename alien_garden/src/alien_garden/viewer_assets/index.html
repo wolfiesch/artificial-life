@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alien Garden — Scientific Replay</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="instrument" aria-label="Alien Garden scientific replay viewer">
+      <header class="topbar">
+        <h1>Alien Garden</h1>
+        <p id="case-id" class="case-id">Loading trajectory…</p>
+        <p class="engine"><span id="backend-name">—</span></p>
+        <p class="verified"><span aria-hidden="true"></span>Artifact verified</p>
+      </header>
+
+      <section class="workspace">
+        <figure class="viewport">
+          <img id="creature-frame" alt="Two-channel Flow-Lenia matter field">
+          <figcaption>Linear density view · fixed scale 0–<span id="density-scale">1</span></figcaption>
+        </figure>
+
+        <aside class="evidence" aria-label="Scientific evidence">
+          <section class="step-readout">
+            <p>Step <strong id="step-number">—</strong></p>
+          </section>
+
+          <section class="channel-readout channel-zero">
+            <h2>Channel 0</h2>
+            <dl>
+              <div><dt>Mass</dt><dd id="mass-zero">—</dd></div>
+              <div><dt>Delta</dt><dd id="delta-zero">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="channel-readout channel-one">
+            <h2>Channel 1</h2>
+            <dl>
+              <div><dt>Mass</dt><dd id="mass-one">—</dd></div>
+              <div><dt>Delta</dt><dd id="delta-one">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="hash-readout">
+            <h2>State hash</h2>
+            <code id="state-hash">—</code>
+          </section>
+
+          <section class="artifact-readout">
+            <h2>Artifact</h2>
+            <p id="artifact-schema">—</p>
+            <code id="artifact-hash">—</code>
+          </section>
+
+          <section class="proof-boundary">
+            <h2>Proof boundary</h2>
+            <dl>
+              <div><dt>Observed</dt><dd id="observed">—</dd></div>
+              <div><dt>Not established</dt><dd id="not-established">—</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </section>
+
+      <section class="transport" aria-label="Replay controls">
+        <div id="timeline" class="timeline" role="group" aria-label="Checkpoints"></div>
+        <div class="control-row">
+          <div class="playback-controls">
+            <button id="previous" type="button" aria-label="Previous checkpoint">◀</button>
+            <button id="play" type="button" aria-label="Play replay">▶</button>
+            <button id="next" type="button" aria-label="Next checkpoint">▶</button>
+          </div>
+          <fieldset class="channel-controls">
+            <legend>Visible channels</legend>
+            <label class="toggle-zero"><input id="toggle-zero" type="checkbox" checked> Channel 0</label>
+            <label class="toggle-one"><input id="toggle-one" type="checkbox" checked> Channel 1</label>
+          </fieldset>
+          <label class="speed-control">Speed
+            <select id="speed">
+              <option value="1">1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

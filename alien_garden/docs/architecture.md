@@ -34,6 +34,9 @@ A rendering change cannot be allowed to change the scientific trajectory.
 | `flow_lenia/transport.py` | Periodic Sobel flow and mass-conserving transport | Implemented |
 | `reference_case.py` | Versioned fixed-case loader and hash milestones | Implemented |
 | `raw_preview.py` | Plain two-channel PNG inspection | Implemented |
+| `trajectory.py` | Atomic, validated `.agtraj` evidence files | Implemented |
+| `recording.py` | Reference-case recording workflow | Implemented |
+| `viewer.py` and `viewer_assets/` | Static artifact-backed replay viewer | Implemented |
 | `flow_lenia/backends/` | Measured optimized implementations | Later |
 | `discovery/` | Quality-diversity archive and semantic expeditions | Later |
 | `ecology/` | Resources, loss, consumption, and interventions | Later |
@@ -46,9 +49,9 @@ A rendering change cannot be allowed to change the scientific trajectory.
 2. Freeze an independent Alien Garden case and mass-conservation checks. Done.
 3. Establish published-creature parity when a licensed fixture and complete
    numerical conventions are available.
-4. Build replay and a scientifically neutral multi-channel renderer.
-5. Benchmark 128, 256, and 512 square worlds on the MacBook.
-6. Add an optimized backend only after parity and measurements.
+4. Build artifact replay and a scientifically neutral multi-channel viewer. Done.
+5. Benchmark 128, 256, and 512 square worlds on the MacBook. Done.
+6. Add an optimized backend only after measurements and reference parity tests.
 7. Add automated creature discovery.
 8. Introduce resources, environmental variation, and lineage experiments.
 
