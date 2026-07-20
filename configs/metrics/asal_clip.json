@@ -1,0 +1,17 @@
+{
+  "metric_id": "asal_clip_historical_novelty",
+  "version": "0.1.0-3d74acf9",
+  "upstream_repository": "https://github.com/SakanaAI/asal",
+  "upstream_commit": "677ba0ea4d3b3ca78273c9906c6e84d2b1481ce7",
+  "model_id": "openai/clip-vit-base-patch32",
+  "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "input": "sampled_rendered_frames",
+  "embedding": "normalized_image_projection",
+  "preprocessing": "float_0_1_then_bilinear_224_then_CLIP_channel_normalization",
+  "temporal_formula": "ASAL calc_open_endedness_score with canonical direction reversal",
+  "claimed_constructs": ["ASAL_CLIP_rendered_trajectory_novelty"],
+  "expected_invariances": [],
+  "not_claimed": ["heredity", "selection", "adaptation", "open_endedness_proof"],
+  "score_direction": "higher_is_more_novel",
+  "preferred_device": "MPS_with_CPU_fallback"
+}

@@ -54,8 +54,8 @@ uv run amst-evogrid --output artifacts/evogrid-pilot --seeds 101 202 303
 See [`docs/evogrid_protocol.md`](docs/evogrid_protocol.md) for the deliberately
 narrow label definitions and non-claims.
 
-After installing the optional vision dependencies, add pinned DINOv2 scores to
-the same causal panel with `--include-dino`.
+After installing the optional vision dependencies, add pinned DINOv2 and ASAL
+CLIP scores to the same causal panel with `--include-dino --include-clip`.
 
 The v0.2 development cohort varies 12 world settings and averages three matched
 seeds inside each setting before comparing the evolving condition with broken
@@ -65,7 +65,9 @@ heredity and neutral selection:
 uv run amst-evogrid \
   --output artifacts/evogrid-development-v0.2 \
   --configuration-set development \
-  --seeds 101 202 303
+  --seeds 101 202 303 \
+  --include-dino \
+  --include-clip
 ```
 
 That run also writes `paired_analysis.json`. Its exact paired test treats the 12
@@ -73,7 +75,7 @@ world settings as the sample; it does not count 36 seeds as 36 independent
 experiments. Confidence intervals resample world settings first and seeds inside
 them second. See [`docs/paired_analysis_protocol.md`](docs/paired_analysis_protocol.md).
 
-## Optional real DINOv2 visual metric
+## Optional frozen visual metrics
 
 The vision dependency group is optional because PyTorch and the pinned model are
 much larger than the causal-fixture core.
@@ -81,12 +83,21 @@ much larger than the causal-fixture core.
 ```bash
 uv sync --extra vision
 uv run amst-dino-smoke --output artifacts/dino-smoke
+uv run amst-visual-robustness --output artifacts/visual-robustness
 ```
 
 The first run downloads `facebook/dinov2-base` at the exact revision declared in
-`configs/metrics/dinov2_asal.json`. Later runs reuse frame embeddings from the
-ignored artifact cache. DINO scores rendered visual novelty only; the project does
-not interpret them as evolutionary labels.
+`configs/metrics/dinov2_asal.json` and `openai/clip-vit-base-patch32` at the exact
+revision declared in `configs/metrics/asal_clip.json`. Later runs reuse frame
+embeddings from the ignored artifact cache.
+
+The visual-robustness command applies six renderings to each smoke trajectory.
+It requires raw-state, event, lineage, sampling, and causal-label evidence to
+remain identical while brightness, gamma, position, or palette changes. See
+[`docs/visual_robustness_protocol.md`](docs/visual_robustness_protocol.md).
+
+DINO and CLIP score rendered visual novelty only; the project does not interpret
+them as evolutionary labels.
 
 See [`docs/metric_implementation_notes.md`](docs/metric_implementation_notes.md)
 for the exact ASAL formula behavior, including its frame-count-dependent baseline.

@@ -45,8 +45,27 @@ Development-cohort runs write `paired_analysis.json`.
 | `median_canonical_delta` | Median of the 12 configuration-level mean differences |
 | `median_hierarchical_bootstrap_95_interval` | Interval from resampling configurations, then seeds within configurations |
 | `exact_two_sided_sign_flip_p` | Exact paired randomization result over configuration means |
-| `holm_adjusted_p` | Family-wise adjustment across the five measures in that comparison |
+| `holm_adjusted_p` | Family-wise adjustment across every measure included in that comparison |
 
 A positive metric delta does not automatically mean the metric detects
 evolution. The causal reference is reported alongside the proxies precisely so
 their behavior can be compared rather than assumed.
+
+## Appearance variants
+
+Appearance-only variants retain the source state, event, lineage, sampling, and
+label evidence. Their metadata adds:
+
+| Field | Meaning |
+|---|---|
+| `source_run_id` | Canonical trajectory from which the rendered variant was derived |
+| `source_state_sha256` | Required raw-state identity check |
+| `source_frame_sha256` | Canonical frame hash before the appearance change |
+| `source_event_sha256` | Event evidence that must remain unchanged |
+| `source_lineage_sha256` | Genealogy evidence that must remain unchanged |
+| `appearance_only` | Declares that no simulator or causal data changed |
+| `appearance_transform` | Complete transform ID, family, and parameters |
+
+Visual-robustness runs write `transform_analysis.json`, containing paired score
+changes, standardized change, maximum absolute change, and rank correlation for
+each metric-transform combination.

@@ -1,0 +1,13 @@
+{
+  "panel_id": "appearance-v0.1",
+  "source_of_truth": "raw_trajectory_state",
+  "required_invariants": ["state_hash", "event_hash", "lineage_hash", "sample_steps", "causal_labels"],
+  "transforms": [
+    {"transform_id": "canonical", "family": "identity", "factor": null, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2]},
+    {"transform_id": "brightness_85", "family": "brightness", "factor": 0.85, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2]},
+    {"transform_id": "brightness_115", "family": "brightness", "factor": 1.15, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2]},
+    {"transform_id": "gamma_85", "family": "gamma", "factor": 0.85, "shift_y": 0, "shift_x": 0, "channel_order": [0, 1, 2]},
+    {"transform_id": "translate_y2_xminus3", "family": "translation", "factor": null, "shift_y": 2, "shift_x": -3, "channel_order": [0, 1, 2]},
+    {"transform_id": "alternate_palette_bgr", "family": "alternate_renderer", "factor": null, "shift_y": 0, "shift_x": 0, "channel_order": [2, 1, 0]}
+  ]
+}

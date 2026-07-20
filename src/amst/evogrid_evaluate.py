@@ -20,6 +20,7 @@ from .evogrid import (
     build_evogrid_panel,
 )
 from .hashing import canonical_json_sha256
+from .metrics.clip import AsalClipHistoricalNovelty
 from .metrics.dino import DinoV2HistoricalNovelty
 from .schema import MetricResult, Trajectory
 from .statistics import build_paired_analysis
@@ -110,6 +111,8 @@ def build_report(
     ]
     if any(result.metric_id == "dinov2_asal_historical_novelty" for result in results):
         metric_columns.append(("dinov2_asal_historical_novelty", "DINOv2 novelty"))
+    if any(result.metric_id == "asal_clip_historical_novelty" for result in results):
+        metric_columns.append(("asal_clip_historical_novelty", "ASAL CLIP novelty"))
     metric_ids = [metric_id for metric_id, _ in metric_columns]
     lines.extend(
         [
@@ -204,6 +207,8 @@ def run_evogrid_qualification(
     *,
     include_dino: bool = False,
     cache_dir: Path | None = None,
+    include_clip: bool = False,
+    clip_cache_dir: Path | None = None,
     device: str = "auto",
     world_configs: tuple[EvoGridWorldConfig, ...] = (BASELINE_WORLD_CONFIG,),
 ) -> tuple[tuple[Trajectory, ...], list[dict[str, Any]]]:
@@ -229,6 +234,12 @@ def run_evogrid_qualification(
         if cache_dir is None:
             raise ValueError("cache_dir is required when include_dino is true")
         metrics.append(DinoV2HistoricalNovelty(cache_dir=cache_dir, device=device))
+    if include_clip:
+        if clip_cache_dir is None:
+            raise ValueError("clip_cache_dir is required when include_clip is true")
+        metrics.append(
+            AsalClipHistoricalNovelty(cache_dir=clip_cache_dir, device=device)
+        )
     results = score_all(trajectories, metrics)
     checks = qualification_checks(trajectories)
     paired_analysis = (

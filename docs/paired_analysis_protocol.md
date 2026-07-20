@@ -50,8 +50,9 @@ exact sign-flip test    median and effect size
    test statistic.
 5. The 95% interval uses 10,000 deterministic hierarchical-bootstrap draws:
    resample worlds, then resample matched seeds inside each selected world.
-6. Holm correction is applied separately inside each comparison across the
-   causal reference and four cheap metrics.
+6. Holm correction is applied separately inside each comparison across every
+   included measure: five measures in the cheap-only run and seven when DINO and
+   CLIP are enabled.
 
 ## Interpretation
 

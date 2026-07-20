@@ -16,6 +16,7 @@ def main() -> int:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--seeds", nargs="+", type=int, default=[101, 202, 303])
     parser.add_argument("--include-dino", action="store_true")
+    parser.add_argument("--include-clip", action="store_true")
     parser.add_argument(
         "--configuration-set",
         choices=("baseline", "development"),
@@ -26,6 +27,11 @@ def main() -> int:
         "--cache-dir",
         type=Path,
         default=Path("artifacts/embedding-cache/dinov2-base"),
+    )
+    parser.add_argument(
+        "--clip-cache-dir",
+        type=Path,
+        default=Path("artifacts/embedding-cache/clip-vit-base-patch32"),
     )
     parser.add_argument("--device", choices=("auto", "mps", "cpu"), default="auto")
     args = parser.parse_args()
@@ -39,6 +45,8 @@ def main() -> int:
         tuple(args.seeds),
         include_dino=args.include_dino,
         cache_dir=args.cache_dir,
+        include_clip=args.include_clip,
+        clip_cache_dir=args.clip_cache_dir,
         device=args.device,
         world_configs=world_configs,
     )
