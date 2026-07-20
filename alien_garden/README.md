@@ -27,6 +27,9 @@ do not share private implementation code.
 | Deterministic resource fields, hard capacity, metabolic cost, and matched-seed cohort runner | Implemented v0.2 |
 | Complete per-step resource and matter accounting | Implemented v0.2 |
 | Checkpoint component/split observer and paired ecology analyzer | Implemented v0.1; observations are not organism claims |
+| Passive matter-bound marker replay artifact | Implemented v0.1; proves transport/copy plumbing, not functional heredity |
+| Localized behavioral parameter fields | Development primitives implemented; mobility changes flow and bounded mutation is local |
+| Persistent checkpoint identity | Development fixtures handle motion, periodic wraparound, splits, merges, and unmatched lookalikes |
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
@@ -57,6 +60,11 @@ uv run alien-garden run-cohort configs/smoke_resource_cohort.json \
 uv run alien-garden observe-lineage 'path/to/run.agrun' \
   --spec configs/lineage_observation_v0.1.json \
   --output 'path/to/run.aglineage.json'
+uv run alien-garden trace-heritage 'path/to/run.agrun' \
+  --trait-spec configs/passive_trait_packet_v0.1.json \
+  --output 'path/to/run.agheritage'
+uv run alien-garden inspect-heritage 'path/to/run.agheritage' \
+  --source 'path/to/run.agrun'
 uv run alien-garden analyze-ecology 'path/to/cohort/summary.json' \
   --lineage-spec configs/lineage_observation_v0.1.json \
   --output 'path/to/new-analysis-directory'
@@ -199,6 +207,17 @@ the dynamic condition.
 These artifacts support pattern persistence/collapse measurements only. They do
 not establish organisms, survival, reproduction, heredity, adaptation,
 evolution, or ecological fitness.
+
+The v0.5 development foundation adds two deliberately separate kinds of
+localized information. The passive marker lane can be replayed from an
+immutable `.agheritage` artifact and tests whether information follows matter
+and copies at a controlled split. The behavioral lane carries bounded
+`mobility` and `resource_affinity` values as mass-weighted fields; mobility
+already changes the actual Flow-Lenia velocity. Neither lane yet establishes
+heredity because qualified child persistence, direct functional packet copying,
+multiple generations, adversarial attacks, and an unseen frozen cohort remain
+unfinished. The live requirement ledger is in
+`docs/HEREDITY_UNDER_FIRE_PLAN.md`.
 
 ## Current proof boundary
 

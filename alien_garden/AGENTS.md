@@ -47,7 +47,11 @@ explorer, and artifact-only `.alifetraj` exporter exist now.
 The reference case is an equation-faithful local baseline, not verified parity
 with an official published creature. The explorer records visually interesting
 patterns; it does not establish organisms. A component split is only a candidate
-event, and channel resemblance is only a shape/composition measurement.
-Persistent organism identity, localized inherited information, reproduction,
-heredity, adaptation, evolution, and cross-system adaptation evidence remain
-planned.
+event, and channel resemblance is only a shape/composition measurement. The
+v0.5 development foundation has two separate lanes: `heritage.py` is a passive
+marker/replay artifact that cannot establish functional heredity, while
+`heredity.py` contains behavioral parameter primitives that are not yet wired
+into a qualified multigeneration artifact. Do not collapse those proof
+boundaries. Persistent identity fixtures exist, but qualified organism identity,
+reproduction, heredity, adaptation, evolution, and cross-system adaptation
+evidence remain planned.
