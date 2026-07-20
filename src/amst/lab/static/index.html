@@ -76,14 +76,42 @@
                 <span class="eyebrow">CATEGORICAL GRID</span>
                 <strong id="world-title">Select a run</strong>
               </div>
-              <div class="world-state">
-                <span id="world-dimensions">—</span>
-                <span class="live-pip"></span>
-                <span id="world-state-label">SAVED STATE</span>
+              <div class="world-heading-actions">
+                <button id="toggle-compare" class="compare-toggle" type="button">
+                  COMPARE
+                </button>
+                <div class="world-state">
+                  <span id="world-dimensions">—</span>
+                  <span class="live-pip"></span>
+                  <span id="world-state-label">SAVED STATE</span>
+                </div>
               </div>
             </div>
             <div id="canvas-wrap" class="canvas-wrap">
-              <canvas id="world-canvas" aria-label="EvoGrid state"></canvas>
+              <div id="viewport-grid" class="viewport-grid">
+                <section class="viewport-panel primary-panel">
+                  <div class="viewport-panel-heading">
+                    <span>PRIMARY</span>
+                    <strong>CHARTS + INSPECTION</strong>
+                  </div>
+                  <div class="viewport-canvas-area">
+                    <canvas id="world-canvas" aria-label="Primary EvoGrid state"></canvas>
+                  </div>
+                  <div class="viewport-panel-footer">CURRENT RUN</div>
+                </section>
+                <section id="comparison-panel" class="viewport-panel comparison-panel hidden">
+                  <div class="viewport-panel-heading">
+                    <span>SAVED REFERENCE</span>
+                    <select id="comparison-select" aria-label="Saved comparison run"></select>
+                  </div>
+                  <div class="viewport-canvas-area">
+                    <canvas id="comparison-canvas" aria-label="Saved comparison EvoGrid state"></canvas>
+                  </div>
+                  <div id="comparison-summary" class="viewport-panel-footer">
+                    SELECTING REFERENCE
+                  </div>
+                </section>
+              </div>
               <div id="loading-state" class="loading-state">READING ARTIFACT</div>
             </div>
             <div id="palette-key" class="palette-key"></div>

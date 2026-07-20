@@ -148,10 +148,12 @@ opens `http://127.0.0.1:8765`. Replay mode provides real-state playback,
 configuration, condition, and seed filters, event charts, causal labels, MODES
 metrics, provenance, and grid-cell genome inspection. Live mode starts a real
 EvoGrid run paused at generation zero, then supports play, pause, single-step,
-and speed controls. Final causal checks and metrics appear only after the run
-completes. Live sessions remain in memory and are not silently added to the
-artifact collection. Per-cell ancestry is explicitly unavailable because the
-current model does not save spatial organism IDs.
+and speed controls. Either kind of primary run can be compared side by side
+against a saved run at the same generation, with an exact cell-difference
+count when their renderer and grid shape match. Final causal checks and metrics
+appear only after the run completes. Live sessions remain in memory and are not
+silently added to the artifact collection. Per-cell ancestry is explicitly
+unavailable because the current model does not save spatial organism IDs.
 
 See [`docs/alife_lab_architecture.md`](docs/alife_lab_architecture.md) for the
 adapter contract and

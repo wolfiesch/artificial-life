@@ -53,6 +53,28 @@ The v0.1 transport places the small EvoGrid states directly in the run response.
 Future adapters may add chunked or streamed transports without changing the
 meaning of the surrounding fields.
 
+## Side-by-side comparison
+
+Comparison is a browser workspace built from two ordinary run-view documents;
+it is not a new simulation mode or a new artifact format. The left side is the
+primary run and may be either a saved replay or an in-memory live session. The
+right side is always a saved, immutable run loaded through the existing
+`GET /api/run` endpoint.
+
+```text
+primary replay or live run ----> left grid ----+---- one generation control
+                                                |
+saved artifact run -----------> right grid ----+---- cell-difference summary
+```
+
+The shared control requests the same generation from both runs. If the saved
+reference ends earlier, its final available generation remains visible and the
+interface states that it was clamped. Direct cell differences are shown only
+when both views declare the same experiment, renderer kind, and grid size.
+Charts, metrics, causal labels, provenance, and cell inspection continue to
+describe the primary left-hand run; the panel labels make that boundary
+explicit. Comparison does not write either run or change a live trajectory.
+
 ## Adapter rule
 
 An experiment adapter must answer four questions:

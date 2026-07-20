@@ -218,7 +218,15 @@ def test_local_server_exposes_health_catalog_and_static_ui(tmp_path: Path) -> No
         )
         assert controlled["session"]["status"] == "running"
         with urlopen(base, timeout=2) as response:  # noqa: S310
-            assert b"ALIFE LAB" in response.read()
+            html = response.read()
+            assert b"ALIFE LAB" in html
+            assert b'id="toggle-compare"' in html
+            assert b'id="comparison-canvas"' in html
+            assert b'id="comparison-select"' in html
+        with urlopen(f"{base}/app.js", timeout=2) as response:  # noqa: S310
+            javascript = response.read()
+            assert b"function renderComparisonSummary" in javascript
+            assert b"DIRECT CELL DIFFERENCE UNAVAILABLE" in javascript
     finally:
         server.shutdown()
         server.server_close()

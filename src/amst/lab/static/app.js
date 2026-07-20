@@ -16,7 +16,13 @@ const elements = {
   worldDimensions: document.querySelector("#world-dimensions"),
   worldStateLabel: document.querySelector("#world-state-label"),
   canvasWrap: document.querySelector("#canvas-wrap"),
+  viewportGrid: document.querySelector("#viewport-grid"),
   canvas: document.querySelector("#world-canvas"),
+  toggleCompare: document.querySelector("#toggle-compare"),
+  comparisonPanel: document.querySelector("#comparison-panel"),
+  comparisonSelect: document.querySelector("#comparison-select"),
+  comparisonCanvas: document.querySelector("#comparison-canvas"),
+  comparisonSummary: document.querySelector("#comparison-summary"),
   loading: document.querySelector("#loading-state"),
   paletteKey: document.querySelector("#palette-key"),
   cellPosition: document.querySelector("#cell-position"),
@@ -56,6 +62,10 @@ const app = {
   livePoll: null,
   liveFollowing: true,
   livePollPending: false,
+  comparisonEnabled: false,
+  comparisonRef: null,
+  comparisonView: null,
+  comparisonRequest: 0,
 };
 
 const metricPreference = [
@@ -122,6 +132,7 @@ async function initialize() {
     app.runs = app.catalog.runs;
     renderCatalogHeader();
     initializeFilters();
+    initializeComparison();
     const parameters = new URLSearchParams(window.location.search);
     if (parameters.get("mode") === "live") {
       setMode("live");
@@ -132,6 +143,7 @@ async function initialize() {
     } else {
       applyFilters(false);
     }
+    if (parameters.get("compare") === "1") setComparison(true);
   } catch (error) {
     elements.loading.textContent = `UNAVAILABLE — ${error.message}`;
   }
@@ -185,6 +197,62 @@ function initializeFilters() {
   );
 }
 
+function comparisonLabel(run) {
+  return `${run.artifact_id} · ${run.configuration_id} / ${run.condition_id} / seed ${run.seed}`;
+}
+
+function initializeComparison() {
+  elements.comparisonSelect.replaceChildren();
+  app.runs.forEach((run) => {
+    elements.comparisonSelect.append(option(run.ref, comparisonLabel(run)));
+  });
+  const initial = app.runs.find((run) => run.ref !== app.currentRef) || app.runs[0];
+  if (initial) {
+    app.comparisonRef = initial.ref;
+    elements.comparisonSelect.value = initial.ref;
+  }
+}
+
+function alternateComparisonReference(primaryReference) {
+  return app.runs.find((run) => run.ref !== primaryReference)?.ref || app.runs[0]?.ref;
+}
+
+async function loadComparison(reference) {
+  if (!reference) return;
+  const request = ++app.comparisonRequest;
+  app.comparisonRef = reference;
+  elements.comparisonSelect.value = reference;
+  elements.comparisonSelect.disabled = true;
+  elements.comparisonSummary.textContent = "READING SAVED REFERENCE";
+  try {
+    const view = await fetchJson(`/api/run?ref=${encodeURIComponent(reference)}`);
+    if (request !== app.comparisonRequest) return;
+    app.comparisonView = view;
+    drawWorld();
+  } catch (error) {
+    if (request === app.comparisonRequest) {
+      app.comparisonView = null;
+      elements.comparisonSummary.textContent = `REFERENCE UNAVAILABLE — ${error.message}`;
+    }
+  } finally {
+    if (request === app.comparisonRequest) elements.comparisonSelect.disabled = false;
+  }
+}
+
+function setComparison(enabled) {
+  app.comparisonEnabled = enabled;
+  elements.toggleCompare.classList.toggle("active", enabled);
+  elements.toggleCompare.textContent = enabled ? "COMPARE ON" : "COMPARE";
+  elements.viewportGrid.classList.toggle("comparing", enabled);
+  elements.comparisonPanel.classList.toggle("hidden", !enabled);
+  if (enabled && app.comparisonRef === app.currentRef) {
+    app.comparisonRef = alternateComparisonReference(app.currentRef);
+    app.comparisonView = null;
+  }
+  if (enabled && !app.comparisonView) void loadComparison(app.comparisonRef);
+  drawWorld();
+}
+
 function setMode(mode) {
   if (mode === app.mode) return;
   if (app.mode === "live" && app.liveSessionId) {
@@ -233,6 +301,7 @@ function showLiveEmptyState() {
   elements.lineageCount.textContent = "0";
   const context = elements.canvas.getContext("2d");
   context.clearRect(0, 0, elements.canvas.width, elements.canvas.height);
+  drawComparison();
 }
 
 async function startLiveRun() {
@@ -406,6 +475,10 @@ async function loadRun(reference) {
     app.view = await fetchJson(`/api/run?ref=${encodeURIComponent(reference)}`);
     app.step = app.view.timeline.start;
     renderView();
+    if (app.comparisonEnabled && app.comparisonRef === reference) {
+      const alternate = alternateComparisonReference(reference);
+      if (alternate && alternate !== reference) void loadComparison(alternate);
+    }
     elements.loading.classList.add("hidden");
   } catch (error) {
     elements.loading.textContent = `UNAVAILABLE — ${error.message}`;
@@ -634,15 +707,31 @@ function updateStep(step) {
 
 function drawWorld() {
   if (!app.view) return;
-  const frame = app.view.viewport.frames[app.step];
+  drawFrame(elements.canvas, app.view, app.step, app.selectedCell);
+  drawComparison();
+}
+
+function viewStep(view, requestedStep) {
+  const end = view.timeline.available_end ?? view.timeline.end;
+  return Math.max(view.timeline.start, Math.min(requestedStep, end));
+}
+
+function frameAtStep(view, step) {
+  return view.viewport.frames[step - view.timeline.start];
+}
+
+function drawFrame(canvas, view, requestedStep, selectedCell = null) {
+  const step = viewStep(view, requestedStep);
+  const frame = frameAtStep(view, step);
+  if (!frame?.length || !frame[0]?.length) return;
   const rows = frame.length;
   const columns = frame[0].length;
-  const bounds = elements.canvas.getBoundingClientRect();
+  const bounds = canvas.getBoundingClientRect();
   const size = Math.max(1, Math.floor(Math.min(bounds.width, bounds.height)));
   const ratio = window.devicePixelRatio || 1;
-  elements.canvas.width = Math.floor(size * ratio);
-  elements.canvas.height = Math.floor(size * ratio);
-  const context = elements.canvas.getContext("2d");
+  canvas.width = Math.floor(size * ratio);
+  canvas.height = Math.floor(size * ratio);
+  const context = canvas.getContext("2d");
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   context.fillStyle = "#020303";
   context.fillRect(0, 0, size, size);
@@ -651,7 +740,7 @@ function drawWorld() {
   const gap = Math.max(0.55, Math.min(cellWidth, cellHeight) * 0.08);
   frame.forEach((row, y) => {
     row.forEach((value, x) => {
-      context.fillStyle = app.view.viewport.palette[value % app.view.viewport.palette.length];
+      context.fillStyle = view.viewport.palette[value % view.viewport.palette.length];
       context.fillRect(
         x * cellWidth + gap,
         y * cellHeight + gap,
@@ -660,16 +749,57 @@ function drawWorld() {
       );
     });
   });
-  if (app.selectedCell) {
+  if (selectedCell) {
     context.strokeStyle = "#f2f4ef";
     context.lineWidth = Math.max(1, ratio);
     context.strokeRect(
-      app.selectedCell.x * cellWidth + 0.5,
-      app.selectedCell.y * cellHeight + 0.5,
+      selectedCell.x * cellWidth + 0.5,
+      selectedCell.y * cellHeight + 0.5,
       cellWidth - 1,
       cellHeight - 1,
     );
   }
+}
+
+function drawComparison() {
+  if (!app.comparisonEnabled || !app.comparisonView) return;
+  const referenceStep = viewStep(app.comparisonView, app.step);
+  drawFrame(elements.comparisonCanvas, app.comparisonView, referenceStep);
+  renderComparisonSummary(referenceStep);
+}
+
+function renderComparisonSummary(referenceStep) {
+  const primaryFrame = frameAtStep(app.view, app.step);
+  const referenceFrame = frameAtStep(app.comparisonView, referenceStep);
+  const primaryDimensions = app.view.viewport.dimensions;
+  const referenceDimensions = app.comparisonView.viewport.dimensions;
+  const viewsMatch =
+    app.view.identity.experiment_id === app.comparisonView.identity.experiment_id &&
+    app.view.viewport.kind === app.comparisonView.viewport.kind;
+  if (!viewsMatch) {
+    elements.comparisonSummary.textContent = "DIRECT CELL DIFFERENCE UNAVAILABLE";
+    return;
+  }
+  const dimensionsMatch =
+    primaryDimensions[0] === referenceDimensions[0] &&
+    primaryDimensions[1] === referenceDimensions[1];
+  if (!dimensionsMatch) {
+    elements.comparisonSummary.textContent =
+      `PRIMARY ${app.step} · REFERENCE ${referenceStep} · DIFFERENT GRID SIZES`;
+    return;
+  }
+  let differences = 0;
+  let cells = 0;
+  primaryFrame.forEach((row, y) => {
+    row.forEach((value, x) => {
+      cells += 1;
+      if (value !== referenceFrame[y][x]) differences += 1;
+    });
+  });
+  const percent = cells ? ((differences / cells) * 100).toFixed(1) : "0.0";
+  const clamped = referenceStep !== app.step ? ` · REFERENCE ENDS AT ${referenceStep}` : "";
+  elements.comparisonSummary.textContent =
+    `${differences} / ${cells} CELLS DIFFER · ${percent}%${clamped}`;
 }
 
 function updateCellInspection() {
@@ -769,6 +899,12 @@ elements.speed.addEventListener("change", () => {
 elements.modeReplay.addEventListener("click", () => setMode("replay"));
 elements.modeLive.addEventListener("click", () => setMode("live"));
 elements.startLive.addEventListener("click", startLiveRun);
+elements.toggleCompare.addEventListener("click", () => {
+  setComparison(!app.comparisonEnabled);
+});
+elements.comparisonSelect.addEventListener("change", (event) => {
+  void loadComparison(event.target.value);
+});
 
 elements.canvas.addEventListener("click", (event) => {
   if (!app.view) return;

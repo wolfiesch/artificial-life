@@ -91,6 +91,18 @@ Updated: July 19, 2026
 - Added real live controls to the black browser interface and disclosed that
   live runs are not automatically saved as immutable artifacts.
 
+## Built in the ALife Lab comparison sprint
+
+- Added a two-panel workspace that compares either a replay or live primary run
+  against a saved, immutable reference run.
+- Synchronized both grids to the primary generation without changing either
+  trajectory; shorter reference runs remain at their final available step.
+- Added an exact cell-difference count for compatible experiment views and an
+  explicit unavailable state when experiment, renderer, or grid shape differs.
+- Kept charts, metrics, causal labels, provenance, and cell inspection tied to
+  the primary run so the right-hand reference cannot be mistaken for merged
+  evidence.
+
 ## Built in the current visual robustness sprint
 
 - Expanded the rank-stability cohort from five smoke probes to five smoke probes
