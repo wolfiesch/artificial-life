@@ -41,8 +41,8 @@ only the public `.alifetraj` artifact; neither imports the other's private code.
 | Generic within-run state-change score | Development-tested | Describes motion/change only |
 | EvoGrid behavioral qualification | Passed separately | Supports claims only inside the frozen EvoGrid protocol |
 | Declarative held-out EvoGrid workflow | Built | EvoGrid-only; useful as a design reference, not a cross-system runner |
-| Cross-system paired causal descriptor | Not built | Next implementation milestone |
-| Cross-system red-team suite | Not built | Must pass before freezing |
+| Cross-system paired causal descriptor | Built and development-tested | Five clean pairs across both systems |
+| Cross-system red-team suite | Passed visible development | 40 / 40 attacks passed twice |
 | Frozen cross-system qualification | Not run | Must use unseen seeds/configurations after freeze |
 
 ## Measurement contract to build
@@ -100,7 +100,7 @@ retuned on the same cohort.
 | 1. Define finish line | This plan, claim boundary, lanes, and completion criteria | Complete |
 | 2. Pair evaluator | Versioned declaration, strict loader, causal divergence, CLI, tests | Complete; focused tests pass |
 | 3. Visible development cohort | EvoGrid and Alien Garden matched pairs with reproducible artifacts | Complete; five pairs passed and repeated exactly |
-| 4. Metric red team | Representation-preserving and evidence-corrupting attacks with frozen expected outcomes | Planned |
+| 4. Metric red team | Representation-preserving and evidence-corrupting attacks with frozen expected outcomes | Complete; 40/40 visible attacks passed twice |
 | 5. Freeze | Hash-bound code/config/policy plus future cohort derivation | Planned |
 | 6. Qualification | One untouched run, machine-readable report, failed gates preserved | Planned |
 | 7. Final audit | Full tests/builds, reproducibility rerun, limitations, and clean local commit | Planned |

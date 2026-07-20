@@ -76,6 +76,19 @@ for the remaining red-team, freeze, and qualification work. The descriptor
 records caused state divergence; it is not a shared adaptation or evolution
 score.
 
+The visible mutation red team applies eight representation and evidence attacks
+to every pair:
+
+```bash
+uv run amst-cross-system-redteam \
+  --suite configs/cross_system/development_v0.1.json \
+  --output artifacts/cross-system-causal-redteam-v0.1
+```
+
+See
+[`docs/cross_system_causal_redteam_result_v0.1.md`](docs/cross_system_causal_redteam_result_v0.1.md)
+for the clean 40/40 development result and its numerical-tolerance boundary.
+
 ## Scientific boundary
 
 The handcrafted visual metric is an interface and adversarial-test placeholder.
