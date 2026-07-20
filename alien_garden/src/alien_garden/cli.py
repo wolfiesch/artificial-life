@@ -238,6 +238,7 @@ def main(argv: list[str] | None = None) -> int:
                     "four-condition matched-seed resource ecology cohorts",
                     "bounded resource fields with matter-side metabolic accounting",
                     "source-bound component split and heredity-boundary observations",
+                    "paired source-bound ecology and lineage analysis bundles",
                     "pre-coupling matter identity checks",
                     "pattern persistence and collapse metrics",
                     "deterministic candidate descriptors and deduplication",
@@ -245,7 +246,10 @@ def main(argv: list[str] | None = None) -> int:
                     "manual evidence promotion",
                     "static scientific replay viewer",
                 ],
-                "next": "held-out candidate evaluation without biological claims",
+                "next": (
+                    "localized inherited parameters and persistent identity controls, "
+                    "without biological claims"
+                ),
             }
         elif command == "record":
             path = record_reference_trajectory(arguments.case, arguments.output)
