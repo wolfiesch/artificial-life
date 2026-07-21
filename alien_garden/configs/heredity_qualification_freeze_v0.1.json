@@ -1,0 +1,142 @@
+{
+  "schema_version": "alien-garden-heredity-qualification-freeze-v0.1",
+  "lane": "qualification_hidden",
+  "control_level": "future_public_randomness_after_code_gate_and_cohort_policy_freeze",
+  "control_boundary": "Twenty-four retained development candidates were evaluated at 512 steps and three disclosed candidates were also evaluated at 1024 steps. Every disclosed parameter vector and seed is excluded. The future beacon selects new combinations and seeds without using simulation outcomes.",
+  "no_retuning_after_beacon": true,
+  "claim_scope": "A passing result supports tuning-withheld mechanically tested localized functional inheritance in at least one garden-generated identity-qualified split lineage under the frozen v0.1 rules. It does not establish organismhood, natural biological reproduction, fitness, adaptation, evolution, or open-endedness.",
+  "frozen_files": {
+    "alien_garden/pyproject.toml": "e3a9e258208722660e42e5a7d72fc2e5501e39d2fa1fc60a4291237efa3b8168",
+    "alien_garden/uv.lock": "672b0f2ed6c015483d579c4fbfb798b575cc553a54079236de1a8558cbea08c5",
+    "alien_garden/src/alien_garden/__init__.py": "5ccaf9b5e117718153fa823061b27e5b0d5e7908b64dc5cde31ab0c6c54ef41b",
+    "alien_garden/src/alien_garden/_version.py": "57d7e338c1e45a751c46b9f1972585053d199ffb1ba2d9aa19632987d40e90cc",
+    "alien_garden/src/alien_garden/contracts.py": "075930d99ac9e66f5992f722fa6acd619c43a7a3a7fc7c2d7e6ecaf634feebbd",
+    "alien_garden/src/alien_garden/reference_case.py": "5ee7b138401a9e0fbd83bc406229df9da4c2b94cb1a4ba9d21772ae7b9a01fe4",
+    "alien_garden/src/alien_garden/trajectory.py": "b19f13974291f16e98e61f1de98630ef16c21a745fef5a2c6d38559d942f6409",
+    "alien_garden/src/alien_garden/flow_lenia/__init__.py": "012eee0b1b8225ad01c51442330774699dbbf2c39c8906c52e2e9d2bf1a344dc",
+    "alien_garden/src/alien_garden/flow_lenia/backend.py": "973ba79f64e353eed8a07bee52fbe2be5858c140769b4c65f65ab6d62e0c8236",
+    "alien_garden/src/alien_garden/flow_lenia/config.py": "dd385f73ff7714eeb9ee1932b04a3028247422ffaab77505d7edbd411a49fb49",
+    "alien_garden/src/alien_garden/flow_lenia/kernels.py": "96802b2bf470311fff6fc1d5cee5b01f7aba309c039c895305102b7d485b839a",
+    "alien_garden/src/alien_garden/flow_lenia/optimized.py": "7179729cfebec83da7ea8716f0168089e1431ca1cac8cc716421505f72716959",
+    "alien_garden/src/alien_garden/flow_lenia/reference.py": "274fc1f333abc21f186066e8b3ffdb04a964aac7633a59a0d65de62d217cdb5b",
+    "alien_garden/src/alien_garden/flow_lenia/transport.py": "a84f07d40f1791057b3dc9add317dd396290234b530e1b15e8a935fd4a4d4c66",
+    "alien_garden/src/alien_garden/heredity.py": "d508cd39b917249602aa16969cd8506c9d07b28dae960efd6f2c3724f03e9f00",
+    "alien_garden/src/alien_garden/identity.py": "5dfd68e99d5cd05c1d42be28d9b56ba7745584b91f6174a43d468c715912e774",
+    "alien_garden/src/alien_garden/lineage.py": "04a9fd479bda86f64e6fdb06ef0449c687b180d48164a197f73e791570940903",
+    "alien_garden/src/alien_garden/functional_heritage.py": "a849f0ba12c7e0d308c119c77c7c15d034abff4622997c8334e39277852b46b2",
+    "alien_garden/src/alien_garden/controlled_pedigree.py": "3451a5664825d85b011e46dcadb32bdf5f203851d200af1f36526a0c83a648ac",
+    "alien_garden/src/alien_garden/functional_redteam.py": "3467a1db552e25d5acd27ee2a6742c987a301a7fc86c48a7d68d3a72967f49fc",
+    "alien_garden/src/alien_garden/natural_functional.py": "3dcba48cc3715e3e9c959fad56560d2369795ae6ff20794d1b6f86c169e83a88",
+    "alien_garden/src/alien_garden/heredity_qualification.py": "7bc5757c594d40c08556d19c4919b7997f53536a0810b586f134ae4fadd7802a",
+    "alien_garden/src/alien_garden/heredity_qualification_cli.py": "0758a1e7f731eec00015484fb066c191bfb33ef15d4c3b7fe75637e58796f051",
+    "alien_garden/configs/reference_world.json": "5d547796bfaa3e7d2a668359ac88169177e74658252cb5758344fc6c77916d39",
+    "alien_garden/configs/natural_functional_run_v0.1.json": "5a29a712a056151f32e9c065817f004a07f10be700c1fd1a9488a521c50c67ab",
+    "alien_garden/configs/natural_functional_heritage_v0.1.json": "14dddb06f090ea89528e7bd20afa8daa8724b0e69b63390f3b2bf517ca2c5d49",
+    "alien_garden/configs/heritable_parameters_v0.1.json": "325eda55bc600ed2fd3e6811cbf1f6a99548d0a484a9b05a625e16ca7b14f728",
+    "alien_garden/configs/identity_tracking_v0.1.json": "b7e035217d64f5dcd82146b78d85ec3199473b667b23a1b5a1cc0da62e38424f",
+    "alien_garden/configs/lineage_observation_v0.1.json": "8415643a2eac71aa8e7f1439e668af61488a65fb0a4437238c2663721a75ce39",
+    "alien_garden/configs/functional_heritage_v0.1.json": "426a8e066960498122a6c7dae291e052d98af3188da88643112f8582ad13f083",
+    "alien_garden/configs/controlled_pedigree_identity_v0.1.json": "82bef37c9c3e14be7442873754edb49574b422ea53520c363d4fb1e197a778c3",
+    "alien_garden/configs/controlled_pedigree_lineage_v0.1.json": "1db96d1ad1c4c88e9fa972e41388f260177b79a5599ca8a76a92560ffc96c63c",
+    "alien_garden/tests/test_natural_functional.py": "b715f0cce9743c7a38c43b01ff6abc79a094e67f58dd72fc8625fb68a14ec71b",
+    "alien_garden/tests/test_heredity_qualification.py": "72a432c29721f74b47f63a266ed73291dfc3b049befd81c74e2ee511031f9153"
+  },
+  "inputs": {
+    "base_case": "configs/reference_world.json",
+    "natural_run_spec": "configs/natural_functional_run_v0.1.json",
+    "functional_spec": "configs/natural_functional_heritage_v0.1.json",
+    "parameter_spec": "configs/heritable_parameters_v0.1.json",
+    "identity_spec": "configs/identity_tracking_v0.1.json",
+    "lineage_spec": "configs/lineage_observation_v0.1.json",
+    "controlled_functional_spec": "configs/functional_heritage_v0.1.json",
+    "controlled_identity_spec": "configs/controlled_pedigree_identity_v0.1.json",
+    "controlled_lineage_spec": "configs/controlled_pedigree_lineage_v0.1.json"
+  },
+  "development_redteam_sha256": "c78b83b7bdc584a352bc36c9b34cbb7926ac9dba5ed51c4eb3427b23965796d3",
+  "qualification_attack_ids": [
+    "changed_matter_member_bytes",
+    "falsified_derived_identity",
+    "manifest_run_identity_falsification",
+    "renderer_metadata_only"
+  ],
+  "gate_policy": {
+    "require_one_all_gate_pass": true,
+    "required_gate_count": 9,
+    "required_gate_ids": [
+      "declared_packet_changes_actual_flow_lenia_state",
+      "at_least_one_qualified_split",
+      "all_child_packets_copy_parent_before_mutation",
+      "all_mutation_records_form_complete_hash_chains",
+      "every_split_child_receives_one_bounded_local_mutation",
+      "all_mutations_are_bounded_and_mask_bound",
+      "every_split_child_persists_independently",
+      "identity_graph_has_no_merge_or_complex_edges",
+      "minimum_multigeneration_depth_reached"
+    ],
+    "minimum_split_depth": 3,
+    "copy_tolerance": 0.0001,
+    "minimum_persistence_transitions": 1
+  },
+  "reporting_policy": {
+    "retain_every_failed_gate": true,
+    "allow_candidate_replacement": false,
+    "retain_execution_errors": true,
+    "require_exact_independent_repeat": true
+  },
+  "cohort": {
+    "configuration_count": 16,
+    "minimum_seed": 1000000000,
+    "maximum_seed": 2000000000,
+    "excluded_seeds": [101, 202, 303, 62627219456549590, 1122475693865780781, 1574938280382704249, 2852163522202286958, 4285930885049360409, 4629823363801348197, 4724263848521080692, 5031686935175480849, 5745627978083426325, 6028412345803499387, 6256522294434369972, 6557563496056942521, 7286415257026931243, 7620574076939616398, 7728241196771293580, 8077180955817423134, 8753763053611833338, 10626305499437961834, 12212594319339767810, 12416571643008410144, 13743438289201754067, 17650777430085091914, 17698808176743859632, 17985080121169373989],
+    "parameter_values": {
+      "initial_state.amplitude": [0.22, 0.26, 0.3, 0.34, 0.38],
+      "rule.concentration_threshold": [1.0, 1.1, 1.2, 1.3],
+      "rule.temperature": [0.48, 0.56, 0.64, 0.72]
+    },
+    "excluded_development_parameter_vectors": [
+      {"initial_state.amplitude": 0.29110703021424505, "rule.concentration_threshold": 1.2435628592616808, "rule.temperature": 0.35956556394919037},
+      {"initial_state.amplitude": 0.5714950609260389, "rule.concentration_threshold": 1.044613319700741, "rule.temperature": 0.4326241162963587},
+      {"initial_state.amplitude": 0.5061647394104777, "rule.concentration_threshold": 1.2889308282483358, "rule.temperature": 0.4408696197963675},
+      {"initial_state.amplitude": 0.4538523564194995, "rule.concentration_threshold": 0.9997357409427751, "rule.temperature": 0.6161491517892843},
+      {"initial_state.amplitude": 0.2388153090080012, "rule.concentration_threshold": 1.1548997742660885, "rule.temperature": 0.6772618515451218},
+      {"initial_state.amplitude": 0.4420961621864383, "rule.concentration_threshold": 0.8402411058730043, "rule.temperature": 0.3644275796177565},
+      {"initial_state.amplitude": 0.42333258272829566, "rule.concentration_threshold": 1.0782044708960898, "rule.temperature": 0.3886610392787325},
+      {"initial_state.amplitude": 0.5576956054591122, "rule.concentration_threshold": 0.7450000129185087, "rule.temperature": 0.3787719460625701},
+      {"initial_state.amplitude": 0.21663739485852074, "rule.concentration_threshold": 0.9755018381526386, "rule.temperature": 0.7760232906169171},
+      {"initial_state.amplitude": 0.5478259963359631, "rule.concentration_threshold": 1.1063158123292982, "rule.temperature": 0.7663315790254717},
+      {"initial_state.amplitude": 0.2701758192207293, "rule.concentration_threshold": 1.0498539484190321, "rule.temperature": 0.5320397215282724},
+      {"initial_state.amplitude": 0.3109319398696907, "rule.concentration_threshold": 0.9370482567454863, "rule.temperature": 0.4176113281397748},
+      {"initial_state.amplitude": 0.39212941387940176, "rule.concentration_threshold": 0.8072228711786285, "rule.temperature": 0.741934138891763},
+      {"initial_state.amplitude": 0.4437934866694555, "rule.concentration_threshold": 1.2088675231611907, "rule.temperature": 0.6454625327674969},
+      {"initial_state.amplitude": 0.5582373508687993, "rule.concentration_threshold": 0.8462546047318994, "rule.temperature": 0.6329121857279082},
+      {"initial_state.amplitude": 0.2271289224431787, "rule.concentration_threshold": 1.2248931856812966, "rule.temperature": 0.5051768421506971},
+      {"initial_state.amplitude": 0.33791579180812814, "rule.concentration_threshold": 1.2832794542145365, "rule.temperature": 0.5546775244478152},
+      {"initial_state.amplitude": 0.3486353039309405, "rule.concentration_threshold": 1.2753565888833054, "rule.temperature": 0.7494049994145774},
+      {"initial_state.amplitude": 0.2108983237709998, "rule.concentration_threshold": 0.8932561646685884, "rule.temperature": 0.6031202506315465},
+      {"initial_state.amplitude": 0.32288060236189475, "rule.concentration_threshold": 1.0173624817049507, "rule.temperature": 0.6806581653765954},
+      {"initial_state.amplitude": 0.378265914964958, "rule.concentration_threshold": 0.7165507824753302, "rule.temperature": 0.5965623663299214},
+      {"initial_state.amplitude": 0.20084916104218153, "rule.concentration_threshold": 0.7105671300955738, "rule.temperature": 0.43835976664448717},
+      {"initial_state.amplitude": 0.4897982320835542, "rule.concentration_threshold": 1.291473481554317, "rule.temperature": 0.8101279553671407},
+      {"initial_state.amplitude": 0.5998117846254724, "rule.concentration_threshold": 1.2202844212587474, "rule.temperature": 0.6200586153619299},
+      {"initial_state.amplitude": 0.45, "rule.concentration_threshold": 1.0, "rule.temperature": 0.65}
+    ]
+  },
+  "beacon": {
+    "network": "drand quicknet",
+    "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+    "target_round": 30598271,
+    "expected_publish_time_utc": "2026-07-21T01:42:57Z",
+    "relays": [
+      "https://api.drand.sh",
+      "https://api2.drand.sh",
+      "https://drand.cloudflare.com"
+    ],
+    "verification_scope": "Require exact round, signature, and randomness agreement from all three frozen relays and require randomness to equal SHA-256(signature). This harness does not independently verify the BLS signature.",
+    "selection_observation": {
+      "observed_at_utc": "2026-07-21T01:12:59Z",
+      "latest_round": 30597671,
+      "target_offset_rounds": 600,
+      "latest_randomness": "7b2e5d2e09692404910fbaccb249a8086721655810aceb769d9fdd0a2c868c5b"
+    }
+  }
+}

@@ -22,9 +22,9 @@ def test_natural_run_specification_loads_canonically() -> None:
         PROJECT / "configs/natural_functional_run_v0.1.json"
     )
 
-    assert loaded.steps == 512
+    assert loaded.steps == 1024
     assert loaded.checkpoints[0] == 0
-    assert loaded.checkpoints[-1] == 512
+    assert loaded.checkpoints[-1] == 1024
     assert loaded.mutation_magnitude == (0.02, 0.0)
     assert NaturalFunctionalRunSpec.from_dict(loaded.to_dict()) == loaded
 
