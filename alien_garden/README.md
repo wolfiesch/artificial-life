@@ -30,6 +30,8 @@ do not share private implementation code.
 | Passive matter-bound marker replay artifact | Implemented v0.1; proves transport/copy plumbing, not functional heredity |
 | Localized behavioral parameter fields | Development primitives implemented; mobility changes flow and bounded mutation is local |
 | Persistent checkpoint identity | Development fixtures handle motion, periodic wraparound, splits, merges, and unmatched lookalikes |
+| Controlled three-generation functional inheritance artifact | Implemented v0.1; nine gates pass in a constructed pedigree, not a natural reproduction claim |
+| Functional inheritance red-team report | Implemented v0.1; 11/11 visible attacks produce their expected response |
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
@@ -65,6 +67,14 @@ uv run alien-garden trace-heritage 'path/to/run.agrun' \
   --output 'path/to/run.agheritage'
 uv run alien-garden inspect-heritage 'path/to/run.agheritage' \
   --source 'path/to/run.agrun'
+uv run alien-garden build-functional-fixture \
+  --output 'path/to/pedigree.agfunctional'
+uv run alien-garden inspect-functional-heritage \
+  'path/to/pedigree.agfunctional'
+uv run alien-garden redteam-functional-heritage \
+  --output 'path/to/redteam.json'
+uv run alien-garden inspect-functional-redteam \
+  'path/to/redteam.json'
 uv run alien-garden analyze-ecology 'path/to/cohort/summary.json' \
   --lineage-spec configs/lineage_observation_v0.1.json \
   --output 'path/to/new-analysis-directory'
@@ -208,16 +218,29 @@ These artifacts support pattern persistence/collapse measurements only. They do
 not establish organisms, survival, reproduction, heredity, adaptation,
 evolution, or ecological fitness.
 
-The v0.5 development foundation adds two deliberately separate kinds of
-localized information. The passive marker lane can be replayed from an
-immutable `.agheritage` artifact and tests whether information follows matter
-and copies at a controlled split. The behavioral lane carries bounded
-`mobility` and `resource_affinity` values as mass-weighted fields; mobility
-already changes the actual Flow-Lenia velocity. Neither lane yet establishes
-heredity because qualified child persistence, direct functional packet copying,
-multiple generations, adversarial attacks, and an unseen frozen cohort remain
+The v0.5 foundation keeps passive and behavioral information separate. The
+passive `.agheritage` replay tests whether a marker follows matter in a real
+saved run. The controlled `.agfunctional` fixture tests a stronger mechanism:
+the inherited `mobility` packet changes actual Flow-Lenia movement, copies
+directly to six split children, receives bounded local mutations, and persists
+through three constructed generations. Nine frozen gates pass, including
+rejections for lookalikes, excessive mutation, shallow ancestry, ineffective
+behavior, and later merges.
+
+That result supports controlled functional inheritance machinery only. The
+pedigree shapes were built deliberately rather than produced by the garden, so
+natural reproduction, organism identity, heredity in a discovered creature,
+adaptation, and evolution remain unestablished. An unseen frozen cohort is also
 unfinished. The live requirement ledger is in
 `docs/HEREDITY_UNDER_FIRE_PLAN.md`.
+
+The first real passive-marker replay used the earlier guided candidate
+`8e0da168415a`. Its step-64 parent had two identity-qualified children at step
+128. Both carried the exact pre-mutation marker value `0.5`; deterministic
+bounded variation changed them to `0.527524` and `0.455719`. Later identity
+transitions became ambiguous, so this does not establish independently
+persistent offspring or functional heredity. The exact result and artifact
+hashes are in `docs/passive_heritage_sprint_v0.1.md`.
 
 ## Current proof boundary
 
@@ -253,4 +276,8 @@ alien_garden/
 See `docs/architecture.md` for the planned system,
 `docs/first_garden_expedition_v0.2.md` for the first full expedition result,
 `docs/ecology_lineage_sprint_v0.2.md` for the first bounded ecology result,
+`docs/passive_heritage_sprint_v0.1.md` for the first matter-bound marker replay,
+`docs/functional_heritage_sprint_v0.1.md` for the controlled three-generation
+functional qualification, `docs/functional_heritage_redteam_result_v0.1.md`
+for the machine-readable attack result,
 and `../docs/PROJECT_BOUNDARIES.md` for the repository-level split.

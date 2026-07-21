@@ -17,6 +17,7 @@ from .capture import (
     render_offline_tour,
     write_tour,
 )
+from .controlled_pedigree import build_controlled_functional_pedigree
 from .ecology import (
     EcologySpec,
     MetricDeclaration,
@@ -53,6 +54,15 @@ from .exploration import (
 )
 from .exploration_benchmark import run_benchmark
 from .explorer import build_explorer_site
+from .functional_heritage import (
+    FunctionalHeritageArtifact,
+    FunctionalHeritageSpec,
+    build_functional_heritage_artifact,
+    load_functional_heritage_spec,
+    read_functional_heritage_artifact,
+    write_functional_heritage_artifact,
+)
+from .functional_redteam import read_functional_redteam, run_functional_redteam
 from .integration import export_run_artifact
 from .heritage import (
     ComponentIdentity,
@@ -138,6 +148,8 @@ __all__ = [
     "ExpeditionSpec",
     "FlowLeniaConfig",
     "FlowLeniaRule",
+    "FunctionalHeritageArtifact",
+    "FunctionalHeritageSpec",
     "KernelSpec",
     "HeredityAssessment",
     "HeritableParameterSpec",
@@ -179,6 +191,8 @@ __all__ = [
     "advance_parameter_state",
     "apply_mobility_parameter",
     "assess_marker_copy",
+    "build_controlled_functional_pedigree",
+    "build_functional_heritage_artifact",
     "build_static_viewer",
     "build_explorer_site",
     "execute_experiment",
@@ -190,6 +204,7 @@ __all__ = [
     "load_reference_case",
     "load_archive",
     "load_expedition_spec",
+    "load_functional_heritage_spec",
     "read_trajectory",
     "load_metric_declaration",
     "load_trait_packet_spec",
@@ -204,10 +219,13 @@ __all__ = [
     "read_run_artifact",
     "read_lineage_observation",
     "read_heritage_artifact",
+    "read_functional_heritage_artifact",
+    "read_functional_redteam",
     "record_reference_trajectory",
     "render_cinematic_frame",
     "render_offline_tour",
     "run_matched_cohort",
+    "run_functional_redteam",
     "root_identities",
     "track_identity_transition",
     "run_benchmark",
@@ -221,6 +239,7 @@ __all__ = [
     "write_run_artifact",
     "write_lineage_observation",
     "write_heritage_artifact",
+    "write_functional_heritage_artifact",
     "write_tour",
     "mutate_component_packet",
 ]

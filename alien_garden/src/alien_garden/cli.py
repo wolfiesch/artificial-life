@@ -10,6 +10,7 @@ from pathlib import Path
 from . import __version__
 from .batch import run_matched_cohort
 from .capture import default_tour, load_tour, render_offline_tour
+from .controlled_pedigree import build_controlled_functional_pedigree
 from .evidence import EvidenceLevel
 from .ecology_analysis import analyze_ecology_cohort
 from .exploration import (
@@ -31,6 +32,13 @@ from .heritage import (
     read_heritage_artifact,
     write_heritage_artifact,
 )
+from .functional_heritage import (
+    load_functional_heritage_spec,
+    read_functional_heritage_artifact,
+    write_functional_heritage_artifact,
+)
+from .functional_redteam import read_functional_redteam, run_functional_redteam
+from .heredity import load_heritable_parameter_spec
 from .identity import load_identity_tracking_spec
 from .lineage import (
     load_lineage_spec,
@@ -241,6 +249,80 @@ def main(argv: list[str] | None = None) -> int:
         help="also verify the exact source .agrun binding",
     )
 
+    functional_fixture = subparsers.add_parser(
+        "build-functional-fixture",
+        help="build the controlled three-generation functional pedigree",
+    )
+    functional_fixture.add_argument(
+        "--functional-spec",
+        type=Path,
+        default=_project_path("configs/functional_heritage_v0.1.json"),
+    )
+    functional_fixture.add_argument(
+        "--parameter-spec",
+        type=Path,
+        default=_project_path("configs/heritable_parameters_v0.1.json"),
+    )
+    functional_fixture.add_argument(
+        "--identity-spec",
+        type=Path,
+        default=_project_path("configs/controlled_pedigree_identity_v0.1.json"),
+    )
+    functional_fixture.add_argument(
+        "--lineage-spec",
+        type=Path,
+        default=_project_path("configs/controlled_pedigree_lineage_v0.1.json"),
+    )
+    functional_fixture.add_argument(
+        "--behavior-case",
+        type=Path,
+        default=_project_path("configs/reference_world.json"),
+    )
+    functional_fixture.add_argument("--output", type=Path, required=True)
+
+    inspect_functional = subparsers.add_parser(
+        "inspect-functional-heritage",
+        help="recompute and summarize a functional heredity artifact",
+    )
+    inspect_functional.add_argument("artifact", type=Path)
+
+    functional_redteam = subparsers.add_parser(
+        "redteam-functional-heritage",
+        help="run the visible attacks against the controlled pedigree",
+    )
+    functional_redteam.add_argument(
+        "--functional-spec",
+        type=Path,
+        default=_project_path("configs/functional_heritage_v0.1.json"),
+    )
+    functional_redteam.add_argument(
+        "--parameter-spec",
+        type=Path,
+        default=_project_path("configs/heritable_parameters_v0.1.json"),
+    )
+    functional_redteam.add_argument(
+        "--identity-spec",
+        type=Path,
+        default=_project_path("configs/controlled_pedigree_identity_v0.1.json"),
+    )
+    functional_redteam.add_argument(
+        "--lineage-spec",
+        type=Path,
+        default=_project_path("configs/controlled_pedigree_lineage_v0.1.json"),
+    )
+    functional_redteam.add_argument(
+        "--behavior-case",
+        type=Path,
+        default=_project_path("configs/reference_world.json"),
+    )
+    functional_redteam.add_argument("--output", type=Path, required=True)
+
+    inspect_redteam = subparsers.add_parser(
+        "inspect-functional-redteam",
+        help="validate and summarize a controlled inheritance attack report",
+    )
+    inspect_redteam.add_argument("report", type=Path)
+
     export_exchange = subparsers.add_parser(
         "export-exchange",
         help="export a validated .agrun as a neutral .alifetraj artifact",
@@ -280,6 +362,8 @@ def main(argv: list[str] | None = None) -> int:
                     "source-bound component split and heredity-boundary observations",
                     "paired source-bound ecology and lineage analysis bundles",
                     "passive matter-bound trait packets with bounded split variation",
+                    "controlled three-generation behavioral-packet pedigree artifacts",
+                    "machine-readable functional-inheritance red-team reports",
                     "pre-coupling matter identity checks",
                     "pattern persistence and collapse metrics",
                     "deterministic candidate descriptors and deduplication",
@@ -288,7 +372,7 @@ def main(argv: list[str] | None = None) -> int:
                     "static scientific replay viewer",
                 ],
                 "next": (
-                    "functional localized traits and held-out selection controls, "
+                    "visual lineage evidence and frozen unseen qualification, "
                     "without biological claims"
                 ),
             }
@@ -506,6 +590,67 @@ def main(argv: list[str] | None = None) -> int:
                 **heritage_artifact.observations["summary"],
                 "functional_heredity_supported": False,
                 "proof_boundary": heritage_artifact.observations["proof_boundary"],
+            }
+        elif command == "build-functional-fixture":
+            functional_artifact = build_controlled_functional_pedigree(
+                functional_specification=load_functional_heritage_spec(
+                    arguments.functional_spec
+                ),
+                parameter_specification=load_heritable_parameter_spec(
+                    arguments.parameter_spec
+                ),
+                identity_specification=load_identity_tracking_spec(
+                    arguments.identity_spec
+                ),
+                lineage_specification=load_lineage_spec(arguments.lineage_spec),
+                behavior_case_document=arguments.behavior_case.read_bytes(),
+            )
+            path = write_functional_heritage_artifact(
+                arguments.output, functional_artifact
+            )
+            payload = {
+                "artifact": str(path.resolve()),
+                "artifact_sha256": artifact_sha256(path),
+                **functional_artifact.evidence["summary"],
+                "proof_boundary": functional_artifact.evidence["proof_boundary"],
+            }
+        elif command == "inspect-functional-heritage":
+            functional_artifact = read_functional_heritage_artifact(arguments.artifact)
+            payload = {
+                "artifact": str(arguments.artifact.resolve()),
+                "artifact_sha256": artifact_sha256(arguments.artifact),
+                **functional_artifact.evidence["summary"],
+                "proof_boundary": functional_artifact.evidence["proof_boundary"],
+            }
+        elif command == "redteam-functional-heritage":
+            path = run_functional_redteam(
+                output=arguments.output,
+                functional_specification=load_functional_heritage_spec(
+                    arguments.functional_spec
+                ),
+                parameter_specification=load_heritable_parameter_spec(
+                    arguments.parameter_spec
+                ),
+                identity_specification=load_identity_tracking_spec(
+                    arguments.identity_spec
+                ),
+                lineage_specification=load_lineage_spec(arguments.lineage_spec),
+                behavior_case_document=arguments.behavior_case.read_bytes(),
+            )
+            report = read_functional_redteam(path)
+            payload = {
+                "report": str(path.resolve()),
+                "report_sha256": artifact_sha256(path),
+                **report["summary"],
+                "proof_boundary": report["proof_boundary"],
+            }
+        elif command == "inspect-functional-redteam":
+            report = read_functional_redteam(arguments.report)
+            payload = {
+                "report": str(arguments.report.resolve()),
+                "report_sha256": artifact_sha256(arguments.report),
+                **report["summary"],
+                "proof_boundary": report["proof_boundary"],
             }
         elif command == "export-exchange":
             path = export_run_artifact(arguments.artifact, arguments.output)

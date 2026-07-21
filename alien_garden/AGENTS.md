@@ -15,6 +15,9 @@ adaptive lineage evidence, not beauty alone.
 - Keep scientific state separate from visual rendering. A shader or palette
   change must not alter the simulated trajectory.
 - Store generated runs under `alien_garden/artifacts/`; do not commit them.
+- Multiple side sessions may share this checkout. Inspect overlapping untracked
+  inheritance, identity, or heritage files before editing them, and compose or
+  preserve concurrent work rather than replacing it silently.
 - The root metric project's cross-system qualification freeze pins hashes of
   selected Alien Garden files. Legitimate Alien Garden changes can therefore
   make its freeze-integrity test fail. Do not silently refresh that external
@@ -48,10 +51,11 @@ The reference case is an equation-faithful local baseline, not verified parity
 with an official published creature. The explorer records visually interesting
 patterns; it does not establish organisms. A component split is only a candidate
 event, and channel resemblance is only a shape/composition measurement. The
-v0.5 development foundation has two separate lanes: `heritage.py` is a passive
-marker/replay artifact that cannot establish functional heredity, while
-`heredity.py` contains behavioral parameter primitives that are not yet wired
-into a qualified multigeneration artifact. Do not collapse those proof
-boundaries. Persistent identity fixtures exist, but qualified organism identity,
-reproduction, heredity, adaptation, evolution, and cross-system adaptation
-evidence remain planned.
+v0.5 foundation has two separate lanes: `heritage.py` is a passive marker replay
+of a real saved run, while `functional_heritage.py` and
+`controlled_pedigree.py` qualify behavior-changing packet copying across a
+hand-built three-generation pedigree. Do not describe the controlled fixture as
+garden-produced reproduction or heredity. Persistent identity fixtures exist,
+but qualified organism identity, natural reproduction, heredity in a discovered
+creature, adaptation, evolution, and cross-system adaptation evidence remain
+planned.

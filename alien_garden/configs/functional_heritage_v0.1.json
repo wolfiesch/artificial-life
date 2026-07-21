@@ -1,0 +1,10 @@
+{
+  "schema_version": "alien-garden-functional-heritage-spec-v0.1",
+  "copy_tolerance": 0.000002,
+  "minimum_generation_depth": 3,
+  "minimum_child_persistence_transitions": 1,
+  "behavior_parameter_name": "mobility",
+  "behavior_control_packet": [0.0, 0.0],
+  "behavior_treatment_packet": [1.0, 0.0],
+  "minimum_behavior_l1_difference": 0.000001
+}

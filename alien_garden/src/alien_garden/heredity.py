@@ -229,6 +229,40 @@ class MutationRecord:
         if len(self.requested_delta) != len(self.realized_delta):
             raise ValueError("mutation delta vectors must have equal length")
 
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "component_id": self.component_id,
+            "step": self.step,
+            "mask_sha256": self.mask_sha256,
+            "requested_delta": list(self.requested_delta),
+            "realized_delta": list(self.realized_delta),
+            "before_state_sha256": self.before_state_sha256,
+            "after_state_sha256": self.after_state_sha256,
+        }
+
+    @classmethod
+    def from_dict(cls, values: Mapping[str, Any]) -> MutationRecord:
+        expected = {
+            "component_id",
+            "step",
+            "mask_sha256",
+            "requested_delta",
+            "realized_delta",
+            "before_state_sha256",
+            "after_state_sha256",
+        }
+        if set(values) != expected:
+            raise ValueError("mutation record has unexpected or missing keys")
+        return cls(
+            component_id=str(values["component_id"]),
+            step=int(values["step"]),
+            mask_sha256=str(values["mask_sha256"]),
+            requested_delta=tuple(float(item) for item in values["requested_delta"]),
+            realized_delta=tuple(float(item) for item in values["realized_delta"]),
+            before_state_sha256=str(values["before_state_sha256"]),
+            after_state_sha256=str(values["after_state_sha256"]),
+        )
+
 
 Transport = Callable[[np.ndarray, np.ndarray], np.ndarray]
 

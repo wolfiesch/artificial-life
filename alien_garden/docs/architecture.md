@@ -91,7 +91,11 @@ writing back to a simulation artifact.
 | `ecology.py` | Hard-bounded resource fields, shared matter cost, and complete resource/matter equations | Implemented v0.2 |
 | `lineage.py` | Periodic checkpoint components, conservative split candidates, and resemblance measurements | Implemented v0.1; no organism or heredity claim |
 | `ecology_analysis.py` | Source-bound paired cohort report plus one lineage sidecar per run | Implemented v0.1 |
-| Localized inherited rules and persistent identity | Reproduction, heredity, and ancestry across generations | Later |
+| `heredity.py` | Matter-bound behavioral values, mobility effect, growth/cost copying, and bounded local mutation | Development primitives implemented v0.1 |
+| `identity.py` | Periodic overlap/composition graph for continuation, split, merge, complex, and new components | Development fixtures implemented v0.1 |
+| `heritage.py` | Source-bound passive marker replay, identity records, bounded split copy, and no-clobber `.agheritage` artifacts | Implemented v0.1; not functional heredity |
+| `functional_heritage.py` and `controlled_pedigree.py` | Causal mobility probe, direct packet copying, replayed mutation, persistent identity, attacks, and deterministic `.agfunctional` artifact | Controlled three-generation fixture implemented v0.1; natural-run qualification remains |
+| `functional_redteam.py` | Named false-claim and corruption attacks with canonical no-clobber reports | Visible development red team passes 11/11; unseen qualification remains |
 | `integration.py` and `integration/` | Versioned artifact-only trajectory exchange | Implemented v0.1 |
 
 ## Delivery order
@@ -107,8 +111,13 @@ writing back to a simulation artifact.
 8. Add automated candidate discovery, cinematic exploration, and capture. Done for v0.1.
 9. Add bounded resource feedback, shared matter cost, conservative split
    observations, and a frozen paired pilot. Done for v0.2.
-10. Add localized inherited parameters, a persistent identity rule, and
-    multi-generation tests before making reproduction or heredity claims.
+10. Add localized inherited parameters, a persistent identity rule, and a
+    passive marker artifact. Done for the v0.5 development foundation.
+11. Bind the functional packet to identity-qualified, independently persistent
+    children across multiple controlled generations. Done for the constructed
+    v0.1 qualification fixture.
+12. Freeze the policy and qualify source-bound, garden-produced splits in an
+    unseen cohort before making natural reproduction or heredity claims.
 
 The first engine should favor clarity over speed. An optimized backend is valid
 only when its saved trajectories remain within declared numerical tolerances of
