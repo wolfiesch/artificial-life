@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alien Garden — Heredity v0.2 Explorer</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="v2.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark"></span><div><h1>Alien Garden</h1><p>Heredity v0.2 explorer</p></div></div>
+        <dl class="headline-stats">
+          <div><dt>Evidence</dt><dd id="evidence-label">—</dd></div>
+          <div><dt>Depth</dt><dd id="depth">—</dd></div>
+          <div><dt>Split copies</dt><dd id="copy-count">—</dd></div>
+        </dl>
+        <p class="status-pill development" id="status-pill">Loading evidence…</p>
+      </header>
+      <p class="proof-boundary" id="proof-boundary">Development evidence only</p>
+
+      <main>
+        <section class="lineage-panel panel" aria-labelledby="lineage-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Accepted ancestry</p><h2 id="lineage-title">Three-level split-copy lineage</h2></div>
+            <div class="legend"><span><i class="line inheritance"></i>Accepted copy</span><span><i class="line mutation"></i>Bounded mutation</span></div>
+          </div>
+          <div class="graph-wrap"><svg id="lineage-graph" role="tree" aria-label="Step-resolved split-copy family tree"></svg></div>
+        </section>
+
+        <aside class="inspector panel" aria-labelledby="inspector-title">
+          <div class="panel-heading compact"><div><p class="eyebrow">Selected descendant</p><h2 id="inspector-title">—</h2></div><span class="generation-badge" id="generation-badge">—</span></div>
+          <dl class="identity-facts" id="identity-facts"></dl>
+          <section class="packet-block"><h3>Before explicit copy</h3><div id="packet-before"></div></section>
+          <section class="packet-block copied"><h3>After parent copy</h3><div id="packet-copied"></div></section>
+          <section class="packet-block after"><h3>After bounded mutation</h3><div id="packet-after"></div></section>
+          <section class="hash-chain"><h3>Evidence binding</h3><dl id="hash-facts"></dl></section>
+        </aside>
+
+        <section class="decision-panel panel" aria-labelledby="decisions-title">
+          <div class="panel-heading compact"><div><p class="eyebrow">Rejected alternatives</p><h2 id="decisions-title">Dominant-parent audit</h2></div><p class="panel-note">Weaker candidates remain in the archive.</p></div>
+          <div class="decision-strip" id="decision-strip"></div>
+        </section>
+
+        <section class="gates panel" aria-labelledby="checks-title">
+          <div class="panel-heading compact"><div><p class="eyebrow">Proof boundary</p><h2 id="checks-title">Mechanics checks</h2></div><p class="panel-note" id="artifact-hash">—</p></div>
+          <div class="gate-grid" id="gate-grid"></div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

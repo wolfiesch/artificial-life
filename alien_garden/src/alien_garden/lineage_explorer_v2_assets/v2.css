@@ -1,0 +1,16 @@
+body { min-width: 820px; }
+.status-pill.development { color: var(--amber); border-color: #f0a83266; }
+.graph-wrap { height: 560px; }
+.decision-panel { grid-column: 1; }
+.decision-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .55rem; padding: .75rem; max-height: 250px; overflow: auto; }
+.decision { padding: .7rem; border: 1px solid var(--line); background: var(--ink-0); }
+.decision strong { display: block; margin: .22rem 0 .55rem; font: .78rem var(--mono); }
+.decision dl { display: grid; grid-template-columns: 1fr auto; gap: .35rem .8rem; margin: 0; }
+.decision dd { color: var(--text-1); text-align: right; }
+.packet-block.copied h3 { color: var(--ok); }
+.node .copy-value { fill: var(--ok); font: 10px var(--mono); }
+.node.root .mutation-value { display: none; }
+.gate-grid { grid-template-columns: repeat(9, minmax(132px, 1fr)); }
+.gate.pending .result { color: var(--amber); }
+.gate.pending .result::before { content: "!"; border-color: var(--amber); }
+@media (max-width: 1050px) { .decision-panel { grid-column: 1; } }

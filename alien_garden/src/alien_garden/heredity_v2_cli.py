@@ -12,6 +12,7 @@ from .heredity import load_heritable_parameter_spec
 from .heredity_v2_redteam import run_heredity_v2_redteam
 from .identity_v2 import load_dominant_identity_tracking_spec
 from .lineage import load_lineage_spec
+from .lineage_explorer_v2 import build_lineage_explorer_v2
 from .natural_functional import load_natural_functional_run_spec
 from .natural_functional_v2 import simulate_natural_functional_case_v2
 from .natural_functional_v2_artifact import (
@@ -44,6 +45,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     redteam.add_argument("artifact", type=Path)
     redteam.add_argument("--output", type=Path, required=True)
+
+    explorer = commands.add_parser(
+        "build-explorer", help="build a replay-bound static lineage explorer"
+    )
+    explorer.add_argument("artifact", type=Path)
+    explorer.add_argument("--redteam-report", type=Path)
+    explorer.add_argument("--output", type=Path, required=True)
 
     arguments = parser.parse_args(argv if argv is not None else sys.argv[1:])
     try:
@@ -93,13 +101,27 @@ def main(argv: list[str] | None = None) -> int:
                 "summary": result.summary,
                 "independent_replay_matched": True,
             }
-        else:
+        elif arguments.command == "redteam":
             report = run_heredity_v2_redteam(arguments.artifact, arguments.output)
             payload = {
                 "report": str(arguments.output.resolve()),
                 "all_attacks_passed": report["all_attacks_passed"],
                 "passed_attack_count": report["passed_attack_count"],
                 "attack_count": report["attack_count"],
+            }
+        else:
+            site = build_lineage_explorer_v2(
+                arguments.artifact,
+                arguments.output,
+                redteam_report=arguments.redteam_report,
+            )
+            build = json.loads((site / "build.json").read_bytes())
+            payload = {
+                "site": str(site.resolve()),
+                "source_artifact_sha256": build["source_artifact_sha256"],
+                "lineage_data_sha256": build["lineage_data_sha256"],
+                "scientific_state_changed": build["scientific_state_changed"],
+                "development_only": build["development_only"],
             }
     except (OSError, ValueError) as error:
         print(json.dumps({"error": str(error)}, sort_keys=True), file=sys.stderr)

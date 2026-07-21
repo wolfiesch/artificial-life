@@ -44,7 +44,7 @@ information must be measured directly, not guessed from color or shape.
 | Resemblance-without-inheritance control | **Wrong-packet and no-parent-edge attacks fail** | Repeat against the unseen cohort |
 | Multiple generations | **Outcome-derived q11 reaches depth three in v0.2 development** | Frozen unseen v0.2 evidence remains required |
 | Immutable replay artifacts | **v0.2 compact archive independently replays** | Repeat exact archives across the future unseen cohort |
-| Visual lineage explorer | **Controlled and unseen near-miss browser-verified** | q07 visibly preserves the failed depth gate |
+| Visual lineage explorer | **v0.2 q11 replay-bound explorer browser-verified** | Eight mechanics checks pass while the unseen gate remains visibly pending |
 | Visible adversarial red team | **v0.1 attacks pass; v0.2 development attacks pass 5/5** | Freeze and repeat v0.2 attacks on unseen artifacts |
 | Tuning-withheld qualification | **v0.1 completed and failed** | New disclosed v0.2 development, freeze, and future beacon required |
 | Held-out adaptation | Stretch only | Separate preregistered gate; never inferred from heredity |
@@ -112,6 +112,12 @@ replays and all five visible corruption attacks pass. Because this changes the
 mechanism, it is not a reanalysis of v0.1 and cannot support an unseen heredity
 claim. Exact evidence and boundaries are in
 `heredity_v2_development_result_v0.1.md`.
+
+The v0.2 lineage explorer strictly replays that archive before rendering. It
+shows the seven accepted identities, before-copy/copy/mutation packet states,
+and the retained weaker identity candidates. Its scientific data rebuilds
+byte-for-byte, and it keeps the unseen qualification as an explicit pending
+gate rather than presenting q11 as a success.
 
 ## Controlled functional qualification
 

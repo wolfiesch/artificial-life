@@ -132,6 +132,7 @@ from .lineage import (
     write_lineage_observation,
 )
 from .lineage_explorer import build_lineage_explorer
+from .lineage_explorer_v2 import build_lineage_explorer_v2
 from .natural_functional import (
     NaturalFunctionalRunSpec,
     load_natural_functional_run_spec,
@@ -228,6 +229,7 @@ __all__ = [
     "build_controlled_functional_pedigree",
     "build_functional_heritage_artifact",
     "build_lineage_explorer",
+    "build_lineage_explorer_v2",
     "build_static_viewer",
     "build_explorer_site",
     "execute_experiment",

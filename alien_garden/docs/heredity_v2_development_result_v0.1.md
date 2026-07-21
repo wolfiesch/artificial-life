@@ -118,6 +118,35 @@ report is
 `artifacts/heredity-v0.2-development-q11/redteam.json`, with SHA-256
 `8bf1c46f6ea0caa697624efe4ee83074fc79a626dd5720706d42728b2e835d4f`.
 
+## Replay-bound lineage explorer
+
+The q11 archive now has a static forensic explorer generated only after the
+archive passes strict independent replay. Its build manifest binds the source
+archive hash above, the red-team report hash above, and lineage data SHA-256
+`b67a74b2c6d2cf00e46c23eed2a41c5756408be4d890db9f046e42c7880a2f25`.
+Rebuilding into a separate no-clobber directory produced byte-identical lineage
+data.
+
+The explorer shows the seven accepted identities across split levels zero
+through three, the packet before copying, immediately after copying, and after
+bounded mutation, plus the weaker candidate edges retained by the dominant-parent
+audit. Eight mechanics checks pass. A ninth, visually separate check says that
+the frozen unseen qualification is pending. Rendering is explicitly recorded as
+`scientific_state_changed: false` and cannot upgrade the development verdict.
+
+The browser-reviewed screenshot is
+`output/playwright/heredity-v0.2/review-heredity-v0.2-lineage-explorer.png`,
+with SHA-256
+`8fe76a582bbed519a002303a177e951d9b67bbeb4a574cf6bbdab55cfb7d8a64`.
+The site can be rebuilt with:
+
+```bash
+uv run alien-garden-heredity-v2 build-explorer \
+  artifacts/heredity-v0.2-development-q11/q11-step-resolved.agheredity2 \
+  --redteam-report artifacts/heredity-v0.2-development-q11/redteam.json \
+  --output artifacts/heredity-v0.2-development-q11/lineage-explorer-new
+```
+
 ## Beacon-fetch boundary
 
 The v0.1 result remains bound to the pre-beacon source and its documented manual
@@ -135,9 +164,7 @@ Before any new freeze or beacon:
 2. Measure the cost of step-resolved tracking and optimize it without changing
    accepted identity decisions.
 3. Check reference and optimized numerical behavior around every copied split.
-4. Build the lineage explorer from `.agheredity2` without letting rendering
-   metadata affect scientific hashes.
-5. Decide whether the explicit copy intervention is scientifically the intended
+4. Decide whether the explicit copy intervention is scientifically the intended
    model; if it is, declare a new v0.2 protocol and only then choose a future
    public-randomness round.
 
