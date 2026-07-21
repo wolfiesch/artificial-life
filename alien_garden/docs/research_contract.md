@@ -88,6 +88,22 @@ marker copying is supported for one real replay, but organism identity, natural
 reproduction, heredity in a discovered creature, adaptation, and evolution
 remain unsupported.
 
+## Conditional performance development boundary
+
+The v0.1 adaptation-development lane adds one disclosed common-garden assay.
+It strictly replays a later garden split, isolates one child geometry, and gives
+that same geometry the low and high `resource_affinity` packets observed among
+the split children. Both variants receive the same finite resource field. The
+home environment makes affinity inert; the active environment lets affinity
+scale local resource demand. Resource and matter equations remain explicit.
+
+The visible q08 case passes its development gates, including an exact neutral
+control and a positive environment interaction. Its parameters were tuned after
+earlier failed attempts, so it supports only a working causal assay. It does not
+establish adaptation or selection. Those claims require a frozen,
+tuning-withheld qualification and, for population adaptation, an inherited
+frequency change under environmental pressure.
+
 ## Proof boundaries
 
 | Observation | What it may support | What it does not establish |

@@ -166,6 +166,30 @@ def test_localized_mobility_packet_changes_the_actual_next_world_state() -> None
     )[0] == pytest.approx(1.0, abs=1e-6)
 
 
+def test_negative_parameter_value_survives_real_engine_transport() -> None:
+    case = load_reference_case(PROJECT / "configs/reference_world.json")
+    engine = ReferenceFlowLenia(case.config, case.rule)
+    matter = seeded_patch_state(
+        case.config,
+        patch_size=case.patch_size,
+        amplitude=case.initial_amplitude,
+    )
+    specification = _spec()
+    parameters = initialize_parameter_state(matter, (0.5, -0.2), specification)
+
+    next_matter, next_parameters = advance_behavioral_state(
+        engine, matter, parameters, specification
+    )
+
+    packet = component_packet(
+        next_parameters,
+        next_matter,
+        next_matter.fields.sum(axis=0) > 0,
+        specification,
+    )
+    assert packet == pytest.approx((0.5, -0.2), abs=1e-6)
+
+
 def test_mutation_is_bounded_local_and_hash_bound() -> None:
     specification = _spec()
     matter = _matter()

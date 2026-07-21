@@ -60,10 +60,13 @@ hand-built three-generation pedigree; and the frozen unseen natural-functional
 v0.1 cohort records an exact negative result. That unseen cohort produced clean
 first-generation packet copying but no run passed all nine gates. Do not
 describe either the controlled fixture or the failed v0.1 qualification as
-garden-produced multigeneration heredity. The later frozen v0.2 lane does
-establish mechanically tested localized functional inheritance in four
-tuning-withheld split lineages. Qualified organismhood, biological reproduction,
-adaptation, evolution, and cross-system adaptation evidence remain planned.
+garden-produced multigeneration heredity. The later frozen v0.2 lane establishes
+mechanically tested localized functional inheritance in four tuning-withheld
+split lineages. A separate, disclosed v0.1 common-garden assay now shows a causal
+environment-dependent `resource_affinity` performance effect in one visible q08
+lineage; it is a tuned development result, not adaptation evidence. Qualified
+organismhood, biological reproduction, adaptation, evolution, and cross-system
+adaptation evidence remain planned.
 
 Heredity v0.2 began as a separate development lane. Its dominant-parent replay may be
 used to diagnose retained v0.1 checkpoints, but it must not replace their saved

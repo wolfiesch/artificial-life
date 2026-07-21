@@ -1,0 +1,38 @@
+{
+  "schema_version": "alien-garden-adaptation-development-v0.1",
+  "source_split_index": 2,
+  "clone_child_index": 0,
+  "performance_parameter_name": "resource_affinity",
+  "horizon": 64,
+  "home_environment": "home_patch",
+  "shifted_environment": "shifted_patch",
+  "minimum_shifted_advantage": 0.001,
+  "minimum_interaction_advantage": 0.001,
+  "environments": [
+    {
+      "name": "home_patch",
+      "offset_y": 0.0,
+      "offset_x": 0.0,
+      "radius": 8.0,
+      "capacity": 0.05,
+      "consumption_rate": 0.02,
+      "matter_growth_rate": 2.0,
+      "matter_growth_cap": 0.5,
+      "metabolic_cost_rate": 0.002,
+      "affinity_effect_strength": 0.0
+    },
+    {
+      "name": "shifted_patch",
+      "offset_y": 0.0,
+      "offset_x": 0.0,
+      "radius": 8.0,
+      "capacity": 0.05,
+      "consumption_rate": 0.02,
+      "matter_growth_rate": 2.0,
+      "matter_growth_cap": 0.5,
+      "metabolic_cost_rate": 0.002,
+      "affinity_effect_strength": 1.0
+    }
+  ],
+  "development_only": true
+}

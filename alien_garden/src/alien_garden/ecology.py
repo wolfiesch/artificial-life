@@ -468,7 +468,11 @@ class ResourceDynamics:
         return ResourceFieldState(step=0, field=np.zeros(self.shape, dtype=np.float32))
 
     def advance(
-        self, previous: ResourceFieldState, matter: WorldState
+        self,
+        previous: ResourceFieldState,
+        matter: WorldState,
+        *,
+        demand_scale: np.ndarray | None = None,
     ) -> tuple[ResourceFieldState, ResourceEquation, np.ndarray]:
         step = previous.step + 1
         if matter.step != previous.step or matter.fields.shape[1:] != self.shape:
@@ -483,8 +487,20 @@ class ResourceDynamics:
             np.float32(self.spec.capacity) - pre_regeneration, 0.0
         )
         available = pre_regeneration + regeneration
-        demand = np.float32(self.spec.consumption_rate) * matter.fields.sum(
-            axis=0, dtype=np.float32
+        if demand_scale is None:
+            scale = np.ones(self.shape, dtype=np.float32)
+        else:
+            scale = np.asarray(demand_scale, dtype=np.float32)
+            if scale.shape != self.shape:
+                raise ValueError("resource demand scale must match the world shape")
+            if not np.isfinite(scale).all() or np.any(scale < 0):
+                raise ValueError(
+                    "resource demand scale must be finite and non-negative"
+                )
+        demand = (
+            np.float32(self.spec.consumption_rate)
+            * matter.fields.sum(axis=0, dtype=np.float32)
+            * scale
         )
         consumption = (
             np.minimum(available, demand)

@@ -38,6 +38,7 @@ do not share private implementation code.
 | Step-resolved heredity lineage explorer | v0.2 qualified: replay-bound unseen q08 family tree binds the passing summary and exact repeat |
 | Step-resolved heredity stress cohort | v0.2 development: 16/16 known cases complete twice with exact artifact hashes; q07, q11, and q13 reach clean depth three |
 | Frozen unseen step-resolved qualification | **Passed:** drand round `30600818`, 16/16 complete, 4/16 pass all run gates, 11/11 controls, 5/5 corruptions, exact repeat |
+| Held-out adaptation development assay | v0.1 development: 9/9 gates pass for one disclosed q08 affinity case; not frozen unseen evidence and no adaptation claim |
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
@@ -265,6 +266,16 @@ under the frozen v0.2 rules, not organismhood, biological reproduction,
 fitness, adaptation, or evolution. The exact result is in
 `docs/natural_functional_qualification_result_v0.2.md`.
 
+The separate adaptation-development lane now replays a later q08 split into two
+matched common gardens. A copied and then mutated `resource_affinity` value is
+neutral in the home garden and causally changes resource uptake in the
+affinity-active garden. The final disclosed case passes all nine development
+gates with a `0.001615` high-minus-low final-mass-ratio interaction. Earlier
+mobility and weaker affinity settings failed and remain part of the tuning
+history. Because q08 was visible while the assay was designed, this is a working
+causal instrument, not unseen adaptation evidence. Exact hashes and boundaries
+are in `docs/adaptation_development_result_v0.1.md`.
+
 The first real passive-marker replay used the earlier guided candidate
 `8e0da168415a`. Its step-64 parent had two identity-qualified children at step
 128. Both carried the exact pre-mutation marker value `0.5`; deterministic
@@ -317,5 +328,7 @@ v0.1 negative result,
 `docs/heredity_v2_development_result_v0.1.md` for the separate v0.2 development
 and failure-analysis lane, `docs/natural_functional_qualification_result_v0.2.md`
 for the passing frozen v0.2 result, and
-`docs/heredity_completion_audit_v0.2.md` for the final objective audit. The
+`docs/heredity_completion_audit_v0.2.md` for the final objective audit, and
+`docs/adaptation_development_result_v0.1.md` for the disclosed common-garden
+affinity result. The
 repository-level split is documented in `../docs/PROJECT_BOUNDARIES.md`.

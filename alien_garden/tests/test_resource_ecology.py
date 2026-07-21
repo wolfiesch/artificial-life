@@ -62,6 +62,45 @@ def test_capacity_is_a_hard_bound_and_overflow_reconciles_as_loss() -> None:
     assert equation.next_total == pytest.approx(0.2)
 
 
+def test_resource_demand_scale_changes_consumption_without_breaking_accounting() -> (
+    None
+):
+    specification = EcologySpec(
+        condition=ResourceCondition.STATIC_CONSUMABLE,
+        resource="nutrient",
+        input_schedule=(),
+        consumable=True,
+        regeneration_rate=0.0,
+        loss_rate=0.0,
+        consumption_rate=0.1,
+        capacity=1.0,
+        coupling_activation_step=None,
+        matter_growth_rate=0.0,
+        matter_growth_cap=0.0,
+    )
+    dynamics = ResourceDynamics(specification, (2, 2))
+    resource = ResourceFieldState(step=0, field=np.full((2, 2), 1.0, dtype=np.float32))
+    matter = WorldState(step=0, fields=np.ones((1, 2, 2), dtype=np.float32))
+
+    low_state, low_equation, low_consumption = dynamics.advance(
+        resource, matter, demand_scale=np.full((2, 2), 0.5, dtype=np.float32)
+    )
+    high_state, high_equation, high_consumption = dynamics.advance(
+        resource, matter, demand_scale=np.full((2, 2), 1.5, dtype=np.float32)
+    )
+
+    assert float(high_consumption.sum()) == pytest.approx(
+        3.0 * float(low_consumption.sum())
+    )
+    assert high_state.total < low_state.total
+    assert low_equation.residual == pytest.approx(0.0, abs=low_equation.tolerance)
+    assert high_equation.residual == pytest.approx(0.0, abs=high_equation.tolerance)
+    with pytest.raises(ValueError, match="match the world shape"):
+        dynamics.advance(resource, matter, demand_scale=np.ones((1, 2)))
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        dynamics.advance(resource, matter, demand_scale=np.full((2, 2), -1.0))
+
+
 def test_legacy_ecology_document_retains_its_run_identity_shape() -> None:
     legacy = {
         "schema_version": ECOLOGY_SPEC_SCHEMA_V1,

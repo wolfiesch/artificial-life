@@ -382,8 +382,16 @@ def advance_parameter_state(
 
     transported_numerators = np.stack(
         [
-            transport(previous.numerators[index], velocity)
-            for index in range(len(specification.parameters))
+            transport(
+                np.maximum(
+                    previous.numerators[index]
+                    - np.float32(bound.minimum) * previous_matter.fields,
+                    0.0,
+                ),
+                velocity,
+            )
+            + np.float32(bound.minimum) * transported_matter.fields
+            for index, bound in enumerate(specification.parameters)
         ]
     )
     transported_values = np.divide(
