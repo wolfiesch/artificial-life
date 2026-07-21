@@ -62,8 +62,9 @@ The overall qualification passes only when all of the following are true:
 
 1. Every frozen file has its declared SHA-256 hash, the frozen paths are clean,
    and the commit predates the beacon.
-2. All three relays agree and the returned randomness equals SHA-256 of the
-   returned signature.
+2. The saved beacon record hash recomputes exactly, all three declared relays
+   agree after the publish time, and the returned randomness equals SHA-256 of
+   the returned signature.
 3. The cohort is exactly the cohort derived from the frozen manifest and beacon.
 4. All 16 configurations are retained and finish evaluation.
 5. Every completed run passes the causal behavior probe.

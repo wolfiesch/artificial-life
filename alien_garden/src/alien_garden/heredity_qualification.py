@@ -40,6 +40,17 @@ QUALIFICATION_ATTACK_IDS = (
     "manifest_run_identity_falsification",
     "renderer_metadata_only",
 )
+_BEACON_RECORD_KEYS = {
+    "schema_version",
+    "chain_hash",
+    "round",
+    "randomness",
+    "signature",
+    "relay_responses",
+    "retrieved_at_utc",
+    "verification_scope",
+    "beacon_record_sha256",
+}
 
 
 def _canonical_json(values: object) -> bytes:
@@ -204,7 +215,30 @@ def verify_beacon_record(
     except ValueError:
         derived = "invalid_hex"
     responses = beacon.get("relay_responses", [])
+    record_without_hash = {
+        key: value for key, value in beacon.items() if key != "beacon_record_sha256"
+    }
+    record_hash_matches = (
+        set(beacon) == _BEACON_RECORD_KEYS
+        and beacon.get("schema_version") == "drand-beacon-record-v0.1"
+        and beacon.get("beacon_record_sha256") == canonical_sha256(record_without_hash)
+    )
+    try:
+        retrieved_at = datetime.fromisoformat(
+            str(beacon.get("retrieved_at_utc", "")).replace("Z", "+00:00")
+        )
+        expected_at = datetime.fromisoformat(
+            str(declaration["expected_publish_time_utc"]).replace("Z", "+00:00")
+        )
+        retrieved_after_publication = retrieved_at >= expected_at
+    except ValueError:
+        retrieved_after_publication = False
     return [
+        {
+            "check_id": "beacon_record_shape_and_hash_match",
+            "passed": record_hash_matches,
+            "detail": f"record_sha256={beacon.get('beacon_record_sha256')}",
+        },
         {
             "check_id": "beacon_chain_and_round_match_freeze",
             "passed": (
@@ -222,6 +256,8 @@ def verify_beacon_record(
             "check_id": "all_frozen_relays_agree",
             "passed": (
                 len(responses) == len(declaration["relays"])
+                and tuple(item.get("relay") for item in responses)
+                == tuple(declaration["relays"])
                 and all(
                     item.get("round") == beacon.get("round")
                     and item.get("randomness") == randomness
@@ -230,6 +266,11 @@ def verify_beacon_record(
                 )
             ),
             "detail": f"agreeing_relays={len(responses)}",
+        },
+        {
+            "check_id": "beacon_was_retrieved_after_frozen_publication_time",
+            "passed": retrieved_after_publication,
+            "detail": f"retrieved_at_utc={beacon.get('retrieved_at_utc')}",
         },
     ]
 

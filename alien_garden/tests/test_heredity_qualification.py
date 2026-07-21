@@ -149,6 +149,11 @@ def test_beacon_derivation_is_unique_reproducible_and_outcome_free(
     assert first["replacement_after_outcome"] is False
     assert first["configurations"][0]["initial_seed"] not in {101, 202, 303}
 
+    tampered = dict(_beacon(7))
+    tampered["beacon_record_sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="beacon record does not match freeze"):
+        derive_heredity_cohort(freeze, tampered)
+
 
 def test_full_workflow_preserves_failure_and_repeats_exactly(tmp_path: Path) -> None:
     run_spec_path = tmp_path / "test-natural-functional-run.json"

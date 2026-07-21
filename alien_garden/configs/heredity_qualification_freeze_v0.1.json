@@ -27,7 +27,7 @@
     "alien_garden/src/alien_garden/controlled_pedigree.py": "3451a5664825d85b011e46dcadb32bdf5f203851d200af1f36526a0c83a648ac",
     "alien_garden/src/alien_garden/functional_redteam.py": "3467a1db552e25d5acd27ee2a6742c987a301a7fc86c48a7d68d3a72967f49fc",
     "alien_garden/src/alien_garden/natural_functional.py": "3dcba48cc3715e3e9c959fad56560d2369795ae6ff20794d1b6f86c169e83a88",
-    "alien_garden/src/alien_garden/heredity_qualification.py": "7bc5757c594d40c08556d19c4919b7997f53536a0810b586f134ae4fadd7802a",
+    "alien_garden/src/alien_garden/heredity_qualification.py": "c849e9dae209d91ac9bec5bfeb15c6b6e27e0e02bcfaaaf77384d2de4912bd83",
     "alien_garden/src/alien_garden/heredity_qualification_cli.py": "0758a1e7f731eec00015484fb066c191bfb33ef15d4c3b7fe75637e58796f051",
     "alien_garden/configs/reference_world.json": "5d547796bfaa3e7d2a668359ac88169177e74658252cb5758344fc6c77916d39",
     "alien_garden/configs/natural_functional_run_v0.1.json": "5a29a712a056151f32e9c065817f004a07f10be700c1fd1a9488a521c50c67ab",
@@ -39,7 +39,7 @@
     "alien_garden/configs/controlled_pedigree_identity_v0.1.json": "82bef37c9c3e14be7442873754edb49574b422ea53520c363d4fb1e197a778c3",
     "alien_garden/configs/controlled_pedigree_lineage_v0.1.json": "1db96d1ad1c4c88e9fa972e41388f260177b79a5599ca8a76a92560ffc96c63c",
     "alien_garden/tests/test_natural_functional.py": "b715f0cce9743c7a38c43b01ff6abc79a094e67f58dd72fc8625fb68a14ec71b",
-    "alien_garden/tests/test_heredity_qualification.py": "72a432c29721f74b47f63a266ed73291dfc3b049befd81c74e2ee511031f9153"
+    "alien_garden/tests/test_heredity_qualification.py": "1557464451c4e9326471f78b3d91735020f6e72d16d325513c72d2ab330253aa"
   },
   "inputs": {
     "base_case": "configs/reference_world.json",
