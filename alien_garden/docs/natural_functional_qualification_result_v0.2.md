@@ -24,10 +24,10 @@ fitness, adaptation, evolution, or open-endedness.
 | Drand network | Quicknet |
 | Round | `30600818` |
 | Expected publication | `2026-07-21T03:50:18Z` |
-| Retrieved | `2026-07-21T03:50:36.588371+00:00` |
+| Retrieved | `2026-07-21T03:50:55.662213+00:00` |
 | Randomness | `e9ece6b21137e0f6cac37bbb8e9c5bf0556dba2539126362899ce732b206c345` |
 | Three frozen relays | Exact round, signature, and randomness agreement |
-| Accepted beacon record scientific hash | `bd771f4c46992070543408165b0b9d3e133b98c00d1f01a5c29c20ea753b310f` |
+| Accepted beacon record SHA-256 | `bdaa219023534c39afee38c871499d1490774f4cf038a3d91487ea16b9bb1f02` |
 | Cohort scientific hash | `fade3a46d2a15a2c35788861377458f467b65565ff8ad931a99761cb5b7d7eac` |
 | Unseen cases | 16, with no replacement |
 
@@ -89,9 +89,9 @@ when the attacker recomputed the archive member hash.
 
 The first and second output directories were generated separately. Their
 summary files are byte-identical at SHA-256
-`cf99d8beb5435ae6261ddc0bc7ba12fb5245541368e041c11f6c61f63443811d`.
+`385f338234c0941a06057dec4ad01ccf7a5cf34d8e9b11974def6b47136cd0ac`.
 Their scientific payload SHA-256 is
-`c68663fd828c1eb23d6a134a6ceeabf486677f63e6d36dd42a56a7639676fbfb`,
+`1d157cfe83cfb1c44be4ae35c6718fee7502810b128f7965d033cee24d253502`,
 and every one of the sixteen `.agheredity2` artifact hashes matches. The repeat
 comparison SHA-256 is
 `f99ecf4feed89fe214b68a90961a72e416911ea447eae06bcebebf499d207f27`.
@@ -102,7 +102,7 @@ The q08 explorer is generated only after strict replay. Qualification mode also
 requires the selected artifact to be a passing unseen run and requires the
 separate repeat comparison to bind the same artifact hash. Its scientific
 lineage data SHA-256 is
-`3bd5199390f8b5df9d828986de8645c95c10dffb391c8d7b420d0fbea5aa3237`;
+`483ccaf0f48c7a19d87b6aacfec07b3da1fedaeff227bd35c549fbc98c7e3db1`;
 the explorer records `scientific_state_changed: false` and
 `development_only: false`.
 

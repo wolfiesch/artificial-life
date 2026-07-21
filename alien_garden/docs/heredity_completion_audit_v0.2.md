@@ -49,7 +49,7 @@ The final audit requires more than a green test suite:
 - Freeze: `configs/heredity_qualification_freeze_v0.2.json`
 - Outputs: `artifacts/heredity-qualification-v0.2-r30600818/`
 - Exact scientific payload:
-  `c68663fd828c1eb23d6a134a6ceeabf486677f63e6d36dd42a56a7639676fbfb`
+  `1d157cfe83cfb1c44be4ae35c6718fee7502810b128f7965d033cee24d253502`
 - Repeat comparison:
   `f99ecf4feed89fe214b68a90961a72e416911ea447eae06bcebebf499d207f27`
 
