@@ -18,7 +18,8 @@ from .run_artifact import RunArtifact, read_run_artifact
 from .trajectory import artifact_sha256
 
 TOUR_SCHEMA = "alien-garden-cinematic-tour-v0.1"
-CAPTURE_SCHEMA = "alien-garden-offline-capture-v0.1"
+CAPTURE_SCHEMA = "alien-garden-offline-capture-v0.2"
+OFFLINE_RENDERER_VERSION = "living-microscope-numpy-v0.2"
 MAX_CAPTURE_FRAMES = 10_000
 MAX_CAPTURE_PIXELS = 250_000_000
 MAX_CAPTURE_WORKING_BYTES = 1_500_000_000
@@ -244,6 +245,11 @@ def render_offline_tour(
     artifact = read_run_artifact(source)
     _validate_render_resources(tour.width, tour.height, artifact.config.channels)
     states_by_step = {state.step: state for state in artifact.states}
+    ordered_states = tuple(sorted(artifact.states, key=lambda item: item.step))
+    previous_states_by_step = {
+        state.step: ordered_states[index - 1] if index else None
+        for index, state in enumerate(ordered_states)
+    }
     resources_by_step = {
         resource.step: resource for resource in artifact.resource_states
     }
@@ -264,28 +270,46 @@ def render_offline_tour(
         frames_directory = temporary / "frames"
         frames_directory.mkdir()
         frame_records: list[dict[str, Any]] = []
+        rendered_poses: dict[CameraShot, Path] = {}
         poses = _tour_poses(tour)
         for index, pose in enumerate(poses):
             state = states_by_step[pose.step]
-            image = _render_fields(
-                state.fields,
-                resource_field=resources_by_step[state.step].field,
-                width=tour.width,
-                height=tour.height,
-                center_x=pose.center_x,
-                center_y=pose.center_y,
-                zoom=pose.zoom,
-                exposure=pose.exposure,
-                palette=pose.palette,
-            )
+            previous_state = previous_states_by_step[state.step]
             filename = f"frame-{index:06d}.png"
             frame_path = frames_directory / filename
-            write_rgb_png(frame_path, image)
+            rendered_path = rendered_poses.get(pose)
+            if rendered_path is None:
+                image = _render_fields(
+                    state.fields,
+                    resource_field=resources_by_step[state.step].field,
+                    previous_fields=(
+                        previous_state.fields if previous_state is not None else None
+                    ),
+                    width=tour.width,
+                    height=tour.height,
+                    center_x=pose.center_x,
+                    center_y=pose.center_y,
+                    zoom=pose.zoom,
+                    exposure=pose.exposure,
+                    palette=pose.palette,
+                )
+                write_rgb_png(frame_path, image)
+                rendered_poses[pose] = frame_path
+            else:
+                shutil.copyfile(rendered_path, frame_path)
             frame_records.append(
                 {
                     "index": index,
                     "source_step": state.step,
+                    "previous_source_step": (
+                        previous_state.step if previous_state is not None else None
+                    ),
                     "state_sha256": state.state_sha256,
+                    "previous_state_sha256": (
+                        previous_state.state_sha256
+                        if previous_state is not None
+                        else None
+                    ),
                     "resource_state_sha256": resources_by_step[state.step].state_sha256,
                     "camera": pose.to_dict(),
                     "file": f"frames/{filename}",
@@ -303,6 +327,7 @@ def render_offline_tour(
             "height": tour.height,
             "frame_count": len(frame_records),
             "deterministic_png_sequence": True,
+            "renderer_version": OFFLINE_RENDERER_VERSION,
             "simulation_interpolation": "none; each image identifies its recorded source checkpoint",
             "video_encoding_nondeterminism": "container bytes may vary with ffmpeg version and codec settings",
             "ffmpeg_command": f"ffmpeg -framerate {tour.fps} -i frames/frame-%06d.png -c:v libx264 -pix_fmt yuv420p tour.mp4",
@@ -347,6 +372,7 @@ def render_cinematic_frame(
     fields: np.ndarray,
     *,
     resource_field: np.ndarray | None = None,
+    previous_fields: np.ndarray | None = None,
     width: int = 1280,
     height: int = 720,
     center_x: float = 0.5,
@@ -373,6 +399,17 @@ def render_cinematic_frame(
         raise ValueError(
             "resource field must be finite, non-negative, and world-shaped"
         )
+    previous = None
+    if previous_fields is not None:
+        previous = np.asarray(previous_fields, dtype=np.float32)
+        if (
+            previous.shape != source.shape
+            or not np.isfinite(previous).all()
+            or np.any(previous < 0)
+        ):
+            raise ValueError(
+                "previous fields must be finite, non-negative, and match the current fields"
+            )
     CameraShot(
         step=0,
         hold_frames=1,
@@ -388,6 +425,7 @@ def render_cinematic_frame(
     return _render_fields(
         source,
         resources,
+        previous_fields=previous,
         width=width,
         height=height,
         center_x=center_x,
@@ -399,7 +437,7 @@ def render_cinematic_frame(
 
 
 def _validate_render_resources(width: int, height: int, channels: int) -> None:
-    estimated_bytes = width * height * (5 * channels + 12) * 8
+    estimated_bytes = width * height * (channels + 24) * 8
     if estimated_bytes > MAX_CAPTURE_WORKING_BYTES:
         raise ValueError(
             "cinematic render exceeds the bounded working-memory estimate: "
@@ -411,6 +449,7 @@ def _render_fields(
     fields: np.ndarray,
     resource_field: np.ndarray,
     *,
+    previous_fields: np.ndarray | None = None,
     width: int,
     height: int,
     center_x: float,
@@ -420,16 +459,103 @@ def _render_fields(
     palette: str,
 ) -> np.ndarray:
     sampled = _sample_periodic(fields, width, height, center_x, center_y, zoom)
-    density = 1.0 - np.exp(-np.maximum(sampled, 0.0) * exposure)
+    sampled = np.maximum(sampled, 0.0) * exposure
     colors = np.asarray(PALETTES[palette], dtype=np.float64)
-    if density.shape[0] > len(colors):
-        repeats = math.ceil(density.shape[0] / len(colors))
+    if sampled.shape[0] > len(colors):
+        repeats = math.ceil(sampled.shape[0] / len(colors))
         colors = np.tile(colors, (repeats, 1))
-    contributions = density[..., None] * colors[: density.shape[0], None, None, :]
-    rgb = 1.0 - np.prod(1.0 - np.clip(contributions, 0.0, 1.0), axis=0)
-    glow_density = _periodic_blur(np.max(density, axis=0), passes=2)
-    glow_color = colors[0] * glow_density[..., None] * 0.22
-    rgb = np.clip(rgb + glow_color, 0.0, 1.0)
+
+    center = np.sum(sampled, axis=0)
+    source_density = np.sum(np.maximum(fields, 0.0), axis=0)
+    spatial_sources = np.stack(
+        (
+            np.roll(source_density, -1, axis=1),
+            np.roll(source_density, 1, axis=1),
+            np.roll(source_density, 1, axis=0),
+            np.roll(source_density, -1, axis=0),
+            _periodic_blur(source_density, passes=2),
+            _periodic_blur(source_density, passes=5),
+        )
+    )
+    east, west, south, north, near_blur, far_blur = (
+        _sample_periodic(spatial_sources, width, height, center_x, center_y, zoom)
+        * exposure
+    )
+    gradient_x = east - west
+    gradient_y = south - north
+    gradient_length = np.sqrt(gradient_x * gradient_x + gradient_y * gradient_y)
+    edge = _smoothstep(0.030, 0.28, gradient_length)
+    body = _smoothstep(0.018, 0.42, center)
+    inner = _smoothstep(0.10, 0.72, center)
+    curvature = np.abs(east + west + south + north - 4.0 * center)
+
+    chroma = sampled * sampled
+    chroma_total = np.maximum(np.sum(chroma, axis=0), 1e-6)
+    tissue_hue = (
+        np.einsum("chw,ck->hwk", chroma, colors[: sampled.shape[0]], optimize=True)
+        / chroma_total[..., None]
+    )
+    tissue = tissue_hue * (1.0 - np.exp(-center * 1.65))[..., None]
+
+    normal_x = -gradient_x * 4.2
+    normal_y = -gradient_y * 4.2
+    normal_z = np.full_like(center, 0.48)
+    normal_length = np.sqrt(
+        normal_x * normal_x + normal_y * normal_y + normal_z * normal_z
+    )
+    light = np.asarray((-0.45, -0.72, 0.82), dtype=np.float64)
+    light /= np.linalg.norm(light)
+    diffuse = 0.38 + 0.72 * np.maximum(
+        0.0,
+        (normal_x * light[0] + normal_y * light[1] + normal_z * light[2])
+        / normal_length,
+    )
+    normalized_z = normal_z / normal_length
+    rim = np.power(1.0 - np.maximum(0.0, normalized_z), 1.5)
+
+    cyan_membrane = np.asarray((0.06, 0.84, 0.94), dtype=np.float64)
+    magenta_tissue = np.asarray((1.00, 0.12, 0.43), dtype=np.float64)
+    teal_haze = np.asarray((0.01, 0.22, 0.25), dtype=np.float64)
+    rgb = np.empty((height, width, 3), dtype=np.float64)
+    rgb[:] = (0.002, 0.006, 0.008)
+    rgb += tissue * (diffuse * (0.24 + 0.48 * body))[..., None]
+    outer_edge = edge * (1.0 - _smoothstep(0.28, 0.74, center))
+    rgb += cyan_membrane * (outer_edge * (0.28 + 0.32 * rim))[..., None]
+    rgb += (
+        magenta_tissue * (_smoothstep(0.035, 0.26, curvature) * inner * 0.28)[..., None]
+    )
+    rgb += (
+        cyan_membrane
+        * (_smoothstep(0.035, 0.30, near_blur) * (1.0 - body) * 0.09)[..., None]
+    )
+    rgb += (
+        teal_haze
+        * (_smoothstep(0.055, 0.24, far_blur) * (1.0 - body) * 0.008)[..., None]
+    )
+
+    if previous_fields is not None:
+        previous_sampled = _sample_periodic(
+            previous_fields, width, height, center_x, center_y, zoom
+        )
+        previous_center = np.sum(np.maximum(previous_sampled, 0.0), axis=0) * exposure
+        temporal_delta = center - previous_center
+        arriving = _smoothstep(0.004, 0.10, np.maximum(temporal_delta, 0.0))
+        receding = _smoothstep(0.004, 0.10, np.maximum(-temporal_delta, 0.0))
+        wake = _smoothstep(
+            0.006,
+            0.14,
+            _periodic_blur(np.maximum(previous_center - center, 0.0), passes=2),
+        )
+        motion_strength = 0.55
+        rgb += (
+            cyan_membrane
+            * (arriving * motion_strength * (0.08 + 0.10 * edge))[..., None]
+        )
+        rgb += magenta_tissue * (receding * motion_strength * 0.055)[..., None]
+        rgb += (
+            teal_haze * (wake * motion_strength * (1.0 - 0.55 * body) * 0.14)[..., None]
+        )
+
     resource_sample = _sample_periodic(
         resource_field[None, ...],
         width,
@@ -438,13 +564,25 @@ def _render_fields(
         center_y,
         zoom,
     )[0]
-    resource_peak = max(float(resource_sample.max()), np.finfo(np.float64).eps)
+    resource_peak = max(float(np.max(resource_field)), np.finfo(np.float64).eps)
     resource_density = resource_sample / resource_peak
-    resource_color = np.asarray((0.08, 0.34, 0.42), dtype=np.float64)
-    rgb = rgb * (1.0 - resource_density[..., None] * 0.14)
-    rgb += resource_density[..., None] * resource_color * 0.12
-    rgb = np.power(rgb, 1.0 / 2.2)
-    return np.rint(rgb * 255.0).astype(np.uint8)
+    rgb += resource_density[..., None] * np.asarray((0.02, 0.32, 0.30)) * 0.64
+
+    screen_x = (np.arange(width, dtype=np.float64) + 0.5) / width
+    screen_y = (np.arange(height, dtype=np.float64) + 0.5) / height
+    vignette_distance = np.sqrt(
+        (screen_x[None, :] - 0.5) ** 2 + (screen_y[:, None] - 0.5) ** 2
+    )
+    vignette = 1.0 - _smoothstep(0.30, 0.78, vignette_distance)
+    rgb *= (0.52 + 0.48 * vignette)[..., None]
+    rgb = 1.0 - np.exp(-np.maximum(rgb, 0.0) * 1.04)
+    rgb = np.power(np.maximum(rgb, 0.0), 1.0 / 2.2)
+    return np.rint(np.clip(rgb, 0.0, 1.0) * 255.0).astype(np.uint8)
+
+
+def _smoothstep(lower: float, upper: float, values: np.ndarray) -> np.ndarray:
+    scaled = np.clip((values - lower) / (upper - lower), 0.0, 1.0)
+    return scaled * scaled * (3.0 - 2.0 * scaled)
 
 
 def _sample_periodic(

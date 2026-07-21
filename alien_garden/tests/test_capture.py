@@ -4,13 +4,16 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from alien_garden.capture import (
     CAPTURE_SCHEMA,
+    OFFLINE_RENDERER_VERSION,
     CameraShot,
     CinematicTour,
     load_tour,
+    render_cinematic_frame,
     render_offline_tour,
     write_tour,
 )
@@ -85,8 +88,19 @@ def test_offline_capture_is_deterministic_and_source_bound(tmp_path: Path) -> No
     assert first_manifest == second_manifest
     assert first_manifest["schema_version"] == CAPTURE_SCHEMA
     assert first_manifest["deterministic_png_sequence"] is True
+    assert first_manifest["renderer_version"] == OFFLINE_RENDERER_VERSION
     assert first_manifest["frame_count"] == 6
     assert {frame["source_step"] for frame in first_manifest["frames"]} == {0, 2}
+    step_zero = next(
+        frame for frame in first_manifest["frames"] if frame["source_step"] == 0
+    )
+    step_two = next(
+        frame for frame in first_manifest["frames"] if frame["source_step"] == 2
+    )
+    assert step_zero["previous_source_step"] is None
+    assert step_zero["previous_state_sha256"] is None
+    assert step_two["previous_source_step"] == 1
+    assert step_two["previous_state_sha256"]
     for left, right in zip(
         sorted((first / "frames").glob("*.png")),
         sorted((second / "frames").glob("*.png")),
@@ -127,3 +141,33 @@ def test_capture_rejects_excessive_working_memory_before_rendering(
     with pytest.raises(ValueError, match="working-memory estimate"):
         render_offline_tour(artifact, excessive, tmp_path / "excessive")
     assert not (tmp_path / "excessive").exists()
+
+
+def test_cinematic_frame_motion_is_deterministic_and_previous_state_bound() -> None:
+    current = np.zeros((2, 8, 8), dtype=np.float32)
+    previous = np.zeros_like(current)
+    current[0, 3:5, 4:6] = 0.32
+    previous[0, 3:5, 2:4] = 0.32
+
+    without_motion = render_cinematic_frame(current, width=64, height=64)
+    first = render_cinematic_frame(
+        current, previous_fields=previous, width=64, height=64
+    )
+    second = render_cinematic_frame(
+        current, previous_fields=previous, width=64, height=64
+    )
+
+    assert np.array_equal(first, second)
+    assert not np.array_equal(first, without_motion)
+
+
+def test_cinematic_frame_rejects_invalid_previous_state() -> None:
+    current = np.zeros((2, 8, 8), dtype=np.float32)
+
+    with pytest.raises(ValueError, match="previous fields"):
+        render_cinematic_frame(
+            current,
+            previous_fields=np.zeros((1, 8, 8), dtype=np.float32),
+            width=64,
+            height=64,
+        )

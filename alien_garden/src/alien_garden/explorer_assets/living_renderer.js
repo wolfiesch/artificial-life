@@ -7,7 +7,7 @@
  * light, edge, curvature, and haze for display, but never writes simulation data.
  */
 (function installLivingMicroscopeRenderer(globalObject) {
-  const VERSION = "living-microscope-webgl-v0.1";
+  const VERSION = "living-microscope-webgl-v0.2";
 
   const VERTEX_SOURCE = `#version 300 es
     in vec2 a_position;
@@ -29,6 +29,7 @@
     out vec4 out_color;
 
     uniform sampler2D u_matter;
+    uniform sampler2D u_previous;
     uniform sampler2D u_resource;
     uniform vec2 u_canvas_size;
     uniform vec2 u_world_size;
@@ -39,6 +40,8 @@
     uniform float u_resource_opacity;
     uniform float u_show_resource;
     uniform float u_show_grid;
+    uniform float u_has_previous;
+    uniform float u_motion_strength;
     uniform vec4 u_channel_gain;
     uniform vec3 u_palette_0;
     uniform vec3 u_palette_1;
@@ -51,6 +54,12 @@
 
     float density_at(vec2 uv) {
       return dot(fields_at(uv), vec4(1.0));
+    }
+
+    float previous_density_at(vec2 uv) {
+      vec4 previous = texture(u_previous, fract(uv))
+        * u_density_scale * u_channel_gain;
+      return dot(previous, vec4(1.0));
     }
 
     void main() {
@@ -108,6 +117,28 @@
       vec3 magenta_tissue = vec3(1.00, 0.12, 0.43);
       vec3 teal_haze = vec3(0.01, 0.22, 0.25);
 
+      // A one-step optical-flow approximation. These traces come only from
+      // differences between adjacent saved simulation checkpoints.
+      float previous_center = previous_density_at(world_uv) * u_exposure;
+      float temporal_delta = center - previous_center;
+      float gradient_energy = dot(gradient, gradient) + 0.0004;
+      vec2 normal_flow = clamp(
+        -temporal_delta * gradient / gradient_energy,
+        vec2(-2.0),
+        vec2(2.0)
+      );
+      float previous_along_flow = previous_density_at(
+        world_uv - normal_flow * texel * 1.8
+      ) * u_exposure;
+      float arriving = smoothstep(0.004, 0.10, max(temporal_delta, 0.0));
+      float receding = smoothstep(0.004, 0.10, max(-temporal_delta, 0.0));
+      float wake = smoothstep(
+        0.006,
+        0.14,
+        max(previous_along_flow - center, 0.0)
+      );
+      float motion_mask = u_has_previous * u_motion_strength;
+
       vec3 color = vec3(0.002, 0.006, 0.008);
       color += tissue * diffuse * (0.24 + 0.48 * body);
       float outer_edge = edge * (1.0 - smoothstep(0.28, 0.74, center));
@@ -115,6 +146,9 @@
       color += magenta_tissue * smoothstep(0.035, 0.26, curvature) * inner * 0.28;
       color += cyan_membrane * smoothstep(0.035, 0.30, near_blur) * (1.0 - body) * 0.09;
       color += teal_haze * smoothstep(0.055, 0.24, far_blur) * (1.0 - body) * 0.008;
+      color += cyan_membrane * arriving * motion_mask * (0.08 + 0.10 * edge);
+      color += magenta_tissue * receding * motion_mask * 0.055;
+      color += teal_haze * wake * motion_mask * (1.0 - 0.55 * body) * 0.14;
 
       float resource_value = texture(u_resource, world_uv).r * u_show_resource;
       float resource_alpha = clamp(resource_value * u_resource_opacity, 0.0, 1.0);
@@ -178,9 +212,10 @@
 
   function uniformLocations(gl, program) {
     const names = [
-      "u_matter", "u_resource", "u_canvas_size", "u_world_size",
+      "u_matter", "u_previous", "u_resource", "u_canvas_size", "u_world_size",
       "u_camera_center", "u_camera_scale", "u_density_scale", "u_exposure",
-      "u_resource_opacity", "u_show_resource", "u_show_grid", "u_channel_gain",
+      "u_resource_opacity", "u_show_resource", "u_show_grid", "u_has_previous",
+      "u_motion_strength", "u_channel_gain",
       "u_palette_0", "u_palette_1", "u_palette_2", "u_palette_3",
     ];
     return Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)]));
@@ -201,8 +236,10 @@
       this.program = createProgram(gl);
       this.uniforms = uniformLocations(gl, this.program);
       this.matterTexture = createTexture(gl);
+      this.previousTexture = createTexture(gl);
       this.resourceTexture = createTexture(gl);
       this.lastData = null;
+      this.lastPreviousData = null;
       this.worldWidth = 0;
       this.worldHeight = 0;
       this.densityScale = 1;
@@ -226,7 +263,7 @@
       return Number(world.channels) >= 1 && Number(world.channels) <= 4;
     }
 
-    upload(world, data) {
+    upload(world, data, previousData) {
       if (!this.supportsWorld(world)) {
         throw new Error("Living renderer supports one to four matter channels");
       }
@@ -246,6 +283,18 @@
       gl.bindTexture(gl.TEXTURE_2D, this.matterTexture);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, packedMatter);
 
+      const previousMatter = new Uint8Array(plane * 4);
+      const previous = previousData || data;
+      for (let pixel = 0; pixel < plane; pixel += 1) {
+        for (let channel = 0; channel < Number(world.channels); channel += 1) {
+          const value = Math.max(0, previous.matter[channel * plane + pixel]);
+          previousMatter[pixel * 4 + channel] = Math.round(Math.min(1, value / maximumDensity) * 255);
+        }
+      }
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, this.previousTexture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, previousMatter);
+
       const packedResource = new Uint8Array(plane);
       if (data.resource) {
         const maximumResource = Math.max(Number(world.maximum_resource), 1e-12);
@@ -259,15 +308,16 @@
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, width, height, 0, gl.RED, gl.UNSIGNED_BYTE, packedResource);
 
       this.lastData = data;
+      this.lastPreviousData = previousData;
       this.worldWidth = width;
       this.worldHeight = height;
       this.densityScale = maximumDensity;
     }
 
-    render({ world, data, palette, channels, exposure, camera, showResources, resourceOpacity, showGrid }) {
+    render({ world, data, previousData, palette, channels, exposure, camera, showResources, resourceOpacity, showGrid, motionStrength }) {
       const gl = this.gl;
-      if (this.lastData !== data || this.worldWidth !== Number(world.width) || this.worldHeight !== Number(world.height)) {
-        this.upload(world, data);
+      if (this.lastData !== data || this.lastPreviousData !== previousData || this.worldWidth !== Number(world.width) || this.worldHeight !== Number(world.height)) {
+        this.upload(world, data, previousData);
       }
 
       const scale = Math.min(
@@ -286,8 +336,11 @@
       gl.bindTexture(gl.TEXTURE_2D, this.matterTexture);
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, this.resourceTexture);
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, this.previousTexture);
       gl.uniform1i(this.uniforms.u_matter, 0);
       gl.uniform1i(this.uniforms.u_resource, 1);
+      gl.uniform1i(this.uniforms.u_previous, 2);
       gl.uniform2f(this.uniforms.u_canvas_size, this.canvas.width, this.canvas.height);
       gl.uniform2f(this.uniforms.u_world_size, Number(world.width), Number(world.height));
       gl.uniform2f(this.uniforms.u_camera_center, Number(camera.centerX), Number(camera.centerY));
@@ -297,6 +350,8 @@
       gl.uniform1f(this.uniforms.u_resource_opacity, Number(resourceOpacity));
       gl.uniform1f(this.uniforms.u_show_resource, showResources && data.resource ? 1 : 0);
       gl.uniform1f(this.uniforms.u_show_grid, showGrid && scale >= 6 ? 1 : 0);
+      gl.uniform1f(this.uniforms.u_has_previous, previousData ? 1 : 0);
+      gl.uniform1f(this.uniforms.u_motion_strength, Number(motionStrength));
       gl.uniform4fv(this.uniforms.u_channel_gain, gains);
       gl.uniform3fv(this.uniforms.u_palette_0, colors[0]);
       gl.uniform3fv(this.uniforms.u_palette_1, colors[1]);

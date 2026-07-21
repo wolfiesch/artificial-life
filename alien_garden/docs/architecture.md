@@ -86,8 +86,8 @@ writing back to a simulation artifact.
 | `batch.py` | Resumable matched-seed cohort execution | Implemented |
 | `exploration.py` | Resumable archive-guided/random expeditions, normalized descriptors, bounded archive, branch/remix provenance | Implemented v0.2 |
 | `exploration_benchmark.py` | Equal-budget descriptive search comparison | Implemented v0.1 |
-| `explorer.py` and `explorer_assets/` | No-clobber searchable archive and interactive cinematic microscope | Implemented v0.1 |
-| `capture.py` | Versioned tours and deterministic offline PNG capture | Implemented v0.1 |
+| `explorer.py` and `explorer_assets/` | No-clobber searchable archive, interactive cinematic microscope, and source-bound presentation bundles | Implemented v0.2 |
+| `capture.py` | Versioned tours and deterministic Living-style offline PNG capture with adjacent-checkpoint binding | Implemented v0.2 |
 | `ecology.py` | Hard-bounded resource fields, shared matter cost, and complete resource/matter equations | Implemented v0.2 |
 | `lineage.py` | Periodic checkpoint components, conservative split candidates, and resemblance measurements | Implemented v0.1; no organism or heredity claim |
 | `ecology_analysis.py` | Source-bound paired cohort report plus one lineage sidecar per run | Implemented v0.1 |

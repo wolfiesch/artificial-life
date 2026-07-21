@@ -44,9 +44,9 @@ do not share private implementation code.
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
 | Resumable archive-guided and random discovery expeditions | Implemented v0.2 |
 | Deterministic branch and remix requests with parent provenance | Implemented v0.1 |
-| Searchable static archive and interactive cinematic microscope | Implemented v0.1 |
-| Living Microscope presentation renderer | Sprint 1 v0.1 checkpoint: WebGL tissue mode, Scientific and Raw modes, graceful fallback, and hash-bound render receipts |
-| Deterministic offline PNG tour renderer and real-time browser recording | Implemented v0.1 |
+| Searchable static archive and interactive cinematic microscope | Implemented v0.2 |
+| Living Microscope presentation renderer | Sprint 1 complete v0.2: WebGL tissue, saved-frame motion traces, Scientific and Raw modes, graceful recovery, and hash-bound presentation bundles |
+| Deterministic offline PNG tour renderer and real-time browser recording | Implemented v0.2 with the Living visual recipe and adjacent-checkpoint source binding |
 | Equal-budget guided-versus-random benchmark report | Implemented; descriptive quality evidence only |
 | Neutral `.alifetraj` exporter and metric-project adapter | Implemented v0.1 |
 | Automated creature discovery | Implemented v0.1; discoveries remain pattern candidates |
@@ -319,6 +319,7 @@ alien_garden/
 See `docs/architecture.md` for the planned system,
 `docs/living_evolution_epic.html` for the eight-sprint research and visual epic,
 `docs/living_microscope_sprint_v0.1.md` for the first Living Microscope renderer checkpoint,
+`docs/living_microscope_sprint_v0.2.md` for the completed first visual sprint,
 `docs/first_garden_expedition_v0.2.md` for the first full expedition result,
 `docs/ecology_lineage_sprint_v0.2.md` for the first bounded ecology result,
 `docs/passive_heritage_sprint_v0.1.md` for the first matter-bound marker replay,

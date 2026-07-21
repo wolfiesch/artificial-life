@@ -6,7 +6,8 @@ const SCHEMAS = Object.freeze({
   tour: "alien-garden-cinematic-tour-v0.1",
   branch: "alien-garden-branch-request-v0.1",
   remix: "alien-garden-remix-request-v0.1",
-  renderReceipt: "alien-garden-presentation-receipt-v0.1",
+  renderReceipt: "alien-garden-presentation-receipt-v0.2",
+  presentationBundle: "alien-garden-presentation-bundle-v0.1",
 });
 const PALETTES = Object.freeze({
   aurora: [[1.0, 0.22, 0.42], [0.12, 0.92, 1.0], [0.62, 0.36, 1.0], [0.2, 1.0, 0.58]],
@@ -17,6 +18,7 @@ const PALETTES = Object.freeze({
 const SCORE_NAMES = ["novelty", "diversity", "stability", "surprise", "visual_interest"];
 const RESOURCE_NOTICE = "This discovery has no resource field. Resource overlay controls are disabled.";
 const LIVING_RENDERER_NOTICE = "Living mode is unavailable in this browser. The microscope has fallen back to the smooth scientific field.";
+const LIVING_CHANNEL_NOTICE = "Living mode supports one to four matter channels. This world is shown as a smooth scientific field.";
 const MAX_CAPTURE_PIXELS = 250000000;
 const MAX_CAPTURE_WORKING_BYTES = 1500000000;
 const $ = (id) => document.getElementById(id);
@@ -42,6 +44,8 @@ const state = {
   resourceOpacity: 0.45,
   showResources: false,
   showGrid: false,
+  showMotion: true,
+  motionStrength: 0.55,
   showProbe: true,
   pointer: null,
   pointers: new Map(),
@@ -656,6 +660,7 @@ async function setFrame(index) {
   $("stage-overlay").hidden = false;
   try {
     const data = await frameData(bounded);
+    if (bounded > 0) await frameData(bounded - 1);
     if (!data || loadGeneration !== state.loadGeneration || state.discovery !== discovery) return;
     updateDiagnostics();
     draw();
@@ -760,11 +765,20 @@ function ensureLivingRenderer() {
 
 function drawLiving(data) {
   const renderer = ensureLivingRenderer();
-  if (!renderer || !renderer.supportsWorld(state.discovery.world)) return false;
+  if (!renderer) return false;
+  if (!renderer.supportsWorld(state.discovery.world)) {
+    addNotice(LIVING_CHANNEL_NOTICE);
+    return false;
+  }
+  removeNotice(LIVING_CHANNEL_NOTICE);
   try {
+    const previousData = state.showMotion && state.frameIndex > 0
+      ? state.frameCache.get(state.frameIndex - 1) || null
+      : null;
     renderer.render({
       world: state.discovery.world,
       data,
+      previousData,
       palette: PALETTES[state.palette],
       channels: state.channels,
       exposure: state.exposure,
@@ -772,6 +786,7 @@ function drawLiving(data) {
       showResources: state.showResources,
       resourceOpacity: state.resourceOpacity,
       showGrid: state.showGrid,
+      motionStrength: state.motionStrength,
     });
     return true;
   } catch (error) {
@@ -1071,6 +1086,9 @@ function activeRenderCanvas() {
 
 function renderReceiptDocument() {
   const frame = state.discovery.frames[state.frameIndex];
+  const previousFrame = state.showMotion && state.frameIndex > 0
+    ? state.discovery.frames[state.frameIndex - 1]
+    : null;
   const livingActive = activeRenderCanvas() === $("living-stage");
   return {
     schema_version: SCHEMAS.renderReceipt,
@@ -1083,6 +1101,13 @@ function renderReceiptDocument() {
       scientific_state_sha256: frame.scientific_state_sha256,
       matter_sha256: frame.matter_sha256,
       resource_sha256: frame.resource_sha256 || null,
+      temporal_reference: previousFrame ? {
+        frame_index: state.frameIndex - 1,
+        step: previousFrame.step,
+        state_sha256: previousFrame.state_sha256,
+        scientific_state_sha256: previousFrame.scientific_state_sha256,
+        matter_sha256: previousFrame.matter_sha256,
+      } : null,
     },
     presentation: {
       mode: livingActive ? "living" : state.renderMode,
@@ -1094,6 +1119,11 @@ function renderReceiptDocument() {
       channels: state.channels.map((channel) => ({ enabled: channel.enabled, gain: channel.ramp })),
       resources: { visible: state.showResources, opacity: state.resourceOpacity },
       grid_visible: state.showGrid,
+      motion_traces: {
+        visible: livingActive && state.showMotion && Boolean(previousFrame),
+        strength: state.motionStrength,
+        derivation: "adjacent saved checkpoint difference",
+      },
       camera: {
         center_x: state.camera.centerX,
         center_y: state.camera.centerY,
@@ -1112,6 +1142,130 @@ function exportRenderReceipt() {
     renderReceiptDocument(),
     true,
   );
+}
+
+function canvasToBlob(canvas) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error("The browser could not encode the presentation canvas."));
+    }, "image/png");
+  });
+}
+
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit += 1) {
+      crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+    }
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function zipHeader(size) {
+  return new Uint8Array(size);
+}
+
+function setZip16(bytes, offset, value) {
+  new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).setUint16(offset, value, true);
+}
+
+function setZip32(bytes, offset, value) {
+  new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).setUint32(offset, value >>> 0, true);
+}
+
+function joinBytes(parts) {
+  const total = parts.reduce((sum, part) => sum + part.byteLength, 0);
+  const result = new Uint8Array(total);
+  let offset = 0;
+  for (const part of parts) {
+    result.set(part, offset);
+    offset += part.byteLength;
+  }
+  return result;
+}
+
+function buildStoredZip(files) {
+  const encoder = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let localOffset = 0;
+  for (const file of files) {
+    const name = encoder.encode(file.name);
+    const data = file.data instanceof Uint8Array ? file.data : new Uint8Array(file.data);
+    const checksum = crc32(data);
+    const local = zipHeader(30);
+    setZip32(local, 0, 0x04034b50);
+    setZip16(local, 4, 20);
+    setZip16(local, 12, 0x0021);
+    setZip32(local, 14, checksum);
+    setZip32(local, 18, data.byteLength);
+    setZip32(local, 22, data.byteLength);
+    setZip16(local, 26, name.byteLength);
+    localParts.push(local, name, data);
+
+    const central = zipHeader(46);
+    setZip32(central, 0, 0x02014b50);
+    setZip16(central, 4, 20);
+    setZip16(central, 6, 20);
+    setZip16(central, 14, 0x0021);
+    setZip32(central, 16, checksum);
+    setZip32(central, 20, data.byteLength);
+    setZip32(central, 24, data.byteLength);
+    setZip16(central, 28, name.byteLength);
+    setZip32(central, 42, localOffset);
+    centralParts.push(central, name);
+    localOffset += local.byteLength + name.byteLength + data.byteLength;
+  }
+  const centralDirectory = joinBytes(centralParts);
+  const end = zipHeader(22);
+  setZip32(end, 0, 0x06054b50);
+  setZip16(end, 8, files.length);
+  setZip16(end, 10, files.length);
+  setZip32(end, 12, centralDirectory.byteLength);
+  setZip32(end, 16, localOffset);
+  return joinBytes([...localParts, centralDirectory, end]);
+}
+
+async function exportPresentationBundle() {
+  const button = $("presentation-bundle");
+  const frame = state.discovery.frames[state.frameIndex];
+  const stem = String(state.record.candidate_id).slice(0, 12);
+  const mode = activeRenderCanvas() === $("living-stage") ? "living" : state.renderMode;
+  const pngName = `${stem}-step-${frame.step}-${mode}.png`;
+  const receiptName = `${stem}-step-${frame.step}-render-receipt.json`;
+  button.disabled = true;
+  setStatus($("bundle-status"), "Encoding presentation bundle…");
+  try {
+    const pngBlob = await canvasToBlob(activeRenderCanvas());
+    const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
+    const receiptBytes = new TextEncoder().encode(`${JSON.stringify(canonicalize(renderReceiptDocument()))}\n`);
+    const bundle = {
+      schema_version: SCHEMAS.presentationBundle,
+      candidate_id: state.record.candidate_id,
+      step: frame.step,
+      files: {
+        png: { name: pngName, sha256: await sha256(pngBytes) },
+        receipt: { name: receiptName, sha256: await sha256(receiptBytes) },
+      },
+      proof_boundary: "The PNG is a presentation rendering. The receipt binds its settings to saved simulation hashes.",
+    };
+    const bundleBytes = new TextEncoder().encode(`${JSON.stringify(canonicalize(bundle))}\n`);
+    const archive = buildStoredZip([
+      { name: pngName, data: pngBytes },
+      { name: receiptName, data: receiptBytes },
+      { name: "bundle.json", data: bundleBytes },
+    ]);
+    downloadBlob(`${stem}-step-${frame.step}-presentation.zip`, new Blob([archive], { type: "application/zip" }));
+    setStatus($("bundle-status"), "PNG, render receipt, and hash manifest exported together.");
+    announce("Presentation bundle exported.");
+  } catch (error) {
+    setStatus($("bundle-status"), `Bundle export failed: ${error.message}`, true);
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function exportStill() {
@@ -1166,8 +1320,15 @@ function bindEvents() {
   $("resources-toggle").addEventListener("change", () => { state.showResources = $("resources-toggle").checked; draw(); });
   $("resources-opacity").addEventListener("input", () => { state.resourceOpacity = Number($("resources-opacity").value); draw(); });
   $("grid-toggle").addEventListener("change", () => { state.showGrid = $("grid-toggle").checked; draw(); });
+  $("motion-toggle").addEventListener("change", () => { state.showMotion = $("motion-toggle").checked; draw(); });
+  $("motion-strength").addEventListener("input", () => {
+    state.motionStrength = Number($("motion-strength").value);
+    $("motion-strength-value").textContent = `${Math.round(state.motionStrength * 100)}%`;
+    draw();
+  });
   $("probe-toggle").addEventListener("change", () => { state.showProbe = $("probe-toggle").checked; if (!state.showProbe) $("probe-readout").hidden = true; });
   $("render-receipt").addEventListener("click", exportRenderReceipt);
+  $("presentation-bundle").addEventListener("click", exportPresentationBundle);
   $("zoom-in").addEventListener("click", () => zoom(1.35));
   $("zoom-out").addEventListener("click", () => zoom(1 / 1.35));
   $("camera-focus").addEventListener("click", focusMatter);
@@ -1199,6 +1360,20 @@ function bindEvents() {
     } catch (error) { setStatus($("branch-status"), error.message, true); }
   });
   bindCanvasEvents();
+  $("living-stage").addEventListener("webglcontextlost", (event) => {
+    event.preventDefault();
+    state.livingRenderer = null;
+    state.livingRendererUnavailable = true;
+    $("living-stage").hidden = true;
+    $("stage-wrap").classList.remove("living-active");
+    $("stage-mode-badge").textContent = "scientific field · restoring presentation renderer";
+    addNotice(LIVING_RENDERER_NOTICE);
+  });
+  $("living-stage").addEventListener("webglcontextrestored", () => {
+    state.livingRendererUnavailable = false;
+    removeNotice(LIVING_RENDERER_NOTICE);
+    requestAnimationFrame(draw);
+  });
   window.addEventListener("resize", resizeCanvas);
   document.addEventListener("keydown", handleKeyboard);
 }

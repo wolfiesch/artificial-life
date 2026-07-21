@@ -151,10 +151,23 @@
                     <input id="grid-toggle" type="checkbox"> Density grid
                   </label>
                   <label class="field-row">
+                    <input id="motion-toggle" type="checkbox" checked> Saved-frame motion traces
+                  </label>
+                  <label class="field-row">Trace strength
+                    <input id="motion-strength" type="range" min="0" max="1" step="0.05" value="0.55"
+                           aria-label="Saved-frame motion trace strength">
+                    <output id="motion-strength-value" for="motion-strength">55%</output>
+                  </label>
+                  <label class="field-row">
                     <input id="probe-toggle" type="checkbox" checked> Probe
                   </label>
                 </fieldset>
-                <button id="render-receipt" type="button">Export render receipt</button>
+                <p class="panel-note">Motion traces compare the current saved checkpoint with the previous one. They do not invent particles or change the replay.</p>
+                <div class="button-row">
+                  <button id="render-receipt" type="button">Export render receipt</button>
+                  <button id="presentation-bundle" type="button">Export PNG + receipt</button>
+                </div>
+                <p id="bundle-status" class="panel-status" role="status"></p>
               </div>
             </details>
 

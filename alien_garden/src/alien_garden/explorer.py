@@ -108,6 +108,9 @@ def build_explorer_site(
                 render_cinematic_frame(
                     artifact.states[-1].fields,
                     resource_field=artifact.resource_states[-1].field,
+                    previous_fields=(
+                        artifact.states[-2].fields if len(artifact.states) > 1 else None
+                    ),
                     width=480,
                     height=300,
                     exposure=2.4,
