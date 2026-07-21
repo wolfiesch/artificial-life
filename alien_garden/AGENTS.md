@@ -23,6 +23,8 @@ adaptive lineage evidence, not beauty alone.
   make its freeze-integrity test fail. Do not silently refresh that external
   experiment from an Alien Garden sprint; report the invalidation for a later,
   deliberate qualification round.
+- In `zsh` loops, avoid naming a variable `path`: it is tied to the shell's
+  executable search path and can make ordinary commands appear missing.
 
 ## Scientific defaults
 
@@ -57,13 +59,17 @@ replay of a real saved run; `functional_heritage.py` and
 hand-built three-generation pedigree; and the frozen unseen natural-functional
 v0.1 cohort records an exact negative result. That unseen cohort produced clean
 first-generation packet copying but no run passed all nine gates. Do not
-describe either the controlled fixture or the failed unseen qualification as
-garden-produced multigeneration heredity. Qualified organism identity, natural
-reproduction, multigeneration heredity in a discovered creature, adaptation,
-evolution, and cross-system adaptation evidence remain planned.
+describe either the controlled fixture or the failed v0.1 qualification as
+garden-produced multigeneration heredity. The later frozen v0.2 lane does
+establish mechanically tested localized functional inheritance in four
+tuning-withheld split lineages. Qualified organismhood, biological reproduction,
+adaptation, evolution, and cross-system adaptation evidence remain planned.
 
-Heredity v0.2 is a separate development lane. Its dominant-parent replay may be
+Heredity v0.2 began as a separate development lane. Its dominant-parent replay may be
 used to diagnose retained v0.1 checkpoints, but it must not replace their saved
 identity graph or failed gates. Its explicit consecutive-step packet copying
-changes the simulated mechanism, so label every such result as development
-evidence until a new protocol, source freeze, and future beacon are declared.
+changes the simulated mechanism. The new protocol, source freeze, and future
+beacon have now run: round `30600818` passed twice with exact artifacts. Label
+earlier known cases as development evidence and the retained frozen cohort as
+qualified evidence; neither supports organismhood, biological reproduction,
+fitness, adaptation, or evolution.

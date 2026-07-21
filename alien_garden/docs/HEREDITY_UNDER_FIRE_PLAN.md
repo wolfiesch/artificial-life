@@ -39,14 +39,14 @@ information must be measured directly, not guessed from color or shape.
 | Growth copies and cost removes information consistently | **Built in development** | Equation records across evidence-bearing runs |
 | Persistent identity through motion and wraparound | **v0.2 exact repeat covers all 16 known cases** | Freeze the audited resolver; tangled cases remain explicit failures |
 | Explicit split and merge handling | **Controlled attacks and unseen ambiguity rejection pass** | v0.1 deep-looking graphs failed rather than hiding merges |
-| Parent-child information copying | **v0.2 clean split-copy reaches depth three in known q07, q11, and q13** | Repeat on a new unseen cohort |
+| Parent-child information copying | **Qualified unseen in q08, q13, q14, and q15** | Complete |
 | Bounded localized mutation | **Controlled and unseen records replay** | 52 unseen records retained; multigeneration qualification remains |
 | Resemblance-without-inheritance control | **Wrong-packet and no-parent-edge attacks fail** | Repeat against the unseen cohort |
-| Multiple generations | **Outcome-derived q11 reaches depth three in v0.2 development** | Frozen unseen v0.2 evidence remains required |
-| Immutable replay artifacts | **All 16 corrected development archives repeat exactly** | Repeat exact archives across the future unseen cohort |
-| Visual lineage explorer | **v0.2 q11 replay-bound explorer browser-verified** | Eight mechanics checks pass while the unseen gate remains visibly pending |
+| Multiple generations | **Four frozen unseen lineages reach clean depth three** | Complete |
+| Immutable replay artifacts | **All 16 unseen archives repeat exactly** | Complete |
+| Visual lineage explorer | **Unseen q08 replay-bound explorer browser-verified** | Complete |
 | Visible adversarial red team | **v0.1 attacks pass; v0.2 development attacks pass 5/5** | Freeze and repeat v0.2 attacks on unseen artifacts |
-| Tuning-withheld qualification | **v0.1 completed and failed** | New disclosed v0.2 development, freeze, and future beacon required |
+| Tuning-withheld qualification | **v0.2 passed at frozen round 30600818** | Complete within the narrow claim boundary |
 | Held-out adaptation | Stretch only | Separate preregistered gate; never inferred from heredity |
 
 ## Required visible attacks
@@ -73,11 +73,11 @@ information must be measured directly, not guessed from color or shape.
 4. Versioned immutable run and replay artifacts. **Passive real-run and controlled functional lanes complete.**
 5. Lineage explorer. **Real-artifact static viewer built and browser-verified.**
 6. Visible corruption and representation red team. **Development report complete: 11/11 attacks pass.**
-7. Freeze protocol, derive unseen cohort, run once, repeat, and audit. **v0.1 completed and failed exactly.**
+7. Freeze protocol, derive unseen cohort, run once, repeat, and audit. **v0.2 completed and passed exactly.**
 8. Optional held-out resource-shift adaptation experiment under a new gate.
 
-The goal remains incomplete until every non-stretch row in the evidence ledger
-has direct saved evidence.
+Every non-stretch row now has direct saved evidence. The exact completion audit
+is in `heredity_completion_audit_v0.2.md`.
 
 ## Frozen unseen qualification v0.1
 
@@ -126,10 +126,12 @@ and fixed an edge-level grouping bug, while q02, q08, and q14 retain their
 tangled ancestry as failed evidence. Reference/optimized parity passes at all
 nine copied split boundaries across the three clean depth-three cases.
 
-The separate v0.2 qualification harness is now implemented and its negative
-path repeats exactly in tests. The intended freeze targets drand Quicknet round
-`30600818`, expected `2026-07-21T03:50:18Z`; no outcome from that round may be
-used to alter the seven per-run gates or sixteen-case policy.
+The separate v0.2 qualification harness and its negative path repeat exactly in
+tests. It was frozen at commit `1c4067e` before drand Quicknet round `30600818`.
+All sixteen unseen cases completed; q08, q13, q14, and q15 passed all seven
+per-run gates. The independent full repeat has the same scientific payload and
+all sixteen artifact hashes. Exact evidence and the narrow claim boundary are
+in `natural_functional_qualification_result_v0.2.md`.
 
 ## Controlled functional qualification
 

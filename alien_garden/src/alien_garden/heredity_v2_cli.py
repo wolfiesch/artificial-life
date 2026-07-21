@@ -56,6 +56,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     explorer.add_argument("artifact", type=Path)
     explorer.add_argument("--redteam-report", type=Path)
+    explorer.add_argument("--qualification-summary", type=Path)
+    explorer.add_argument("--repeat-comparison", type=Path)
     explorer.add_argument("--output", type=Path, required=True)
 
     cohort = commands.add_parser(
@@ -141,6 +143,8 @@ def main(argv: list[str] | None = None) -> int:
                 arguments.artifact,
                 arguments.output,
                 redteam_report=arguments.redteam_report,
+                qualification_summary=arguments.qualification_summary,
+                repeat_comparison=arguments.repeat_comparison,
             )
             build = json.loads((site / "build.json").read_bytes())
             payload = {
@@ -149,6 +153,7 @@ def main(argv: list[str] | None = None) -> int:
                 "lineage_data_sha256": build["lineage_data_sha256"],
                 "scientific_state_changed": build["scientific_state_changed"],
                 "development_only": build["development_only"],
+                "qualification_passed": build["qualification_passed"],
             }
         elif arguments.command == "run-development-cohort":
             report = run_heredity_v2_development_cohort(

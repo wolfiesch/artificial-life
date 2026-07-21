@@ -34,7 +34,9 @@ function render() {
   $("evidence-label").textContent = data.evidence_label;
   $("depth").textContent = `${data.summary.maximum_generation_depth} split levels`;
   $("copy-count").textContent = `${data.summary.split_event_count} events / ${data.summary.split_child_count} children`;
-  $("status-pill").textContent = "Development only · unseen test pending";
+  const qualified = Boolean(data.qualification?.repeat_exact);
+  $("status-pill").textContent = qualified ? "Unseen qualification passed · exact repeat" : "Development only · unseen test pending";
+  $("status-pill").className = `status-pill ${qualified ? "qualified" : "development"}`;
   $("proof-boundary").textContent = `Proof boundary: ${data.proof_boundary}`;
   $("artifact-hash").textContent = `Artifact ${shortHash(data.source_artifact.sha256)}`;
   renderGraph(); renderInspector(); renderDecisions(); renderChecks();
@@ -93,7 +95,7 @@ function renderDecisions() {
 
 function renderChecks() {
   $("gate-grid").innerHTML = state.data.checks.map((check, index) => {
-    const pending = check.check_id === "unseen_frozen_qualification";
+    const pending = check.check_id === "unseen_frozen_qualification" && !check.passed;
     return `<article class="gate${check.passed ? "" : pending ? " pending" : " failed"}"><span class="number">${String(index + 1).padStart(2, "0")}</span><h3>${checkNames[check.check_id] || check.check_id}</h3><p class="result">${check.passed ? "Pass" : pending ? "Pending" : "Fail"}</p></article>`;
   }).join("");
 }

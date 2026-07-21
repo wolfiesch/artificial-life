@@ -1,5 +1,6 @@
 body { min-width: 820px; }
 .status-pill.development { color: var(--amber); border-color: #f0a83266; }
+.status-pill.qualified { color: var(--mint); border-color: #70e1b766; }
 .graph-wrap { height: 560px; }
 .decision-panel { grid-column: 1; }
 .decision-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .55rem; padding: .75rem; max-height: 250px; overflow: auto; }

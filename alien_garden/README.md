@@ -34,10 +34,10 @@ do not share private implementation code.
 | Functional inheritance red-team report | Implemented v0.1; 11/11 visible attacks produce their expected response |
 | Functional lineage explorer | Implemented v0.1; real identities, packets, mutations, checkpoints, and gates |
 | Frozen unseen natural functional qualification | v0.1 completed and failed honestly; 0/16 passed all nine gates, exact repeat retained |
-| Step-resolved heredity development lane | v0.2 development: known q11 reaches three clean split levels, strict replay and 5/5 attacks pass; unseen qualification still required |
-| Step-resolved heredity lineage explorer | v0.2 development: replay-bound q11 family tree and identity audit browser-verified; unseen gate visibly pending |
+| Step-resolved heredity development lane | v0.2 qualified: four unseen cases reach three clean split levels and pass every frozen run gate |
+| Step-resolved heredity lineage explorer | v0.2 qualified: replay-bound unseen q08 family tree binds the passing summary and exact repeat |
 | Step-resolved heredity stress cohort | v0.2 development: 16/16 known cases complete twice with exact artifact hashes; q07, q11, and q13 reach clean depth three |
-| Frozen unseen step-resolved qualification | v0.2 harness verified; target drand round `30600818` is being frozen before publication |
+| Frozen unseen step-resolved qualification | **Passed:** drand round `30600818`, 16/16 complete, 4/16 pass all run gates, 11/11 controls, 5/5 corruptions, exact repeat |
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
@@ -48,7 +48,8 @@ do not share private implementation code.
 | Equal-budget guided-versus-random benchmark report | Implemented; descriptive quality evidence only |
 | Neutral `.alifetraj` exporter and metric-project adapter | Implemented v0.1 |
 | Automated creature discovery | Implemented v0.1; discoveries remain pattern candidates |
-| Organism identity, reproduction, heredity, adaptation, and evolution | Not established |
+| Mechanically tested localized functional inheritance | Established under frozen v0.2 rules; not a claim of organismhood or biological reproduction |
+| Organismhood, biological reproduction, fitness, adaptation, and evolution | Not established |
 | Neural appearance decoder | Stretch phase |
 
 ## Local setup
@@ -253,6 +254,17 @@ attacks pass. This is changed development machinery, not unseen evidence that
 the frozen cohort inherited naturally. Exact findings and the next checkpoint
 are in `docs/heredity_v2_development_result_v0.1.md`.
 
+That disclosed v0.2 mechanism was later frozen at commit `1c4067e` before a new
+future beacon. All sixteen newly derived cases completed, and q08, q13, q14,
+and q15 each reached three clean split levels while passing exact copy,
+bounded-mutation, persistence, no-merge, and no-ambiguity gates. The entire
+cohort repeated with the same scientific payload and all sixteen artifact
+hashes; eleven false-claim controls and five unseen-artifact corruptions also
+passed. This establishes mechanically tested localized functional inheritance
+under the frozen v0.2 rules, not organismhood, biological reproduction,
+fitness, adaptation, or evolution. The exact result is in
+`docs/natural_functional_qualification_result_v0.2.md`.
+
 The first real passive-marker replay used the earlier guided candidate
 `8e0da168415a`. Its step-64 parent had two identity-qualified children at step
 128. Both carried the exact pre-mutation marker value `0.5`; deterministic
@@ -301,7 +313,9 @@ functional qualification, `docs/functional_heritage_redteam_result_v0.1.md`
 for the machine-readable attack result,
 `docs/lineage_explorer_sprint_v0.1.md` for the real-artifact family-tree viewer,
 `docs/natural_functional_qualification_result_v0.1.md` for the frozen unseen
-functional-inheritance result,
+v0.1 negative result,
 `docs/heredity_v2_development_result_v0.1.md` for the separate v0.2 development
-and failure-analysis lane,
-and `../docs/PROJECT_BOUNDARIES.md` for the repository-level split.
+and failure-analysis lane, `docs/natural_functional_qualification_result_v0.2.md`
+for the passing frozen v0.2 result, and
+`docs/heredity_completion_audit_v0.2.md` for the final objective audit. The
+repository-level split is documented in `../docs/PROJECT_BOUNDARIES.md`.

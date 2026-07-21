@@ -97,13 +97,13 @@ writing back to a simulation artifact.
 | `functional_heritage.py` and `controlled_pedigree.py` | Causal mobility probe, direct packet copying, replayed mutation, persistent identity, attacks, and deterministic `.agfunctional` artifact | Controlled three-generation fixture implemented v0.1 |
 | `natural_functional.py` and `heredity_qualification.py` | Source-bound garden runs, future-beacon cohort derivation, frozen gates, artifact attacks, and exact repeat comparison | Frozen unseen v0.1 completed and failed; first-generation copying observed, multigeneration qualification remains |
 | `identity_v2.py` and `heredity_v2.py` | Audited dominant-parent resolution plus exact, hash-bound copying at accepted consecutive-step splits | Development primitives implemented v0.2; changed mechanism, not v0.1 replay |
-| `natural_functional_v2.py` and `natural_functional_v2_artifact.py` | Step-resolved active-packet runner, empty-component episodes, immutable `.agheredity2` archives, and strict independent replay | Known q11 split-bearing development run reaches depth three; unseen qualification remains |
+| `natural_functional_v2.py` and `natural_functional_v2_artifact.py` | Step-resolved active-packet runner, empty-component episodes, immutable `.agheredity2` archives, and strict independent replay | Four of sixteen frozen unseen v0.2 cases pass all seven run gates |
 | `heredity_v2_analysis.py` | Read-only counterfactual identity replay over strict retained v0.1 artifacts | Implemented v0.1; exact repeat, no source-state changes |
 | `heredity_v2_redteam.py` | Visible member, ancestry, digest, candidate, and case corruption attacks | Five of five attacks pass on the q11 development archive |
-| `heredity_v2_development.py` and `heredity_v2_scan.py` | No-clobber full known-cohort artifacts plus a lightweight selected-case development scan | Corrected 16-case cohort repeats exactly; never an unseen qualification |
+| `heredity_v2_development.py` | No-clobber full known-cohort artifacts and exact cohort comparison | Corrected 16-case development cohort repeats exactly; never an unseen qualification |
 | `heredity_v2_parity.py` | One-step reference/optimized comparisons at strict saved split boundaries | Numeric and identity parity pass at nine boundaries across q07, q11, and q13 |
-| `heredity_qualification_v2.py` | Future-beacon cohort derivation, seven per-run gates, all-case retention, strict replay, controls, unseen corruption attacks, and exact repeat comparison | Harness verified; unseen execution requires the frozen future round |
-| `lineage_explorer_v2.py` | Strict-replay static family tree, split-copy/mutation inspector, rejected-candidate audit, and explicit proof boundary | Known q11 development site browser-verified; scientific data rebuilds byte-for-byte |
+| `heredity_qualification_v2.py` | Future-beacon cohort derivation, seven per-run gates, all-case retention, strict replay, controls, unseen corruption attacks, and exact repeat comparison | Frozen v0.2 passed: 4/16 runs, 17/17 cohort checks, exact repeat |
+| `lineage_explorer_v2.py` | Strict-replay static family tree, split-copy/mutation inspector, rejected-candidate audit, qualification receipt binding, and explicit proof boundary | Unseen qualified q08 site browser-verified; scientific state unchanged |
 | `functional_redteam.py` | Named false-claim and corruption attacks with canonical no-clobber reports | Visible development red team passes 11/11; frozen unseen artifact attacks pass 4/4 |
 | `lineage_explorer.py` | Replay-only static family tree, packet inspector, checkpoints, and gate display | Controlled and strongest unseen near-miss browser-verified v0.1 |
 | `integration.py` and `integration/` | Versioned artifact-only trajectory exchange | Implemented v0.1 |
@@ -127,13 +127,13 @@ writing back to a simulation artifact.
     children across multiple controlled generations. Done for the constructed
     v0.1 qualification fixture.
 12. Freeze the policy and qualify source-bound, garden-produced splits in an
-    unseen cohort before making natural reproduction or heredity claims. The
-    v0.1 attempt is complete and failed; a changed v0.2 requires a new freeze
-    and a new future beacon.
+    unseen cohort. The v0.1 attempt failed; the separately frozen v0.2 mechanism
+    passed its narrow localized functional-inheritance claim without establishing
+    biological reproduction or adaptation.
 13. Diagnose the v0.1 failure without rewriting it, then build and red-team a
     separately versioned step-resolved v0.2 mechanism. Identity-only replay and
-    the q11 split-bearing development artifact are complete; broad development
-    scans, visual replay, and a future frozen cohort remain.
+    the q11 split-bearing development artifact, full known-case stress cohort,
+    parity checks, frozen unseen cohort, and qualified visual replay are complete.
 
 The first engine should favor clarity over speed. An optimized backend is valid
 only when its saved trajectories remain within declared numerical tolerances of
