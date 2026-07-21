@@ -7,7 +7,7 @@ import json
 from dataclasses import dataclass
 from typing import Any
 
-from .flow_lenia import OptimizedNumpyFlowLenia, ReferenceFlowLenia, seeded_patch_state
+from .flow_lenia import OptimizedNumpyFlowLenia, ReferenceFlowLenia
 from .functional_heritage import FunctionalHeritageSpec
 from .heredity import (
     HeritableParameterSpec,
@@ -355,9 +355,7 @@ def simulate_natural_functional_case_v2(
         identity_specification,
         lineage_specification,
     )
-    matter = seeded_patch_state(
-        case.config, patch_size=case.patch_size, amplitude=case.initial_amplitude
-    )
+    matter = case.seeded_state()
     parameters = initialize_parameter_state(
         matter, run_specification.initial_packet, parameter_specification
     )

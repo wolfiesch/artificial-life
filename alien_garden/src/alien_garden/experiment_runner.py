@@ -18,7 +18,6 @@ from .experiments import ExperimentSpec, InterventionKind, InterventionSpec
 from .flow_lenia import (
     OptimizedNumpyFlowLenia,
     ReferenceFlowLenia,
-    seeded_patch_state,
 )
 from .provenance import RunProvenance, capture_run_provenance
 from .reference_case import load_reference_case
@@ -64,9 +63,7 @@ def execute_experiment(
 
     config = replace(case.config, seed=spec.named_rng.seed_for("initialization"))
     engine = engines[backend](config, case.rule)
-    state = seeded_patch_state(
-        config, patch_size=case.patch_size, amplitude=case.initial_amplitude
-    )
+    state = case.seeded_state(config)
     dynamics = ResourceDynamics(spec.ecology, (config.height, config.width))
     resource = dynamics.initial_state()
     tracker = ResourceTracker(spec.run_id)

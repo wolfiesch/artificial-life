@@ -14,7 +14,7 @@ from typing import Any, Mapping
 
 import numpy as np
 
-from .flow_lenia import OptimizedNumpyFlowLenia, ReferenceFlowLenia, seeded_patch_state
+from .flow_lenia import OptimizedNumpyFlowLenia, ReferenceFlowLenia
 from .functional_heritage import FunctionalHeritageSpec
 from .heredity import (
     HeritableParameterSpec,
@@ -155,9 +155,7 @@ def _replay_and_compare(
     case = parse_reference_case(case_document)
     optimized_engine = OptimizedNumpyFlowLenia(case.config, case.rule)
     reference_engine = ReferenceFlowLenia(case.config, case.rule)
-    matter = seeded_patch_state(
-        case.config, patch_size=case.patch_size, amplitude=case.initial_amplitude
-    )
+    matter = case.seeded_state()
     parameters = initialize_parameter_state(
         matter, run_specification.initial_packet, parameter_specification
     )

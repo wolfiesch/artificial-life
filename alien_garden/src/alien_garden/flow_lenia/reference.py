@@ -164,20 +164,43 @@ def seeded_patch_state(
     *,
     patch_size: int = 40,
     amplitude: float = 1.0,
+    centers: tuple[tuple[float, float], ...] = ((0.5, 0.5),),
+    cell_scale: int = 1,
 ) -> WorldState:
-    """Create the centered random patch used by the paper's search experiments."""
+    """Create one or more declared periodic random activation patches."""
 
     if not 1 <= patch_size <= min(config.height, config.width):
         raise ValueError("patch_size must fit inside the world")
     if not math.isfinite(amplitude) or amplitude <= 0:
         raise ValueError("amplitude must be positive")
+    if not 1 <= cell_scale <= 16 or patch_size % cell_scale != 0:
+        raise ValueError("cell_scale must divide patch_size and be in [1, 16]")
+    centers = tuple((float(y), float(x)) for y, x in centers)
+    if not centers or any(
+        not math.isfinite(coordinate) or not 0.0 <= coordinate < 1.0
+        for center in centers
+        for coordinate in center
+    ):
+        raise ValueError("patch centers must be finite normalized [y, x] pairs")
     random = np.random.default_rng(config.seed)
     fields = np.zeros((config.channels, config.height, config.width), dtype=np.float32)
-    top = (config.height - patch_size) // 2
-    left = (config.width - patch_size) // 2
-    fields[:, top : top + patch_size, left : left + patch_size] = random.uniform(
+    source_patch_size = patch_size // cell_scale
+    patches = random.uniform(
         0.0,
         amplitude,
-        size=(config.channels, patch_size, patch_size),
+        size=(
+            len(centers),
+            config.channels,
+            source_patch_size,
+            source_patch_size,
+        ),
     )
+    if cell_scale > 1:
+        patches = patches.repeat(cell_scale, axis=2).repeat(cell_scale, axis=3)
+    for center, patch in zip(centers, patches, strict=True):
+        center_y = int(math.floor(center[0] * config.height))
+        center_x = int(math.floor(center[1] * config.width))
+        rows = (center_y - patch_size // 2 + np.arange(patch_size)) % config.height
+        columns = (center_x - patch_size // 2 + np.arange(patch_size)) % config.width
+        fields[:, rows[:, None], columns[None, :]] += patch.astype(np.float32)
     return WorldState(step=0, fields=fields)

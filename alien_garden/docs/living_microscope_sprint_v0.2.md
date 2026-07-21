@@ -90,11 +90,26 @@ tracked by Git.
 
 ## Next sprint
 
-Sprint 2 should reuse this stable visual foundation inside a living family-tree
-experience. The scientific work should concentrate on identity through splits,
-merges, and generations. The visual work should make those relationships legible
-as a branching story without implying stronger evidence than the artifacts
-contain.
+Sprint 2 is Giant Modular Life. It reuses this stable visual foundation while
+expanding the scientific search space in three bounded stages:
+
+1. **Capacity:** establish a deterministic 256×256, three-channel, multi-scale
+   world with exact replay, complete provenance, and measured compute cost.
+2. **Complexity Foundry:** add versioned descriptors for body scale, persistent
+   modularity proxies, multi-scale structure, channel specialization, and
+   coordinated motion, with gates that reject size alone, noise, fragmentation,
+   and renderer-only changes.
+3. **Colossus Trials:** promote a declared shortlist to 512×512, retain failed
+   trials, and produce an evidence-bound macro-to-micro scene. Controlled
+   perturbation and recovery remain a later extension rather than a Sprint 2
+   requirement.
+
+Lineage recording remains passive so later work can trace provenance without
+changing the simulation. The family-tree interface is postponed; Sprint 2
+prioritizes larger candidate patterns, honest complexity measurements, and an
+unmistakable visual change. Candidate bodies and modules are measurements or
+presentation language, not claims of organisms, organs, adaptation, or
+open-ended evolution.
 
 Before broadening the renderer again, use the full retained archive to tune
 membrane thickness and internal detail for unusually faint, dense, or

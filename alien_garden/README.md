@@ -46,6 +46,7 @@ do not share private implementation code.
 | Deterministic branch and remix requests with parent provenance | Implemented v0.1 |
 | Searchable static archive and interactive cinematic microscope | Implemented v0.2 |
 | Living Microscope presentation renderer | Sprint 1 complete v0.2: WebGL tissue, saved-frame motion traces, Scientific and Raw modes, graceful recovery, and hash-bound presentation bundles |
+| Giant Modular Life | Sprint 2 development checkpoint: deterministic 256×256 three-channel multi-patch capacity, six-axis complexity index with anti-gaming gates, and one predeclared exact-initial-state 512×512 Colossus trial |
 | Deterministic offline PNG tour renderer and real-time browser recording | Implemented v0.2 with the Living visual recipe and adjacent-checkpoint source binding |
 | Equal-budget guided-versus-random benchmark report | Implemented; descriptive quality evidence only |
 | Neutral `.alifetraj` exporter and metric-project adapter | Implemented v0.1 |

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .flow_lenia import ReferenceFlowLenia, seeded_patch_state
+from .flow_lenia import ReferenceFlowLenia
 from .reference_case import load_reference_case
 from .trajectory import write_trajectory
 
@@ -18,11 +18,7 @@ def record_reference_trajectory(case_path: str | Path, output_path: str | Path) 
         raise FileExistsError(f"refusing to overwrite trajectory: {destination}")
     case = load_reference_case(source)
     engine = ReferenceFlowLenia(case.config, case.rule)
-    state = seeded_patch_state(
-        case.config,
-        patch_size=case.patch_size,
-        amplitude=case.initial_amplitude,
-    )
+    state = case.seeded_state()
     checkpoints = []
     for step in range(case.steps + 1):
         if step in case.checkpoints:

@@ -17,7 +17,7 @@ import numpy as np
 
 from ._version import __version__
 from .contracts import WorldState
-from .flow_lenia import ReferenceFlowLenia, seeded_patch_state
+from .flow_lenia import ReferenceFlowLenia
 from .heredity import (
     HeritableParameterSpec,
     LocalizedParameterState,
@@ -371,11 +371,7 @@ def _derive_evidence(
         raise ValueError("behavior probe must change only its declared parameter")
     behavior_case = parse_reference_case(behavior_case_document)
     behavior_engine = ReferenceFlowLenia(behavior_case.config, behavior_case.rule)
-    behavior_initial = seeded_patch_state(
-        behavior_case.config,
-        patch_size=behavior_case.patch_size,
-        amplitude=behavior_case.initial_amplitude,
-    )
+    behavior_initial = behavior_case.seeded_state()
     behavior_control = initialize_parameter_state(
         behavior_initial,
         functional_specification.behavior_control_packet,

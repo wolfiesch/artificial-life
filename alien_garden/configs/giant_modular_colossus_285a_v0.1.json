@@ -1,0 +1,232 @@
+{
+    "case_id": "colossus_285a476de9ef_scale_2_v0.1",
+    "colossus_trial": {
+        "scale_factor": 2,
+        "scaled_world": {
+            "height": 512,
+            "width": 512
+        },
+        "schema_version": "alien-garden-colossus-trial-v0.1",
+        "source_world": {
+            "height": 256,
+            "width": 256
+        }
+    },
+    "initial_state": {
+        "amplitude": 0.5446129727891409,
+        "cell_scale": 2,
+        "centers": [
+            [
+                0.37890625,
+                0.37890625
+            ],
+            [
+                0.37890625,
+                0.6171875
+            ],
+            [
+                0.5,
+                0.5
+            ],
+            [
+                0.6171875,
+                0.37890625
+            ],
+            [
+                0.6171875,
+                0.6171875
+            ]
+        ],
+        "kind": "uniform_random_patches",
+        "patch_size": 88,
+        "seed": 13897309454502068487
+    },
+    "provenance": {
+        "equations": "Plantec et al., Flow-Lenia, arXiv:2212.07906, equations 1-7",
+        "initial_state_scale_contract": "exact nearest-neighbor expansion of the source run checkpoint 0",
+        "parameter_origin": "Exact retained candidate parameters; spatial dimensions, kernel radius, and activation patch size multiplied by the declared scale factor",
+        "proof_boundary": "A deterministic spatial scale-up of one predeclared search candidate. Persistence of measured pattern properties is not organismhood, growth, development, reproduction, adaptation, evolution, or open-endedness.",
+        "shortlist_policy": "highest large_coordinated_interest among eligible records in the bound 16-candidate development index; candidate chosen before scale execution",
+        "source_candidate_id": "285a476de9ef1833606aed7677489390cc28627129a0a6358e8679fb06d0bada",
+        "source_case_sha256": "6936b82e8b562f98d0688e9f6b2a793ec83e9d14cc43617bb3f96a8cfd69e214",
+        "source_complexity_index_sha256": "753978231bde3f8521c73244cdf76db69428dbcdaee173bb07fc7e369a55ea09",
+        "source_descriptor_sha256": "f1b6fa0417bb5e7b86ca49b4c3b84aa425b3a464433541087a8e5ff7fb4f9af7",
+        "source_initial_state_sha256": "828506b63f4d32f9ec1ea4cc4eed168a3dc76036383e7920a689bed9fe7f1a4d",
+        "source_run_sha256": "bf20929d3d7940b1eeb3078347e7c3efdc37fad173947b3415bb0d643ba761a4"
+    },
+    "rule": {
+        "concentration_power": 1.7044020811889928,
+        "concentration_threshold": 1.1292688328646776,
+        "kernels": [
+            {
+                "growth_center": 0.15447217245063763,
+                "growth_weight": 0.55,
+                "growth_width": 0.05446098369949288,
+                "radius_scale": 0.335633065106774,
+                "ring_centers": [
+                    0.28,
+                    0.62,
+                    0.88
+                ],
+                "ring_weights": [
+                    0.9,
+                    0.45,
+                    0.7
+                ],
+                "ring_widths": [
+                    0.08,
+                    0.12,
+                    0.07
+                ],
+                "source_channel": 0,
+                "target_channel": 0
+            },
+            {
+                "growth_center": 0.1486411939458001,
+                "growth_weight": 0.45,
+                "growth_width": 0.09,
+                "radius_scale": 0.6143040288043017,
+                "ring_centers": [
+                    0.2,
+                    0.5,
+                    0.82
+                ],
+                "ring_weights": [
+                    0.5,
+                    1.0,
+                    0.4
+                ],
+                "ring_widths": [
+                    0.09,
+                    0.1,
+                    0.08
+                ],
+                "source_channel": 0,
+                "target_channel": 1
+            },
+            {
+                "growth_center": 0.26,
+                "growth_weight": 0.6,
+                "growth_width": 0.08,
+                "radius_scale": 0.75,
+                "ring_centers": [
+                    0.16,
+                    0.44,
+                    0.76
+                ],
+                "ring_weights": [
+                    0.65,
+                    0.5,
+                    0.95
+                ],
+                "ring_widths": [
+                    0.07,
+                    0.13,
+                    0.09
+                ],
+                "source_channel": 1,
+                "target_channel": 1
+            },
+            {
+                "growth_center": 0.2,
+                "growth_weight": 0.5,
+                "growth_width": 0.06288144978810971,
+                "radius_scale": 0.8981488507738746,
+                "ring_centers": [
+                    0.24,
+                    0.58,
+                    0.9
+                ],
+                "ring_weights": [
+                    0.4,
+                    0.85,
+                    0.55
+                ],
+                "ring_widths": [
+                    0.1,
+                    0.11,
+                    0.06
+                ],
+                "source_channel": 1,
+                "target_channel": 2
+            },
+            {
+                "growth_center": 0.24,
+                "growth_weight": 0.6123149202035357,
+                "growth_width": 0.085,
+                "radius_scale": 0.5,
+                "ring_centers": [
+                    0.32,
+                    0.66,
+                    0.86
+                ],
+                "ring_weights": [
+                    0.75,
+                    0.55,
+                    0.8
+                ],
+                "ring_widths": [
+                    0.08,
+                    0.1,
+                    0.07
+                ],
+                "source_channel": 2,
+                "target_channel": 2
+            },
+            {
+                "growth_center": 0.19,
+                "growth_weight": 0.48,
+                "growth_width": 0.095,
+                "radius_scale": 0.75,
+                "ring_centers": [
+                    0.18,
+                    0.52,
+                    0.8
+                ],
+                "ring_weights": [
+                    0.55,
+                    0.9,
+                    0.45
+                ],
+                "ring_widths": [
+                    0.09,
+                    0.12,
+                    0.08
+                ],
+                "source_channel": 2,
+                "target_channel": 0
+            }
+        ],
+        "temperature": 0.599673100687838
+    },
+    "run": {
+        "checkpoints": [
+            0,
+            1,
+            8,
+            16,
+            32,
+            48,
+            64
+        ],
+        "expected_sha256": {
+            "0": "4a206cf494c1fba8b9447b7e789ab23c221bc505e0a91059a240229d8107982a",
+            "1": "319ce6c6ea5c6cbf9388664f1c5a9c383179091564b102f10086a05b3a9d5c06",
+            "16": "341fb24c2bddab1e0820fd9c09f2f97c158aff781ea1484baf1f7d38feb857e8",
+            "32": "4dd25b065dcef4c8e650fe027856826030334366dfc29a6e5dafc1caa30d2d64",
+            "48": "416808cae56ab91eb4e7c7fa7ffde06c69d94197c0472791f4a585945bbf6fc1",
+            "64": "d6ecbbdc266670938904ff5bc4bd91b5051f5dbf2fc914938546ba76f0ee4719",
+            "8": "aa62428f78b0e0472d9e215e8b743cdeef3b82f295f5f27261be544f927fa928"
+        },
+        "steps": 64
+    },
+    "schema_version": "alien-garden-flow-lenia-case-v0.1",
+    "status": "predeclared_colossus_scale_trial",
+    "world": {
+        "channels": 3,
+        "height": 512,
+        "kernel_radius": 64,
+        "time_step": 0.2,
+        "width": 512
+    }
+}

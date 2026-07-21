@@ -68,6 +68,13 @@ lineage; it is a tuned development result, not adaptation evidence. Qualified
 organismhood, biological reproduction, adaptation, evolution, and cross-system
 adaptation evidence remain planned.
 
+The active Giant Modular Life Sprint 2 lane adds a deterministic 256×256,
+three-channel multi-patch search world, a separate six-axis complexity index,
+and an exact-initial-state 512×512 scale trial. These are development
+instruments. Their thresholds were red-teamed and adjusted during development,
+so they are not frozen qualification evidence and do not establish emergent
+modules or organisms.
+
 Heredity v0.2 began as a separate development lane. Its dominant-parent replay may be
 used to diagnose retained v0.1 checkpoints, but it must not replace their saved
 identity graph or failed gates. Its explicit consecutive-step packet copying

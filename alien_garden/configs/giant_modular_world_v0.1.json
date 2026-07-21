@@ -1,0 +1,116 @@
+{
+  "schema_version": "alien-garden-flow-lenia-case-v0.1",
+  "case_id": "giant_modular_three_channel_v0.1",
+  "status": "deterministic_capacity_reference",
+  "provenance": {
+    "equations": "Plantec et al., Flow-Lenia, arXiv:2212.07906, equations 1-7",
+    "parameter_origin": "Alien Garden Sprint 2 additive capacity fixture; hand-declared channel ring and spatial scales",
+    "proof_boundary": "This case verifies deterministic 256x256, three-channel, multi-scale execution. It does not establish organisms, reproduction, heredity, adaptation, or evolution."
+  },
+  "world": {
+    "height": 256,
+    "width": 256,
+    "channels": 3,
+    "time_step": 0.2,
+    "kernel_radius": 32
+  },
+  "initial_state": {
+    "kind": "uniform_random_patches",
+    "seed": 20260721,
+    "patch_size": 44,
+    "amplitude": 0.4,
+    "centers": [
+      [0.38, 0.38],
+      [0.38, 0.62],
+      [0.5, 0.5],
+      [0.62, 0.38],
+      [0.62, 0.62]
+    ]
+  },
+  "rule": {
+    "concentration_threshold": 1.0,
+    "concentration_power": 2.0,
+    "temperature": 0.65,
+    "kernels": [
+      {
+        "source_channel": 0,
+        "target_channel": 0,
+        "radius_scale": 0.25,
+        "ring_centers": [0.28, 0.62, 0.88],
+        "ring_weights": [0.9, 0.45, 0.7],
+        "ring_widths": [0.08, 0.12, 0.07],
+        "growth_center": 0.22,
+        "growth_width": 0.075,
+        "growth_weight": 0.55
+      },
+      {
+        "source_channel": 0,
+        "target_channel": 1,
+        "radius_scale": 0.5,
+        "ring_centers": [0.2, 0.5, 0.82],
+        "ring_weights": [0.5, 1.0, 0.4],
+        "ring_widths": [0.09, 0.1, 0.08],
+        "growth_center": 0.18,
+        "growth_width": 0.09,
+        "growth_weight": 0.45
+      },
+      {
+        "source_channel": 1,
+        "target_channel": 1,
+        "radius_scale": 0.75,
+        "ring_centers": [0.16, 0.44, 0.76],
+        "ring_weights": [0.65, 0.5, 0.95],
+        "ring_widths": [0.07, 0.13, 0.09],
+        "growth_center": 0.26,
+        "growth_width": 0.08,
+        "growth_weight": 0.6
+      },
+      {
+        "source_channel": 1,
+        "target_channel": 2,
+        "radius_scale": 1.0,
+        "ring_centers": [0.24, 0.58, 0.9],
+        "ring_weights": [0.4, 0.85, 0.55],
+        "ring_widths": [0.1, 0.11, 0.06],
+        "growth_center": 0.2,
+        "growth_width": 0.1,
+        "growth_weight": 0.5
+      },
+      {
+        "source_channel": 2,
+        "target_channel": 2,
+        "radius_scale": 0.5,
+        "ring_centers": [0.32, 0.66, 0.86],
+        "ring_weights": [0.75, 0.55, 0.8],
+        "ring_widths": [0.08, 0.1, 0.07],
+        "growth_center": 0.24,
+        "growth_width": 0.085,
+        "growth_weight": 0.58
+      },
+      {
+        "source_channel": 2,
+        "target_channel": 0,
+        "radius_scale": 0.75,
+        "ring_centers": [0.18, 0.52, 0.8],
+        "ring_weights": [0.55, 0.9, 0.45],
+        "ring_widths": [0.09, 0.12, 0.08],
+        "growth_center": 0.19,
+        "growth_width": 0.095,
+        "growth_weight": 0.48
+      }
+    ]
+  },
+  "run": {
+    "steps": 64,
+    "checkpoints": [0, 1, 8, 16, 32, 48, 64],
+    "expected_sha256": {
+      "0": "69421f1ae7022ca5171c06f32e91a8c038e83687edbdcc856cd28f5bdf284fb5",
+      "1": "eb8bb23e38fe569ae0d05ddbe654dbf3598afceb3dcf85904edb346112feb4e3",
+      "8": "df50964a142e19a3558d77da2632c3d071b004161cdf5a96ab9db896b070c090",
+      "16": "5097856b9f91cb989b9650ed317837f5e8ac179da8f8d43b3c78eac729a3cad6",
+      "32": "57ad4421cfaf8ce628dfb6660a4ec97f0d519849c3d5dc9a47ba575c52b22797",
+      "48": "b33a16e04ebd385c569cabb7c9c51912316f3fbdbee0eff09e167abfbf16cb2b",
+      "64": "85ac3e4825db2d5db3030f6570a3f16e8b14eca9d4e6b8db7b1b45bfb5f19d01"
+    }
+  }
+}

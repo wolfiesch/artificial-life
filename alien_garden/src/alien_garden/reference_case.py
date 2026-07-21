@@ -9,7 +9,8 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Mapping
 
-from .flow_lenia import FlowLeniaConfig, FlowLeniaRule, KernelSpec
+from .contracts import WorldState
+from .flow_lenia import FlowLeniaConfig, FlowLeniaRule, KernelSpec, seeded_patch_state
 
 
 @dataclass(frozen=True, slots=True)
@@ -21,9 +22,22 @@ class ReferenceCase:
     rule: FlowLeniaRule
     patch_size: int
     initial_amplitude: float
+    patch_centers: tuple[tuple[float, float], ...]
+    patch_cell_scale: int
     steps: int
     checkpoints: tuple[int, ...]
     expected_sha256: Mapping[int, str]
+
+    def seeded_state(self, config: FlowLeniaConfig | None = None) -> WorldState:
+        """Create this case's declared deterministic initial matter state."""
+
+        return seeded_patch_state(
+            config or self.config,
+            patch_size=self.patch_size,
+            amplitude=self.initial_amplitude,
+            centers=self.patch_centers,
+            cell_scale=self.patch_cell_scale,
+        )
 
 
 def load_reference_case(path: str | Path) -> ReferenceCase:
@@ -99,18 +113,61 @@ def parse_reference_case(document: bytes) -> ReferenceCase:
         raise ValueError("expected hashes must be lowercase SHA-256 values")
 
     initial = data["initial_state"]
-    if initial.get("kind") != "centered_uniform_random_patch":
+    kind = initial.get("kind")
+    if kind not in {"centered_uniform_random_patch", "uniform_random_patches"}:
         raise ValueError("unsupported initial_state kind")
     if not 1 <= initial["patch_size"] <= min(config.height, config.width):
         raise ValueError("initial patch_size must fit inside the world")
     if not math.isfinite(initial["amplitude"]) or initial["amplitude"] <= 0:
         raise ValueError("initial amplitude must be positive")
+    if kind == "centered_uniform_random_patch":
+        if set(initial) != {"kind", "seed", "patch_size", "amplitude"}:
+            raise ValueError("centered initial_state has unexpected or missing keys")
+        patch_centers = ((0.5, 0.5),)
+    else:
+        required = {
+            "kind",
+            "seed",
+            "patch_size",
+            "amplitude",
+            "centers",
+        }
+        if set(initial) not in {
+            frozenset(required),
+            frozenset(required | {"cell_scale"}),
+        }:
+            raise ValueError("multi-patch initial_state has unexpected or missing keys")
+        centers = initial["centers"]
+        if (
+            not isinstance(centers, list)
+            or not 2 <= len(centers) <= 64
+            or any(
+                not isinstance(center, list) or len(center) != 2 for center in centers
+            )
+        ):
+            raise ValueError("multi-patch centers must contain 2 to 64 [y, x] pairs")
+        patch_centers = tuple(
+            (float(center[0]), float(center[1])) for center in centers
+        )
+        if any(
+            not math.isfinite(coordinate) or not 0.0 <= coordinate < 1.0
+            for center in patch_centers
+            for coordinate in center
+        ):
+            raise ValueError("multi-patch center coordinates must be in [0, 1)")
+    patch_cell_scale = int(initial.get("cell_scale", 1))
+    if not 1 <= patch_cell_scale <= 16 or initial["patch_size"] % patch_cell_scale != 0:
+        raise ValueError(
+            "initial patch cell_scale must divide patch_size and be in [1, 16]"
+        )
     return ReferenceCase(
         identifier=data["case_id"],
         config=config,
         rule=rule,
         patch_size=initial["patch_size"],
         initial_amplitude=initial["amplitude"],
+        patch_centers=patch_centers,
+        patch_cell_scale=patch_cell_scale,
         steps=run["steps"],
         checkpoints=checkpoints,
         expected_sha256=MappingProxyType(expected_sha256),

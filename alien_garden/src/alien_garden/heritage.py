@@ -24,7 +24,7 @@ import numpy as np
 from ._version import __version__
 from .contracts import WorldState
 from .ecology import ResourceDynamics
-from .flow_lenia import OptimizedNumpyFlowLenia, ReferenceFlowLenia, seeded_patch_state
+from .flow_lenia import OptimizedNumpyFlowLenia, ReferenceFlowLenia
 from .identity import (
     IdentityTrackingSpec,
     PersistentComponentIdentity,
@@ -529,9 +529,7 @@ def generate_heritage_artifact(
     if run.provenance.backend not in engines:
         raise ValueError("heritage replay requires a supported NumPy backend")
     engine = engines[run.provenance.backend](config, case.rule)
-    state = seeded_patch_state(
-        config, patch_size=case.patch_size, amplitude=case.initial_amplitude
-    )
+    state = case.seeded_state(config)
     dynamics = ResourceDynamics(run.spec.ecology, (config.height, config.width))
     resource = dynamics.initial_state()
     lineage = observe_lineage_states(

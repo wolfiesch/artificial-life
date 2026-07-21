@@ -10,7 +10,9 @@ from pathlib import Path
 from . import __version__
 from .batch import run_matched_cohort
 from .capture import default_tour, load_tour, render_offline_tour
+from .colossus import prepare_colossus_case
 from .controlled_pedigree import build_controlled_functional_pedigree
+from .complexity import build_complexity_index
 from .evidence import EvidenceLevel
 from .ecology_analysis import analyze_ecology_cohort
 from .exploration import (
@@ -169,6 +171,23 @@ def main(argv: list[str] | None = None) -> int:
     )
     benchmark.add_argument("--output", type=Path, required=True)
     benchmark.add_argument("--max-candidates", type=int)
+
+    complexity = subparsers.add_parser(
+        "index-complexity",
+        help="build the multi-axis Giant Modular Life index for an expedition",
+    )
+    complexity.add_argument("workspace", type=Path)
+    complexity.add_argument("--output", type=Path, required=True)
+
+    colossus = subparsers.add_parser(
+        "prepare-colossus",
+        help="scale the top eligible complexity candidate into a golden case",
+    )
+    colossus.add_argument("workspace", type=Path)
+    colossus.add_argument("--complexity-index", type=Path, required=True)
+    colossus.add_argument("--candidate-id", required=True)
+    colossus.add_argument("--scale-factor", type=int, default=2)
+    colossus.add_argument("--output", type=Path, required=True)
 
     cohort = subparsers.add_parser(
         "run-cohort", help="run or resume a declared matched-seed cohort"
@@ -359,7 +378,10 @@ def main(argv: list[str] | None = None) -> int:
             payload = {
                 "project": "Alien Garden",
                 "version": __version__,
-                "status": "reference engine, resource ecology, replay, and observatory",
+                "status": (
+                    "reference engine, resource ecology, replay, observatory, and "
+                    "Giant Modular Life development"
+                ),
                 "implemented": [
                     "mass-conserving NumPy Flow-Lenia",
                     "deterministic reference case",
@@ -377,13 +399,16 @@ def main(argv: list[str] | None = None) -> int:
                     "pre-coupling matter identity checks",
                     "pattern persistence and collapse metrics",
                     "deterministic candidate descriptors and deduplication",
+                    "multi-axis large coordinated-pattern complexity index",
+                    "exact-initial-state Colossus scale trials",
                     "immutable replay-only candidate archives",
                     "manual evidence promotion",
                     "static scientific replay viewer",
                 ],
                 "next": (
-                    "versioned v0.2 multigeneration heredity development under a "
-                    "new future freeze, without biological claims"
+                    "integrate the six-axis complexity lane into search selection, "
+                    "increase channel differentiation, and freeze holdout gates before "
+                    "comparative claims"
                 ),
             }
         elif command == "record":
@@ -491,6 +516,38 @@ def main(argv: list[str] | None = None) -> int:
                 "evaluation_budget": report["evaluation_budget"],
                 "quality": report["quality"],
                 "timing": report["timing"],
+            }
+        elif command == "index-complexity":
+            path = build_complexity_index(arguments.workspace, arguments.output)
+            index = json.loads(path.read_text(encoding="utf-8"))
+            payload = {
+                "index": str(path.resolve()),
+                "schema_version": index["schema_version"],
+                "source_archive_sha256": index["source_archive_sha256"],
+                "indexed": index["indexed_count"],
+                "eligible": index["eligible_count"],
+                "comparable_sampling": index["comparable_sampling"],
+                "champions": len(index["champion_candidate_ids"]),
+                "proof_boundary": index["proof_boundary"],
+            }
+        elif command == "prepare-colossus":
+            path = prepare_colossus_case(
+                arguments.workspace,
+                arguments.complexity_index,
+                arguments.candidate_id,
+                arguments.output,
+                scale_factor=arguments.scale_factor,
+            )
+            case = json.loads(path.read_text(encoding="utf-8"))
+            payload = {
+                "case": str(path.resolve()),
+                "case_sha256": artifact_sha256(path),
+                "case_id": case["case_id"],
+                "source_candidate_id": case["provenance"]["source_candidate_id"],
+                "scale_factor": case["colossus_trial"]["scale_factor"],
+                "world": case["world"],
+                "checkpoints": case["run"]["checkpoints"],
+                "proof_boundary": case["provenance"]["proof_boundary"],
             }
         elif command == "run-cohort":
             result = run_matched_cohort(arguments.config, arguments.output)
