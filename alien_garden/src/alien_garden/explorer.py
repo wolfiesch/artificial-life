@@ -182,7 +182,7 @@ def build_explorer_site(
 
 def _copy_assets(destination: Path) -> None:
     assets = files("alien_garden.explorer_assets")
-    for filename in ("index.html", "styles.css", "app.js"):
+    for filename in ("index.html", "styles.css", "living_renderer.js", "app.js"):
         source = assets.joinpath(filename)
         if not source.is_file():
             raise RuntimeError(f"explorer asset is missing: {filename}")

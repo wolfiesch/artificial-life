@@ -62,7 +62,12 @@ def test_explorer_site_publishes_validated_raw_fields_and_provenance(
     assert archive["schema_version"] == EXPLORER_DATA_SCHEMA
     assert build["schema_version"] == BUILD_SCHEMA
     assert build["candidate_count"] == 2
-    assert {"index.html", "styles.css", "app.js"}.issubset(build["files"])
+    assert {
+        "index.html",
+        "styles.css",
+        "living_renderer.js",
+        "app.js",
+    }.issubset(build["files"])
     assert len(archive["records"]) == 2
     for record in archive["records"]:
         assert (site / record["thumbnail_url"]).is_file()

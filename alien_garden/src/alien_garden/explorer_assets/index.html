@@ -84,7 +84,9 @@
           <div class="stage-wrap" id="stage-wrap">
             <canvas id="stage" tabindex="0" role="img"
                     aria-label="Matter field microscope canvas. Use arrow keys to step frames, plus and minus to zoom, W A S D to pan."></canvas>
+            <canvas id="living-stage" aria-hidden="true" hidden></canvas>
             <p id="stage-overlay" class="stage-overlay" role="status" hidden></p>
+            <p id="stage-mode-badge" class="stage-mode-badge" aria-hidden="true"></p>
             <p id="stage-hud" class="stage-hud" aria-hidden="true"></p>
             <p id="probe-readout" class="probe-readout" aria-hidden="true" hidden></p>
           </div>
@@ -114,6 +116,14 @@
             <details class="panel" id="panel-display">
               <summary>Display &amp; channels</summary>
               <div class="panel-body">
+                <label class="field-row">Render mode
+                  <select id="render-mode" aria-label="Render mode">
+                    <option value="living">Living tissue · presentation</option>
+                    <option value="scientific">Scientific · smooth field</option>
+                    <option value="raw">Raw · exact pixels</option>
+                  </select>
+                </label>
+                <p class="panel-note">Living mode derives light, membrane edges, and depth from the exact saved fields. It never changes the simulation. Use Raw to inspect the source pixels.</p>
                 <label class="field-row">Palette
                   <select id="palette-select" aria-label="Channel palette">
                     <option value="aurora">Aurora</option>
@@ -144,6 +154,7 @@
                     <input id="probe-toggle" type="checkbox" checked> Probe
                   </label>
                 </fieldset>
+                <button id="render-receipt" type="button">Export render receipt</button>
               </div>
             </details>
 
@@ -292,6 +303,7 @@
 
       <button id="chrome-restore" type="button" class="chrome-restore" hidden>Show interface</button>
     </div>
+    <script src="living_renderer.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

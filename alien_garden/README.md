@@ -45,6 +45,7 @@ do not share private implementation code.
 | Resumable archive-guided and random discovery expeditions | Implemented v0.2 |
 | Deterministic branch and remix requests with parent provenance | Implemented v0.1 |
 | Searchable static archive and interactive cinematic microscope | Implemented v0.1 |
+| Living Microscope presentation renderer | Sprint 1 v0.1 checkpoint: WebGL tissue mode, Scientific and Raw modes, graceful fallback, and hash-bound render receipts |
 | Deterministic offline PNG tour renderer and real-time browser recording | Implemented v0.1 |
 | Equal-budget guided-versus-random benchmark report | Implemented; descriptive quality evidence only |
 | Neutral `.alifetraj` exporter and metric-project adapter | Implemented v0.1 |
@@ -316,6 +317,8 @@ alien_garden/
 ```
 
 See `docs/architecture.md` for the planned system,
+`docs/living_evolution_epic.html` for the eight-sprint research and visual epic,
+`docs/living_microscope_sprint_v0.1.md` for the first Living Microscope renderer checkpoint,
 `docs/first_garden_expedition_v0.2.md` for the first full expedition result,
 `docs/ecology_lineage_sprint_v0.2.md` for the first bounded ecology result,
 `docs/passive_heritage_sprint_v0.1.md` for the first matter-bound marker replay,

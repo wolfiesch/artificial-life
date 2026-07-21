@@ -6,6 +6,7 @@ const SCHEMAS = Object.freeze({
   tour: "alien-garden-cinematic-tour-v0.1",
   branch: "alien-garden-branch-request-v0.1",
   remix: "alien-garden-remix-request-v0.1",
+  renderReceipt: "alien-garden-presentation-receipt-v0.1",
 });
 const PALETTES = Object.freeze({
   aurora: [[1.0, 0.22, 0.42], [0.12, 0.92, 1.0], [0.62, 0.36, 1.0], [0.2, 1.0, 0.58]],
@@ -15,6 +16,7 @@ const PALETTES = Object.freeze({
 });
 const SCORE_NAMES = ["novelty", "diversity", "stability", "surprise", "visual_interest"];
 const RESOURCE_NOTICE = "This discovery has no resource field. Resource overlay controls are disabled.";
+const LIVING_RENDERER_NOTICE = "Living mode is unavailable in this browser. The microscope has fallen back to the smooth scientific field.";
 const MAX_CAPTURE_PIXELS = 250000000;
 const MAX_CAPTURE_WORKING_BYTES = 1500000000;
 const $ = (id) => document.getElementById(id);
@@ -34,6 +36,7 @@ const state = {
   timer: null,
   camera: { centerX: 0.5, centerY: 0.5, zoom: 1 },
   palette: "aurora",
+  renderMode: "living",
   exposure: 1,
   channels: [],
   resourceOpacity: 0.45,
@@ -48,6 +51,8 @@ const state = {
   recorder: null,
   recordingChunks: [],
   integrityUnavailableShown: false,
+  livingRenderer: null,
+  livingRendererUnavailable: false,
 };
 
 function formatNumber(value, digits = 4) {
@@ -429,6 +434,7 @@ async function openCandidate(record) {
   state.frameIndex = 0;
   state.camera = { centerX: 0.5, centerY: 0.5, zoom: 1 };
   state.palette = "aurora";
+  state.renderMode = "living";
   state.exposure = 1;
   state.shots = [];
   $("gallery-view").hidden = true;
@@ -515,6 +521,7 @@ function populateCandidatePanels() {
     generated: discovery.case.generated,
   }, null, 2);
   $("palette-select").value = state.palette;
+  $("render-mode").value = state.renderMode;
   $("exposure").value = String(state.exposure);
   $("exposure-value").textContent = `${state.exposure.toFixed(2)}×`;
   $("record-note").textContent = globalThis.MediaRecorder && HTMLCanvasElement.prototype.captureStream
@@ -713,18 +720,17 @@ function worldImage(data) {
   return image;
 }
 
-function draw() {
-  if (!state.discovery || !state.frameCache.has(state.frameIndex)) return;
+function drawFieldCanvas(data, smoothing) {
   const canvas = $("stage");
   const context = canvas.getContext("2d", { alpha: false });
   const { width, height } = state.discovery.world;
-  const data = state.frameCache.get(state.frameIndex);
   const source = document.createElement("canvas");
   source.width = width; source.height = height;
   source.getContext("2d", { alpha: false }).putImageData(worldImage(data), 0, 0);
   context.fillStyle = "#0b1015";
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.imageSmoothingEnabled = false;
+  context.imageSmoothingEnabled = smoothing;
+  if (smoothing) context.imageSmoothingQuality = "high";
   const scale = Math.min(canvas.width / width, canvas.height / height) * state.camera.zoom;
   const centerX = state.camera.centerX * width;
   const centerY = state.camera.centerY * height;
@@ -736,8 +742,65 @@ function draw() {
     }
   }
   if (state.showGrid && scale >= 6) drawGrid(context, scale, centerX, centerY, width, height);
+}
+
+function ensureLivingRenderer() {
+  if (state.livingRenderer) return state.livingRenderer;
+  if (state.livingRendererUnavailable || !globalThis.AlienGardenLivingRenderer) return null;
+  try {
+    state.livingRenderer = new globalThis.AlienGardenLivingRenderer($("living-stage"));
+    removeNotice(LIVING_RENDERER_NOTICE);
+  } catch (error) {
+    console.warn("Living renderer initialization failed.", error);
+    state.livingRendererUnavailable = true;
+    addNotice(LIVING_RENDERER_NOTICE);
+  }
+  return state.livingRenderer;
+}
+
+function drawLiving(data) {
+  const renderer = ensureLivingRenderer();
+  if (!renderer || !renderer.supportsWorld(state.discovery.world)) return false;
+  try {
+    renderer.render({
+      world: state.discovery.world,
+      data,
+      palette: PALETTES[state.palette],
+      channels: state.channels,
+      exposure: state.exposure,
+      camera: state.camera,
+      showResources: state.showResources,
+      resourceOpacity: state.resourceOpacity,
+      showGrid: state.showGrid,
+    });
+    return true;
+  } catch (error) {
+    console.warn("Living renderer draw failed.", error);
+    state.livingRendererUnavailable = true;
+    state.livingRenderer = null;
+    addNotice(LIVING_RENDERER_NOTICE);
+    return false;
+  }
+}
+
+function draw() {
+  if (!state.discovery || !state.frameCache.has(state.frameIndex)) return;
+  const data = state.frameCache.get(state.frameIndex);
+  drawFieldCanvas(data, state.renderMode !== "raw");
+  const livingCanvas = $("living-stage");
+  const livingActive = state.renderMode === "living" && drawLiving(data);
+  livingCanvas.hidden = !livingActive;
+  $("stage-wrap").classList.toggle("living-active", livingActive);
+  if (state.renderMode === "living" && !livingActive) {
+    state.renderMode = "scientific";
+    $("render-mode").value = state.renderMode;
+  }
   const frame = state.discovery.frames[state.frameIndex];
-  $("stage-hud").textContent = `${shortId(state.record.candidate_id)} · step ${frame.step} · ${state.palette} · ${state.camera.zoom.toFixed(2)}×`;
+  const modeLabel = livingActive ? "living" : state.renderMode;
+  $("stage-mode-badge").textContent = livingActive
+    ? `presentation · ${globalThis.ALIEN_GARDEN_LIVING_RENDERER_VERSION}`
+    : `${modeLabel} field`;
+  $("stage-hud").textContent = `${shortId(state.record.candidate_id)} · step ${frame.step} · ${state.palette} · ${modeLabel} · ${state.camera.zoom.toFixed(2)}×`;
   updateCameraReadout();
 }
 
@@ -754,11 +817,13 @@ function drawGrid(context, scale, centerX, centerY) {
 
 function resizeCanvas() {
   const canvas = $("stage");
+  const livingCanvas = $("living-stage");
   const rect = canvas.getBoundingClientRect();
   const ratio = Math.min(2, window.devicePixelRatio || 1);
   const width = Math.max(1, Math.round(rect.width * ratio));
   const height = Math.max(1, Math.round(rect.height * ratio));
   if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+  if (livingCanvas.width !== width || livingCanvas.height !== height) { livingCanvas.width = width; livingCanvas.height = height; }
   draw();
 }
 
@@ -998,9 +1063,61 @@ function setChromeHidden(hidden) {
   requestAnimationFrame(resizeCanvas);
 }
 
+function activeRenderCanvas() {
+  return state.renderMode === "living" && !$("living-stage").hidden
+    ? $("living-stage")
+    : $("stage");
+}
+
+function renderReceiptDocument() {
+  const frame = state.discovery.frames[state.frameIndex];
+  const livingActive = activeRenderCanvas() === $("living-stage");
+  return {
+    schema_version: SCHEMAS.renderReceipt,
+    source: {
+      candidate_id: state.record.candidate_id,
+      run_artifact_sha256: state.record.run_sha256,
+      frame_index: state.frameIndex,
+      step: frame.step,
+      state_sha256: frame.state_sha256,
+      scientific_state_sha256: frame.scientific_state_sha256,
+      matter_sha256: frame.matter_sha256,
+      resource_sha256: frame.resource_sha256 || null,
+    },
+    presentation: {
+      mode: livingActive ? "living" : state.renderMode,
+      renderer_version: livingActive
+        ? globalThis.ALIEN_GARDEN_LIVING_RENDERER_VERSION
+        : "canvas2d-field-v0.1",
+      palette: state.palette,
+      exposure: state.exposure,
+      channels: state.channels.map((channel) => ({ enabled: channel.enabled, gain: channel.ramp })),
+      resources: { visible: state.showResources, opacity: state.resourceOpacity },
+      grid_visible: state.showGrid,
+      camera: {
+        center_x: state.camera.centerX,
+        center_y: state.camera.centerY,
+        zoom: state.camera.zoom,
+      },
+      canvas: { width: activeRenderCanvas().width, height: activeRenderCanvas().height },
+    },
+    proof_boundary: "Presentation settings do not alter or qualify the saved scientific state.",
+  };
+}
+
+function exportRenderReceipt() {
+  const frame = state.discovery.frames[state.frameIndex];
+  downloadJson(
+    `${shortId(state.record.candidate_id)}-step-${frame.step}-render-receipt.json`,
+    renderReceiptDocument(),
+    true,
+  );
+}
+
 function exportStill() {
-  $("stage").toBlob((blob) => {
-    if (blob) downloadBlob(`${shortId(state.record.candidate_id)}-step-${state.discovery.frames[state.frameIndex].step}.png`, blob);
+  const mode = activeRenderCanvas() === $("living-stage") ? "living" : state.renderMode;
+  activeRenderCanvas().toBlob((blob) => {
+    if (blob) downloadBlob(`${shortId(state.record.candidate_id)}-step-${state.discovery.frames[state.frameIndex].step}-${mode}.png`, blob);
   }, "image/png");
 }
 
@@ -1009,7 +1126,7 @@ function recordTour() {
   try {
     validateTour(tourDocument());
     const fps = Math.max(1, Number($("tour-fps").value));
-    const stream = $("stage").captureStream(fps);
+    const stream = activeRenderCanvas().captureStream(fps);
     const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
     state.recordingChunks = [];
     state.recorder = new MediaRecorder(stream, { mimeType });
@@ -1043,12 +1160,14 @@ function bindEvents() {
   $("next").addEventListener("click", () => stepFrame(1));
   $("play").addEventListener("click", togglePlayback);
   $("scrub").addEventListener("input", () => setFrame(Number($("scrub").value)));
+  $("render-mode").addEventListener("change", () => { state.renderMode = $("render-mode").value; draw(); });
   $("palette-select").addEventListener("change", () => { state.palette = $("palette-select").value; populateChannelControls(); draw(); });
   $("exposure").addEventListener("input", () => { state.exposure = Number($("exposure").value); $("exposure-value").textContent = `${state.exposure.toFixed(2)}×`; draw(); });
   $("resources-toggle").addEventListener("change", () => { state.showResources = $("resources-toggle").checked; draw(); });
   $("resources-opacity").addEventListener("input", () => { state.resourceOpacity = Number($("resources-opacity").value); draw(); });
   $("grid-toggle").addEventListener("change", () => { state.showGrid = $("grid-toggle").checked; draw(); });
   $("probe-toggle").addEventListener("change", () => { state.showProbe = $("probe-toggle").checked; if (!state.showProbe) $("probe-readout").hidden = true; });
+  $("render-receipt").addEventListener("click", exportRenderReceipt);
   $("zoom-in").addEventListener("click", () => zoom(1.35));
   $("zoom-out").addEventListener("click", () => zoom(1 / 1.35));
   $("camera-focus").addEventListener("click", focusMatter);
