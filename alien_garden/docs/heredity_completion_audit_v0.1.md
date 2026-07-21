@@ -9,21 +9,21 @@ result.
 
 ## Evidence ledger at the v0.1 unseen result
 
-| Objective requirement | Pre-result status | Direct evidence | What remains |
+| Objective requirement | Status after v0.1 | Direct evidence | What remains |
 |---|---|---|---|
-| Localized behavioral information is bound to matter | Proven in controlled and replay code | `heredity.py`; matter-hash-bound numerator states; focused transport tests | Confirm the same binding in every retained unseen artifact |
-| Information changes behavior | Proven in the controlled causal probe | Controlled `.agfunctional` artifact; ineffective-packet attack rejects the claim | Every completed unseen run must pass the frozen causal gate |
-| Information travels with moving matter | Proven mechanically in development | Shared matter/numerator transport and exact state bindings | Retain and replay the longer unseen trajectories |
-| Rigorously defined parent-child split | Proven for controlled and passive cases | Versioned segmentation, overlap, composition, mass-ratio, and identity rules | At least one unseen run must contain a qualifying split |
-| Packet is measured in parent and child before mutation | Proven in the controlled fixture | Direct packet values and copy-error gate | At least one unseen run must pass the frozen copy tolerance |
-| Bounded localized mutation | Proven in the controlled fixture | Six hash-chained, mask-bound mutation records and excessive-mutation attack | Replay every mutation record in retained unseen artifacts |
-| Multiple generations | Proven only in the constructed fixture | Controlled minimum-depth gate | At least one unseen garden run must reach frozen split depth three without merge or complex edges |
-| Persistent identity and lineage records | Proven in controlled and passive runs | Persistent IDs, transition edges, split/merge classifications | Preserve the complete unseen identity graphs and reject ambiguous chains |
-| Resemblance without inheritance is rejected | Proven in visible adversarial development | Same-appearance/different-packet and same-packet/no-parent-edge attacks | Exact 11/11 red-team replay is required inside qualification output |
-| Corrupted evidence is rejected | Proven in visible development | Matter-hash, parent-ID, mutation-record, checkpoint-order, and detached-packet attacks | Four frozen artifact attacks must also respond correctly against an unseen artifact |
-| Replay artifacts are immutable and no-clobber | Proven for controlled artifacts | Strict ZIP member hashes, independently derived evidence, overwrite rejection | Two unseen runs must produce identical scientific and artifact hashes in separate directories |
-| Visual lineage explorer | Proven for the controlled artifact | Browser-verified static lineage explorer | Build the same explorer from the strongest retained unseen artifact |
-| Rules frozen before unseen selection | Proven | Commit `634a0a1ebf31c49d2c3742ced5bab5f0ecd27527`; clean detached worktree; future round `30598271` | Recheck the same commit, hashes, and clean state during execution |
+| Localized behavioral information is bound to matter | Proven in controlled and unseen artifacts | `heredity.py`; matter-hash-bound numerator states; strict artifact rereads | Preserve the binding in v0.2 |
+| Information changes behavior | Proven in the controlled probe and all 15 completed unseen runs | Controlled `.agfunctional` artifact; frozen causal gate | Preserve the causal gate in v0.2 |
+| Information travels with moving matter | Proven mechanically in development and retained unseen trajectories | Shared matter/numerator transport and exact state bindings | Reference/optimized long-run parity remains |
+| Rigorously defined parent-child split | Proven for controlled, passive, and unseen first-generation cases | Frozen segmentation, overlap, composition, mass-ratio, and identity rules; 30 unseen split events | Clean multigeneration chains remain |
+| Packet is measured in parent and child before mutation | Proven for controlled and some unseen splits | Direct packet values and copy-error gate | Clean multigeneration copying remains |
+| Bounded localized mutation | Proven in controlled and unseen evidence | Six controlled plus 52 unseen hash-chained, mask-bound mutation records | Preserve or version the bounds in v0.2 |
+| Multiple generations | Failed in the frozen unseen cohort | Three near-misses passed 8/9 gates; deeper graphs failed other gates | At least one future unseen run must reach clean split depth three |
+| Persistent identity and lineage records | Proven; ambiguity is retained as failure | Persistent IDs, transition edges, split/merge classifications | A clean depth-three lineage remains |
+| Resemblance without inheritance is rejected | Proven in visible adversarial replay | Exact 11/11 development report replay | Preserve or version the attacks in v0.2 |
+| Corrupted evidence is rejected | Proven in development and unseen-artifact attacks | Exact 11/11 development replay and 4/4 frozen artifact attacks | Preserve or version the attacks in v0.2 |
+| Replay artifacts are immutable and no-clobber | Proven for controlled and unseen artifacts | Both canonical payloads and all 15 artifact hashes match exactly | Rerun v0.2 in separate no-clobber directories |
+| Visual lineage explorer | Proven for controlled and strongest unseen near-miss artifacts | Browser-verified q07 explorer displays 8/9 gates and failed depth | Reuse for future evidence |
+| Rules frozen before unseen selection | Proven during execution | Commit `634a0a1ebf31c49d2c3742ced5bab5f0ecd27527`; future round `30598271`; clean frozen paths | A v0.2 attempt requires a new freeze and beacon |
 | Tuning-withheld qualification | Completed but failed | Frozen round `30598271`; exact repeated payload `a61737d8…6021` | A disclosed v0.2 and new future beacon are required |
 | Held-out adaptation | Stretch; not required | No adaptation claim | Keep separate from heredity regardless of outcome |
 

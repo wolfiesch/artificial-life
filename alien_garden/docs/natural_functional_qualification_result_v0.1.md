@@ -23,7 +23,7 @@ and the entire failure repeated exactly.
 | Drand quicknet round | `30598271` |
 | Expected publish time | `2026-07-21T01:42:57Z` |
 | Observed randomness | `9aee653f8fcdaca07cd97f88b2ad142f1a20590dcc21f05809ab0c0e7cf8772e` |
-| Beacon record scientific hash | `b4b75bc992f935a3db15f0c72785af1097efc8bb5a41994f811d630f2bf321aa` |
+| Beacon record canonical SHA-256 | `b4b75bc992f935a3db15f0c72785af1097efc8bb5a41994f811d630f2bf321aa` |
 | Cohort manifest scientific hash | `0f1e19f3911fa9f54c33867edd106d4d6c2c5cb84897510a33dacceed69509d4` |
 | First scientific payload hash | `a61737d88f43aa39953574d66d93dd6d193844cdf422b83e157f59e223cd6021` |
 | Second scientific payload hash | `a61737d88f43aa39953574d66d93dd6d193844cdf422b83e157f59e223cd6021` |

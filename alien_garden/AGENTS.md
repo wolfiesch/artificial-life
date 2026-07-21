@@ -51,11 +51,13 @@ The reference case is an equation-faithful local baseline, not verified parity
 with an official published creature. The explorer records visually interesting
 patterns; it does not establish organisms. A component split is only a candidate
 event, and channel resemblance is only a shape/composition measurement. The
-v0.5 foundation has two separate lanes: `heritage.py` is a passive marker replay
-of a real saved run, while `functional_heritage.py` and
+v0.5 foundation has separate evidence lanes: `heritage.py` is a passive marker
+replay of a real saved run; `functional_heritage.py` and
 `controlled_pedigree.py` qualify behavior-changing packet copying across a
-hand-built three-generation pedigree. Do not describe the controlled fixture as
-garden-produced reproduction or heredity. Persistent identity fixtures exist,
-but qualified organism identity, natural reproduction, heredity in a discovered
-creature, adaptation, evolution, and cross-system adaptation evidence remain
-planned.
+hand-built three-generation pedigree; and the frozen unseen natural-functional
+v0.1 cohort records an exact negative result. That unseen cohort produced clean
+first-generation packet copying but no run passed all nine gates. Do not
+describe either the controlled fixture or the failed unseen qualification as
+garden-produced multigeneration heredity. Qualified organism identity, natural
+reproduction, multigeneration heredity in a discovered creature, adaptation,
+evolution, and cross-system adaptation evidence remain planned.

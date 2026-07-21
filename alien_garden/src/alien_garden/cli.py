@@ -372,6 +372,8 @@ def main(argv: list[str] | None = None) -> int:
                     "passive matter-bound trait packets with bounded split variation",
                     "controlled three-generation behavioral-packet pedigree artifacts",
                     "machine-readable functional-inheritance red-team reports",
+                    "artifact-backed functional lineage explorer",
+                    "frozen unseen heredity qualification with exact negative replay",
                     "pre-coupling matter identity checks",
                     "pattern persistence and collapse metrics",
                     "deterministic candidate descriptors and deduplication",
@@ -380,8 +382,8 @@ def main(argv: list[str] | None = None) -> int:
                     "static scientific replay viewer",
                 ],
                 "next": (
-                    "visual lineage evidence and frozen unseen qualification, "
-                    "without biological claims"
+                    "versioned v0.2 multigeneration heredity development under a "
+                    "new future freeze, without biological claims"
                 ),
             }
         elif command == "record":
