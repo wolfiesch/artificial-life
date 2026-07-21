@@ -106,6 +106,13 @@ from .heredity_qualification import (
     fetch_beacon_record,
     run_heredity_qualification,
 )
+from .heredity_qualification_v2 import (
+    assess_heredity_v2_run,
+    compare_heredity_v2_qualification_repeats,
+    derive_heredity_v2_cohort,
+    fetch_heredity_v2_beacon,
+    run_heredity_v2_qualification,
+)
 from .identity import (
     IdentityEdge,
     IdentityTrackingSpec,
@@ -286,10 +293,14 @@ __all__ = [
     "mutate_component_packet",
     "NaturalFunctionalRunSpec",
     "compare_qualification_repeats",
+    "compare_heredity_v2_qualification_repeats",
     "derive_heredity_cohort",
+    "derive_heredity_v2_cohort",
     "fetch_beacon_record",
+    "fetch_heredity_v2_beacon",
     "load_natural_functional_run_spec",
     "run_heredity_qualification",
+    "run_heredity_v2_qualification",
     "simulate_natural_functional_case",
     "AuditedIdentityTransition",
     "DominantIdentityTrackingSpec",
@@ -308,4 +319,5 @@ __all__ = [
     "track_dominant_identity_transition",
     "write_natural_functional_v2_artifact",
     "write_heredity_v2_development_comparison",
+    "assess_heredity_v2_run",
 ]

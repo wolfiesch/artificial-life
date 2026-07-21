@@ -126,6 +126,11 @@ and fixed an edge-level grouping bug, while q02, q08, and q14 retain their
 tangled ancestry as failed evidence. Reference/optimized parity passes at all
 nine copied split boundaries across the three clean depth-three cases.
 
+The separate v0.2 qualification harness is now implemented and its negative
+path repeats exactly in tests. The intended freeze targets drand Quicknet round
+`30600818`, expected `2026-07-21T03:50:18Z`; no outcome from that round may be
+used to alter the seven per-run gates or sixteen-case policy.
+
 ## Controlled functional qualification
 
 The deterministic v0.1 pedigree passes nine of nine gates across three split
