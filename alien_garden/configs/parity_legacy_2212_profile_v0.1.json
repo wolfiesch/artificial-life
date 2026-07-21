@@ -1,0 +1,77 @@
+{
+  "schema_version": "alien-garden-parity-legacy-profile-v0.1",
+  "profile_id": "legacy_2212_colab_v0.1",
+  "status": "golden_generated",
+  "purpose": "Legacy reference profile of the authors' published 2022/2023 Flow-Lenia implementation. This is NOT parity evidence for arXiv:2506.08569 and NOT a verdict on Alien Garden's declared engine conventions. It maps one point in the convention space so a later convention adapter can measure numerical distance between named profiles.",
+  "provenance": {
+    "source": "Google Colab notebook linked from https://sites.google.com/view/flowlenia",
+    "colab_document_id": "1l-Og8xRlc5ew0489swuud0Me7Sc5bCss",
+    "fetched": "2026-07-21",
+    "license": "No license detected on the notebook or on github.com/erwanplantec/FlowLenia as of 2026-07-21. Parameter values, seeds, and numerical conventions are used for verification only; no upstream code is vendored into this repository.",
+    "paper": "Plantec et al., Flow-Lenia, arXiv:2212.07906 (ALIFE 2023). The Alien Garden engine targets arXiv:2506.08569; this profile does not speak to the 2025 conventions."
+  },
+  "convention_deltas_from_alien_garden_v0.2": {
+    "sobel_normalization": "Upstream applies the raw [[1,0,-1],[2,0,-2],[1,0,-1]] stencil with no division; Alien Garden declares division by 8.",
+    "sobel_edges": "Upstream convolve2d mode='same' (zero-flux border); Alien Garden declares periodic wraparound.",
+    "kernel_distance_scale": "Upstream Ds = ||mgrid|| / ((R+15) * r[k]); Alien Garden declares radius = radius_scale * kernel_radius.",
+    "transport_border": "Upstream ReintegrationTracking defaults to border='wall' with optional 'torus'; Alien Garden declares periodic transport.",
+    "overlap_area": "Same uniform-square overlap mathematics on both sides; no delta.",
+    "growth_and_sigmoid": "Same bell(U,m,s)*2-1 growth, sigmoid 0.5*(tanh(x/2)+1), dt 0.2, sigma 0.65, theta_A 2.0 on both sides; no delta."
+  },
+  "setups": [
+    {
+      "case_id": "single_channel_seed9",
+      "world": {"height": 128, "width": 128, "channels": 1},
+      "kernels_per_connection": 10,
+      "connection_matrix": "ones((1, 1)) * 10",
+      "total_kernels": 10,
+      "dt": 0.2,
+      "theta_A": 2.0,
+      "sigma": 0.65,
+      "dd": 5,
+      "border": "wall",
+      "parameter_seed": 9,
+      "initial_state": "centered 40x40 uniform random patch from the same PRNGKey split as upstream",
+      "steps": 500
+    },
+    {
+      "case_id": "two_channel_seed1",
+      "world": {"height": 128, "width": 128, "channels": 2},
+      "kernels_per_connection": 10,
+      "connection_matrix": "ones((2, 2)) * 10",
+      "total_kernels": 40,
+      "dt": 0.2,
+      "theta_A": 2.0,
+      "sigma": 0.65,
+      "dd": 5,
+      "border": "wall",
+      "parameter_seed": 1,
+      "initial_state": "centered 40x40 uniform random patch from the same PRNGKey split as upstream",
+      "steps": 500
+    },
+    {
+      "case_id": "params_embedded_seed99",
+      "world": {"height": 256, "width": 256, "channels": 2},
+      "kernels_per_connection": 10,
+      "connection_matrix": "ones((2, 2)) * 10, then reassigned as ones((2, 2)) * 40 by the notebook's repeated lines",
+      "total_kernels": 160,
+      "upstream_quirk": "The notebook assigns M and nb_k twice, so the published demo runs 160 kernels, not 40. This profile mirrors the double-scaling literally.",
+      "dt": 0.2,
+      "theta_A": 2.0,
+      "mix": "stoch",
+      "parameter_seed": 99,
+      "initial_state": "five centered 40x40 activation patches at (69,69), (69,197), (197,69), (197,197), (128,128) with per-patch uniform parameter maps, exactly as upstream",
+      "steps": 500
+    }
+  ],
+  "checkpoints": [0, 64, 128, 256, 500],
+  "golden": {
+    "status": "generated",
+    "generator": "alien_garden/scripts/generate_legacy_2212_golden.py",
+    "environment": "alien_garden/environments/legacy-2212-reference",
+    "output": "alien_garden/artifacts/legacy-2212-golden-v0.1 (ignored, no-clobber)",
+    "notebook_sha256": "81d8f1c483f00a7783096bd8e02d2a26ae5d127a2b8053567391db3e19422158",
+    "verification": "All 15 checkpoint arrays rehashed against the manifest after generation; every hash matched. Upstream mass behavior: the classic-Lenia case grows (non-conservative as expected); both FlowLenia cases conserve mass to float32 rounding over 500 steps. An exact independent repeat remains pending alongside the convention-adapter comparison.",
+    "tolerances": "Declared after the first convention-adapter comparison."
+  }
+}
