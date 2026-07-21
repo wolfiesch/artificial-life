@@ -13,7 +13,7 @@ const gateNames = {
   all_mutations_are_bounded_and_mask_bound: "Bounded local change",
   every_split_child_persists_independently: "Independent persistence",
   identity_graph_has_no_merge_or_complex_edges: "No hidden merge",
-  minimum_multigeneration_depth_reached: "Three generations",
+  minimum_multigeneration_depth_reached: "Three split levels",
 };
 
 async function load() {
@@ -31,7 +31,10 @@ async function load() {
 
 function render() {
   const { data } = state;
-  $("depth").textContent = `${data.summary.maximum_generation_depth} generations`;
+  $("evidence-label").textContent = data.presentation_context.evidence_label;
+  const depth = data.summary.maximum_generation_depth;
+  $("depth").textContent = `${depth} split level${depth === 1 ? "" : "s"}`;
+  $("lineage-title").textContent = data.presentation_context.lineage_title;
   $("gate-score").textContent = `${data.summary.passed_gate_count} / ${data.gates.length}`;
   $("status-pill").textContent = data.summary.failed_gate_count === 0 ? "All declared gates pass" : "Failed gates present";
   $("proof-boundary").textContent = `Proof boundary: ${data.proof_boundary}`;

@@ -35,18 +35,18 @@ information must be measured directly, not guessed from color or shape.
 |---|---|---|
 | Versioned localized parameter declaration | **Frozen v0.1** | Revisit only through an explicit schema version |
 | Information travels with matter | **Controlled and passive evidence built** | Reference/optimized long-run behavioral-packet parity remains |
-| Information changes behavior | **Controlled artifact gate passes** | Embedded mobility probe differs by L1 `15.35744`; repeat inside source-bound natural runs |
+| Information changes behavior | **Controlled and unseen causal gates pass** | All 15 completed unseen v0.1 runs passed; retain in any v0.2 qualification |
 | Growth copies and cost removes information consistently | **Built in development** | Equation records across evidence-bearing runs |
-| Persistent identity through motion and wraparound | **Controlled artifact graph passes** | Repeat with natural candidates and a longer persistence window |
-| Explicit split and merge handling | **Controlled split passes; merge attack fails** | Add ambiguous many-to-many natural-run cases |
-| Parent-child information copying | **Controlled functional and real passive copy pass** | Functional copy in a garden-produced split remains |
-| Bounded localized mutation | **Controlled artifact replay passes** | 6/6 local records replay and satisfy bounds; repeat in source-bound natural runs |
+| Persistent identity through motion and wraparound | **Controlled and unseen records built** | v0.1 rejects ambiguous later identity; clean depth-three lineage remains |
+| Explicit split and merge handling | **Controlled attacks and unseen ambiguity rejection pass** | v0.1 deep-looking graphs failed rather than hiding merges |
+| Parent-child information copying | **Garden-produced first-generation copy observed** | Clean garden-produced multigeneration copy remains |
+| Bounded localized mutation | **Controlled and unseen records replay** | 52 unseen records retained; multigeneration qualification remains |
 | Resemblance-without-inheritance control | **Wrong-packet and no-parent-edge attacks fail** | Repeat against the unseen cohort |
-| Multiple generations | **Controlled depth-three fixture passes** | Garden-produced multigeneration evidence remains |
-| Immutable replay artifacts | **Passive and controlled functional lanes built** | Two controlled builds match exactly at `3861c9…d14d2b3`; source-bind functional artifacts to natural runs |
-| Visual lineage explorer | **Built and browser-verified** | Reuse unchanged for the frozen unseen cohort |
-| Visible adversarial red team | **11/11 development attacks pass** | Repeat the frozen attacks against the unseen cohort |
-| Tuning-withheld qualification | Planned | Frozen code/policy followed by unseen derived cohort |
+| Multiple generations | **Controlled depth-three fixture passes; unseen v0.1 fails** | 0/16 unseen runs passed all nine gates; v0.2 required |
+| Immutable replay artifacts | **Controlled and unseen lanes repeat exactly** | Both unseen payloads and all 15 completed artifacts match |
+| Visual lineage explorer | **Controlled and unseen near-miss browser-verified** | q07 visibly preserves the failed depth gate |
+| Visible adversarial red team | **11/11 exact replay plus 4/4 unseen-artifact attacks pass** | Preserve or version attacks in v0.2 |
+| Tuning-withheld qualification | **v0.1 completed and failed** | New disclosed v0.2 development, freeze, and future beacon required |
 | Held-out adaptation | Stretch only | Separate preregistered gate; never inferred from heredity |
 
 ## Required visible attacks
@@ -73,11 +73,26 @@ information must be measured directly, not guessed from color or shape.
 4. Versioned immutable run and replay artifacts. **Passive real-run and controlled functional lanes complete.**
 5. Lineage explorer. **Real-artifact static viewer built and browser-verified.**
 6. Visible corruption and representation red team. **Development report complete: 11/11 attacks pass.**
-7. Freeze protocol, derive unseen cohort, run once, repeat, and audit.
+7. Freeze protocol, derive unseen cohort, run once, repeat, and audit. **v0.1 completed and failed exactly.**
 8. Optional held-out resource-shift adaptation experiment under a new gate.
 
 The goal remains incomplete until every non-stretch row in the evidence ledger
 has direct saved evidence.
+
+## Frozen unseen qualification v0.1
+
+Drand quicknet round `30598271` derived sixteen unseen configurations after
+commit `634a0a1`. Fifteen completed and one retained an error after losing all
+qualified components at step 672. The cohort produced 30 split events and 52
+mutation records, but no run passed all nine gates. Three clean first-generation
+runs passed eight gates and failed only depth three; deeper-looking runs also
+failed copying, persistence, or merge-ambiguity gates.
+
+The independent repeat has the same scientific payload SHA-256
+`a61737d88f43aa39953574d66d93dd6d193844cdf422b83e157f59e223cd6021`
+and identical hashes for all 15 artifacts. This proves a deterministic negative
+result, not multigeneration heredity. Exact checks, recovery disclosure, and
+proof boundaries are in `natural_functional_qualification_result_v0.1.md`.
 
 ## Controlled functional qualification
 

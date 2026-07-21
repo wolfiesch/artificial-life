@@ -7,7 +7,7 @@ complete only when the named evidence proves the full requirement. A clean test
 suite or an exact replay is not allowed to substitute for a missing scientific
 result.
 
-## Evidence ledger before the unseen result
+## Evidence ledger at the v0.1 unseen result
 
 | Objective requirement | Pre-result status | Direct evidence | What remains |
 |---|---|---|---|
@@ -24,7 +24,7 @@ result.
 | Replay artifacts are immutable and no-clobber | Proven for controlled artifacts | Strict ZIP member hashes, independently derived evidence, overwrite rejection | Two unseen runs must produce identical scientific and artifact hashes in separate directories |
 | Visual lineage explorer | Proven for the controlled artifact | Browser-verified static lineage explorer | Build the same explorer from the strongest retained unseen artifact |
 | Rules frozen before unseen selection | Proven | Commit `634a0a1ebf31c49d2c3742ced5bab5f0ecd27527`; clean detached worktree; future round `30598271` | Recheck the same commit, hashes, and clean state during execution |
-| Tuning-withheld qualification | Pending | Frozen protocol and running no-retuning pipeline | Observe, retain, repeat, and report the unseen result |
+| Tuning-withheld qualification | Completed but failed | Frozen round `30598271`; exact repeated payload `a61737d8…6021` | A disclosed v0.2 and new future beacon are required |
 | Held-out adaptation | Stretch; not required | No adaptation claim | Keep separate from heredity regardless of outcome |
 
 ## Completion decision after the run
@@ -40,3 +40,13 @@ because tuning-withheld garden-generated multigeneration heredity would remain
 unproven. A later attempt would require a disclosed v0.2 change, a new freeze,
 and a new future beacon; v0.1 candidates or gates may not be replaced after the
 outcome is visible.
+
+## Observed decision
+
+v0.1 failed exactly as described by the negative branch above. Fifteen of
+sixteen cases completed, zero passed all nine gates, and both independent
+evaluations have scientific payload SHA-256
+`a61737d88f43aa39953574d66d93dd6d193844cdf422b83e157f59e223cd6021`.
+The objective therefore remains active. See
+`natural_functional_qualification_result_v0.1.md` for the retained evidence and
+claim boundary.

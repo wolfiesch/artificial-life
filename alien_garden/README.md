@@ -33,6 +33,7 @@ do not share private implementation code.
 | Controlled three-generation functional inheritance artifact | Implemented v0.1; nine gates pass in a constructed pedigree, not a natural reproduction claim |
 | Functional inheritance red-team report | Implemented v0.1; 11/11 visible attacks produce their expected response |
 | Functional lineage explorer | Implemented v0.1; real identities, packets, mutations, checkpoints, and gates |
+| Frozen unseen natural functional qualification | v0.1 completed and failed honestly; 0/16 passed all nine gates, exact repeat retained |
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
@@ -233,9 +234,11 @@ behavior, and later merges.
 That result supports controlled functional inheritance machinery only. The
 pedigree shapes were built deliberately rather than produced by the garden, so
 natural reproduction, organism identity, heredity in a discovered creature,
-adaptation, and evolution remain unestablished. An unseen frozen cohort is also
-unfinished. The live requirement ledger is in
-`docs/HEREDITY_UNDER_FIRE_PLAN.md`.
+adaptation, and evolution remain unestablished. The later frozen unseen cohort
+also failed: no run passed all nine gates, although three passed eight and
+failed only the three-generation requirement. The exact negative result is in
+`docs/natural_functional_qualification_result_v0.1.md`; the live requirement
+ledger remains in `docs/HEREDITY_UNDER_FIRE_PLAN.md`.
 
 The first real passive-marker replay used the earlier guided candidate
 `8e0da168415a`. Its step-64 parent had two identity-qualified children at step
@@ -284,4 +287,6 @@ See `docs/architecture.md` for the planned system,
 functional qualification, `docs/functional_heritage_redteam_result_v0.1.md`
 for the machine-readable attack result,
 `docs/lineage_explorer_sprint_v0.1.md` for the real-artifact family-tree viewer,
+`docs/natural_functional_qualification_result_v0.1.md` for the frozen unseen
+functional-inheritance result,
 and `../docs/PROJECT_BOUNDARIES.md` for the repository-level split.

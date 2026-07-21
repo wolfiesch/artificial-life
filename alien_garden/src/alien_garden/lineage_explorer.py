@@ -78,6 +78,7 @@ def build_lineage_explorer(
                 "run_id": artifact.run_id,
             },
             "summary": dict(artifact.evidence["summary"]),
+            "presentation_context": _presentation_context(artifact),
             "proof_boundary": artifact.evidence["proof_boundary"],
             "behavior_probe": dict(artifact.evidence["behavior_probe"]),
             "gates": list(artifact.evidence["gates"]),
@@ -106,6 +107,25 @@ def build_lineage_explorer(
         shutil.rmtree(temporary, ignore_errors=True)
         raise
     return destination
+
+
+def _presentation_context(artifact: Any) -> dict[str, object]:
+    try:
+        case = json.loads(artifact.behavior_case_document)
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ValueError("lineage explorer behavior case must contain JSON") from error
+    generated = case.get("generated", {}) if isinstance(case, dict) else {}
+    unseen = (
+        isinstance(generated, dict)
+        and generated.get("schema_version")
+        == "alien-garden-heredity-qualification-case-v0.1"
+    )
+    depth = int(artifact.evidence["summary"]["maximum_generation_depth"])
+    return {
+        "evidence_label": "Unseen garden run" if unseen else "Controlled pedigree",
+        "lineage_title": f"Observed depth-{depth} packet lineage",
+        "qualification_case": unseen,
+    }
 
 
 def _lineage_nodes(evidence: Mapping[str, Any]) -> list[dict[str, object]]:
