@@ -45,6 +45,7 @@ from .lineage import (
     observe_run_lineage,
     write_lineage_observation,
 )
+from .lineage_explorer import build_lineage_explorer
 from .observatory import build_candidate_archive
 from .qualification import run_cross_system_qualification_cohort
 from .run_artifact import promote_run_artifact, read_run_artifact
@@ -322,6 +323,13 @@ def main(argv: list[str] | None = None) -> int:
         help="validate and summarize a controlled inheritance attack report",
     )
     inspect_redteam.add_argument("report", type=Path)
+
+    lineage_explorer = subparsers.add_parser(
+        "build-lineage-explorer",
+        help="build a static explorer from functional inheritance evidence",
+    )
+    lineage_explorer.add_argument("artifact", type=Path)
+    lineage_explorer.add_argument("--output", type=Path, required=True)
 
     export_exchange = subparsers.add_parser(
         "export-exchange",
@@ -651,6 +659,17 @@ def main(argv: list[str] | None = None) -> int:
                 "report_sha256": artifact_sha256(arguments.report),
                 **report["summary"],
                 "proof_boundary": report["proof_boundary"],
+            }
+        elif command == "build-lineage-explorer":
+            path = build_lineage_explorer(arguments.artifact, arguments.output)
+            build = json.loads((path / "build.json").read_text(encoding="utf-8"))
+            payload = {
+                "explorer": str(path.resolve()),
+                "source_artifact_sha256": build["source_artifact_sha256"],
+                "lineage_data_sha256": build["lineage_data_sha256"],
+                "open": f"http://127.0.0.1:8765/{path.name}/",
+                "serve_from": str(path.parent.resolve()),
+                "serve_command": "python3 -m http.server 8765 --bind 127.0.0.1",
             }
         elif command == "export-exchange":
             path = export_run_artifact(arguments.artifact, arguments.output)

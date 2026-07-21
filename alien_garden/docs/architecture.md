@@ -96,6 +96,7 @@ writing back to a simulation artifact.
 | `heritage.py` | Source-bound passive marker replay, identity records, bounded split copy, and no-clobber `.agheritage` artifacts | Implemented v0.1; not functional heredity |
 | `functional_heritage.py` and `controlled_pedigree.py` | Causal mobility probe, direct packet copying, replayed mutation, persistent identity, attacks, and deterministic `.agfunctional` artifact | Controlled three-generation fixture implemented v0.1; natural-run qualification remains |
 | `functional_redteam.py` | Named false-claim and corruption attacks with canonical no-clobber reports | Visible development red team passes 11/11; unseen qualification remains |
+| `lineage_explorer.py` | Replay-only static family tree, packet inspector, checkpoints, and gate display | Implemented and browser-verified v0.1 |
 | `integration.py` and `integration/` | Versioned artifact-only trajectory exchange | Implemented v0.1 |
 
 ## Delivery order

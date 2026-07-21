@@ -42,3 +42,15 @@ def test_cli_runs_and_revalidates_functional_redteam(tmp_path: Path, capsys) -> 
     inspected = json.loads(capsys.readouterr().out)
     assert inspected["report_sha256"] == built["report_sha256"]
     assert inspected["passed_attack_count"] == 11
+
+
+def test_cli_builds_lineage_explorer(tmp_path: Path, capsys) -> None:
+    artifact = tmp_path / "pedigree.agfunctional"
+    site = tmp_path / "lineage-site"
+    assert main(["build-functional-fixture", "--output", str(artifact)]) == 0
+    capsys.readouterr()
+
+    assert main(["build-lineage-explorer", str(artifact), "--output", str(site)]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert Path(payload["explorer"]) == site
+    assert (site / "data/lineage.json").is_file()

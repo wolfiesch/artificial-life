@@ -32,6 +32,7 @@ do not share private implementation code.
 | Persistent checkpoint identity | Development fixtures handle motion, periodic wraparound, splits, merges, and unmatched lookalikes |
 | Controlled three-generation functional inheritance artifact | Implemented v0.1; nine gates pass in a constructed pedigree, not a natural reproduction claim |
 | Functional inheritance red-team report | Implemented v0.1; 11/11 visible attacks produce their expected response |
+| Functional lineage explorer | Implemented v0.1; real identities, packets, mutations, checkpoints, and gates |
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
@@ -75,6 +76,8 @@ uv run alien-garden redteam-functional-heritage \
   --output 'path/to/redteam.json'
 uv run alien-garden inspect-functional-redteam \
   'path/to/redteam.json'
+uv run alien-garden build-lineage-explorer 'path/to/pedigree.agfunctional' \
+  --output 'path/to/lineage-site'
 uv run alien-garden analyze-ecology 'path/to/cohort/summary.json' \
   --lineage-spec configs/lineage_observation_v0.1.json \
   --output 'path/to/new-analysis-directory'
@@ -280,4 +283,5 @@ See `docs/architecture.md` for the planned system,
 `docs/functional_heritage_sprint_v0.1.md` for the controlled three-generation
 functional qualification, `docs/functional_heritage_redteam_result_v0.1.md`
 for the machine-readable attack result,
+`docs/lineage_explorer_sprint_v0.1.md` for the real-artifact family-tree viewer,
 and `../docs/PROJECT_BOUNDARIES.md` for the repository-level split.

@@ -111,6 +111,7 @@ from .lineage import (
     read_lineage_observation,
     write_lineage_observation,
 )
+from .lineage_explorer import build_lineage_explorer
 from .flow_lenia import (
     FlowLeniaConfig,
     FlowLeniaRule,
@@ -193,6 +194,7 @@ __all__ = [
     "assess_marker_copy",
     "build_controlled_functional_pedigree",
     "build_functional_heritage_artifact",
+    "build_lineage_explorer",
     "build_static_viewer",
     "build_explorer_site",
     "execute_experiment",

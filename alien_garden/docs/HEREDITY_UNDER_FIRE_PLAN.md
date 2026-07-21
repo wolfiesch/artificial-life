@@ -44,7 +44,7 @@ information must be measured directly, not guessed from color or shape.
 | Resemblance-without-inheritance control | **Wrong-packet and no-parent-edge attacks fail** | Repeat against the unseen cohort |
 | Multiple generations | **Controlled depth-three fixture passes** | Garden-produced multigeneration evidence remains |
 | Immutable replay artifacts | **Passive and controlled functional lanes built** | Two controlled builds match exactly at `3861c9…d14d2b3`; source-bind functional artifacts to natural runs |
-| Visual lineage explorer | Planned | Browser view of identities, packets, mutations, and evidence |
+| Visual lineage explorer | **Built and browser-verified** | Reuse unchanged for the frozen unseen cohort |
 | Visible adversarial red team | **11/11 development attacks pass** | Repeat the frozen attacks against the unseen cohort |
 | Tuning-withheld qualification | Planned | Frozen code/policy followed by unseen derived cohort |
 | Held-out adaptation | Stretch only | Separate preregistered gate; never inferred from heredity |
@@ -71,7 +71,7 @@ information must be measured directly, not guessed from color or shape.
 2. Persistent identity and explicit split/merge graph. **Controlled artifact integration complete.**
 3. Parent-child copying, bounded mutation events, and multiple generations. **Controlled fixture complete.**
 4. Versioned immutable run and replay artifacts. **Passive real-run and controlled functional lanes complete.**
-5. Lineage explorer.
+5. Lineage explorer. **Real-artifact static viewer built and browser-verified.**
 6. Visible corruption and representation red team. **Development report complete: 11/11 attacks pass.**
 7. Freeze protocol, derive unseen cohort, run once, repeat, and audit.
 8. Optional held-out resource-shift adaptation experiment under a new gate.

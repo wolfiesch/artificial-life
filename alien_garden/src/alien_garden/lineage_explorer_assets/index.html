@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alien Garden — Lineage Explorer</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark"></span><div><h1>Alien Garden</h1><p>Lineage explorer</p></div></div>
+        <dl class="headline-stats">
+          <div><dt>Evidence</dt><dd>Controlled pedigree</dd></div>
+          <div><dt>Depth</dt><dd id="depth">—</dd></div>
+          <div><dt>Gates</dt><dd id="gate-score">—</dd></div>
+        </dl>
+        <p class="status-pill" id="status-pill">Loading evidence…</p>
+      </header>
+
+      <p class="proof-boundary" id="proof-boundary">Controlled mechanism, not natural reproduction</p>
+
+      <main>
+        <section class="lineage-panel panel" aria-labelledby="lineage-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Identity graph</p><h2 id="lineage-title">Three-generation packet lineage</h2></div>
+            <div class="legend"><span><i class="line inheritance"></i>Parent–child copy</span><span><i class="line mutation"></i>Bounded mutation</span></div>
+          </div>
+          <div class="graph-wrap">
+            <svg id="lineage-graph" role="tree" aria-label="Functional inheritance family tree"></svg>
+          </div>
+        </section>
+
+        <aside class="inspector panel" aria-labelledby="inspector-title">
+          <div class="panel-heading compact"><div><p class="eyebrow">Selected descendant</p><h2 id="inspector-title">—</h2></div><span class="generation-badge" id="generation-badge">—</span></div>
+          <dl class="identity-facts" id="identity-facts"></dl>
+          <section class="packet-block">
+            <h3>Packet before mutation</h3>
+            <div id="packet-before"></div>
+          </section>
+          <section class="packet-block after">
+            <h3>Packet after mutation</h3>
+            <div id="packet-after"></div>
+          </section>
+          <section class="hash-chain">
+            <h3>Evidence binding</h3>
+            <dl id="hash-facts"></dl>
+          </section>
+        </aside>
+
+        <section class="checkpoints panel" aria-labelledby="checkpoints-title">
+          <div class="panel-heading compact"><div><p class="eyebrow">Matter state</p><h2 id="checkpoints-title">Checkpoint strip</h2></div><p class="panel-note">Images are presentation only; hashes bind the science.</p></div>
+          <div class="checkpoint-strip" id="checkpoint-strip"></div>
+        </section>
+
+        <section class="gates panel" aria-labelledby="gates-title">
+          <div class="panel-heading compact"><div><p class="eyebrow">Qualification</p><h2 id="gates-title">Evidence gates</h2></div><p class="panel-note" id="artifact-hash">—</p></div>
+          <div class="gate-grid" id="gate-grid"></div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
