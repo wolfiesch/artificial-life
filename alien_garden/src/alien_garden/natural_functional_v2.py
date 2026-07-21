@@ -21,7 +21,7 @@ from .heredity_v2 import (
     SplitCopyRecord,
     copy_parent_packet_to_split_children,
 )
-from .identity import PersistentComponentIdentity, root_identities
+from .identity import IdentityTransition, PersistentComponentIdentity, root_identities
 from .identity_v2 import (
     AuditedIdentityTransition,
     DominantIdentityTrackingSpec,
@@ -296,14 +296,32 @@ class NaturalFunctionalV2Result:
 
 
 def _empty_transition(step: int):
-    from .identity import IdentityTransition
-
     return IdentityTransition(
         parent_step=step,
         child_step=step + 1,
         edges=(),
         child_identities=(),
     )
+
+
+def _clean_split_child_ids(
+    transition: IdentityTransition,
+) -> dict[str, tuple[str, ...]]:
+    """Return only whole parent events whose accepted edges are all a clean split."""
+
+    result = {}
+    parent_ids = sorted({edge.parent_component_id for edge in transition.edges})
+    for parent_id in parent_ids:
+        parent_edges = tuple(
+            edge for edge in transition.edges if edge.parent_component_id == parent_id
+        )
+        if len(parent_edges) >= 2 and all(
+            edge.relation == "split" for edge in parent_edges
+        ):
+            result[parent_id] = tuple(
+                sorted(edge.child_component_id for edge in parent_edges)
+            )
+    return result
 
 
 def simulate_natural_functional_case_v2(
@@ -387,22 +405,8 @@ def simulate_natural_functional_case_v2(
             component_by_id = {
                 item.observation.component_id: item for item in components
             }
-            split_parents = sorted(
-                {
-                    edge.parent_component_id
-                    for edge in transition.edges
-                    if edge.relation == "split"
-                }
-            )
-            for parent_component_id in split_parents:
-                child_ids = tuple(
-                    sorted(
-                        edge.child_component_id
-                        for edge in transition.edges
-                        if edge.relation == "split"
-                        and edge.parent_component_id == parent_component_id
-                    )
-                )
+            split_groups = _clean_split_child_ids(transition)
+            for parent_component_id, child_ids in split_groups.items():
                 parent_identity = parent_identity_by_component[parent_component_id]
                 children = tuple(
                     SplitChild(

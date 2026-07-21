@@ -17,11 +17,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping
 
+import numpy as np
+
 from .identity import (
     IdentityEdge,
     IdentityTransition,
     PersistentComponentIdentity,
-    _best_periodic_shift,
     _composition_similarity,
     _edge_relation,
     _identity_hash,
@@ -522,10 +523,12 @@ def _candidate_edges(
 ) -> tuple[IdentityCandidateEdge, ...]:
     result = []
     for parent in parents:
-        for child in children:
-            shift_y, shift_x, overlap = _best_periodic_shift(
-                parent.mask, child.mask, specification.maximum_shift_cells
-            )
+        matches = _best_periodic_shifts_for_children(
+            parent.mask,
+            tuple(child.mask for child in children),
+            specification.maximum_shift_cells,
+        )
+        for child, (shift_y, shift_x, overlap) in zip(children, matches, strict=True):
             similarity = _composition_similarity(
                 parent.observation.channel_fractions,
                 child.observation.channel_fractions,
@@ -555,6 +558,45 @@ def _candidate_edges(
             key=lambda edge: (edge.parent_component_id, edge.child_component_id),
         )
     )
+
+
+def _best_periodic_shifts_for_children(
+    parent: np.ndarray,
+    children: tuple[np.ndarray, ...],
+    maximum_shift: int,
+) -> tuple[tuple[int, int, float], ...]:
+    """Match one parent to many children while reusing each shifted mask."""
+
+    parent_mask = np.asarray(parent, dtype=np.bool_)
+    child_masks = tuple(np.asarray(child, dtype=np.bool_) for child in children)
+    if parent_mask.ndim != 2 or any(
+        child.shape != parent_mask.shape for child in child_masks
+    ):
+        raise ValueError("identity masks must be two-dimensional and equally shaped")
+    parent_cells = int(parent_mask.sum())
+    denominators = tuple(min(parent_cells, int(child.sum())) for child in child_masks)
+    offsets = sorted(
+        (
+            (dy, dx)
+            for dy in range(-maximum_shift, maximum_shift + 1)
+            for dx in range(-maximum_shift, maximum_shift + 1)
+        ),
+        key=lambda item: (item[0] ** 2 + item[1] ** 2, item[0], item[1]),
+    )
+    best = [(0, 0, -1.0) for _ in child_masks]
+    for shift_y, shift_x in offsets:
+        shifted = np.roll(parent_mask, (shift_y, shift_x), axis=(0, 1))
+        for index, (child_mask, denominator) in enumerate(
+            zip(child_masks, denominators, strict=True)
+        ):
+            overlap = (
+                0.0
+                if denominator == 0
+                else float(np.logical_and(shifted, child_mask).sum() / denominator)
+            )
+            if overlap > best[index][2]:
+                best[index] = (shift_y, shift_x, overlap)
+    return tuple(best)
 
 
 def _child_identities(

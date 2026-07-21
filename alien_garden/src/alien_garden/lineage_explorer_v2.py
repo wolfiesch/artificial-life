@@ -167,9 +167,7 @@ def _lineage_data(
                     "label": f"G{generation}.{index + 1}",
                     "relation": "split_child",
                     "parent_packet": list(record.parent_packet),
-                    "packet_before_copy": list(
-                        record.child_packets_before_copy[index]
-                    ),
+                    "packet_before_copy": list(record.child_packets_before_copy[index]),
                     "packet_after_copy": list(after_copy),
                     "packet_after_mutation": list(after_mutation),
                     "realized_delta": list(mutation.realized_delta),
@@ -195,8 +193,7 @@ def _lineage_data(
                 "accepted_edge_count": len(audit.transition.edges),
                 "rejected_edge_count": len(audit.rejected_edges),
                 "ambiguous_decision_count": sum(
-                    item.resolution == "ambiguous_parents"
-                    for item in audit.decisions
+                    item.resolution == "ambiguous_parents" for item in audit.decisions
                 ),
                 "minimum_observed_dominant_margin": min(
                     (
@@ -219,7 +216,10 @@ def _lineage_data(
             "no_accepted_merge_or_complex_edge",
             summary["accepted_merge_or_complex_edge_count"] == 0,
         ),
-        ("no_ambiguous_parent_decision", summary["ambiguous_parent_decision_count"] == 0),
+        (
+            "no_ambiguous_parent_decision",
+            summary["ambiguous_parent_decision_count"] == 0,
+        ),
         ("strict_independent_replay", True),
         (
             "visible_corruption_attacks",

@@ -17,6 +17,7 @@ alien-garden = "alien_garden.cli:main"
 alien-garden-heredity-qualification = "alien_garden.heredity_qualification_cli:main"
 alien-garden-heredity-v2 = "alien_garden.heredity_v2_cli:main"
 alien-garden-heredity-v2-analysis = "alien_garden.heredity_v2_analysis:main"
+alien-garden-heredity-v2-parity = "alien_garden.heredity_v2_parity:main"
 
 [dependency-groups]
 dev = [

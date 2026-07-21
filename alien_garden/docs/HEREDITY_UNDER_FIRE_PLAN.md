@@ -37,13 +37,13 @@ information must be measured directly, not guessed from color or shape.
 | Information travels with matter | **Controlled and passive evidence built** | Reference/optimized long-run behavioral-packet parity remains |
 | Information changes behavior | **Controlled and unseen causal gates pass** | All 15 completed unseen v0.1 runs passed; retain in any v0.2 qualification |
 | Growth copies and cost removes information consistently | **Built in development** | Equation records across evidence-bearing runs |
-| Persistent identity through motion and wraparound | **v0.2 step-resolved dominant matching works in known q11** | Test across development boundaries, then freeze the audited resolver |
+| Persistent identity through motion and wraparound | **v0.2 exact repeat covers all 16 known cases** | Freeze the audited resolver; tangled cases remain explicit failures |
 | Explicit split and merge handling | **Controlled attacks and unseen ambiguity rejection pass** | v0.1 deep-looking graphs failed rather than hiding merges |
-| Parent-child information copying | **v0.2 explicit split-copy reaches known depth three** | Repeat across development cases and a new unseen cohort |
+| Parent-child information copying | **v0.2 clean split-copy reaches depth three in known q07, q11, and q13** | Repeat on a new unseen cohort |
 | Bounded localized mutation | **Controlled and unseen records replay** | 52 unseen records retained; multigeneration qualification remains |
 | Resemblance-without-inheritance control | **Wrong-packet and no-parent-edge attacks fail** | Repeat against the unseen cohort |
 | Multiple generations | **Outcome-derived q11 reaches depth three in v0.2 development** | Frozen unseen v0.2 evidence remains required |
-| Immutable replay artifacts | **v0.2 compact archive independently replays** | Repeat exact archives across the future unseen cohort |
+| Immutable replay artifacts | **All 16 corrected development archives repeat exactly** | Repeat exact archives across the future unseen cohort |
 | Visual lineage explorer | **v0.2 q11 replay-bound explorer browser-verified** | Eight mechanics checks pass while the unseen gate remains visibly pending |
 | Visible adversarial red team | **v0.1 attacks pass; v0.2 development attacks pass 5/5** | Freeze and repeat v0.2 attacks on unseen artifacts |
 | Tuning-withheld qualification | **v0.1 completed and failed** | New disclosed v0.2 development, freeze, and future beacon required |
@@ -118,6 +118,13 @@ shows the seven accepted identities, before-copy/copy/mutation packet states,
 and the retained weaker identity candidates. Its scientific data rebuilds
 byte-for-byte, and it keeps the unseen qualification as an explicit pending
 gate rather than presenting q11 as a success.
+
+The full already-known sixteen-case cohort now runs twice with identical
+scientific payloads and artifact hashes. Ten cases contain clean split-copy
+events; q07, q11, and q13 reach clean depth three. Mixed parent events exposed
+and fixed an edge-level grouping bug, while q02, q08, and q14 retain their
+tangled ancestry as failed evidence. Reference/optimized parity passes at all
+nine copied split boundaries across the three clean depth-three cases.
 
 ## Controlled functional qualification
 

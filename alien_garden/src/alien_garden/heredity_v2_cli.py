@@ -9,6 +9,11 @@ from pathlib import Path
 
 from .functional_heritage import load_functional_heritage_spec
 from .heredity import load_heritable_parameter_spec
+from .heredity_v2_development import (
+    compare_heredity_v2_development_cohorts,
+    run_heredity_v2_development_cohort,
+    write_heredity_v2_development_comparison,
+)
 from .heredity_v2_redteam import run_heredity_v2_redteam
 from .identity_v2 import load_dominant_identity_tracking_spec
 from .lineage import load_lineage_spec
@@ -52,6 +57,28 @@ def main(argv: list[str] | None = None) -> int:
     explorer.add_argument("artifact", type=Path)
     explorer.add_argument("--redteam-report", type=Path)
     explorer.add_argument("--output", type=Path, required=True)
+
+    cohort = commands.add_parser(
+        "run-development-cohort",
+        help="stress-test the disclosed mechanism on an already-known cohort",
+    )
+    cohort.add_argument("--cohort", type=Path, required=True)
+    cohort.add_argument("--case", type=Path, required=True)
+    cohort.add_argument("--run-spec", type=Path, required=True)
+    cohort.add_argument("--functional-spec", type=Path, required=True)
+    cohort.add_argument("--parameter-spec", type=Path, required=True)
+    cohort.add_argument("--identity-spec", type=Path, required=True)
+    cohort.add_argument("--lineage-spec", type=Path, required=True)
+    cohort.add_argument("--steps", type=int, required=True)
+    cohort.add_argument("--output", type=Path, required=True)
+
+    comparison = commands.add_parser(
+        "compare-development-cohorts",
+        help="compare independent development cohort outputs",
+    )
+    comparison.add_argument("first", type=Path)
+    comparison.add_argument("second", type=Path)
+    comparison.add_argument("--output", type=Path)
 
     arguments = parser.parse_args(argv if argv is not None else sys.argv[1:])
     try:
@@ -109,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
                 "passed_attack_count": report["passed_attack_count"],
                 "attack_count": report["attack_count"],
             }
-        else:
+        elif arguments.command == "build-explorer":
             site = build_lineage_explorer_v2(
                 arguments.artifact,
                 arguments.output,
@@ -123,6 +150,36 @@ def main(argv: list[str] | None = None) -> int:
                 "scientific_state_changed": build["scientific_state_changed"],
                 "development_only": build["development_only"],
             }
+        elif arguments.command == "run-development-cohort":
+            report = run_heredity_v2_development_cohort(
+                cohort=json.loads(arguments.cohort.read_bytes()),
+                base_case_document=arguments.case.read_bytes(),
+                run_specification=load_natural_functional_run_spec(arguments.run_spec),
+                functional_specification=load_functional_heritage_spec(
+                    arguments.functional_spec
+                ),
+                parameter_specification=load_heritable_parameter_spec(
+                    arguments.parameter_spec
+                ),
+                identity_specification=load_dominant_identity_tracking_spec(
+                    arguments.identity_spec
+                ),
+                lineage_specification=load_lineage_spec(arguments.lineage_spec),
+                output=arguments.output,
+                steps=arguments.steps,
+            )
+            payload = {
+                "output": str(arguments.output.resolve()),
+                "scientific_payload_sha256": report["scientific_payload_sha256"],
+                "aggregate": report["aggregate"],
+                "development_only": report["development_only"],
+            }
+        else:
+            payload = compare_heredity_v2_development_cohorts(
+                arguments.first, arguments.second
+            )
+            if arguments.output is not None:
+                write_heredity_v2_development_comparison(arguments.output, payload)
     except (OSError, ValueError) as error:
         print(json.dumps({"error": str(error)}, sort_keys=True), file=sys.stderr)
         return 2

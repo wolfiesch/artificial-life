@@ -100,6 +100,8 @@ writing back to a simulation artifact.
 | `natural_functional_v2.py` and `natural_functional_v2_artifact.py` | Step-resolved active-packet runner, empty-component episodes, immutable `.agheredity2` archives, and strict independent replay | Known q11 split-bearing development run reaches depth three; unseen qualification remains |
 | `heredity_v2_analysis.py` | Read-only counterfactual identity replay over strict retained v0.1 artifacts | Implemented v0.1; exact repeat, no source-state changes |
 | `heredity_v2_redteam.py` | Visible member, ancestry, digest, candidate, and case corruption attacks | Five of five attacks pass on the q11 development archive |
+| `heredity_v2_development.py` and `heredity_v2_scan.py` | No-clobber full known-cohort artifacts plus a lightweight selected-case development scan | Corrected 16-case cohort repeats exactly; never an unseen qualification |
+| `heredity_v2_parity.py` | One-step reference/optimized comparisons at strict saved split boundaries | Numeric and identity parity pass at nine boundaries across q07, q11, and q13 |
 | `lineage_explorer_v2.py` | Strict-replay static family tree, split-copy/mutation inspector, rejected-candidate audit, and explicit proof boundary | Known q11 development site browser-verified; scientific data rebuilds byte-for-byte |
 | `functional_redteam.py` | Named false-claim and corruption attacks with canonical no-clobber reports | Visible development red team passes 11/11; frozen unseen artifact attacks pass 4/4 |
 | `lineage_explorer.py` | Replay-only static family tree, packet inspector, checkpoints, and gate display | Controlled and strongest unseen near-miss browser-verified v0.1 |

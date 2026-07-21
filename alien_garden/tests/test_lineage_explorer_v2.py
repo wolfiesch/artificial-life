@@ -35,7 +35,9 @@ def test_redteam_report_must_bind_the_source_and_its_own_counts(
     valid = _report(tmp_path / "valid.json")
     assert _read_redteam(valid, ARTIFACT_SHA256)["all_attacks_passed"] is True
 
-    wrong_source = _report(tmp_path / "wrong-source.json", source_artifact_sha256="b" * 64)
+    wrong_source = _report(
+        tmp_path / "wrong-source.json", source_artifact_sha256="b" * 64
+    )
     with pytest.raises(ValueError, match="does not bind"):
         _read_redteam(wrong_source, ARTIFACT_SHA256)
 

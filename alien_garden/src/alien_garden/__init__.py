@@ -94,6 +94,11 @@ from .heredity_v2 import (
     SplitCopyRecord,
     copy_parent_packet_to_split_children,
 )
+from .heredity_v2_development import (
+    compare_heredity_v2_development_cohorts,
+    run_heredity_v2_development_cohort,
+    write_heredity_v2_development_comparison,
+)
 from .heredity_v2_redteam import run_heredity_v2_redteam
 from .heredity_qualification import (
     compare_qualification_repeats,
@@ -294,10 +299,13 @@ __all__ = [
     "SplitChild",
     "SplitCopyRecord",
     "copy_parent_packet_to_split_children",
+    "compare_heredity_v2_development_cohorts",
     "load_dominant_identity_tracking_spec",
     "read_natural_functional_v2_artifact",
     "run_heredity_v2_redteam",
+    "run_heredity_v2_development_cohort",
     "simulate_natural_functional_case_v2",
     "track_dominant_identity_transition",
     "write_natural_functional_v2_artifact",
+    "write_heredity_v2_development_comparison",
 ]

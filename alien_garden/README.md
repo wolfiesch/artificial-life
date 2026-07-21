@@ -36,6 +36,7 @@ do not share private implementation code.
 | Frozen unseen natural functional qualification | v0.1 completed and failed honestly; 0/16 passed all nine gates, exact repeat retained |
 | Step-resolved heredity development lane | v0.2 development: known q11 reaches three clean split levels, strict replay and 5/5 attacks pass; unseen qualification still required |
 | Step-resolved heredity lineage explorer | v0.2 development: replay-bound q11 family tree and identity audit browser-verified; unseen gate visibly pending |
+| Step-resolved heredity stress cohort | v0.2 development: 16/16 known cases complete twice with exact artifact hashes; q07, q11, and q13 reach clean depth three |
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |

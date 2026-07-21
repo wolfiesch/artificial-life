@@ -5,9 +5,10 @@ from pathlib import Path
 import numpy as np
 
 from alien_garden.contracts import WorldState
-from alien_garden.identity import root_identities
+from alien_garden.identity import _best_periodic_shift, root_identities
 from alien_garden.identity_v2 import (
     DominantIdentityTrackingSpec,
+    _best_periodic_shifts_for_children,
     load_dominant_identity_tracking_spec,
     track_dominant_identity_transition,
 )
@@ -111,3 +112,19 @@ def test_v2_spec_and_audit_round_trip_strictly() -> None:
         DominantIdentityTrackingSpec.from_dict(specification.to_dict()) == specification
     )
     assert type(audited).from_dict(audited.to_dict()) == audited
+
+
+def test_batched_periodic_matching_is_exactly_equivalent_to_reference() -> None:
+    random = np.random.default_rng(20260720)
+    for maximum_shift in (0, 1, 3):
+        parent = random.random((12, 12)) > 0.72
+        children = tuple(
+            random.random((12, 12)) > threshold for threshold in (0.6, 0.75, 0.9)
+        )
+        expected = tuple(
+            _best_periodic_shift(parent, child, maximum_shift) for child in children
+        )
+        assert (
+            _best_periodic_shifts_for_children(parent, children, maximum_shift)
+            == expected
+        )

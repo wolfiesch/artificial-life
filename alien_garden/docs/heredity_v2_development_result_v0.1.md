@@ -155,16 +155,78 @@ future work by assigning the canonical record hash before strict verification.
 This maintenance fix cannot rewrite the historical v0.1 code identity, cohort,
 or outcome.
 
+## Sixteen-case development stress cohort
+
+The complete, already-revealed v0.1 cohort was reused as a known-case stress
+suite for 320 steps per case. This is deliberately stronger than selecting only
+the earlier near-misses, but it is still outcome-derived development work and
+cannot count as the future unseen test.
+
+The first run exposed an event-grouping defect: q02 and q14 each contained a
+parent with one edge labeled `split` alongside edges labeled `complex`. The
+runner selected the lone split-labeled edge and tried to copy into one child.
+That failed with `split copying requires at least two children`. The failed
+14/16 result is retained at
+`artifacts/heredity-v0.2-development-cohort-first/`; its summary SHA-256 is
+`083b3b4f8de0fb8d64d5cb7ca63dab3e3541d1fd51a2e9a4ce8277c3a55c08bd`.
+
+The correction treats the whole parent event as the unit of evidence. Copying
+now occurs only when a parent has at least two accepted child edges and every
+one of those edges belongs to a clean split. Mixed split/complex events remain
+visible disqualified ancestry and receive no copy intervention.
+
+Two independent corrected runs produced byte-identical summaries and all
+sixteen artifact hashes matched:
+
+| Measurement | Corrected result |
+|---|---:|
+| Completed cases | 16 / 16 |
+| Split-bearing cases | 10 |
+| Total clean split events / children | 23 / 46 |
+| Cases reaching any recorded depth three | 6 |
+| Cases reaching clean depth three | q07, q11, q13 |
+| Accepted merge or complex edges retained | 649 |
+| Ambiguous parent decisions retained | 260 |
+| Scientific payload SHA-256 | `708c7ec81de9cf032e6319bf4bba324e71d479958264d8920ef498e023c755f4` |
+| Each summary file SHA-256 | `5925a2134dbea7307ce355382e6552760ddab0567326799926376dc60f0346a0` |
+| Repeat comparison SHA-256 | `75008802988381d666cd9170ceaea00a893cdc7109f65f8eb303d38b897813fe` |
+
+The large ambiguity totals are not hidden successes. q02 and q14 have apparent
+depths 21 and 48 only because tangled ancestry persists across many steps; both
+fail the clean-identity requirement. The repeat comparison is stored at
+`artifacts/heredity-v0.2-development-cohort-comparison.json`.
+
+## Backend parity, attacks, and runtime cost
+
+At all three saved split boundaries in each clean depth-three case—nine
+boundaries total—the NumPy reference and optimized backends agree within
+`rtol=1e-6`, `atol=1e-7` and produce identical identity decisions. The three
+parity scientific payload hashes are:
+
+| Known case | Parity payload SHA-256 |
+|---|---|
+| q07 | `2533517032a93f6fbef77e9dfe1066a75affdb8dadb1923d11385fc165fb4374` |
+| q11 | `940bd73b0ea38e80151399a2d7e2ec9636d84fc6a3e0dd59f14c255171e04d90` |
+| q13 | `04a44c0affa4dc98e120db6b0521b6d9c2a6218ca3bd829f2c2571fd3f45474e` |
+
+q11 and q13 each pass all five corruption attacks. q07 contains no rejected
+weak candidate, so the candidate-removal attack is not applicable to that
+archive; the two other clean cases provide that evidence. This is an input
+precondition, not a passed q07 attack.
+
+A three-run Hyperfine comparison over 256 q11 steps measured raw behavioral
+physics at `5.58 ± 0.23` seconds and full step-resolved tracking at
+`7.99 ± 0.85` seconds on this Mac. Tracking was about `1.43×` slower, which is
+acceptable for a sixteen-case qualification. The raw benchmark file SHA-256 is
+`b6bd4b32fe779696c96b21b4ba8991e92c574919fe68b705eca4e7be00553300`.
+
 ## Next development checkpoint
 
 Before any new freeze or beacon:
 
-1. Run a bounded scan across known development cases and parameter boundaries;
-   do not use the future qualification cohort for design choices.
-2. Measure the cost of step-resolved tracking and optimize it without changing
-   accepted identity decisions.
-3. Check reference and optimized numerical behavior around every copied split.
-4. Decide whether the explicit copy intervention is scientifically the intended
+1. Add v0.2 qualification-level resemblance controls without using a future
+   cohort for design choices.
+2. Decide whether the explicit copy intervention is scientifically the intended
    model; if it is, declare a new v0.2 protocol and only then choose a future
    public-randomness round.
 
