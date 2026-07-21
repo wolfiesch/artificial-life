@@ -34,6 +34,7 @@ do not share private implementation code.
 | Functional inheritance red-team report | Implemented v0.1; 11/11 visible attacks produce their expected response |
 | Functional lineage explorer | Implemented v0.1; real identities, packets, mutations, checkpoints, and gates |
 | Frozen unseen natural functional qualification | v0.1 completed and failed honestly; 0/16 passed all nine gates, exact repeat retained |
+| Step-resolved heredity development lane | v0.2 development: known q11 reaches three clean split levels, strict replay and 5/5 attacks pass; unseen qualification still required |
 | Manual evidence promotion ladder | Implemented |
 | Local scientific replay viewer | Implemented |
 | NumPy scaling benchmark | Measured at 128, 256, and 512 square grids |
@@ -240,6 +241,15 @@ failed only the three-generation requirement. The exact negative result is in
 `docs/natural_functional_qualification_result_v0.1.md`; the live requirement
 ledger remains in `docs/HEREDITY_UNDER_FIRE_PLAN.md`.
 
+The separate v0.2 development lane does not rewrite that result. Its
+identity-only replay reduces weak cross-match tangles while retaining close
+ambiguity, and its step-resolved runner explicitly copies packets only after an
+accepted consecutive-step split. The known q11 case now reaches three clean
+split levels, its compact archive independently replays, and five corruption
+attacks pass. This is changed development machinery, not unseen evidence that
+the frozen cohort inherited naturally. Exact findings and the next checkpoint
+are in `docs/heredity_v2_development_result_v0.1.md`.
+
 The first real passive-marker replay used the earlier guided candidate
 `8e0da168415a`. Its step-64 parent had two identity-qualified children at step
 128. Both carried the exact pre-mutation marker value `0.5`; deterministic
@@ -289,4 +299,6 @@ for the machine-readable attack result,
 `docs/lineage_explorer_sprint_v0.1.md` for the real-artifact family-tree viewer,
 `docs/natural_functional_qualification_result_v0.1.md` for the frozen unseen
 functional-inheritance result,
+`docs/heredity_v2_development_result_v0.1.md` for the separate v0.2 development
+and failure-analysis lane,
 and `../docs/PROJECT_BOUNDARIES.md` for the repository-level split.

@@ -1,0 +1,9 @@
+{
+  "schema_version": "alien-garden-identity-tracking-spec-v0.2",
+  "maximum_shift_cells": 8,
+  "minimum_shifted_overlap": 0.5,
+  "minimum_composition_similarity": 0.9,
+  "minimum_edge_mass_ratio": 0.05,
+  "maximum_edge_mass_ratio": 20.0,
+  "minimum_dominant_overlap_margin": 0.2
+}

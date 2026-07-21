@@ -89,6 +89,12 @@ from .heredity import (
     load_heritable_parameter_spec,
     mutate_component_packet,
 )
+from .heredity_v2 import (
+    SplitChild,
+    SplitCopyRecord,
+    copy_parent_packet_to_split_children,
+)
+from .heredity_v2_redteam import run_heredity_v2_redteam
 from .heredity_qualification import (
     compare_qualification_repeats,
     derive_heredity_cohort,
@@ -103,6 +109,14 @@ from .identity import (
     load_identity_tracking_spec,
     root_identities,
     track_identity_transition,
+)
+from .identity_v2 import (
+    AuditedIdentityTransition,
+    DominantIdentityTrackingSpec,
+    IdentityCandidateEdge,
+    ParentResolutionDecision,
+    load_dominant_identity_tracking_spec,
+    track_dominant_identity_transition,
 )
 from .lineage import (
     ComponentObservation,
@@ -122,6 +136,14 @@ from .natural_functional import (
     NaturalFunctionalRunSpec,
     load_natural_functional_run_spec,
     simulate_natural_functional_case,
+)
+from .natural_functional_v2 import (
+    NaturalFunctionalV2Result,
+    simulate_natural_functional_case_v2,
+)
+from .natural_functional_v2_artifact import (
+    read_natural_functional_v2_artifact,
+    write_natural_functional_v2_artifact,
 )
 from .flow_lenia import (
     FlowLeniaConfig,
@@ -262,4 +284,18 @@ __all__ = [
     "load_natural_functional_run_spec",
     "run_heredity_qualification",
     "simulate_natural_functional_case",
+    "AuditedIdentityTransition",
+    "DominantIdentityTrackingSpec",
+    "IdentityCandidateEdge",
+    "NaturalFunctionalV2Result",
+    "ParentResolutionDecision",
+    "SplitChild",
+    "SplitCopyRecord",
+    "copy_parent_packet_to_split_children",
+    "load_dominant_identity_tracking_spec",
+    "read_natural_functional_v2_artifact",
+    "run_heredity_v2_redteam",
+    "simulate_natural_functional_case_v2",
+    "track_dominant_identity_transition",
+    "write_natural_functional_v2_artifact",
 ]

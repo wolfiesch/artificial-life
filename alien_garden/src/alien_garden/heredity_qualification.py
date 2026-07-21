@@ -310,10 +310,10 @@ def fetch_beacon_record(freeze: Mapping[str, Any]) -> dict[str, Any]:
         "retrieved_at_utc": datetime.now(UTC).isoformat(),
         "verification_scope": declaration["verification_scope"],
     }
+    result["beacon_record_sha256"] = canonical_sha256(result)
     checks = verify_beacon_record(freeze, result)
     if not all(check["passed"] for check in checks):
         raise ValueError(f"beacon verification failed: {checks}")
-    result["beacon_record_sha256"] = canonical_sha256(result)
     return result
 
 

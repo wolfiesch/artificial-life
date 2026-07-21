@@ -37,15 +37,15 @@ information must be measured directly, not guessed from color or shape.
 | Information travels with matter | **Controlled and passive evidence built** | Reference/optimized long-run behavioral-packet parity remains |
 | Information changes behavior | **Controlled and unseen causal gates pass** | All 15 completed unseen v0.1 runs passed; retain in any v0.2 qualification |
 | Growth copies and cost removes information consistently | **Built in development** | Equation records across evidence-bearing runs |
-| Persistent identity through motion and wraparound | **Controlled and unseen records built** | v0.1 rejects ambiguous later identity; clean depth-three lineage remains |
+| Persistent identity through motion and wraparound | **v0.2 step-resolved dominant matching works in known q11** | Test across development boundaries, then freeze the audited resolver |
 | Explicit split and merge handling | **Controlled attacks and unseen ambiguity rejection pass** | v0.1 deep-looking graphs failed rather than hiding merges |
-| Parent-child information copying | **Garden-produced first-generation copy observed** | Clean garden-produced multigeneration copy remains |
+| Parent-child information copying | **v0.2 explicit split-copy reaches known depth three** | Repeat across development cases and a new unseen cohort |
 | Bounded localized mutation | **Controlled and unseen records replay** | 52 unseen records retained; multigeneration qualification remains |
 | Resemblance-without-inheritance control | **Wrong-packet and no-parent-edge attacks fail** | Repeat against the unseen cohort |
-| Multiple generations | **Controlled depth-three fixture passes; unseen v0.1 fails** | 0/16 unseen runs passed all nine gates; v0.2 required |
-| Immutable replay artifacts | **Controlled and unseen lanes repeat exactly** | Both unseen payloads and all 15 completed artifacts match |
+| Multiple generations | **Outcome-derived q11 reaches depth three in v0.2 development** | Frozen unseen v0.2 evidence remains required |
+| Immutable replay artifacts | **v0.2 compact archive independently replays** | Repeat exact archives across the future unseen cohort |
 | Visual lineage explorer | **Controlled and unseen near-miss browser-verified** | q07 visibly preserves the failed depth gate |
-| Visible adversarial red team | **11/11 exact replay plus 4/4 unseen-artifact attacks pass** | Preserve or version attacks in v0.2 |
+| Visible adversarial red team | **v0.1 attacks pass; v0.2 development attacks pass 5/5** | Freeze and repeat v0.2 attacks on unseen artifacts |
 | Tuning-withheld qualification | **v0.1 completed and failed** | New disclosed v0.2 development, freeze, and future beacon required |
 | Held-out adaptation | Stretch only | Separate preregistered gate; never inferred from heredity |
 
@@ -93,6 +93,25 @@ The independent repeat has the same scientific payload SHA-256
 and identical hashes for all 15 artifacts. This proves a deterministic negative
 result, not multigeneration heredity. Exact checks, recovery disclosure, and
 proof boundaries are in `natural_functional_qualification_result_v0.1.md`.
+
+## Heredity v0.2 development
+
+The v0.2 lane is deliberately separate from the frozen failure. A read-only
+dominant-parent replay over both retained evaluations is byte-identical and
+reduces accepted merge/complex edges from 219 to 34 while retaining 17 close
+parent ambiguities. It does not change the three clean depth-1 near-misses. q11
+reaches a clean identity depth three under this counterfactual rule, but still
+has saved packet-copy and child-persistence failures.
+
+The step-resolved development runner adds explicit packet copying at accepted
+consecutive-step splits, bounded mutation, full identity decisions, and strict
+`.agheredity2` replay artifacts. In the known q11 case it produces three split
+levels at steps 214, 240, and 247, six mutations, no accepted merge or complex
+edge, and post-copy error below `3.0e-8`. The compact artifact independently
+replays and all five visible corruption attacks pass. Because this changes the
+mechanism, it is not a reanalysis of v0.1 and cannot support an unseen heredity
+claim. Exact evidence and boundaries are in
+`heredity_v2_development_result_v0.1.md`.
 
 ## Controlled functional qualification
 

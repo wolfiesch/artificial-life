@@ -13,7 +13,9 @@ from alien_garden.heredity_qualification import (
     QUALIFICATION_ATTACK_IDS,
     compare_qualification_repeats,
     derive_heredity_cohort,
+    fetch_beacon_record,
     run_heredity_qualification,
+    verify_beacon_record,
 )
 from alien_garden.heredity_qualification_cli import main as qualification_main
 from alien_garden.identity import load_identity_tracking_spec
@@ -153,6 +155,46 @@ def test_beacon_derivation_is_unique_reproducible_and_outcome_free(
     tampered["beacon_record_sha256"] = "0" * 64
     with pytest.raises(ValueError, match="beacon record does not match freeze"):
         derive_heredity_cohort(freeze, tampered)
+
+
+def test_fetch_assigns_record_hash_before_running_strict_verification(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    freeze = _freeze(tmp_path)
+    freeze["beacon"]["expected_publish_time_utc"] = "2000-01-01T00:00:00Z"
+    freeze["beacon"]["relays"] = [
+        "https://relay-a.example",
+        "https://relay-b.example",
+        "https://relay-c.example",
+    ]
+    signature = bytes([9]) * 96
+    response_document = json.dumps(
+        {
+            "round": 999,
+            "randomness": hashlib.sha256(signature).hexdigest(),
+            "signature": signature.hex(),
+        }
+    ).encode()
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+        def read(self) -> bytes:
+            return response_document
+
+    monkeypatch.setattr(
+        "alien_garden.heredity_qualification.urllib.request.urlopen",
+        lambda request, timeout: Response(),
+    )
+
+    record = fetch_beacon_record(freeze)
+
+    assert len(record["beacon_record_sha256"]) == 64
+    assert all(check["passed"] for check in verify_beacon_record(freeze, record))
 
 
 def test_full_workflow_preserves_failure_and_repeats_exactly(tmp_path: Path) -> None:

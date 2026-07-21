@@ -96,6 +96,10 @@ writing back to a simulation artifact.
 | `heritage.py` | Source-bound passive marker replay, identity records, bounded split copy, and no-clobber `.agheritage` artifacts | Implemented v0.1; not functional heredity |
 | `functional_heritage.py` and `controlled_pedigree.py` | Causal mobility probe, direct packet copying, replayed mutation, persistent identity, attacks, and deterministic `.agfunctional` artifact | Controlled three-generation fixture implemented v0.1 |
 | `natural_functional.py` and `heredity_qualification.py` | Source-bound garden runs, future-beacon cohort derivation, frozen gates, artifact attacks, and exact repeat comparison | Frozen unseen v0.1 completed and failed; first-generation copying observed, multigeneration qualification remains |
+| `identity_v2.py` and `heredity_v2.py` | Audited dominant-parent resolution plus exact, hash-bound copying at accepted consecutive-step splits | Development primitives implemented v0.2; changed mechanism, not v0.1 replay |
+| `natural_functional_v2.py` and `natural_functional_v2_artifact.py` | Step-resolved active-packet runner, empty-component episodes, immutable `.agheredity2` archives, and strict independent replay | Known q11 split-bearing development run reaches depth three; unseen qualification remains |
+| `heredity_v2_analysis.py` | Read-only counterfactual identity replay over strict retained v0.1 artifacts | Implemented v0.1; exact repeat, no source-state changes |
+| `heredity_v2_redteam.py` | Visible member, ancestry, digest, candidate, and case corruption attacks | Five of five attacks pass on the q11 development archive |
 | `functional_redteam.py` | Named false-claim and corruption attacks with canonical no-clobber reports | Visible development red team passes 11/11; frozen unseen artifact attacks pass 4/4 |
 | `lineage_explorer.py` | Replay-only static family tree, packet inspector, checkpoints, and gate display | Controlled and strongest unseen near-miss browser-verified v0.1 |
 | `integration.py` and `integration/` | Versioned artifact-only trajectory exchange | Implemented v0.1 |
@@ -122,6 +126,10 @@ writing back to a simulation artifact.
     unseen cohort before making natural reproduction or heredity claims. The
     v0.1 attempt is complete and failed; a changed v0.2 requires a new freeze
     and a new future beacon.
+13. Diagnose the v0.1 failure without rewriting it, then build and red-team a
+    separately versioned step-resolved v0.2 mechanism. Identity-only replay and
+    the q11 split-bearing development artifact are complete; broad development
+    scans, visual replay, and a future frozen cohort remain.
 
 The first engine should favor clarity over speed. An optimized backend is valid
 only when its saved trajectories remain within declared numerical tolerances of

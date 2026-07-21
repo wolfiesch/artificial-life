@@ -61,3 +61,9 @@ describe either the controlled fixture or the failed unseen qualification as
 garden-produced multigeneration heredity. Qualified organism identity, natural
 reproduction, multigeneration heredity in a discovered creature, adaptation,
 evolution, and cross-system adaptation evidence remain planned.
+
+Heredity v0.2 is a separate development lane. Its dominant-parent replay may be
+used to diagnose retained v0.1 checkpoints, but it must not replace their saved
+identity graph or failed gates. Its explicit consecutive-step packet copying
+changes the simulated mechanism, so label every such result as development
+evidence until a new protocol, source freeze, and future beacon are declared.
