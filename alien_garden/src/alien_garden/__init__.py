@@ -89,6 +89,12 @@ from .heredity import (
     load_heritable_parameter_spec,
     mutate_component_packet,
 )
+from .heredity_qualification import (
+    compare_qualification_repeats,
+    derive_heredity_cohort,
+    fetch_beacon_record,
+    run_heredity_qualification,
+)
 from .identity import (
     IdentityEdge,
     IdentityTrackingSpec,
@@ -112,6 +118,11 @@ from .lineage import (
     write_lineage_observation,
 )
 from .lineage_explorer import build_lineage_explorer
+from .natural_functional import (
+    NaturalFunctionalRunSpec,
+    load_natural_functional_run_spec,
+    simulate_natural_functional_case,
+)
 from .flow_lenia import (
     FlowLeniaConfig,
     FlowLeniaRule,
@@ -244,4 +255,11 @@ __all__ = [
     "write_functional_heritage_artifact",
     "write_tour",
     "mutate_component_packet",
+    "NaturalFunctionalRunSpec",
+    "compare_qualification_repeats",
+    "derive_heredity_cohort",
+    "fetch_beacon_record",
+    "load_natural_functional_run_spec",
+    "run_heredity_qualification",
+    "simulate_natural_functional_case",
 ]
