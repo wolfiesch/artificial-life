@@ -70,10 +70,14 @@ adaptation evidence remain planned.
 
 The active Giant Modular Life Sprint 2 lane adds a deterministic 256×256,
 three-channel multi-patch search world, a separate six-axis complexity index,
-and an exact-initial-state 512×512 scale trial. These are development
-instruments. Their thresholds were red-teamed and adjusted during development,
-so they are not frozen qualification evidence and do not establish emergent
-modules or organisms.
+an exact-initial-state 512×512 scale trial, and an additive v0.2 staged search
+that uses replay-validated differentiation-gain cells and earned 256-step
+horizons. These are development instruments. Their thresholds and search policy
+were red-teamed and adjusted during development, so they are not frozen
+qualification evidence and do not establish emergent modules or organisms. The
+first corrected guided-versus-random result improved coordinated eligibility but
+lost on channel-role gain and visual articulation; preserve that negative result
+and require multi-seed holdouts before another Colossus promotion.
 
 Heredity v0.2 began as a separate development lane. Its dominant-parent replay may be
 used to diagnose retained v0.1 checkpoints, but it must not replace their saved

@@ -629,6 +629,32 @@ def _archive_cell(descriptor: ComplexityDescriptor) -> dict[str, Any]:
     }
 
 
+def complexity_archive_cell(descriptor: ComplexityDescriptor) -> dict[str, Any]:
+    """Return the frozen three-axis cell used by the v0.1 complexity index."""
+
+    return _archive_cell(descriptor)
+
+
+def complexity_distance(
+    left: ComplexityDescriptor, right: ComplexityDescriptor
+) -> float:
+    """Return normalized Euclidean distance across all six declared axes."""
+
+    return math.sqrt(
+        sum(
+            (left.components[name] - right.components[name]) ** 2
+            for name in COMPLEXITY_COMPONENTS
+        )
+        / len(COMPLEXITY_COMPONENTS)
+    )
+
+
+def regional_channel_differentiation(state: WorldState) -> float:
+    """Measure one state's smoothed spatial channel-role differentiation."""
+
+    return _channel_differentiation(state.fields)
+
+
 def _record_rank(record: Mapping[str, Any]) -> tuple[float | str, ...]:
     descriptor = record["descriptor"]
     return (

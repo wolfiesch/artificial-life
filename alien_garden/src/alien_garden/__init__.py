@@ -53,6 +53,14 @@ from .exploration import (
     run_remix_expedition,
 )
 from .exploration_benchmark import run_benchmark
+from .complexity_exploration import (
+    ComplexityExpeditionSpec,
+    ComplexitySearchArchive,
+    StageSchedule,
+    benchmark_complexity_expedition,
+    load_complexity_expedition_spec,
+    run_complexity_expedition,
+)
 from .explorer import build_explorer_site
 from .functional_heritage import (
     FunctionalHeritageArtifact,
@@ -184,6 +192,8 @@ __all__ = [
     "CinematicTour",
     "CohortRunResult",
     "ConditionSpec",
+    "ComplexityExpeditionSpec",
+    "ComplexitySearchArchive",
     "ComponentObservation",
     "ComponentIdentity",
     "EvidenceLevel",
@@ -229,6 +239,7 @@ __all__ = [
     "SegmentedComponent",
     "SplitCandidateObservation",
     "SteeringWeights",
+    "StageSchedule",
     "TraitFieldState",
     "TraitInheritanceEvent",
     "TraitPacketSpec",
@@ -253,6 +264,7 @@ __all__ = [
     "load_reference_case",
     "load_archive",
     "load_expedition_spec",
+    "load_complexity_expedition_spec",
     "load_functional_heritage_spec",
     "read_trajectory",
     "load_metric_declaration",
@@ -278,8 +290,10 @@ __all__ = [
     "root_identities",
     "track_identity_transition",
     "run_benchmark",
+    "benchmark_complexity_expedition",
     "run_branch_expedition",
     "run_expedition",
+    "run_complexity_expedition",
     "seeded_patch_state",
     "initialize_parameter_state",
     "run_random_baseline",

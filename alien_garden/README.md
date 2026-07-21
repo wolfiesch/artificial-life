@@ -46,7 +46,7 @@ do not share private implementation code.
 | Deterministic branch and remix requests with parent provenance | Implemented v0.1 |
 | Searchable static archive and interactive cinematic microscope | Implemented v0.2 |
 | Living Microscope presentation renderer | Sprint 1 complete v0.2: WebGL tissue, saved-frame motion traces, Scientific and Raw modes, graceful recovery, and hash-bound presentation bundles |
-| Giant Modular Life | Sprint 2 development checkpoint: deterministic 256×256 three-channel multi-patch capacity, six-axis complexity index with anti-gaming gates, and one predeclared exact-initial-state 512×512 Colossus trial |
+| Giant Modular Life | Sprint 2 staged-search v0.2: fixed-initial-state 27-value channel-role genotype, replay-validated gain-aware archive, earned 256-step horizons, an honest negative guided-versus-random result, and one earlier exact-initial-state 512×512 Colossus trial |
 | Deterministic offline PNG tour renderer and real-time browser recording | Implemented v0.2 with the Living visual recipe and adjacent-checkpoint source binding |
 | Equal-budget guided-versus-random benchmark report | Implemented; descriptive quality evidence only |
 | Neutral `.alifetraj` exporter and metric-project adapter | Implemented v0.1 |
@@ -163,6 +163,22 @@ uv run alien-garden benchmark-explorer \
   --output artifacts/explorer-benchmark \
   --max-candidates 24
 ```
+
+The Giant Modular Life staged lane uses the raw-state six-axis descriptor
+during search and freezes promotions before longer outcomes are visible:
+
+```bash
+uv run alien-garden benchmark-complexity-expedition \
+  --config configs/giant_modular_complexity_expedition_v0.2.json \
+  --reference-case configs/giant_modular_world_v0.1.json \
+  --output artifacts/giant-modular-complexity-benchmark
+```
+
+All rule genotypes receive the same initial matter field. The 64-step guided
+and random lanes have equal candidate budgets; earned 256-step promotion counts
+may differ and are reported rather than backfilled. See
+`docs/giant_modular_staged_search_development_result_v0.2.md` for the first
+development result and its strict claim boundary.
 
 “Archive-guided” is intentionally narrower than pure behavioral novelty search.
 Parents are selected from measured pattern descriptors, while unevaluated
@@ -321,6 +337,9 @@ See `docs/architecture.md` for the planned system,
 `docs/living_evolution_epic.html` for the eight-sprint research and visual epic,
 `docs/living_microscope_sprint_v0.1.md` for the first Living Microscope renderer checkpoint,
 `docs/living_microscope_sprint_v0.2.md` for the completed first visual sprint,
+`docs/giant_modular_life_development_result_v0.1.md` for the first capacity and
+Colossus checkpoint, `docs/giant_modular_staged_search_development_result_v0.2.md`
+for the search-time complexity and earned-horizon result,
 `docs/first_garden_expedition_v0.2.md` for the first full expedition result,
 `docs/ecology_lineage_sprint_v0.2.md` for the first bounded ecology result,
 `docs/passive_heritage_sprint_v0.1.md` for the first matter-bound marker replay,

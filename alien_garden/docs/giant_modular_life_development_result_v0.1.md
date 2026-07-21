@@ -141,12 +141,18 @@ older visual-interest search objective before the new index is applied.
 
 ## Next development checkpoint
 
-1. Move the six-axis descriptor into candidate generation and archive selection
-   instead of applying it only after the expedition.
-2. Expand the genotype so channel-specific spatial roles can actually diverge;
-   the current near-zero differentiation should be treated as a failure target.
-3. Add longer staged horizons and early rejection so structure has time to
-   emerge without paying full 512×512 cost for every candidate.
-4. Freeze the descriptor formulas, gates, shortlist policy, and holdout seeds
-   before making any comparative complexity claim.
-5. Add controlled damage only after the scale and search lanes are stable.
+The first three items below were completed in the staged-search v0.2
+development checkpoint:
+
+1. The six-axis descriptor now participates in archive retention and parent
+   selection instead of being applied only after the expedition.
+2. A fixed-initial-state 27-value rule genotype can vary every source-to-target
+   kernel relationship independently.
+3. Eligible 64-step archive champions earn frozen 256-step observations, with
+   no replacement after promotion outcomes are visible.
+
+The measured result and its negative causal control are recorded in
+`giant_modular_staged_search_development_result_v0.2.md`. Holdout seeds,
+differentiation-gain gates, a cloned-channel control, and a genotype/search
+ablation remain required before another Colossus promotion or comparative
+search claim.

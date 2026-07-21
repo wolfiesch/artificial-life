@@ -88,6 +88,18 @@ The foundry may rank candidates for follow-up, but its score is a search aid.
 It is not a measure of life, fitness, adaptation, intelligence, or open-ended
 evolution.
 
+### Staged-search checkpoint
+
+The v0.2 development checkpoint now computes the six-axis descriptor during
+search, freezes the same initial random field across rule genotypes, validates
+saved archive measurements by replay, and grants 256-step runs only to eligible
+64-step champions. Guided search improved early eligibility, coordination, and
+sustainment, while the expanded-genotype random control produced more
+differentiation gain, broader archive coverage, and the stronger corrected
+visual finalist. The result validates the machinery but does not establish a
+guided-search advantage. See
+`giant_modular_staged_search_development_result_v0.2.md`.
+
 ## Stage 3 — Colossus Trials
 
 Freeze a small shortlist policy before inspecting the 512×512 outcomes. Promote
@@ -105,6 +117,11 @@ The 512×512 trial asks three narrow questions:
 Controlled perturbation and recovery are planned after the basic Colossus path
 is stable. Sprint 2 may prepare the artifact fields needed for that later assay,
 but it should not claim regeneration or require a recovery result for completion.
+
+The first exact-initial-state Colossus path is implemented. A second promotion
+is paused until the staged-search finalist passes frozen multi-seed holdouts,
+differentiation-gain checks, and a cloned-channel control. A visually strong
+single-seed development result is not enough to earn another scale-up.
 
 ## Passive lineage record
 

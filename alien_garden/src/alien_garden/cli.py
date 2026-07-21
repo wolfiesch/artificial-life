@@ -13,6 +13,11 @@ from .capture import default_tour, load_tour, render_offline_tour
 from .colossus import prepare_colossus_case
 from .controlled_pedigree import build_controlled_functional_pedigree
 from .complexity import build_complexity_index
+from .complexity_exploration import (
+    benchmark_complexity_expedition,
+    load_complexity_expedition_spec,
+    run_complexity_expedition,
+)
 from .evidence import EvidenceLevel
 from .ecology_analysis import analyze_ecology_cohort
 from .exploration import (
@@ -178,6 +183,29 @@ def main(argv: list[str] | None = None) -> int:
     )
     complexity.add_argument("workspace", type=Path)
     complexity.add_argument("--output", type=Path, required=True)
+
+    complexity_search = subparsers.add_parser(
+        "run-complexity-expedition",
+        help="run or resume six-axis search with earned longer horizons",
+    )
+    complexity_search.add_argument("--config", type=Path, required=True)
+    complexity_search.add_argument("--reference-case", type=Path, required=True)
+    complexity_search.add_argument("--workspace", type=Path, required=True)
+    complexity_search.add_argument(
+        "--strategy",
+        choices=("complexity_guided", "random"),
+        default="complexity_guided",
+    )
+    complexity_search.add_argument("--max-candidates", type=int)
+
+    complexity_benchmark = subparsers.add_parser(
+        "benchmark-complexity-expedition",
+        help="compare six-axis guided and random lanes at equal candidate budgets",
+    )
+    complexity_benchmark.add_argument("--config", type=Path, required=True)
+    complexity_benchmark.add_argument("--reference-case", type=Path, required=True)
+    complexity_benchmark.add_argument("--output", type=Path, required=True)
+    complexity_benchmark.add_argument("--max-candidates", type=int)
 
     colossus = subparsers.add_parser(
         "prepare-colossus",
@@ -400,15 +428,15 @@ def main(argv: list[str] | None = None) -> int:
                     "pattern persistence and collapse metrics",
                     "deterministic candidate descriptors and deduplication",
                     "multi-axis large coordinated-pattern complexity index",
+                    "six-axis archive-guided search with earned long horizons",
                     "exact-initial-state Colossus scale trials",
                     "immutable replay-only candidate archives",
                     "manual evidence promotion",
                     "static scientific replay viewer",
                 ],
                 "next": (
-                    "integrate the six-axis complexity lane into search selection, "
-                    "increase channel differentiation, and freeze holdout gates before "
-                    "comparative claims"
+                    "add frozen multi-seed holdouts, a cloned-channel control, and "
+                    "separate scientific and visual archives before another Colossus"
                 ),
             }
         elif command == "record":
@@ -530,6 +558,39 @@ def main(argv: list[str] | None = None) -> int:
                 "champions": len(index["champion_candidate_ids"]),
                 "proof_boundary": index["proof_boundary"],
             }
+        elif command == "run-complexity-expedition":
+            specification = load_complexity_expedition_spec(arguments.config)
+            archive = run_complexity_expedition(
+                arguments.workspace,
+                specification,
+                arguments.reference_case,
+                strategy=arguments.strategy,
+                max_candidates=arguments.max_candidates,
+            )
+            payload = {
+                "workspace": str(arguments.workspace.resolve()),
+                "archive": str((arguments.workspace / "archive.json").resolve()),
+                "expedition_id": archive.expedition_id,
+                "strategy": archive.strategy,
+                "evaluated": archive.evaluated_count,
+                "champions": len(archive.champion_candidate_ids),
+                "eligible_early": sum(
+                    record.early_descriptor.eligible for record in archive.records
+                ),
+                "promoted": sum(
+                    record.long_stage is not None for record in archive.records
+                ),
+            }
+        elif command == "benchmark-complexity-expedition":
+            specification = load_complexity_expedition_spec(arguments.config)
+            path = benchmark_complexity_expedition(
+                arguments.output,
+                specification,
+                arguments.reference_case,
+                max_candidates=arguments.max_candidates,
+            )
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            payload["benchmark"] = str(path.resolve())
         elif command == "prepare-colossus":
             path = prepare_colossus_case(
                 arguments.workspace,
