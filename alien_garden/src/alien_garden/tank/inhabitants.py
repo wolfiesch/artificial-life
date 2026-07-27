@@ -109,6 +109,7 @@ class InhabitantTracker:
         self._identities: tuple[PersistentComponentIdentity, ...] = ()
         self._inhabitants: dict[str, Inhabitant] = {}
         self._lineage_counts: dict[str, int] = {}
+        self._recent_divisions: list[SegmentedComponent] = []
         self._next_name_index = 0
         self._assigned_names: set[str] = set()
         self._initialized = False
@@ -135,6 +136,7 @@ class InhabitantTracker:
             # and 9.0 while the median live cell sat near 0.3, which moved the
             # cut under the bodies and produced collapse and seed pairs for
             # creatures that never moved.
+            self._recent_divisions.clear()
             components = segment_components(
                 robust_state(state), self._run_id, self._lineage_spec
             )
@@ -185,6 +187,16 @@ class InhabitantTracker:
             self._components = components
             self._identities = transition.child_identities
             return tuple(observations)
+
+    def recent_divisions(self) -> tuple[SegmentedComponent, ...]:
+        """Components created by a division during the most recent update.
+
+        The caller mutates their packets, so this is the exact set of bodies
+        that just came into existence rather than every component present.
+        """
+
+        with self._lock:
+            return tuple(self._recent_divisions)
 
     @property
     def inhabitants(self) -> tuple[Inhabitant, ...]:
@@ -310,6 +322,7 @@ class InhabitantTracker:
             event_center = _component_center(component_by_id[ordered[0].component_id])
             for identity in ordered:
                 component = component_by_id[identity.component_id]
+                self._recent_divisions.append(component)
                 # Number within the lineage stem, not by appending to the
                 # parent's display name. Suffixing the full name compounds into
                 # "Vorelyx II II II"; a per-stem counter reads like a catalogue.

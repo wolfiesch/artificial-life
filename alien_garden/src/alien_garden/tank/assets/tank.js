@@ -34,6 +34,8 @@
     exposure: $("exposure"),
     bloom: $("bloom"),
     trails: $("trails"),
+    lineage: $("lineage"),
+    lineageValue: $("lineage-value"),
     exposureValue: $("exposure-value"),
     bloomValue: $("bloom-value"),
     trailsValue: $("trails-value"),
@@ -58,6 +60,7 @@
       exposure: 1.0,
       bloom: 0.9,
       trails: 0.9,
+      lineage: 0.85,
     },
   };
 
@@ -130,19 +133,34 @@
       throw new Error("frame magic mismatch");
     }
     const version = view.getUint16(4, true);
-    if (version !== 0) throw new Error(`frame version ${version} unsupported`);
+    if (version > 1) throw new Error(`frame version ${version} unsupported`);
     const channels = view.getUint16(6, true);
     const height = view.getUint16(8, true);
     const width = view.getUint16(10, true);
     const step = view.getUint32(12, true);
     const seq = view.getUint32(16, true);
     const maxDensity = view.getFloat32(20, true);
-    const expected = 24 + channels * height * width;
+
+    // Version 1 appends a trait plane and the bounds it was normalised
+    // against. The bounds are the declared ones, not the live population
+    // range, so a colour means the same value for the life of the world.
+    const headerBytes = version === 0 ? 24 : 36;
+    const traitPlanes = version === 0 ? 0 : view.getUint16(24, true);
+    const traitMinimum = version === 0 ? 0 : view.getFloat32(28, true);
+    const traitMaximum = version === 0 ? 0 : view.getFloat32(32, true);
+
+    const cells = height * width;
+    const expected = headerBytes + (channels + traitPlanes) * cells;
     if (view.byteLength < expected) {
       throw new Error(`frame truncated: ${view.byteLength} of ${expected} bytes`);
     }
     return {
-      bytes: new Uint8Array(buffer, 24, channels * height * width),
+      bytes: new Uint8Array(buffer, headerBytes, channels * cells),
+      trait: traitPlanes
+        ? new Uint8Array(buffer, headerBytes + channels * cells, cells)
+        : null,
+      traitMinimum,
+      traitMaximum,
       channels,
       height,
       width,
@@ -333,12 +351,15 @@
     renderer.setExposure(settings.exposure);
     renderer.setBloom(settings.bloom);
     renderer.setTrails(settings.trails);
+    renderer.setLineage(settings.lineage);
     elements.exposure.value = String(settings.exposure);
     elements.bloom.value = String(settings.bloom);
     elements.trails.value = String(settings.trails);
+    elements.lineage.value = String(settings.lineage);
     elements.exposureValue.value = Number(settings.exposure).toFixed(2);
     elements.bloomValue.value = Number(settings.bloom).toFixed(2);
     elements.trailsValue.value = Number(settings.trails).toFixed(2);
+    elements.lineageValue.value = Number(settings.lineage).toFixed(2);
     for (const chip of elements.paletteRow.querySelectorAll(".palette-chip")) {
       chip.setAttribute("aria-pressed", String(chip.dataset.palette === settings.palette));
     }
@@ -513,6 +534,7 @@
     bindSlider(elements.exposure, elements.exposureValue, "exposure");
     bindSlider(elements.bloom, elements.bloomValue, "bloom");
     bindSlider(elements.trails, elements.trailsValue, "trails");
+    bindSlider(elements.lineage, elements.lineageValue, "lineage");
 
     elements.toggleControls.addEventListener("click", () => {
       setControlsOpen(elements.controlsPanel.hidden);

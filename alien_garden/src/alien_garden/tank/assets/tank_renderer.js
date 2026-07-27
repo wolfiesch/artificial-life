@@ -113,6 +113,9 @@
     uniform float u_camera_scale;
     uniform float u_density_scale;
     uniform float u_time;
+    uniform sampler2D u_trait;
+    uniform float u_has_trait;
+    uniform float u_trait_strength;
 
     uniform vec3 u_membrane;
     uniform vec3 u_accent;
@@ -128,6 +131,20 @@
 
     ${HASH_GLSL}
     ${WALL_GLSL}
+
+    // A perceptual ramp for the heritable value: cool violet at the low bound
+    // through teal and gold to warm crimson at the high bound. Monotone in
+    // lightness so a lineage reads as a distinct body, not a texture.
+    vec3 trait_ramp(float t) {
+      float x = clamp(t, 0.0, 1.0);
+      vec3 low    = vec3(0.35, 0.22, 0.95);
+      vec3 midlow = vec3(0.10, 0.80, 0.85);
+      vec3 midhigh= vec3(0.95, 0.78, 0.25);
+      vec3 high   = vec3(1.00, 0.20, 0.35);
+      vec3 a = mix(low, midlow, smoothstep(0.0, 0.36, x));
+      vec3 b = mix(a, midhigh, smoothstep(0.30, 0.70, x));
+      return mix(b, high, smoothstep(0.64, 1.0, x));
+    }
 
     vec4 fields_at(vec2 uv) {
       vec4 a = texture(u_field_prev, fract(uv));
@@ -233,6 +250,17 @@
         + chroma.b * u_tissue_2
         + chroma.a * u_tissue_3
       ) / chroma_total;
+
+      // Lineage colour. The plane carries the heritable value each cell's
+      // matter holds, normalised against its declared bounds, so a hue means
+      // the same value for the life of the world rather than drifting as the
+      // population does. This is a display mapping, not pigment: the trait
+      // changes how matter moves, never how it looks to the simulation.
+      if (u_trait_strength > 0.0 && u_has_trait > 0.5) {
+        float carried = texture(u_trait, fract(world_uv)).r;
+        vec3 lineage = trait_ramp(carried);
+        tissue_hue = mix(tissue_hue, lineage, u_trait_strength);
+      }
       vec3 tissue = tissue_hue * (1.0 - exp(-center * 1.65));
 
       vec3 normal = normalize(vec3(-gradient * 4.2, 0.48));
@@ -739,6 +767,10 @@
 
       this.texFieldPrev = this.createFieldTexture();
       this.texFieldCurr = this.createFieldTexture();
+      // One plane carrying the heritable value each cell's matter is holding.
+      this.texTrait = this.createFieldTexture();
+      this.hasTrait = false;
+      this.traitStrength = 0.85;
       this.interleaveScratch = null;
 
       // Screen-space targets, rebuilt on resize.
@@ -973,6 +1005,13 @@
         });
       }
       this.uploadField(this.texFieldCurr, { bytes, channels, height, width });
+      if (payload.trait) {
+        const trait = payload.trait instanceof Uint8Array
+          ? payload.trait
+          : new Uint8Array(payload.trait);
+        this.uploadField(this.texTrait, { bytes: trait, channels: 1, height, width });
+        this.hasTrait = true;
+      }
 
       const now = performance.now();
       if (this.hasFrames) {
@@ -995,6 +1034,13 @@
       const maxDensity = Number(payload.maxDensity);
       if (Number.isFinite(maxDensity) && maxDensity > 0) {
         this.densityScale = maxDensity;
+      }
+    }
+
+    setLineage(strength) {
+      const value = Number(strength);
+      if (Number.isFinite(value)) {
+        this.traitStrength = Math.min(1, Math.max(0, value));
       }
     }
 
@@ -1202,6 +1248,9 @@
         gl.uniform1f(u.u_camera_scale, scale);
         gl.uniform1f(u.u_density_scale, this.densityScale);
         gl.uniform1f(u.u_time, this.ambientSeconds);
+        this.bindTexture(2, this.texTrait, u.u_trait);
+        gl.uniform1f(u.u_has_trait, this.hasTrait ? 1 : 0);
+        gl.uniform1f(u.u_trait_strength, this.traitStrength);
         for (const [key, uniform] of PALETTE_UNIFORM_KEYS) {
           gl.uniform3fv(u[uniform], palette[key]);
         }

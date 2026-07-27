@@ -32,10 +32,16 @@ from .ecosystem import (
 )
 from .events import AlienNamer, EventKind, EventLog
 from .inhabitants import InhabitantTracker
+from .traits import TraitField
 
-_FRAME_HEADER = struct.Struct("<4sHHHHIIf")
+# Version 1 appends an optional trait plane after the matter planes, so a
+# viewer can colour matter by the heritable value it carries. The trait is
+# normalized against its *declared* bounds rather than the live population
+# range: a colour then means the same value for the life of the world, instead
+# of silently rescaling as the population evolves.
+_FRAME_HEADER = struct.Struct("<4sHHHHIIfHHff")
 _FRAME_MAGIC = b"AGTF"
-_FRAME_VERSION = 0
+_FRAME_VERSION = 1
 _MAX_DENSITY_EPSILON = 1.0e-6
 _RATE_WINDOW_SECONDS = 5.0
 
@@ -69,6 +75,8 @@ class TankConfig:
     patch_amplitude: float = 0.45
     stock_path: str | Path | None = None
     inhabitant_interval_steps: int = 60
+    heritable_traits: bool = True
+    initial_mobility: float = 0.70
     state_dir: str | Path = Path("alien_garden/output/tank-v0")
 
     def __post_init__(self) -> None:
@@ -175,6 +183,7 @@ class LivingTank:
         self._steps_per_second = 0.0
         self._rate_samples: deque[tuple[float, int]] = deque()
         self._activity = 0.0
+        self._trait_summary: dict[str, float | int | str] | None = None
         self._inactive_steps = 0
         self._last_published_fields: np.ndarray | None = None
         self._last_published_step = 0
@@ -190,6 +199,11 @@ class LivingTank:
             self._namer,
             run_id=hashlib.sha256(self.world_id.encode("ascii")).hexdigest(),
             minimum_steps_between_updates=config.inhabitant_interval_steps,
+        )
+        self._traits = (
+            TraitField(self._state, initial=config.initial_mobility, seed=config.seed)
+            if config.heritable_traits
+            else None
         )
         self._publish(self._state)
         self._observe_inhabitants(self._state)
@@ -270,10 +284,16 @@ class LivingTank:
             previous = state
             self._advance_season(previous.step)
             try:
-                state = self._engine.step(previous)
+                state = (
+                    self._traits.advance(self._engine, previous)
+                    if self._traits is not None
+                    else self._engine.step(previous)
+                )
             except (FloatingPointError, OverflowError, ValueError):
                 state = self._replacement_state(previous.step + 1)
                 self._inactive_steps = 0
+                if self._traits is not None:
+                    self._traits.reseed(state)
                 self._record_event(
                     state.step,
                     "collapse",
@@ -282,7 +302,12 @@ class LivingTank:
             step_activity = float(np.mean(np.abs(state.fields - previous.fields))) / max(
                 self._max_density, _MAX_DENSITY_EPSILON
             )
+            before_steward = state
             state = self._steward(state, step_activity)
+            if self._traits is not None and state is not before_steward:
+                # Stewardship rescaled or injected matter without touching the
+                # packet, so the binding has to be restored before the next step.
+                self._traits.rebind(before_steward, state)
             self._observe_inhabitants(state)
             measured_at = time.monotonic()
             self._record_step(state, measured_at)
@@ -401,12 +426,26 @@ class LivingTank:
 
         The tracker self-throttles, so calling this every step is safe; it
         segments only when its own interval has elapsed.
+
+        A division is also where heritable variation enters. Each newly parted
+        body gets one bounded, independent change to its packet, so the two
+        daughters of a division start from the same value and immediately stop
+        being identical.
         """
 
-        for kind, text, x, y in self._inhabitants.update(state):
+        observations = self._inhabitants.update(state)
+        if not observations:
+            return
+        for kind, text, x, y in observations:
             self._events.record(
                 step=state.step, kind=cast(EventKind, kind), text=text, x=x, y=y
             )
+        if self._traits is None:
+            return
+        if any(kind == "split" for kind, _, _, _ in observations):
+            divided = self._inhabitants.recent_divisions()
+            if divided:
+                self._traits.mutate_children(state, divided)
 
     def _record_event(
         self,
@@ -420,6 +459,9 @@ class LivingTank:
         self._events.record(step=step, kind=kind, text=text, x=x, y=y)
 
     def _publish(self, state: WorldState) -> None:
+        trait_summary = (
+            self._traits.summary(state).to_dict() if self._traits is not None else None
+        )
         # A single hot cell must not crush the whole display, so the scale
         # tracks a high percentile rather than the raw maximum. That percentile
         # has to be taken over living matter only: on a sparse 512x512 world the
@@ -458,7 +500,26 @@ class LivingTank:
         self._last_published_fields = state.fields
         self._last_published_step = state.step
         scaled = np.clip(state.fields / max_density, 0.0, 1.0)
-        payload = np.rint(scaled * 255.0).astype(np.uint8, copy=False).tobytes(order="C")
+        planes = [np.rint(scaled * 255.0).astype(np.uint8, copy=False)]
+        trait_planes = 0
+        trait_minimum = 0.0
+        trait_maximum = 0.0
+        if self._traits is not None:
+            bound = self._traits.spec.parameters[0]
+            trait_minimum = float(bound.minimum)
+            trait_maximum = float(bound.maximum)
+            span = max(trait_maximum - trait_minimum, 1e-12)
+            # Collapse to one plane: a cell's trait is carried by all of its
+            # matter, so the per-channel copies are identical where matter
+            # exists. Mass-weighting keeps empty channels from dragging it.
+            values = self._traits.trait_plane(state)
+            trait_planes = 1
+            planes.append(
+                np.rint(
+                    np.clip((values - trait_minimum) / span, 0.0, 1.0) * 255.0
+                ).astype(np.uint8, copy=False)[None, :, :]
+            )
+        payload = np.concatenate(planes, axis=0).tobytes(order="C")
         with self._lock:
             self._frame_seq += 1
             seq = self._frame_seq
@@ -471,10 +532,18 @@ class LivingTank:
                 state.step & 0xFFFF_FFFF,
                 seq & 0xFFFF_FFFF,
                 max_density,
+                trait_planes,
+                0,
+                trait_minimum,
+                trait_maximum,
             )
             self._ring.append((seq, header + payload))
             self._max_density = max_density
             self._activity = activity
+            # Computed here rather than in snapshot(): the packet is only
+            # guaranteed to bind this exact matter on the simulation thread,
+            # and an API reader would otherwise catch them a step apart.
+            self._trait_summary = trait_summary
 
     def snapshot(self) -> dict[str, object]:
         """Return the current plain state document for the HTTP API."""
@@ -485,6 +554,7 @@ class LivingTank:
             frame_seq = self._frame_seq
             max_density = self._max_density
             activity = self._activity
+            trait_summary = self._trait_summary
         return {
             "schema": "alien-tank-state-v0",
             "world_id": self.world_id,
@@ -501,6 +571,7 @@ class LivingTank:
             "activity": activity,
             "steps_per_second": steps_per_second,
             "frame_seq": frame_seq,
+            "trait": trait_summary,
             "events": self._events.snapshot(),
         }
 
