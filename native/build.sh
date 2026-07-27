@@ -12,5 +12,13 @@ fi
 PYO3_PYTHON="${venv_python}" cargo build --release --manifest-path "${here}/Cargo.toml"
 target="$(cargo metadata --format-version 1 --no-deps --manifest-path "${here}/Cargo.toml" \
   | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')"
-cp "${target}/release/libalien_garden_native.dylib" "${here}/../alien_garden/src/alien_garden_native.so"
+dest="${here}/../alien_garden/src/alien_garden_native.so"
+# Remove before copying. Overwriting a dylib in place invalidates its code
+# signature while another process still has it mapped, and macOS then SIGKILLs
+# any process that loads it, with no diagnostic beyond exit 137.
+rm -f "${dest}"
+cp "${target}/release/libalien_garden_native.dylib" "${dest}"
+if [[ "$(uname)" == "Darwin" ]]; then
+  codesign -f -s - "${dest}"
+fi
 echo "installed alien_garden_native.so"

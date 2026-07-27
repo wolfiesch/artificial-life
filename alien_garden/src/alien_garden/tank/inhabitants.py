@@ -18,9 +18,22 @@ from alien_garden.lineage import (
     SegmentedComponent,
     segment_components,
 )
+from alien_garden.search.forms import VISUAL_SPEC, robust_state
 from alien_garden.tank.events import AlienNamer
 
-_ABSENCE_GRACE_UPDATES = 3
+# How many consecutive missed observations before a name is retired.
+#
+# Three was too tight. Even with hot cells capped, a body sitting near the
+# segmentation threshold drops out for an observation or two and returns
+# unchanged, and at three the journal answered that with a collapse and then a
+# fresh seed under a new name. Measured over fourteen observations of the live
+# multi-basin tank, the visible body count oscillated between two and four
+# while nothing left the frame, producing eight seeds and six collapses.
+#
+# Eight spans that flicker without hiding a real departure: at the default
+# cadence a name survives roughly 480 steps of absence, which is far shorter
+# than any body has ever persisted.
+_ABSENCE_GRACE_UPDATES = 8
 
 _SEED_PHRASES = (
     "{name} first came into view {region}, a distinct form among the currents.",
@@ -80,7 +93,12 @@ class InhabitantTracker:
 
         self._namer = namer
         self._run_id = run_id
-        self._lineage_spec = lineage_spec or LineageObservationSpec()
+        # The journal reports what a viewer sees, so it segments at the visual
+        # threshold, not the strict cut the heredity work uses to make a split
+        # claim defensible. On the multi-basin tank the strict 0.20 cut reports
+        # zero components while four bodies are plainly on screen, which made
+        # the tracker flicker and emit spurious collapse and seed pairs.
+        self._lineage_spec = lineage_spec or VISUAL_SPEC
         self._identity_spec = identity_spec or IdentityTrackingSpec()
         self._minimum_steps_between_updates = minimum_steps_between_updates
         self._grace_steps = (
@@ -111,8 +129,14 @@ class InhabitantTracker:
                 ):
                     return ()
 
+            # Cap hot cells first. Segmentation thresholds at a fraction of the
+            # peak, so a few very hot cells raise the bar for every body at
+            # once. Measured on the multi-basin tank the peak swung between 7.9
+            # and 9.0 while the median live cell sat near 0.3, which moved the
+            # cut under the bodies and produced collapse and seed pairs for
+            # creatures that never moved.
             components = segment_components(
-                state, self._run_id, self._lineage_spec
+                robust_state(state), self._run_id, self._lineage_spec
             )
             self._last_update_step = state.step
 

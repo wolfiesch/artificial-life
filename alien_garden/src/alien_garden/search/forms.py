@@ -210,6 +210,19 @@ def _robust(state: WorldState) -> tuple[WorldState, np.ndarray, float]:
     return capped, capped.fields.astype(np.float64, copy=False).sum(axis=0), ceiling
 
 
+def robust_state(state: WorldState) -> WorldState:
+    """Return the state with hot cells capped, for callers that only segment.
+
+    Exposed because the live tank's inhabitant tracker hits exactly the failure
+    `_robust` documents: it segments the raw state, so a peak swinging between
+    7.9 and 9.0 moved the relative cut under the bodies and produced a stream of
+    spurious collapse and seed pairs while nothing on screen had changed.
+    """
+
+    capped, _, _ = _robust(state)
+    return capped
+
+
 def describe_form(
     state: WorldState,
     *,

@@ -1,0 +1,36 @@
+# Codex Desktop local environment for this repository.
+version = 1
+name = "Artificial Life"
+
+[setup]
+script = "task setup"
+
+[[actions]]
+name = "Check Everything"
+icon = "check"
+command = "task check"
+
+[[actions]]
+name = "Test Everything"
+icon = "test"
+command = "task test"
+
+[[actions]]
+name = "Metric Tests"
+icon = "test"
+command = "task amst:test"
+
+[[actions]]
+name = "Garden Tests"
+icon = "test"
+command = "task garden:test"
+
+[[actions]]
+name = "Garden Info"
+icon = "run"
+command = "task garden:info"
+
+[[actions]]
+name = "Launch ALife Lab"
+icon = "globe"
+command = "task lab"

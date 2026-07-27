@@ -1,0 +1,116 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Show the available project commands
+    cmds:
+      - task --list
+
+  setup:
+    desc: Install dependencies for both projects
+    cmds:
+      - task: amst:setup
+      - task: garden:setup
+
+  test:
+    desc: Run both projects' test suites
+    cmds:
+      - task: amst:test
+      - task: garden:test
+
+  lint:
+    desc: Check both projects for Python lint problems
+    cmds:
+      - task: amst:lint
+      - task: garden:lint
+
+  format-check:
+    desc: Check Python formatting without changing files
+    cmds:
+      - task: amst:format-check
+      - task: garden:format-check
+
+  build:
+    desc: Build installable packages for both projects
+    cmds:
+      - task: amst:build
+      - task: garden:build
+
+  check:
+    desc: Run the normal pre-commit checks for both projects
+    cmds:
+      - task: lint
+      - task: format-check
+      - task: test
+
+  lab:
+    desc: Launch the local ALife Lab browser and dashboard
+    cmds:
+      - uv run amst-lab --port 8765
+
+  amst:setup:
+    desc: Install metric red-team and ALife Lab dependencies
+    preconditions:
+      - sh: command -v uv
+        msg: 'Install uv first: https://docs.astral.sh/uv/'
+    cmds:
+      - uv sync
+
+  amst:test:
+    desc: Run metric red-team and ALife Lab tests
+    cmds:
+      - uv run pytest -q
+
+  amst:lint:
+    desc: Lint metric red-team and ALife Lab Python code
+    cmds:
+      - uv run ruff check src tests
+
+  amst:format-check:
+    desc: Check metric red-team and ALife Lab Python formatting
+    cmds:
+      - uv run ruff format --check src tests
+
+  amst:build:
+    desc: Build the metric red-team and ALife Lab package
+    cmds:
+      - uv build
+
+  garden:setup:
+    desc: Install Alien Garden dependencies
+    dir: alien_garden
+    preconditions:
+      - sh: command -v uv
+        msg: 'Install uv first: https://docs.astral.sh/uv/'
+    cmds:
+      - uv sync
+
+  garden:test:
+    desc: Run Alien Garden tests
+    dir: alien_garden
+    cmds:
+      - uv run pytest -q
+
+  garden:lint:
+    desc: Lint Alien Garden Python code
+    dir: alien_garden
+    cmds:
+      - uv run ruff check src tests
+
+  garden:format-check:
+    desc: Check Alien Garden Python formatting
+    dir: alien_garden
+    cmds:
+      - uv run ruff format --check src tests
+
+  garden:build:
+    desc: Build the Alien Garden package
+    dir: alien_garden
+    cmds:
+      - uv build
+
+  garden:info:
+    desc: Show Alien Garden's implemented capabilities
+    dir: alien_garden
+    cmds:
+      - uv run alien-garden info

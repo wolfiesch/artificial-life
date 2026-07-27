@@ -17,9 +17,10 @@
 //! `alien_garden.flow_lenia` remains the reference.
 
 mod fft;
+mod protocol;
 
 use fft::Fft2Plan;
-use numpy::{PyArray3, PyReadonlyArray2, PyReadonlyArray3, ToPyArray};
+use numpy::{PyArray3, PyArray4, PyReadonlyArray2, PyReadonlyArray3, PyReadonlyArray4, ToPyArray};
 use pyo3::prelude::*;
 use rayon::prelude::*;
 use rustfft::num_complex::Complex64;
@@ -66,8 +67,19 @@ fn wrap(value: i64, size: i64) -> usize {
 }
 
 impl NativeFlowLenia {
+    /// Validate a `[channels, height, width]` array and flatten it.
+    fn flat_fields(&self, fields: &PyReadonlyArray3<'_, f64>) -> PyResult<Vec<f64>> {
+        let view = fields.as_array();
+        if view.shape() != [self.channels, self.height, self.width] {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "fields shape does not match the configured world",
+            ));
+        }
+        Ok(view.to_owned().iter().copied().collect())
+    }
+
     /// Dense growth landscape per target channel.
-    fn affinity(&self, fields: &[f64]) -> Vec<f64> {
+    fn affinity_impl(&self, fields: &[f64]) -> Vec<f64> {
         let cells = self.height * self.width;
         let spectrum_len = self.plan.spectrum_len();
 
@@ -155,7 +167,7 @@ impl NativeFlowLenia {
     }
 
     /// Fused flow and scatter transport over occupied cells only.
-    fn transport(&self, fields: &[f64], affinity: &[f64], total: &[f64]) -> Vec<f64> {
+    fn transport_fused(&self, fields: &[f64], affinity: &[f64], total: &[f64]) -> Vec<f64> {
         let cells = self.height * self.width;
         let square_area = (2.0 * self.temperature) * (2.0 * self.temperature);
         let h = self.height as i64;
@@ -309,8 +321,8 @@ impl NativeFlowLenia {
                     *slot += *value;
                 }
             }
-            let affinity = self.affinity(&flat);
-            self.transport(&flat, &affinity, &total)
+            let affinity = self.affinity_impl(&flat);
+            self.transport_fused(&flat, &affinity, &total)
         });
 
         let array = ndarray::Array3::from_shape_vec(
@@ -319,6 +331,93 @@ impl NativeFlowLenia {
         )
         .expect("result shape");
         Ok(array.to_pyarray(py))
+    }
+
+    /// Growth landscape per target channel, shape `[channels, height, width]`.
+    ///
+    /// Exposed so `heredity.advance_behavioral_state` can drive this backend.
+    /// It needs the three stages separately because it scales the velocity by a
+    /// per-cell mobility packet between flow and transport.
+    fn affinity<'py>(
+        &self,
+        py: Python<'py>,
+        fields: PyReadonlyArray3<'py, f64>,
+    ) -> PyResult<Bound<'py, PyArray3<f64>>> {
+        let flat = self.flat_fields(&fields)?;
+        let result = py.allow_threads(|| self.affinity_impl(&flat));
+        Ok(ndarray::Array3::from_shape_vec(
+            (self.channels, self.height, self.width),
+            result,
+        )
+        .expect("affinity shape")
+        .to_pyarray(py))
+    }
+
+    /// Velocity field, shape `[channels, 2, height, width]`.
+    #[pyo3(signature = (fields, affinity=None))]
+    fn flow<'py>(
+        &self,
+        py: Python<'py>,
+        fields: PyReadonlyArray3<'py, f64>,
+        affinity: Option<PyReadonlyArray3<'py, f64>>,
+    ) -> PyResult<Bound<'py, PyArray4<f64>>> {
+        let flat = self.flat_fields(&fields)?;
+        let supplied = match affinity {
+            Some(array) => Some(self.flat_fields(&array)?),
+            None => None,
+        };
+        let result = py.allow_threads(|| {
+            let landscape = supplied.unwrap_or_else(|| self.affinity_impl(&flat));
+            protocol::flow_dense(
+                &flat,
+                &landscape,
+                self.channels,
+                self.height,
+                self.width,
+                self.concentration_threshold,
+                self.concentration_power,
+            )
+        });
+        Ok(ndarray::Array4::from_shape_vec(
+            (self.channels, 2, self.height, self.width),
+            result,
+        )
+        .expect("flow shape")
+        .to_pyarray(py))
+    }
+
+    /// Move matter through a supplied velocity field.
+    fn transport<'py>(
+        &self,
+        py: Python<'py>,
+        fields: PyReadonlyArray3<'py, f64>,
+        velocity: PyReadonlyArray4<'py, f64>,
+    ) -> PyResult<Bound<'py, PyArray3<f64>>> {
+        let flat = self.flat_fields(&fields)?;
+        let view = velocity.as_array();
+        if view.shape() != [self.channels, 2, self.height, self.width] {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "velocity shape does not match the configured world",
+            ));
+        }
+        let flow: Vec<f64> = view.to_owned().iter().copied().collect();
+        let result = py.allow_threads(|| {
+            protocol::transport_dense(
+                &flat,
+                &flow,
+                self.channels,
+                self.height,
+                self.width,
+                self.time_step,
+                self.temperature,
+            )
+        });
+        Ok(ndarray::Array3::from_shape_vec(
+            (self.channels, self.height, self.width),
+            result,
+        )
+        .expect("transport shape")
+        .to_pyarray(py))
     }
 
     #[getter]

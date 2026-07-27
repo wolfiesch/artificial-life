@@ -111,3 +111,71 @@ def test_best_available_prefers_the_native_backend() -> None:
     config = FlowLeniaConfig(height=96, width=96, channels=2, kernel_radius=13, seed=1)
     engine = best_available(config, _rule(2))
     assert engine.backend_name == "rust_native"
+
+
+def test_exposes_the_behavioral_transport_surface() -> None:
+    """Localized parameter fields drive the engine through three methods.
+
+    `heredity.advance_behavioral_state` needs `affinity`, `flow`, and
+    `transport` separately, because it scales the velocity by a per-cell
+    mobility packet between the last two. A backend offering only `step` cannot
+    serve that path and silently falls back to NumPy.
+    """
+
+    config = FlowLeniaConfig(height=96, width=96, channels=2, kernel_radius=13, seed=1)
+    engine = NativeFlowLenia(config=config, rule=_rule(2))
+    for method in ("affinity", "flow", "transport"):
+        assert callable(getattr(engine, method, None)), method
+
+
+def test_protocol_methods_match_the_reference() -> None:
+    """Each stage must agree with NumPy, not just the fused step."""
+
+    config = FlowLeniaConfig(height=96, width=96, channels=2, kernel_radius=13, seed=1)
+    rule = _rule(2)
+    reference = FastFlowLenia(config=config, rule=rule)
+    native = NativeFlowLenia(config=config, rule=rule)
+    fields = np.ascontiguousarray(_world(96, 2).fields, dtype=np.float64)
+
+    reference_affinity = reference.affinity(fields)
+    native_affinity = native.affinity(fields)
+    assert np.abs(reference_affinity - native_affinity).max() < 1.0e-12
+
+    reference_flow = reference.flow(fields, reference_affinity)
+    native_flow = native.flow(fields, native_affinity)
+    assert np.abs(reference_flow - native_flow).max() < 1.0e-12
+
+    reference_moved = reference.transport(fields, reference_flow)
+    native_moved = native.transport(fields, reference_flow)
+    assert np.abs(reference_moved - native_moved).max() < 1.0e-12
+    assert abs(float(native_moved.sum()) - float(fields.sum())) / float(
+        fields.sum()
+    ) < 1.0e-9
+
+
+def test_drives_localized_parameter_fields() -> None:
+    """The whole point of the protocol surface: heritable traits on the fast path."""
+
+    from alien_garden.heredity import (
+        HeritableParameterSpec,
+        ParameterBound,
+        advance_behavioral_state,
+        initialize_parameter_state,
+    )
+
+    config = FlowLeniaConfig(height=96, width=96, channels=2, kernel_radius=13, seed=1)
+    rule = _rule(2)
+    world = _world(96, 2)
+    spec = HeritableParameterSpec(
+        parameters=(ParameterBound(name="mobility", minimum=0.1, maximum=1.5),),
+        maximum_mutation_delta=(0.05,),
+    )
+    packet = initialize_parameter_state(world, (0.5,), spec)
+
+    reference_matter, _ = advance_behavioral_state(
+        FastFlowLenia(config=config, rule=rule), world, packet, spec
+    )
+    native_matter, _ = advance_behavioral_state(
+        NativeFlowLenia(config=config, rule=rule), world, packet, spec
+    )
+    assert native_matter.state_sha256 == reference_matter.state_sha256

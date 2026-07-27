@@ -87,6 +87,44 @@ class NativeFlowLenia:
             fields=np.ascontiguousarray(result, dtype=np.float32),
         )
 
+    # The three methods below satisfy `heredity.BehavioralTransportEngine`.
+    # Localized parameter fields need the stages separately, because they scale
+    # the velocity by a per-cell mobility packet between flow and transport.
+    # Without them the parameter path silently falls back to NumPy, which is
+    # exactly where the speedup is worth the most.
+
+    def affinity(self, fields: np.ndarray) -> np.ndarray:
+        """Return the growth landscape per target channel."""
+
+        return np.asarray(
+            self._engine.affinity(np.ascontiguousarray(fields, dtype=np.float64))
+        )
+
+    def flow(
+        self, fields: np.ndarray, affinity: np.ndarray | None = None
+    ) -> np.ndarray:
+        """Return the velocity field, computing affinity when not supplied."""
+
+        landscape = (
+            None if affinity is None
+            else np.ascontiguousarray(affinity, dtype=np.float64)
+        )
+        return np.asarray(
+            self._engine.flow(
+                np.ascontiguousarray(fields, dtype=np.float64), landscape
+            )
+        )
+
+    def transport(self, fields: np.ndarray, velocity: np.ndarray) -> np.ndarray:
+        """Move matter through a supplied velocity field."""
+
+        return np.asarray(
+            self._engine.transport(
+                np.ascontiguousarray(fields, dtype=np.float64),
+                np.ascontiguousarray(velocity, dtype=np.float64),
+            )
+        )
+
     def run(self, initial: WorldState, steps: int) -> tuple[WorldState, ...]:
         """Return the initial state followed by every requested step."""
 
