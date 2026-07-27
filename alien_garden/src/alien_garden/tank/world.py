@@ -18,7 +18,7 @@ import numpy as np
 
 from alien_garden.contracts import WorldState
 from alien_garden.flow_lenia import FlowLeniaConfig, FlowLeniaRule
-from alien_garden.search.fast_engine import FastFlowLenia
+from alien_garden.search.native_engine import best_available
 
 from alien_garden.search.stock import read_stock, stock_rule, stocked_state
 
@@ -154,7 +154,7 @@ class LivingTank:
         self._engine_config = engine_config
         self._season_index = -1
         self.rule = self._season_rule(0)
-        self._engine = FastFlowLenia(config=engine_config, rule=self.rule)
+        self._engine = best_available(engine_config, self.rule)
         self._random = np.random.default_rng(config.seed ^ 0xA11E_6A4D)
         self._state = (
             stocked_state(self._stock, engine_config, config.seed)
@@ -253,9 +253,7 @@ class LivingTank:
             return
         self._season_index = index
         self.rule = self._season_rule(step)
-        self._engine = FastFlowLenia(
-            config=self._engine_config, rule=self.rule
-        )
+        self._engine = best_available(self._engine_config, self.rule)
 
     def _run(self) -> None:
         step_period = 1.0 / self.config.target_steps_per_second

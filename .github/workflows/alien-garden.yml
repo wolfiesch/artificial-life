@@ -1,0 +1,108 @@
+name: alien-garden
+
+# The repository had no CI, so a green local suite meant nothing to anyone
+# else. This runs the Alien Garden package on every push and pull request, and
+# separately builds the native backend so its parity tests actually execute
+# rather than skipping silently.
+#
+# The root `amst` metric-red-team suite is deliberately not gated here: its
+# cross-system qualification freeze pins file hashes that legitimate Alien
+# Garden changes invalidate, so it would fail on arrival and teach everyone to
+# ignore a red badge. It needs a deliberate re-qualification round first.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  numpy:
+    name: NumPy backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: alien_garden/uv.lock
+
+      - name: Sync dependencies
+        working-directory: alien_garden
+        run: uv sync --locked
+
+      - name: Run the suite
+        working-directory: alien_garden
+        # The native extension is absent here on purpose, so this job proves the
+        # NumPy fallback path still works on its own.
+        run: uv run pytest -q
+
+  native:
+    name: Native backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: alien_garden/uv.lock
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            native/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('native/Cargo.toml') }}
+          restore-keys: cargo-${{ runner.os }}-
+
+      - name: Sync dependencies
+        working-directory: alien_garden
+        run: uv sync --locked
+
+      - name: Build the native backend
+        working-directory: native
+        env:
+          # PyO3 must target the project venv, not whatever python3 the runner
+          # resolves, or it links against the wrong interpreter.
+          PYO3_PYTHON: ${{ github.workspace }}/alien_garden/.venv/bin/python3
+        run: |
+          cargo build --release
+          target_dir="$(cargo metadata --format-version 1 --no-deps \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')"
+          # Linux produces a .so directly; macOS produces a .dylib.
+          cp "${target_dir}/release/libalien_garden_native.so" \
+            "${GITHUB_WORKSPACE}/alien_garden/src/alien_garden_native.so"
+
+      - name: Confirm the backend actually loaded
+        working-directory: alien_garden
+        # A skipped parity test looks identical to a passing one, so fail loudly
+        # if the extension did not import.
+        run: |
+          uv run python -c "
+          from alien_garden.search.native_engine import NATIVE_AVAILABLE
+          assert NATIVE_AVAILABLE, 'native extension did not import'
+          print('native backend loaded')
+          "
+
+      - name: Run the suite against the native backend
+        working-directory: alien_garden
+        run: uv run pytest -q
+
+      - name: Check parity with the NumPy reference
+        working-directory: alien_garden
+        run: uv run pytest tests/test_native_backend.py -q
