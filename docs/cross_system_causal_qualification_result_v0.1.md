@@ -124,7 +124,7 @@ commit. `$OFFICIAL_ARTIFACTS` below was the main repository's absolute
 
 ```bash
 OFFICIAL_WORKTREE=/tmp/alife-qualification-e4f67f6
-OFFICIAL_ARTIFACTS='/Users/wolfgangschoenberger/Projects/artificial life/artifacts'
+OFFICIAL_ARTIFACTS="$HOME/Projects/artificial life/artifacts"
 
 PYTHONPATH="$OFFICIAL_WORKTREE/src" .venv/bin/python -m amst.cross_system_qualification_cli fetch-beacon \
   --freeze "$OFFICIAL_WORKTREE/configs/qualification/cross_system_causal_v0.1_freeze.json" \
