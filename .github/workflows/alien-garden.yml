@@ -62,14 +62,23 @@ jobs:
             echo "UV_CACHE_DIR=$cache_root/uv"
           } >> "$GITHUB_ENV"
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: ${{ runner.name != 'wolfie-vps-artificial-life-a' }}
-          cache-dependency-glob: alien_garden/uv.lock
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+      - name: Configure native build tools
+        shell: bash
+        run: |
+          if [[ "${{ runner.name }}" == "wolfie-vps-artificial-life-a" ]]; then
+            uv_binary="$(command -v uv)"
+          else
+            uv_binary="$(command -v uv || true)"
+            if [[ -z "$uv_binary" ]]; then
+              curl -LsSf https://astral.sh/uv/0.11.14/install.sh | sh
+              uv_binary="$HOME/.local/bin/uv"
+            fi
+          fi
+          test -x "$uv_binary"
+          "$uv_binary" --version
+          echo "$(dirname "$uv_binary")" >> "$GITHUB_PATH"
+          cargo --version
+          rustc --version
 
       - name: Cache cargo build
         if: ${{ runner.name != 'wolfie-vps-artificial-life-a' }}
