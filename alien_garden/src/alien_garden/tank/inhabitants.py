@@ -115,6 +115,68 @@ class InhabitantTracker:
         self._initialized = False
         self._lock = threading.RLock()
 
+    def naming_state(self) -> dict[str, object]:
+        """Return the naming state, so a restart does not rename everything.
+
+        The components themselves are deliberately absent. They are a pure
+        function of the matter, which is saved beside this, and re-segmenting
+        the restored world reproduces them exactly. Names, their lineage
+        counters, and the identities they are bound to cannot be recovered that
+        way: nothing in the field says a body was ever called Vorelyx XIV.
+        """
+
+        with self._lock:
+            return {
+                "last_update_step": self._last_update_step,
+                "lineage_counts": dict(self._lineage_counts),
+                "next_name_index": self._next_name_index,
+                "assigned_names": sorted(self._assigned_names),
+                "identities": [asdict(item) for item in self._identities],
+                "inhabitants": [
+                    asdict(item) for item in self._inhabitants.values()
+                ],
+            }
+
+    def restore_naming(self, payload: dict[str, object], state: WorldState) -> bool:
+        """Rebind saved names onto a restored world.
+
+        Returns False and leaves the tracker untouched when the restored matter
+        does not segment into the same bodies the names were bound to, which
+        happens if the snapshot and the field ever drift apart. A tracker that
+        accepted a mismatch would attach old names to new shapes, which is a
+        worse failure than starting the naming over and saying so.
+        """
+
+        with self._lock:
+            identities = tuple(
+                PersistentComponentIdentity(**item)
+                for item in payload.get("identities", [])  # type: ignore[union-attr]
+            )
+            components = segment_components(
+                robust_state(state), self._run_id, self._lineage_spec
+            )
+            # Match on identity, not position. `root_identities` sorts by
+            # component id while segmentation returns its own order, so the two
+            # tuples are not index-aligned and never were.
+            present = {
+                component.observation.component_id for component in components
+            }
+            if present != {identity.component_id for identity in identities}:
+                return False
+
+            self._components = components
+            self._identities = identities
+            self._inhabitants = {
+                record["identity_id"]: Inhabitant(**record)
+                for record in payload.get("inhabitants", [])  # type: ignore[union-attr]
+            }
+            self._lineage_counts = dict(payload.get("lineage_counts", {}))  # type: ignore[arg-type]
+            self._next_name_index = int(payload.get("next_name_index", 0))  # type: ignore[arg-type]
+            self._assigned_names = set(payload.get("assigned_names", []))  # type: ignore[arg-type]
+            self._last_update_step = payload.get("last_update_step")  # type: ignore[assignment]
+            self._initialized = True
+            return True
+
     def update(
         self, state: WorldState
     ) -> tuple[tuple[str, str, float | None, float | None], ...]:

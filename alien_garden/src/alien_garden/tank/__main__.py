@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import signal
 from pathlib import Path
 
 from .ecosystem import DEFAULT_CASE
@@ -81,6 +82,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     tank = LivingTank(config)
     tank.start()
+    # SIGTERM is what a service manager sends on deploy or reboot, and its
+    # default action ends the process outright, so the `finally` below never
+    # runs and the world loses everything since the last snapshot. Routing it
+    # through the interrupt path means a planned shutdown saves.
+    def _request_shutdown(signal_number: int, frame: object) -> None:
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, _request_shutdown)
     try:
         serve(tank, arguments.host, arguments.port)
     except KeyboardInterrupt:

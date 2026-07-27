@@ -182,6 +182,28 @@ class TraitField:
             specification_sha256=self.parameters.specification_sha256,
         )
 
+    def snapshot(self) -> np.ndarray:
+        """Return the packet's numerators for saving alongside the matter."""
+
+        return np.asarray(self.parameters.numerators, dtype=np.float64)
+
+    def restore(self, state: WorldState, numerators: np.ndarray) -> None:
+        """Rebind a saved packet onto the matter it was saved with.
+
+        Restoring is the same operation as rebinding after stewardship: the
+        numerators are per-cell `value * matter`, so they only mean anything
+        paired with the matter that produced them. `_store` clips through the
+        declared bounds on the way in, which also rejects a packet that no
+        longer matches its world instead of letting an impossible value through.
+        """
+
+        if numerators.shape != self.parameters.numerators.shape:
+            raise ValueError(
+                f"saved packet is {numerators.shape}, this tank is "
+                f"{self.parameters.numerators.shape}"
+            )
+        self._store(state, np.asarray(numerators, dtype=np.float64))
+
     def reseed(self, state: WorldState, initial: float = 0.70) -> None:
         """Rebind the packet after stewardship replaces the world."""
 

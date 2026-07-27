@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import math
 import struct
 import threading
@@ -31,6 +32,7 @@ from .ecosystem import (
     seasoned_rule,
 )
 from .events import AlienNamer, EventKind, EventLog
+from . import persistence
 from .inhabitants import InhabitantTracker
 from .traits import TraitField
 
@@ -42,6 +44,7 @@ from .traits import TraitField
 _FRAME_HEADER = struct.Struct("<4sHHHHIIfHHff")
 _FRAME_MAGIC = b"AGTF"
 _FRAME_VERSION = 1
+LOGGER = logging.getLogger(__name__)
 _MAX_DENSITY_EPSILON = 1.0e-6
 _RATE_WINDOW_SECONDS = 5.0
 
@@ -91,6 +94,11 @@ class TankConfig:
     heritable_traits: bool = True
     initial_mobility: float = 0.70
     state_dir: str | Path = Path("alien_garden/output/tank-v0")
+    # How often the world is written to disk. A tank people check in on has
+    # to survive its process; at the default rate this costs one write of a
+    # few megabytes every couple of minutes, and bounds what a crash loses.
+    snapshot_interval_steps: int = 4000
+    resume: bool = True
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.target_steps_per_second) or self.target_steps_per_second <= 0:
@@ -226,6 +234,10 @@ class LivingTank:
             if config.heritable_traits
             else None
         )
+        self.resumed_from_step: int | None = None
+        self._last_snapshot_step = 0
+        if config.resume:
+            self._restore()
         self._publish(self._state)
         self._observe_inhabitants(self._state)
 
@@ -263,6 +275,8 @@ class LivingTank:
         with self._lock:
             if self._thread is thread:
                 self._thread = None
+        # A clean shutdown is the one chance to save without losing anything.
+        self.save()
 
     def _season_rule(self, step: int) -> FlowLeniaRule:
         """Return the rule for the environmental phase covering this step."""
@@ -337,6 +351,8 @@ class LivingTank:
                 next_publish_at += publish_period
                 if next_publish_at <= measured_at:
                     next_publish_at = measured_at + publish_period
+            if state.step - self._last_snapshot_step >= self.config.snapshot_interval_steps:
+                self.save()
             next_step_at += step_period
             if next_step_at <= started_at:
                 next_step_at = measured_at
@@ -480,6 +496,91 @@ class LivingTank:
             scatter_centers(self._random, self.config.patch_count),
         )
         return WorldState(step=step, fields=replacement.fields)
+
+    def _snapshot_identity(self) -> dict[str, object]:
+        """Describe the world a snapshot belongs to, for compatibility checks."""
+
+        return {
+            "shape": [
+                self.config.channels,
+                self.config.height,
+                self.config.width,
+            ],
+            "kernel_radius": self.config.kernel_radius,
+            "case_name": self.config.case_name,
+            "trait_spec": (
+                persistence.specification_fingerprint(self._traits.spec)
+                if self._traits is not None
+                else None
+            ),
+        }
+
+    def save(self) -> Path | None:
+        """Write the world to disk so a restart resumes instead of restarting.
+
+        Taken under the lock against a consistent state. The trait packet is
+        `value * matter` per cell and only means anything paired with the matter
+        it was bound to, so the two have to be captured together or the packet
+        restores onto a world it never described.
+        """
+
+        with self._lock:
+            state = self._state
+            numerators = self._traits.snapshot() if self._traits is not None else None
+            names = self._inhabitants.naming_state()
+            meta = self._snapshot_identity()
+            meta["world_id"] = self.world_id
+            meta["born_at"] = self.born_at
+        written = persistence.write(
+            self.config.state_dir,
+            state=state,
+            meta=meta,
+            trait_numerators=numerators,
+            inhabitants=names,
+        )
+        self._last_snapshot_step = state.step
+        return written
+
+    def _restore(self) -> None:
+        """Resume a saved world, or start fresh and say why."""
+
+        try:
+            saved = persistence.read(
+                self.config.state_dir, expected=self._snapshot_identity()
+            )
+        except persistence.IncompatibleSnapshot as mismatch:
+            # Loud, because the alternative is a tank that quietly claims to be
+            # a continuation of a world it has nothing to do with.
+            LOGGER.warning("starting a new world: %s", mismatch)
+            return
+        except (OSError, ValueError, KeyError) as damage:
+            LOGGER.warning("starting a new world: snapshot unreadable (%s)", damage)
+            return
+        if saved is None:
+            return
+
+        state = saved["state"]
+        self._state = state
+        self._last_snapshot_step = state.step
+        self.resumed_from_step = state.step
+        if saved["world_id"]:
+            self.world_id = str(saved["world_id"])
+        if saved["born_at"]:
+            self.born_at = str(saved["born_at"])
+        self._max_density = max(float(np.max(state.fields)), _MAX_DENSITY_EPSILON)
+        self._advance_season(state.step)
+
+        numerators = saved["trait_numerators"]
+        if self._traits is not None and numerators is not None:
+            self._traits.restore(state, numerators)
+
+        names = saved["inhabitants"]
+        if names and not self._inhabitants.restore_naming(names, state):
+            LOGGER.warning(
+                "resumed the world but not its names: the saved bodies do not "
+                "match the restored matter"
+            )
+        LOGGER.info("resumed world %s at step %d", self.world_id, state.step)
 
     def _observe_inhabitants(self, state: WorldState) -> None:
         """Fold tracked-identity observations into the field journal.
