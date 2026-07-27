@@ -1,0 +1,12 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "alien-garden-native"
+version = "0.1.0"
+description = "Measured native backend for the Alien Garden Flow-Lenia engine"
+requires-python = ">=3.13"
+
+[tool.maturin]
+features = ["pyo3/extension-module"]

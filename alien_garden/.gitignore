@@ -10,3 +10,7 @@ artifacts/*
 !artifacts/.gitkeep
 output/*
 !output/.gitkeep
+
+# native backend build artifact
+src/alien_garden_native.so
+native/target/

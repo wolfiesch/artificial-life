@@ -10,6 +10,48 @@ It deliberately does not live inside the root `amst` metric-red-team package.
 The two projects exchange immutable `.alifetraj` scientific artifacts, but they
 do not share private implementation code.
 
+## Start here: the Living Tank
+
+One persistent world that runs forever and is meant to be watched. Its
+organisms travel, divide, and persist.
+
+```bash
+cd alien_garden
+uv run --active python -m alien_garden.tank \
+  --size 512 --kernel-radius 13 --steps-per-second 13 \
+  --stock configs/tank_stock_v1_large.json
+# open http://127.0.0.1:8770/
+```
+
+A two-channel Flow-Lenia world steps continuously, publishes quantized frames
+over HTTP, and a multi-pass WebGL2 renderer draws it with bloom, motion trails,
+and a drifting camera. Events go to an append-only field journal that survives
+restarts, with recurring named inhabitants tracked through splits and merges.
+Measured live: 16 seeded copies grew past 40 organisms, travelling up to 9.32
+cells per 1024 steps. Frames are gzipped, which compresses these smooth fields
+17.8x, so a 512x512 world costs about 0.7 Mbit/s per viewer.
+
+Without `--stock` the tank runs an unsearched curated case. That world is
+visually rich but static, because Flow-Lenia conserves mass and a fixed rule
+relaxes to a static attractor, so seasonal drift is enabled instead.
+
+Read in this order:
+
+| Document | Contents |
+|---|---|
+| `docs/LIVING_TANK_PIVOT.md` | Why the project pivoted, the architecture, and the hosting plan |
+| `docs/MOTION_SPRINT_PLAN.md` | The plan for making creatures move, with measured optimizations |
+| `docs/MOTION_SPRINT_RESULT.md` | What that sprint produced, and what is deliberately not claimed |
+| `docs/SPRINT2_RESULT.md` | Named inhabitants, the tiling fix, and the larger world |
+
+The status table below covers the separate research track.
+
+> The problem this solved: nothing in the original archive moved. Maximum
+> travel across all 24 retained candidates was 0.3 cells over 512 steps,
+> because the search mutated three scalars, never varied a kernel parameter,
+> scored `stability` at weight 1.0, and multiplied every other term by it. The
+> current best travels 10.08 cells per 1024 steps at 0.975 straightness.
+
 ## Status
 
 | Area | Status |

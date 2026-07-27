@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Alien Garden living tank: one persistent Flow-Lenia world, streamed and rendered as an underwater stage.">
+    <meta name="theme-color" content="#0b1015">
+    <title>Alien Garden — Living Tank</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <canvas id="tank" aria-label="Living Flow-Lenia world, continuously evolving"></canvas>
+    <div class="scrim scrim-top" aria-hidden="true"></div>
+    <div class="scrim scrim-bottom" aria-hidden="true"></div>
+
+    <p id="boot-error" class="boot-error" role="alert" hidden></p>
+
+    <header class="hud hud-identity">
+      <p class="kicker">Alien Garden · Living Tank</p>
+      <h1 id="world-name">waking the tank</h1>
+      <p class="age-line" id="world-age">DAY 0 · 00:00:00</p>
+      <p class="world-meta" id="world-meta">LISTENING FOR THE WORLD</p>
+    </header>
+
+    <aside class="hud hud-journal" aria-label="Field journal">
+      <h2 class="panel-title">Field Journal</h2>
+      <ol id="journal-list" class="journal-list" aria-live="polite"></ol>
+      <p class="journal-empty" id="journal-empty">The water is quiet. Nothing recorded yet.</p>
+    </aside>
+
+    <footer class="hud hud-telemetry" aria-label="Tank telemetry">
+      <span class="tele-item">STEP <b id="tele-step">0</b></span>
+      <span class="tele-item"><b id="tele-rate">0.0</b> STEPS/S</span>
+      <span class="tele-item">ACTIVITY <b id="tele-activity">0.000</b></span>
+      <span class="tele-item">MASS <b id="tele-mass">—</b></span>
+    </footer>
+
+    <p class="hud link-status" id="link-status" role="status" data-state="down" hidden>SIGNAL LOST - RECONNECTING</p>
+
+    <div class="hud hud-controls">
+      <div class="controls-panel" id="controls-panel" hidden>
+        <p class="panel-title">Water &amp; Light</p>
+        <div class="palette-row" id="palette-row" role="group" aria-label="Palette"></div>
+        <label class="field-row">
+          <span class="field-name">Exposure</span>
+          <input id="exposure" type="range" min="0.25" max="2.5" step="0.01" value="1.00">
+          <output id="exposure-value" for="exposure">1.00</output>
+        </label>
+        <label class="field-row">
+          <span class="field-name">Bloom</span>
+          <input id="bloom" type="range" min="0" max="2" step="0.01" value="0.90">
+          <output id="bloom-value" for="bloom">0.90</output>
+        </label>
+        <label class="field-row">
+          <span class="field-name">Trails</span>
+          <input id="trails" type="range" min="0" max="0.98" step="0.01" value="0.90">
+          <output id="trails-value" for="trails">0.90</output>
+        </label>
+        <p class="panel-note">Drag to pan · wheel to zoom · double-click to recenter · H interface · F ambient</p>
+      </div>
+      <div class="controls-bar">
+        <button id="toggle-controls" type="button" aria-pressed="false" aria-expanded="false">Show interface</button>
+        <button id="toggle-ambient" type="button" aria-pressed="false">Ambient</button>
+      </div>
+    </div>
+
+    <button id="ambient-restore" class="ambient-restore" type="button" hidden>Restore interface</button>
+
+    <script src="tank_renderer.js"></script>
+    <script src="tank.js"></script>
+  </body>
+</html>
