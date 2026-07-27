@@ -42,7 +42,7 @@ jobs:
         working-directory: alien_garden
         # The native extension is absent here on purpose, so this job proves the
         # NumPy fallback path still works on its own.
-        run: uv run pytest -q
+        run: uv run pytest -q -n 4
 
   native:
     name: Native backend
