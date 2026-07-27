@@ -14,7 +14,7 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run a persistent Flow-Lenia tank.")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8770)
-    parser.add_argument("--size", type=int, default=192)
+    parser.add_argument("--size", type=int, default=512)
     parser.add_argument("--channels", type=int, default=2)
     parser.add_argument("--seed", type=int, default=101)
     parser.add_argument("--steps-per-second", type=float, default=30.0)
@@ -23,7 +23,7 @@ def _parser() -> argparse.ArgumentParser:
         default="reference_world.json",
         help="curated reference-case file under configs/, or an absolute path",
     )
-    parser.add_argument("--kernel-radius", type=int, default=16)
+    parser.add_argument("--kernel-radius", type=int, default=24)
     parser.add_argument(
         "--season-depth",
         type=float,

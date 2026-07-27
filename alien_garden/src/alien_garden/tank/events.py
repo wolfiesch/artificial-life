@@ -11,8 +11,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
-EventKind = Literal["seed", "bloom", "split", "collapse", "surge", "calm"]
-_EVENT_KINDS = frozenset({"seed", "bloom", "split", "collapse", "surge", "calm"})
+EventKind = Literal["seed", "bloom", "split", "collapse", "surge", "calm", "ebb"]
+_EVENT_KINDS = frozenset(
+    {"seed", "bloom", "split", "collapse", "surge", "calm", "ebb"}
+)
 
 
 @dataclass(frozen=True, slots=True)

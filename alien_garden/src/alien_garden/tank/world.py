@@ -50,10 +50,16 @@ _RATE_WINDOW_SECONDS = 5.0
 class TankConfig:
     """Runtime, stewardship, and publication settings for one living tank."""
 
-    height: int = 192
-    width: int = 192
+    # Measured, not guessed. Radius sets body scale and costs nothing per step,
+    # because the kernel is a full-grid array transformed once at construction:
+    # 2.2 ms/step at 288 and about 5.2 ms at 512, flat from radius 13 to 32.
+    # Radius needs room to pay off. On 288 the bodies it grows are squeezed
+    # round (anisotropy 0.86 down to 0.45 from radius 13 to 32); on 512 they
+    # stay elongated (0.79 at radius 24) and roughly quadruple in area.
+    height: int = 512
+    width: int = 512
     channels: int = 2
-    kernel_radius: int = 16
+    kernel_radius: int = 24
     time_step: float = 0.2
     seed: int = 101
     target_steps_per_second: float = 30.0
@@ -61,6 +67,13 @@ class TankConfig:
     ring_capacity: int = 120
     mass_floor_density: float = 0.002
     mass_ceiling_density: float = 0.15
+    # The density a tank is steered back toward. Separate from the ceiling,
+    # which is a hard bound on a pathological world. Measured against body
+    # count at 288x288: 0.01 holds 12 separate bodies, 0.04 holds 4, 0.10 holds
+    # 3, and 0.1425 holds 2 that have merged into blobs of 8,744 cells. Matter
+    # added above this band lands in the water between bodies and welds them
+    # together, so a tank that keeps rising stops being a tank of creatures.
+    working_density: float = 0.05
     activity_threshold: float = 1.0e-4
     inactivity_window_steps: int = 900
     bloom_density: float = 0.01
@@ -94,6 +107,14 @@ class TankConfig:
         ):
             raise ValueError(
                 "mass_ceiling_density must be finite and above mass_floor_density"
+            )
+        if not (
+            self.mass_floor_density
+            < self.working_density
+            <= self.mass_ceiling_density
+        ):
+            raise ValueError(
+                "working_density must sit between the floor and the ceiling"
             )
         if not math.isfinite(self.activity_threshold) or self.activity_threshold < 0:
             raise ValueError("activity_threshold must be finite and non-negative")
@@ -370,10 +391,49 @@ class LivingTank:
             self._inactive_steps += 1
         else:
             self._inactive_steps = 0
-        if self._inactive_steps >= self.config.inactivity_window_steps:
-            self._inactive_steps = 0
+        if self._inactive_steps < self.config.inactivity_window_steps:
+            return state
+
+        self._inactive_steps = 0
+        # A calm does not always mean the water is thin. Injecting on every calm
+        # regardless of how much matter is already present ratchets density
+        # upward forever: blooms add, nothing removes, and the one removal path
+        # sits above the level blooms stop at, so it can never fire. A 288 tank
+        # ran that ladder to 0.1425 over 56,000 steps and arrived with its
+        # bodies welded into a single mass and no inhabitants left to track.
+        if density < self.config.working_density:
             return self._inject_bloom(state, total_mass, "a long calm")
-        return state
+        # Full and still calm. More matter cannot help, and measurably hurts,
+        # because it lands in the water between bodies. Thin instead.
+        return self._thin_water(state, density)
+
+    def _thin_water(self, state: WorldState, density: float) -> WorldState:
+        """Draw the water back down toward the working density.
+
+        The counterpart to a bloom, and the piece stewardship never had. Without
+        it every inflow is permanent and the tank can only fill up.
+
+        Scaling the whole field is deliberate: it takes the same fraction from
+        every cell, so it thins the film between bodies at the same rate as the
+        bodies, and preserves relative structure. Carving matter out spatially
+        would decide which creatures die, which is a much larger claim than
+        stewardship should be making.
+        """
+
+        target = self.config.working_density
+        # Approach rather than snap. A step change in total mass is visible as a
+        # flicker across the whole frame; a tenth of the gap is not.
+        scale = 1.0 - 0.1 * (1.0 - target / density)
+        thinned = WorldState(
+            step=state.step,
+            fields=np.ascontiguousarray(state.fields * np.float32(scale)),
+        )
+        self._record_event(
+            state.step,
+            "ebb",
+            f"The water thinned around {self._namer.name(state.step)} after a long calm.",
+        )
+        return thinned
 
     def _inject_bloom(self, state: WorldState, total_mass: float, reason: str) -> WorldState:
         x = float(self._random.random())
