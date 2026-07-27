@@ -50,6 +50,9 @@ _MAX_PARTS = 8
 _MINIMUM_OCCUPIED = 0.002
 _MAXIMUM_OCCUPIED = 0.30
 _MINIMUM_PEAK = 1.0e-4
+# Matches `tank/world.py`, which caps at the same quantile before quantizing a
+# frame so one hot cell cannot crush the display.
+_ROBUST_PEAK_QUANTILE = 0.999
 
 # Calibrated against human judgement of rendered outcomes, not against
 # synthetic shapes. Eight probes of the motion-searched rule the tank runs today
@@ -71,6 +74,20 @@ _MINIMUM_PEAK = 1.0e-4
 # connectedness and raggedness. Treat cluster membership as one defensible
 # partition of a continuum, not as ground truth.
 DEFAULT_THRESHOLD = 0.11
+
+# `LineageObservationSpec` defaults to `threshold_fraction=0.2`, chosen for the
+# heredity work where a strict cut makes a split claim defensible. It is the
+# wrong cut for "how many bodies does a viewer see", and the difference is not
+# subtle: on a searched rule's largest probe the default reports 7 components
+# covering 6.4 percent of the world, while 0.1 reports 1 component covering
+# 12.5 percent, and every threshold from 0.1 down to 0.01 agrees on 1. Rendering
+# that outcome and reading it back independently also gave 1 body.
+#
+# The dim material the strict cut discards is visible, so it connects the body
+# as far as this descriptor is concerned. Segmenting at 0.2 made `parts` report
+# fragmentation that is not on screen, which inflated distances and the cluster
+# count.
+VISUAL_SPEC = LineageObservationSpec(threshold_fraction=0.10)
 
 FEATURE_NAMES: tuple[str, ...] = (
     "size",
@@ -163,6 +180,36 @@ def dead_form() -> FormDescriptor:
     )
 
 
+def _robust(state: WorldState) -> tuple[WorldState, np.ndarray, float]:
+    """Return the state with hot cells capped, plus its density and ceiling.
+
+    `segment_components` thresholds at a fraction of the summed density's
+    maximum, so a handful of very hot cells silently raises the bar for every
+    body in the world. In a five-body coexistence run the global peak climbed
+    from 1.53 to 9.91 while total mass held exactly constant, and the measured
+    body count fell from five to zero even though the bodies were still there:
+    at a fixed threshold of 0.02 the same run reports five components at every
+    checkpoint, and a render of the final frame shows five separate bodies.
+
+    Capping at a high quantile removes the artifact. `tank/world.py` already
+    does exactly this before quantizing a frame, for the same reason and with
+    the same quantile.
+    """
+
+    density = state.fields.astype(np.float64, copy=False).sum(axis=0)
+    ceiling = float(np.quantile(density, _ROBUST_PEAK_QUANTILE))
+    if ceiling <= 0.0:
+        return state, density, 0.0
+    scale = np.minimum(1.0, ceiling / np.maximum(density, _MINIMUM_PEAK))
+    capped = WorldState(
+        step=state.step,
+        fields=np.ascontiguousarray(
+            state.fields * scale[None, :, :].astype(np.float32)
+        ),
+    )
+    return capped, capped.fields.astype(np.float64, copy=False).sum(axis=0), ceiling
+
+
 def describe_form(
     state: WorldState,
     *,
@@ -171,18 +218,15 @@ def describe_form(
 ) -> FormDescriptor:
     """Measure the dominant body's rotation-invariant shape."""
 
-    density = state.fields.astype(np.float64, copy=False).sum(axis=0)
-    peak = float(density.max(initial=0.0))
-    occupied = float(np.mean(density > 0.05 * peak)) if peak > 0.0 else 0.0
+    capped, density, ceiling = _robust(state)
+    occupied = float(np.mean(density > 0.05 * ceiling)) if ceiling > 0.0 else 0.0
     if (
-        peak <= _MINIMUM_PEAK
+        ceiling <= _MINIMUM_PEAK
         or not _MINIMUM_OCCUPIED <= occupied <= _MAXIMUM_OCCUPIED
     ):
         return dead_form()
 
-    components = segment_components(
-        state, run_id, spec or LineageObservationSpec()
-    )
+    components = segment_components(capped, run_id, spec or VISUAL_SPEC)
     if not components or len(components) > _MAX_PARTS:
         return dead_form()
 
@@ -210,14 +254,11 @@ def describe_components(
     threshold. Under-counting is the safe direction for a coexistence claim.
     """
 
-    density = state.fields.astype(np.float64, copy=False).sum(axis=0)
-    peak = float(density.max(initial=0.0))
-    if peak <= _MINIMUM_PEAK:
+    capped, density, ceiling = _robust(state)
+    if ceiling <= _MINIMUM_PEAK:
         return ()
-    occupied = float(np.mean(density > 0.05 * peak))
-    components = segment_components(
-        state, run_id, spec or LineageObservationSpec()
-    )
+    occupied = float(np.mean(density > 0.05 * ceiling))
+    components = segment_components(capped, run_id, spec or VISUAL_SPEC)
     return tuple(
         _describe_component(component, density, 1, occupied)
         for component in components
@@ -405,6 +446,7 @@ __all__ = [
     "DISTANCE_FEATURES",
     "DISTANCE_WEIGHTS",
     "FEATURE_NAMES",
+    "VISUAL_SPEC",
     "FormDescriptor",
     "cluster_forms",
     "dead_form",

@@ -24,12 +24,13 @@ from alien_garden.reference_case import load_reference_case
 from alien_garden.search.attractors import ProbeDesign, evaluate_rule, run_probe
 from alien_garden.search.forms import DEFAULT_THRESHOLD
 from alien_garden.search.genome import Genome
+from alien_garden.search.motion import periodic_centroid
 from alien_garden.search.stock import read_stock
 
 PROJECT = Path(__file__).resolve().parents[1]
 CONFIG_ROOT = PROJECT / "configs"
 
-TILE = 320
+TILE = 384
 BORDER = 6
 # Distinguishable at a glance without being confused for creature colour.
 CLUSTER_COLOURS = (
@@ -62,6 +63,39 @@ def _load_rule(arguments: argparse.Namespace, root: Genome) -> tuple[str, Genome
         entries = read_stock(arguments.stock)
         return arguments.stock.stem, entries[0].genome
     return "reference", root
+
+
+def _framing(fields: np.ndarray) -> tuple[tuple[float, float], float]:
+    """Return the torus centre and zoom that make one body fill the tile.
+
+    At zoom 1 a tile shows the whole torus, and the bodies this search produces
+    span 11 to 25 cells out of 128. That renders them 30 to 60 pixels wide,
+    which is far too coarse to read shape from: an early sheet drawn that way
+    was read back as "the same square blob at eight sizes" for outcomes the
+    segmenter had measured as one body and as seven. Framing the body is what
+    makes the sheet able to answer the question it is for.
+    """
+
+    density = np.asarray(fields, dtype=np.float64).sum(axis=0)
+    centre = periodic_centroid(density)
+    total = float(density.sum())
+    if total <= 0.0:
+        return (0.5, 0.5), 1.0
+    height, width = density.shape
+    rows = np.arange(height, dtype=np.float64) / height - centre[0]
+    columns = np.arange(width, dtype=np.float64) / width - centre[1]
+    rows -= np.round(rows)
+    columns -= np.round(columns)
+    radius = np.hypot(rows[:, None], columns[None, :])
+    order = np.argsort(radius, axis=None)
+    weights = density.reshape(-1)[order]
+    enclosed = np.cumsum(weights) / total
+    extent = float(radius.reshape(-1)[order][int(np.searchsorted(enclosed, 0.98))])
+    # The body should occupy roughly the middle 55 percent of the tile. An
+    # earlier value of 0.42 filled 84 percent, which left the glow touching the
+    # frame and made every outcome read back as "a square slab" regardless of
+    # its measured shape.
+    return centre, float(min(16.0, max(1.0, 0.28 / max(extent, 1.0e-6))))
 
 
 def main() -> None:
@@ -110,11 +144,18 @@ def main() -> None:
         seeded = probe.applied_to(genome)
         try:
             _, final = run_probe(seeded, config, probe.seed, arguments.steps)
+            centre, zoom = _framing(final.fields)
             image = render_cinematic_frame(
-                final.fields, width=TILE, height=TILE, zoom=1.0
+                final.fields,
+                width=TILE,
+                height=TILE,
+                center_y=centre[0],
+                center_x=centre[1],
+                zoom=zoom,
             )
         except (FloatingPointError, OverflowError, ValueError):
             image = np.zeros((TILE, TILE, 3), dtype=np.uint8)
+            zoom = 1.0
         colour = (
             CLUSTER_COLOURS[cluster % len(CLUSTER_COLOURS)]
             if cluster >= 0
@@ -127,7 +168,7 @@ def main() -> None:
         print(
             f"  {probe.label:>10} cluster {cluster:>2}  alive {form.alive}  "
             f"parts {form.component_count}  aniso {form.anisotropy:.3f}  "
-            f"comp {form.compactness:.3f}"
+            f"comp {form.compactness:.3f}  zoom {zoom:.1f}x"
         )
 
     columns = max(1, arguments.columns)

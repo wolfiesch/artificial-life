@@ -37,7 +37,7 @@ import numpy as np  # noqa: E402
 from alien_garden.contracts import WorldState  # noqa: E402
 from alien_garden.flow_lenia import FlowLeniaConfig  # noqa: E402
 
-from .fast_engine import FastFlowLenia  # noqa: E402
+from .native_engine import best_available  # noqa: E402
 from .genome import Genome  # noqa: E402
 from .motion import MotionDescriptor, describe_motion, motion_score  # noqa: E402
 
@@ -94,7 +94,7 @@ class Outcome:
 def _run(
     genome: Genome, config: FlowLeniaConfig, seed: int, steps: int
 ) -> tuple[WorldState, ...]:
-    engine = FastFlowLenia(config=config, rule=genome.rule)
+    engine = best_available(config, genome.rule)
     state = genome.seeded_state(config, seed)
     samples = [state]
     for index in range(steps):

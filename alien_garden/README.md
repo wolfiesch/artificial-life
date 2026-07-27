@@ -43,6 +43,7 @@ Read in this order:
 | `docs/MOTION_SPRINT_PLAN.md` | The plan for making creatures move, with measured optimizations |
 | `docs/MOTION_SPRINT_RESULT.md` | What that sprint produced, and what is deliberately not claimed |
 | `docs/SPRINT2_RESULT.md` | Named inhabitants, the tiling fix, and the larger world |
+| `docs/MULTI_ATTRACTOR_SEARCH_RESULT.md` | Whether one rule can hold several different creatures, and why the tank's own rule already does |
 
 The status table below covers the separate research track.
 
