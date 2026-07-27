@@ -5,12 +5,13 @@ Date: 2026-07-26
 Goal: find a Flow-Lenia rule that supports several different-looking creatures
 at once, so the tank can stop being one body replicated four times.
 
-Result, in one line: **one rule really can hold several creatures, and the tank's
-rule already does, so the search had nothing left to win.** The unsearched
-reference rule holds one form; the rule the tank runs today holds five; 106
-searched rules produced six, which a viewer reads as the same three kinds either
-way. Five bodies from different basins then coexisted in one world for 6000
-steps without the collapse that killed the previous attempt.
+Result, in one line: **one rule really can hold several creatures, the tank's
+rule already does, and rule search is the wrong lever for getting them on
+screen.** The unsearched reference rule holds one form; the rule the tank runs
+today holds five; 106 searched rules produced six; doubling resolution produced
+four. A viewer reads three kinds in every one of those cases. Stocking the
+existing rule by basin puts 13 bodies and 4 measured forms in one world for 6000
+steps, and a reviewer given only that frame names three kinds unprompted.
 
 ## Why this was attempted
 
@@ -195,12 +196,71 @@ Above all, not that the search improved the tank. Three visible kinds before and
 three after. What the work delivers is the measurement that shows the existing
 rule already holds them.
 
+## Is rule search the right tool? No.
+
+Three levers were measured against the same question. All three give the same
+visible answer.
+
+| Lever | Cost | Metric forms | Visible kinds |
+|---|---|---|---|
+| Do nothing, current tank rule | 0 | 5 | **3** |
+| Rule search, 106 rules | 16 min | 6 | **3** |
+| 2x resolution, same rule | 7 min per rule | 4 | **3** |
+
+Three kinds every time. It looks like a property of the two-channel Flow-Lenia
+family under conserved mass, not something a rule search inside that family
+reaches past.
+
+### What the resolution arm actually showed
+
+Scaling grid, kernel radius, and seed patch together by 2x is a real refinement:
+median body width went from 23 cells to 51. Form count went *down*, 5 to 4, and
+`parts` fell to 1 on seven of eight probes where 1x reported up to 4.
+
+So some of the fragmentation measured at 128x128 is discretization, not
+structure, and form counts at 1x are mildly inflated. Resolution is worth
+spending on for a different reason: at 2x the same bodies were read back as
+"well-resolved organic shapes, continuous curved contours, no visible pixel
+blockiness", against "frayed pixel fringes" at 1x. It is a fidelity lever, not a
+diversity lever. Evidence: `artifacts/attractor-expedition-v3/resolution.json`.
+
+### The lever that works is stocking
+
+The tank shows one kind because `select_stock` replicates one seeding, while the
+rule it already runs offers three. Stocking that same rule by basin, with no
+search and no new rule:
+
+| Step | Bodies | Distinct forms | Mass |
+|---|---|---|---|
+| 0 | 5 | 1 | 4031.25 |
+| 3000 | 12 | 3 | 4031.25 |
+| 6000 | **13** | **4** | 4031.25 |
+
+A reviewer given only the final frame counted 21 to 23 bodies and named three
+kinds unprompted: "big coiled shells, little worms/rods, eggs/dots". The bodies
+also still travel, 0.74 to 7.29 cells per 768 steps at up to 0.99 straightness,
+because the rule is still the motion-searched one. The attractor-searched stock
+managed 0.4 to 1.1 cells over the same horizon, so searching for form diversity
+cost most of the motion and bought no visible variety.
+
+Config: `configs/tank_stock_basins_v1.json`. Evidence:
+`artifacts/attractor-expedition-v3/coexistence-basins.json`.
+
+```bash
+uv run --active python -m alien_garden.tank \
+  --size 288 --kernel-radius 13 --steps-per-second 20 \
+  --stock configs/tank_stock_basins_v1.json
+```
+
 ## Next
 
-1. Re-run the probe set at 256x256 to test the resolution hypothesis. Cheap, and
-   it decides whether rule search is even the right lever.
-2. If resolution is the constraint, the tank's monotony is fixed by stocking the
-   existing rule's five basins rather than by any new rule.
-3. Only then consider folding travel into the objective. The multiform stock
-   moves 0.4 to 1.1 cells per 768 steps, against 10.08 for the motion-searched
-   creature, so variety and motion currently trade against each other.
+1. Ship `tank_stock_basins_v1.json`. It is the whole win, it needs no new code
+   in the tank, and it is verified for 6000 steps.
+2. Treat resolution as a fidelity decision, priced separately. 2x costs roughly
+   4x the compute per step and buys organic-looking bodies, not more of them.
+3. Do not spend more compute on rule search inside this family. If three kinds
+   is the ceiling, raising it needs a different axis: more channels, or the
+   "wall of tanks" running different rule families that `LIVING_TANK_PIVOT.md`
+   already lists as Tier 4. Note the existing counter-evidence for the cheap
+   version of the first option: `giant_modular_three_channel_v0.1` collapses to
+   exactly one organism across all six seeding regimes.

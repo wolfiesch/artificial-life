@@ -17,7 +17,12 @@ from pathlib import Path
 
 from alien_garden.flow_lenia import FlowLeniaConfig
 from alien_garden.reference_case import load_reference_case
-from alien_garden.search.attractors import ProbeDesign, evaluate_rule
+from alien_garden.search.attractors import (
+    ProbeDesign,
+    RuleArchive,
+    RuleOccupant,
+    evaluate_rule,
+)
 from alien_garden.search.forms import DEFAULT_THRESHOLD
 from alien_garden.search.genome import Genome
 from alien_garden.search.stock import read_stock
@@ -45,6 +50,13 @@ def main() -> None:
     parser.add_argument("--threshold", type=float, default=DEFAULT_THRESHOLD)
     parser.add_argument("--target-forms", type=int, default=6)
     parser.add_argument("--output", type=Path, default=None)
+    parser.add_argument(
+        "--emit-archive",
+        type=Path,
+        default=None,
+        help="write the measured rules as an attractor archive, so "
+        "tank_build_form_stock.py can stock any of them by basin",
+    )
     arguments = parser.parse_args()
 
     case = load_reference_case(CONFIG_ROOT / arguments.case)
@@ -95,6 +107,7 @@ def main() -> None:
     print("-" * len(header))
 
     records = []
+    archive = RuleArchive()
     for name, genome in subjects:
         report = evaluate_rule(
             genome,
@@ -110,6 +123,14 @@ def main() -> None:
             f"{report.persistence:>9.3f}{report.score:>8.4f}"
         )
         records.append({"rule": name, **report.to_dict()})
+        archive.consider(RuleOccupant(genome=genome, report=report, generation=0))
+
+    if arguments.emit_archive is not None:
+        # Any rule measured here becomes stockable by basin, without having to
+        # have come out of a search. That is the point of the control: the rule
+        # the tank already runs is the one most worth stocking this way.
+        archive.save(arguments.emit_archive)
+        print(f"\nwrote {arguments.emit_archive}")
 
     if arguments.output is not None:
         arguments.output.parent.mkdir(parents=True, exist_ok=True)
