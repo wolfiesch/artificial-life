@@ -113,7 +113,9 @@ jobs:
 
       - name: Run the suite against the native backend
         working-directory: alien_garden
-        run: uv run pytest -q
+        # Four workers cut the measured VPS test body from 135s to 59s while
+        # leaving enough CPU headroom for the machine's other services.
+        run: uv run pytest -q -n 4
 
       - name: Check parity with the NumPy reference
         working-directory: alien_garden
