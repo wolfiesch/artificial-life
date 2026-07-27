@@ -734,6 +734,10 @@ class LivingTank:
             "frame_seq": frame_seq,
             "trait": trait_summary,
             "events": self._events.snapshot(),
+            # Who lives here now, as opposed to what has happened. The journal
+            # is a history and scrolls away; a visitor arriving cold wants the
+            # current cast, with how long each has been around.
+            "inhabitants": self._inhabitants.snapshot(),
         }
 
     def frame(self, seq: int | None = None) -> bytes | None:
