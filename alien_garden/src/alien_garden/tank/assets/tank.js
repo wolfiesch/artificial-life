@@ -171,8 +171,14 @@
   }
 
   async function fetchFrame(seq) {
-    const url = seq == null ? "/api/frame" : `/api/frame?seq=${seq}`;
-    const response = await fetch(url, { cache: "no-store" });
+    // A numbered frame never changes, so it goes through the immutable route
+    // where a cache in front of the tank can serve it. Every viewer watching
+    // live asks for the same sequence number within a second of every other
+    // viewer, which makes origin traffic independent of how many people are
+    // watching. Only the "give me whatever is newest" case has to reach the
+    // tank itself, and a viewer needs that once, when they arrive.
+    const url = seq == null ? "/api/frame" : `/frames/${seq}.bin`;
+    const response = await fetch(url, seq == null ? { cache: "no-store" } : {});
     if (response.status === 409) return { missing: true };
     if (!response.ok) throw new Error(`frame request failed: ${response.status}`);
     return { frame: parseFrame(await response.arrayBuffer()) };
@@ -331,7 +337,11 @@
   async function stateLoop() {
     for (;;) {
       try {
-        const response = await fetch("/api/state", { cache: "no-store" });
+        // Deliberately not no-store. The document is identical for every
+        // viewer, so a one-second shared cache collapses a crowd into one
+        // origin request per second, and a second-old age counter is not
+        // something anyone can perceive.
+        const response = await fetch("/api/state");
         if (!response.ok) throw new Error(`state request failed: ${response.status}`);
         applyState(await response.json());
         noteFetchSuccess();

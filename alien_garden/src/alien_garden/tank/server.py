@@ -69,7 +69,7 @@ class TankRequestHandler(BaseHTTPRequestHandler):
             200,
             payload,
             "application/json; charset=utf-8",
-            cache_control="no-store",
+            cache_control="public, max-age=1",
         )
 
     def _serve_api_frame(self, query: str) -> None:
