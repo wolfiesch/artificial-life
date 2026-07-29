@@ -76,7 +76,7 @@ jobs:
           fi
           test -x "$uv_binary"
           "$uv_binary" --version
-          echo "$(dirname "$uv_binary")" >> "$GITHUB_PATH"
+          dirname "$uv_binary" >> "$GITHUB_PATH"
           cargo --version
           rustc --version
 
