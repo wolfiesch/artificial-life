@@ -43,6 +43,7 @@ def test_keeps_a_healthy_cache() -> None:
             )
         assert report["resetReason"] == "none"
         assert cached.read_text(encoding="utf-8") == "warm"
+        assert (root / "cargo-home").is_dir()
     finally:
         temporary.cleanup()
 

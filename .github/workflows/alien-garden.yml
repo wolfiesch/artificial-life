@@ -58,6 +58,7 @@ jobs:
           cache_root="$HOME/.cache/artificial-life-ci/rust-1.97"
           python3 alien_garden/scripts/prepare_ci_cache.py --root "$cache_root"
           {
+            echo "CARGO_HOME=$cache_root/cargo-home"
             echo "CARGO_TARGET_DIR=$cache_root/cargo-target"
             echo "UV_CACHE_DIR=$cache_root/uv"
           } >> "$GITHUB_ENV"
@@ -87,9 +88,12 @@ jobs:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
+            ~/.cache/uv
             native/target
-          key: cargo-${{ runner.os }}-${{ hashFiles('native/Cargo.toml', 'native/Cargo.lock') }}
-          restore-keys: cargo-${{ runner.os }}-
+          key: cargo-uv-${{ runner.os }}-${{ hashFiles('native/Cargo.toml', 'native/Cargo.lock', 'alien_garden/uv.lock') }}
+          restore-keys: |
+            cargo-uv-${{ runner.os }}-
+            cargo-${{ runner.os }}-
 
       - name: Sync dependencies
         working-directory: alien_garden

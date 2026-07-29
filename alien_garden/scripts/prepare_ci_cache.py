@@ -56,7 +56,7 @@ def prepare_ci_cache(
         shutil.rmtree(root)
         root.mkdir()
 
-    for child in ("cargo-target", "uv"):
+    for child in ("cargo-home", "cargo-target", "uv"):
         (root / child).mkdir(exist_ok=True)
 
     free_bytes_after = measure_available_bytes(root)
