@@ -42,33 +42,58 @@ jobs:
         working-directory: alien_garden
         # The native extension is absent here on purpose, so this job proves the
         # NumPy fallback path still works on its own.
-        run: uv run pytest -q
+        run: uv run pytest -q -n 4
 
   native:
     name: Native backend
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.VPS_CI_ENABLED == 'true' && '["self-hosted","Linux","X64","trusted","wolfie-vps","artificial-life-primary"]' || '"ubuntu-latest"') }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-          cache-dependency-glob: alien_garden/uv.lock
+      - name: Prepare persistent VPS build caches
+        if: ${{ runner.name == 'wolfie-vps-artificial-life-a' }}
+        shell: bash
+        run: |
+          cache_root="$HOME/.cache/artificial-life-ci/rust-1.97"
+          python3 alien_garden/scripts/prepare_ci_cache.py --root "$cache_root"
+          {
+            echo "CARGO_HOME=$cache_root/cargo-home"
+            echo "CARGO_TARGET_DIR=$cache_root/cargo-target"
+            echo "UV_CACHE_DIR=$cache_root/uv"
+          } >> "$GITHUB_ENV"
 
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+      - name: Configure native build tools
+        shell: bash
+        run: |
+          if [[ "${{ runner.name }}" == "wolfie-vps-artificial-life-a" ]]; then
+            uv_binary="$(command -v uv)"
+          else
+            uv_binary="$(command -v uv || true)"
+            if [[ -z "$uv_binary" ]]; then
+              curl -LsSf https://astral.sh/uv/0.11.14/install.sh | sh
+              uv_binary="$HOME/.local/bin/uv"
+            fi
+          fi
+          test -x "$uv_binary"
+          "$uv_binary" --version
+          dirname "$uv_binary" >> "$GITHUB_PATH"
+          cargo --version
+          rustc --version
 
       - name: Cache cargo build
+        if: ${{ runner.name != 'wolfie-vps-artificial-life-a' }}
         uses: actions/cache@v4
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
+            ~/.cache/uv
             native/target
-          key: cargo-${{ runner.os }}-${{ hashFiles('native/Cargo.toml') }}
-          restore-keys: cargo-${{ runner.os }}-
+          key: cargo-uv-${{ runner.os }}-${{ hashFiles('native/Cargo.toml', 'native/Cargo.lock', 'alien_garden/uv.lock') }}
+          restore-keys: |
+            cargo-uv-${{ runner.os }}-
+            cargo-${{ runner.os }}-
 
       - name: Sync dependencies
         working-directory: alien_garden
@@ -81,7 +106,7 @@ jobs:
           # resolves, or it links against the wrong interpreter.
           PYO3_PYTHON: ${{ github.workspace }}/alien_garden/.venv/bin/python3
         run: |
-          cargo build --release
+          cargo build --release --locked
           target_dir="$(cargo metadata --format-version 1 --no-deps \
             | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')"
           # Linux produces a .so directly; macOS produces a .dylib.
@@ -101,8 +126,16 @@ jobs:
 
       - name: Run the suite against the native backend
         working-directory: alien_garden
-        run: uv run pytest -q
+        # Four workers cut the measured VPS test body from 135s to 59s while
+        # leaving enough CPU headroom for the machine's other services.
+        run: uv run pytest -q -n 4
 
       - name: Check parity with the NumPy reference
         working-directory: alien_garden
         run: uv run pytest tests/test_native_backend.py -q
+
+      - name: Enforce persistent VPS cache bounds
+        if: ${{ always() && runner.name == 'wolfie-vps-artificial-life-a' }}
+        run: |
+          python3 alien_garden/scripts/prepare_ci_cache.py \
+            --root "$HOME/.cache/artificial-life-ci/rust-1.97"
